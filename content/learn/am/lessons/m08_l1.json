@@ -1,0 +1,28 @@
+{
+  "id": "m08_l1",
+  "chapter": "m08",
+  "title": "ሰዎች የሚዘነጉት ወር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በብዛት የጾሙበት ወር",
+      "body": "ዓኢሻ፦ የአላህ መልክተኛ ﷺ ከረመዳን በስተቀር ሙሉ ወር ሲጾሙ አላየሁም፤ ከሸዕባን የበለጠ በሌላ ወር ሲጾሙም አላየሁም አሉ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_shaban"
+    },
+    {
+      "type": "read",
+      "title": "ሥራዎች ይነሳሉ",
+      "body": "ኡሳማ ኢብኑ ዘይድ ለምን ብለው ጠየቁ። ነቢዩ ﷺ፦ በረጀብና በረመዳን መካከል ሰዎች የሚዘነጉት ወር ነው፤ ሥራዎች ወደ ዓለማት ጌታ የሚነሱበት ወር ነው፤ ሥራዬ ጾመኛ ሆኜ እንዲነሳ እወዳለሁ አሉ።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_raised_tf"
+    }
+  ]
+}

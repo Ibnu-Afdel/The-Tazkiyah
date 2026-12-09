@@ -1,0 +1,22 @@
+{
+  "id": "e09_d13",
+  "chapter": "e09",
+  "title": "The gate of ar-Rayyan",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A gate for those who fast",
+      "body": "The Prophet ﷺ said: in Paradise there is a gate called ar-Rayyan. Those who fast will enter through it on the Day of Resurrection, and no one else will enter through it.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_13a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_13b"
+    }
+  ]
+}

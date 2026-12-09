@@ -1,0 +1,28 @@
+{
+  "id": "m04_l3",
+  "chapter": "m04",
+  "title": "The neighbour",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Jibril kept advising",
+      "body": "The Prophet ﷺ said: \"Jibril kept advising me about the neighbour until I thought he would make him an heir.\" The neighbour has a right to kindness and help.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_heir"
+    },
+    {
+      "type": "read",
+      "title": "Safe from your harm",
+      "body": "The Prophet ﷺ said three times: \"By Allah, he does not believe.\" He was asked: who? He said: \"The one whose neighbour is not safe from his harm.\"",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m04_harm_tf"
+    }
+  ]
+}

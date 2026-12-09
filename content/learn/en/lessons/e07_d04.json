@@ -1,0 +1,22 @@
+{
+  "id": "e07_d04",
+  "chapter": "e07",
+  "title": "Three gifts",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "At the Lote Tree",
+      "body": "Ibn Mas'ud reported that on that night the Prophet ﷺ was given three things: the five prayers, the closing verses of Surat al-Baqarah, and forgiveness of the gravest sins for those of his nation who associate nothing with Allah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_04b"
+    }
+  ]
+}

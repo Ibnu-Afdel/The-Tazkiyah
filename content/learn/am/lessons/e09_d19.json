@@ -1,0 +1,22 @@
+{
+  "id": "e09_d19",
+  "chapter": "e09",
+  "title": "በጀናባ መንቃት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጾሙ ትክክል ነው",
+      "body": "ዓኢሻና ኡሙ ሰለማ፦ ነቢዩ ﷺ ከሚስቶቻቸው በጀናባ ላይ ሆነው ፈጅር ይደርስባቸው ነበር፤ ከዚያም ገላቸውን ታጥበው ይጾሙ ነበር ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_19a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_19b"
+    }
+  ]
+}

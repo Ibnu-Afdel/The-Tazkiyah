@@ -1,0 +1,22 @@
+{
+  "id": "e09_d16",
+  "chapter": "e09",
+  "title": "Ease for the sick and traveller",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Allah wants ease",
+      "body": "Allah says: \"Whoever of you is sick or on a journey, then an equal number of other days. Allah wants ease for you and does not want hardship for you\" (al-Baqarah 2:185).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_16a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_16b"
+    }
+  ]
+}

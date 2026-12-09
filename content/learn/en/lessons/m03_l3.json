@@ -1,0 +1,28 @@
+{
+  "id": "m03_l3",
+  "chapter": "m03",
+  "title": "Loving the Prophet ﷺ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Love that comes first",
+      "body": "The Prophet ﷺ said: \"None of you truly believes until I am more beloved to him than his father, his child and all people.\" This love is shown by following him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m03_love"
+    },
+    {
+      "type": "read",
+      "title": "Send blessings upon him",
+      "body": "The Prophet ﷺ said: \"Whoever sends one blessing (salah) upon me, Allah sends ten upon him.\" Say it often, especially on Friday.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m03_ten"
+    }
+  ]
+}

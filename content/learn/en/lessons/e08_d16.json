@@ -1,0 +1,22 @@
+{
+  "id": "e08_d16",
+  "chapter": "e08",
+  "title": "After the middle of Sha'ban",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Do not start new fasts",
+      "body": "The Prophet ﷺ said: \"When Sha'ban is half over, do not fast until Ramadan.\" Ibn Baz explained it forbids starting voluntary fasts after the middle. Whoever fasted most of the month, has a habit like Mondays, or is making up missed days may fast.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_16a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_16b"
+    }
+  ]
+}

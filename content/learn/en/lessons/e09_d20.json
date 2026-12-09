@@ -1,0 +1,22 @@
+{
+  "id": "e09_d20",
+  "chapter": "e09",
+  "title": "Vomiting",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "By choice or not",
+      "body": "The Prophet ﷺ said: whoever is overcome by vomiting has nothing to make up, and whoever makes himself vomit on purpose, let him make up the day.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_20a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_20b"
+    }
+  ]
+}

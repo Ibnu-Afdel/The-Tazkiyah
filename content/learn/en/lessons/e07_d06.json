@@ -1,0 +1,22 @@
+{
+  "id": "e07_d06",
+  "chapter": "e07",
+  "title": "Three mosques",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Journeys for worship",
+      "body": "The Prophet ﷺ said: \"Do not set out on a journey except to three mosques: al-Masjid al-Haram, the mosque of the Messenger ﷺ, and al-Masjid al-Aqsa.\" These are the only places one travels to for the sake of worshipping in them.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_06b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d10",
+  "chapter": "e09",
+  "title": "ምላስን ጠብቁ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ከምግብና ከመጠጥ በላይ",
+      "body": "ነቢዩ ﷺ፦ «የሐሰት ንግግርንና በእርሱ መሥራትን ያልተወ፣ ምግቡንና መጠጡን መተዉ ለአላህ ምንም አያስፈልገውም» ብለዋል። ጾም ከውሸት፣ ከሐሜትና ከመጉዳትም ጭምር ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_10b"
+    }
+  ]
+}

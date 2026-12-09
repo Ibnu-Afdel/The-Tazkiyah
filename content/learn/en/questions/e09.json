@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "q_e09_01a",
+    "type": "choose",
+    "prompt": "For the Ramadan fast, when is the intention made?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From the night, before Fajr"
+      },
+      {
+        "id": "b",
+        "text": "Any time before noon"
+      },
+      {
+        "id": "c",
+        "text": "After Asr"
+      },
+      {
+        "id": "d",
+        "text": "It is not needed"
+      }
+    ],
+    "explanation": "Whoever does not intend the fast from the night has no fast.",
+    "source": "Sunan Abi Dawud; Sunan al-Nasa'i (sahih per al-Albani); Ibn Uthaymin, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_01b",
+    "type": "truefalse",
+    "prompt": "The intention for fasting must be spoken aloud.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The intention is in the heart. Scholars such as Ibn Uthaymin said speaking it aloud in acts of worship is an innovation.",
+    "source": "Sunan Abi Dawud; Sunan al-Nasa'i (sahih per al-Albani); Ibn Uthaymin, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_02a",
+    "type": "choose",
+    "prompt": "According to al-Baqarah 2:183, fasting was prescribed so that we may gain what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Taqwa, mindfulness of Allah"
+      },
+      {
+        "id": "b",
+        "text": "Wealth"
+      },
+      {
+        "id": "c",
+        "text": "Good health only"
+      },
+      {
+        "id": "d",
+        "text": "Praise from people"
+      }
+    ],
+    "explanation": "\"...so that you may have taqwa.\"",
+    "source": "Quran 2:183; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_02b",
+    "type": "truefalse",
+    "prompt": "Fasting was also prescribed for nations before us.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Allah says: as it was prescribed for those before you.",
+    "source": "Quran 2:183; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_03a",
+    "type": "choose",
+    "prompt": "In the hadith qudsi, whom does Allah say fasting is for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "For Him, and He rewards it"
+      },
+      {
+        "id": "b",
+        "text": "For the angels"
+      },
+      {
+        "id": "c",
+        "text": "For the poor"
+      },
+      {
+        "id": "d",
+        "text": "For the fasting person's family"
+      }
+    ],
+    "explanation": "Every deed of the son of Adam is for him except fasting; it is for Me and I reward it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_03b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ called fasting a shield.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ said: fasting is a shield.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_04a",
+    "type": "choose",
+    "prompt": "The fasting person has two joys: one when he breaks his fast, and the other when?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When he meets his Lord"
+      },
+      {
+        "id": "b",
+        "text": "When Eid comes"
+      },
+      {
+        "id": "c",
+        "text": "When he sleeps"
+      },
+      {
+        "id": "d",
+        "text": "When people praise him"
+      }
+    ],
+    "explanation": "A joy when he breaks his fast, and a joy when he meets his Lord.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_04b",
+    "type": "truefalse",
+    "prompt": "The smell of the fasting person's mouth is better to Allah than musk.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The smell of the fasting person's mouth is better to Allah than the scent of musk.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_05a",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ say is in suhoor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Blessing (barakah)"
+      },
+      {
+        "id": "b",
+        "text": "Harm"
+      },
+      {
+        "id": "c",
+        "text": "Nothing special"
+      },
+      {
+        "id": "d",
+        "text": "A break in the fast"
+      }
+    ],
+    "explanation": "Eat suhoor, for in suhoor there is blessing.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_05b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ told his followers to eat suhoor.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ said: eat suhoor, for in suhoor there is blessing.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_06a",
+    "type": "choose",
+    "prompt": "People remain upon good as long as they do what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hasten to break the fast"
+      },
+      {
+        "id": "b",
+        "text": "Delay iftar until Isha"
+      },
+      {
+        "id": "c",
+        "text": "Skip suhoor"
+      },
+      {
+        "id": "d",
+        "text": "Eat a very large meal"
+      }
+    ],
+    "explanation": "People will remain upon good as long as they hasten to break the fast.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_06b",
+    "type": "truefalse",
+    "prompt": "Delaying iftar well after sunset, to be extra careful, is the Sunnah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Sunnah is to hasten the iftar once the sun has set.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_07a",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ break his fast with first, if he found it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fresh dates"
+      },
+      {
+        "id": "b",
+        "text": "Milk"
+      },
+      {
+        "id": "c",
+        "text": "Bread"
+      },
+      {
+        "id": "d",
+        "text": "Honey"
+      }
+    ],
+    "explanation": "He broke his fast with fresh dates, then dried dates, then a few sips of water.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_07b",
+    "type": "truefalse",
+    "prompt": "If he found no dates, he broke his fast with a few sips of water.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "If there were no dates, he took a few sips of water.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_08a",
+    "type": "choose",
+    "prompt": "Complete the du'a: \"The thirst has gone, the veins are moistened, and...\"",
+    "options": [
+      {
+        "id": "a",
+        "text": "the reward is confirmed, if Allah wills"
+      },
+      {
+        "id": "b",
+        "text": "the day is over"
+      },
+      {
+        "id": "c",
+        "text": "we are full"
+      },
+      {
+        "id": "d",
+        "text": "the night has come"
+      }
+    ],
+    "explanation": "The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
+    "source": "Sunan Abi Dawud (hasan per al-Albani); Ibn Uthaymin, Majalis Shahr Ramadan",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_08b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ said this du'a when he broke his fast.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "It was reported that he ﷺ said it when he broke his fast.",
+    "source": "Sunan Abi Dawud (hasan per al-Albani); Ibn Uthaymin, Majalis Shahr Ramadan",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_09a",
+    "type": "choose",
+    "prompt": "A fasting person who eats or drinks forgetting should do what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Complete the fast, Allah fed him"
+      },
+      {
+        "id": "b",
+        "text": "Break the fast and make it up"
+      },
+      {
+        "id": "c",
+        "text": "Fast two days instead"
+      },
+      {
+        "id": "d",
+        "text": "Give charity instead"
+      }
+    ],
+    "explanation": "Let him complete his fast, for it was Allah who fed him and gave him drink.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_09b",
+    "type": "truefalse",
+    "prompt": "Someone who ate forgetting must make up that day later.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He completes his fast and has nothing to make up, as Ibn Uthaymin explains.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_10a",
+    "type": "choose",
+    "prompt": "Whoever does not leave false speech, Allah has no need of what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Him leaving his food and drink"
+      },
+      {
+        "id": "b",
+        "text": "His charity"
+      },
+      {
+        "id": "c",
+        "text": "His prayer at night"
+      },
+      {
+        "id": "d",
+        "text": "His suhoor"
+      }
+    ],
+    "explanation": "Allah has no need of him leaving his food and drink.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_10b",
+    "type": "truefalse",
+    "prompt": "Fasting is only about food and drink; how you speak does not matter.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Whoever does not leave false speech and acting on it, Allah has no need of his leaving food and drink.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_11a",
+    "type": "choose",
+    "prompt": "If someone insults or fights a fasting person, what should he say?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"I am fasting.\""
+      },
+      {
+        "id": "b",
+        "text": "An insult in return"
+      },
+      {
+        "id": "c",
+        "text": "Nothing, and break his fast"
+      },
+      {
+        "id": "d",
+        "text": "\"I will answer you after iftar.\""
+      }
+    ],
+    "explanation": "Let him say: I am fasting.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_11b",
+    "type": "truefalse",
+    "prompt": "A fasting person may answer an insult with an insult.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He says: I am fasting, and does not answer back.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_12a",
+    "type": "choose",
+    "prompt": "When Ramadan comes, what happens to the gates of Paradise?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are opened"
+      },
+      {
+        "id": "b",
+        "text": "They are closed"
+      },
+      {
+        "id": "c",
+        "text": "Nothing changes"
+      },
+      {
+        "id": "d",
+        "text": "Only one is opened"
+      }
+    ],
+    "explanation": "The gates of Paradise are opened and the gates of the Fire are closed.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_12b",
+    "type": "truefalse",
+    "prompt": "In Ramadan the devils are chained.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: and the devils are chained.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_13a",
+    "type": "choose",
+    "prompt": "What is the name of the gate of Paradise for those who fast?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ar-Rayyan"
+      },
+      {
+        "id": "b",
+        "text": "Al-Firdaws"
+      },
+      {
+        "id": "c",
+        "text": "As-Salam"
+      },
+      {
+        "id": "d",
+        "text": "Al-Kawthar"
+      }
+    ],
+    "explanation": "In Paradise there is a gate called ar-Rayyan; those who fast enter through it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_13b",
+    "type": "truefalse",
+    "prompt": "People who did not fast may also enter through ar-Rayyan.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "No one enters through it except those who fast.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_14a",
+    "type": "choose",
+    "prompt": "Whoever gives a fasting person food to break his fast gets what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A reward like his, without reducing it"
+      },
+      {
+        "id": "b",
+        "text": "Half of his reward"
+      },
+      {
+        "id": "c",
+        "text": "His sins"
+      },
+      {
+        "id": "d",
+        "text": "Nothing special"
+      }
+    ],
+    "explanation": "He gets a reward like his, without anything taken from the fasting person's reward.",
+    "source": "Sunan al-Tirmidhi; Musnad Ahmad (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_14b",
+    "type": "truefalse",
+    "prompt": "Feeding a fasting person reduces his own reward.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Nothing is taken from the fasting person's reward.",
+    "source": "Sunan al-Tirmidhi; Musnad Ahmad (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_15a",
+    "type": "choose",
+    "prompt": "An Umrah in Ramadan equals what, in reward?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Hajj"
+      },
+      {
+        "id": "b",
+        "text": "Ten Umrahs"
+      },
+      {
+        "id": "c",
+        "text": "A year of fasting"
+      },
+      {
+        "id": "d",
+        "text": "Nothing more than other months"
+      }
+    ],
+    "explanation": "An Umrah in Ramadan equals a Hajj.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_15b",
+    "type": "truefalse",
+    "prompt": "An Umrah in Ramadan removes the duty of the obligatory Hajj.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "It equals a Hajj in reward, not in fulfilling the obligation (Ibn Uthaymin).",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_16a",
+    "type": "choose",
+    "prompt": "In al-Baqarah 2:185, what does Allah want for us in fasting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ease, not hardship"
+      },
+      {
+        "id": "b",
+        "text": "Hardship, to test us"
+      },
+      {
+        "id": "c",
+        "text": "That we fast even when ill"
+      },
+      {
+        "id": "d",
+        "text": "That travellers never fast"
+      }
+    ],
+    "explanation": "Allah wants ease for you and does not want hardship for you.",
+    "source": "Quran 2:184–185; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_16b",
+    "type": "truefalse",
+    "prompt": "A sick person or traveller who does not fast makes up the days later.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Then an equal number of other days.",
+    "source": "Quran 2:184–185; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_17a",
+    "type": "choose",
+    "prompt": "For the days missed because of menstruation, what is made up?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The fasts, but not the prayers"
+      },
+      {
+        "id": "b",
+        "text": "Both fasts and prayers"
+      },
+      {
+        "id": "c",
+        "text": "Neither"
+      },
+      {
+        "id": "d",
+        "text": "The prayers only"
+      }
+    ],
+    "explanation": "We were ordered to make up the fast, and not ordered to make up the prayer.",
+    "source": "Sahih Muslim; Sunan Abi Dawud (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_17b",
+    "type": "truefalse",
+    "prompt": "Aisha said women were ordered to make up the prayers missed during menstruation.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "She said: we were ordered to make up the fast, and not the prayer.",
+    "source": "Sahih Muslim; Sunan Abi Dawud (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_18a",
+    "type": "choose",
+    "prompt": "An old man or woman who cannot fast should do what for each day?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Feed a poor person"
+      },
+      {
+        "id": "b",
+        "text": "Nothing at all"
+      },
+      {
+        "id": "c",
+        "text": "Fast twice later"
+      },
+      {
+        "id": "d",
+        "text": "Pray extra rak'ahs"
+      }
+    ],
+    "explanation": "They feed a poor person in place of each day.",
+    "source": "Sahih al-Bukhari; Fatawa al-Lajna al-Da'ima",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_18b",
+    "type": "truefalse",
+    "prompt": "Ibn Abbas applied the verse of ransom to the elderly who cannot fast.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He said: it is for the old man and old woman who cannot fast.",
+    "source": "Sahih al-Bukhari; Fatawa al-Lajna al-Da'ima",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_19a",
+    "type": "choose",
+    "prompt": "If Fajr came while the Prophet ﷺ was in janabah, what did he do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Made ghusl and fasted"
+      },
+      {
+        "id": "b",
+        "text": "Broke that fast"
+      },
+      {
+        "id": "c",
+        "text": "Fasted another day instead"
+      },
+      {
+        "id": "d",
+        "text": "Gave charity"
+      }
+    ],
+    "explanation": "Then he would make ghusl and fast.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_19b",
+    "type": "truefalse",
+    "prompt": "Waking up in janabah after Fajr cancels the fast.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ would make ghusl and fast.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_20a",
+    "type": "choose",
+    "prompt": "A fasting person is overcome by vomiting. What is due?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, no make-up is due"
+      },
+      {
+        "id": "b",
+        "text": "He must make up the day"
+      },
+      {
+        "id": "c",
+        "text": "He must feed a poor person"
+      },
+      {
+        "id": "d",
+        "text": "He must fast two days"
+      }
+    ],
+    "explanation": "Whoever is overcome by vomiting has nothing to make up.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_20b",
+    "type": "truefalse",
+    "prompt": "Whoever makes himself vomit on purpose must make up the day.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Whoever makes himself vomit on purpose, let him make up the day.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_21a",
+    "type": "choose",
+    "prompt": "When the last ten nights came, what did the Prophet ﷺ do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stayed up the night, woke his family and strove harder"
+      },
+      {
+        "id": "b",
+        "text": "Rested more than usual"
+      },
+      {
+        "id": "c",
+        "text": "Travelled for trade"
+      },
+      {
+        "id": "d",
+        "text": "Stopped praying at night"
+      }
+    ],
+    "explanation": "He would stay up the night, wake his family, strive hard and tighten his waist-wrapper.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_21b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ did less worship in the last ten nights than in the first twenty.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He strove harder in the last ten than at any other time.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_22a",
+    "type": "choose",
+    "prompt": "Laylat al-Qadr is better than how many months?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A thousand"
+      },
+      {
+        "id": "b",
+        "text": "Seventy"
+      },
+      {
+        "id": "c",
+        "text": "One hundred"
+      },
+      {
+        "id": "d",
+        "text": "Twelve"
+      }
+    ],
+    "explanation": "The Night of Decree is better than a thousand months.",
+    "source": "Quran 97:3–4; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_22b",
+    "type": "truefalse",
+    "prompt": "On Laylat al-Qadr the angels and the Spirit descend by the permission of their Lord.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The angels and the Spirit descend in it by the permission of their Lord.",
+    "source": "Quran 97:3–4; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_23a",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ teach Aisha to say on Laylat al-Qadr?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"O Allah, You are pardoning and love to pardon, so pardon me.\""
+      },
+      {
+        "id": "b",
+        "text": "\"O Allah, give me wealth.\""
+      },
+      {
+        "id": "c",
+        "text": "\"O Allah, show me the night.\""
+      },
+      {
+        "id": "d",
+        "text": "Nothing in particular"
+      }
+    ],
+    "explanation": "Say: O Allah, You are pardoning and You love to pardon, so pardon me.",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_23b",
+    "type": "truefalse",
+    "prompt": "The du'a taught for Laylat al-Qadr asks Allah for pardon.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "O Allah, You are pardoning and You love to pardon, so pardon me.",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_24a",
+    "type": "choose",
+    "prompt": "In which part of Ramadan did the Prophet ﷺ do i'tikaf until he died?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The last ten days"
+      },
+      {
+        "id": "b",
+        "text": "The first ten days"
+      },
+      {
+        "id": "c",
+        "text": "The middle ten days"
+      },
+      {
+        "id": "d",
+        "text": "The whole month"
+      }
+    ],
+    "explanation": "He did i'tikaf in the last ten days of Ramadan until Allah took him.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_24b",
+    "type": "truefalse",
+    "prompt": "The wives of the Prophet ﷺ did i'tikaf after him.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Then his wives did i'tikaf after him.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_25a",
+    "type": "choose",
+    "prompt": "Whoever prays with the imam until he finishes, what is written for him?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The prayer of a whole night"
+      },
+      {
+        "id": "b",
+        "text": "Two rak'ahs only"
+      },
+      {
+        "id": "c",
+        "text": "A day of fasting"
+      },
+      {
+        "id": "d",
+        "text": "Nothing extra"
+      }
+    ],
+    "explanation": "Whoever prays with the imam until he finishes, a whole night's prayer is counted for him.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi; Sunan al-Nasa'i (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_25b",
+    "type": "truefalse",
+    "prompt": "To get this reward, one should leave before the imam finishes.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The reward is for staying with the imam until he finishes.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi; Sunan al-Nasa'i (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_26a",
+    "type": "choose",
+    "prompt": "How many rak'ahs did the Prophet ﷺ pray at night, in Ramadan and outside it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No more than eleven"
+      },
+      {
+        "id": "b",
+        "text": "Always twenty-three"
+      },
+      {
+        "id": "c",
+        "text": "Thirty-six"
+      },
+      {
+        "id": "d",
+        "text": "Only three"
+      }
+    ],
+    "explanation": "He did not pray more than eleven rak'ahs, in Ramadan or outside it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_26b",
+    "type": "truefalse",
+    "prompt": "Aisha described his rak'ahs as so beautiful and long that one should not ask about them.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He prayed four, and do not ask about their beauty and length.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_27a",
+    "type": "choose",
+    "prompt": "According to al-Baqarah 2:185, what was sent down in Ramadan?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Quran"
+      },
+      {
+        "id": "b",
+        "text": "The Torah"
+      },
+      {
+        "id": "c",
+        "text": "The Psalms"
+      },
+      {
+        "id": "d",
+        "text": "Nothing is mentioned"
+      }
+    ],
+    "explanation": "The month of Ramadan in which the Quran was sent down.",
+    "source": "Quran 2:185; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_27b",
+    "type": "truefalse",
+    "prompt": "The verse describes the Quran as guidance for people and clear proofs.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "A guidance for people and clear proofs of guidance and the criterion.",
+    "source": "Quran 2:185; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_28a",
+    "type": "choose",
+    "prompt": "How much is Zakat al-Fitr for each person?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A sa' of food, such as dates or barley"
+      },
+      {
+        "id": "b",
+        "text": "One gold dinar"
+      },
+      {
+        "id": "c",
+        "text": "A tenth of savings"
+      },
+      {
+        "id": "d",
+        "text": "There is no fixed amount"
+      }
+    ],
+    "explanation": "A sa' of dates or a sa' of barley, on every Muslim.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_28b",
+    "type": "truefalse",
+    "prompt": "Zakat al-Fitr is also due for children.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "On the young and the old of the Muslims.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_29a",
+    "type": "choose",
+    "prompt": "Zakat al-Fitr purifies the fasting person from what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Idle and obscene talk"
+      },
+      {
+        "id": "b",
+        "text": "All past sins"
+      },
+      {
+        "id": "c",
+        "text": "Missed prayers"
+      },
+      {
+        "id": "d",
+        "text": "Debts"
+      }
+    ],
+    "explanation": "A purification for the fasting person from idle and obscene talk.",
+    "source": "Sunan Abi Dawud; Sunan Ibn Majah (hasan per al-Albani); Ibn Uthaymin, Fath Dhi al-Jalal",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_29b",
+    "type": "truefalse",
+    "prompt": "Zakat al-Fitr is also food for the poor.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "And as food for the poor.",
+    "source": "Sunan Abi Dawud; Sunan Ibn Majah (hasan per al-Albani); Ibn Uthaymin, Fath Dhi al-Jalal",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_30a",
+    "type": "choose",
+    "prompt": "In al-Baqarah 2:185, after completing the count of days, what are we told to do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Magnify Allah and be grateful"
+      },
+      {
+        "id": "b",
+        "text": "Fast six more days at once"
+      },
+      {
+        "id": "c",
+        "text": "Travel"
+      },
+      {
+        "id": "d",
+        "text": "Rest from worship"
+      }
+    ],
+    "explanation": "So that you complete the number and magnify Allah for guiding you, and may be grateful.",
+    "source": "Quran 2:185; Ibn Uthaymin, al-Sharh al-Mumti'; Ibn Qudama, al-Mughni",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_30b",
+    "type": "truefalse",
+    "prompt": "Saying takbir is a Sunnah from the night of Eid al-Fitr.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Scholars such as Ibn Uthaymin and Ibn Qudama mention takbir on the nights of the two Eids.",
+    "source": "Quran 2:185; Ibn Uthaymin, al-Sharh al-Mumti'; Ibn Qudama, al-Mughni",
+    "needs_review": true
+  }
+]

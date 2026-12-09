@@ -1,0 +1,28 @@
+{
+  "id": "m07_l1",
+  "chapter": "m07",
+  "title": "Rajab, a sacred month",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Do not wrong yourselves",
+      "body": "Rajab is one of the four sacred months. Allah says about them: \"so do not wrong yourselves in them\" (at-Tawbah 9:36). Ibn Kathir and others explain that sins in them are even more serious.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_sacred"
+    },
+    {
+      "type": "read",
+      "title": "Nothing invented",
+      "body": "No prayer is established specially for Rajab. Al-Nawawi called the Ragha'ib prayer, done on the first Friday night of Rajab, a blameworthy innovation. Keep to what is established.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m07_raghaib_tf"
+    }
+  ]
+}

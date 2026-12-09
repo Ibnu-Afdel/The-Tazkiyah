@@ -1,0 +1,28 @@
+{
+  "id": "m04_l3",
+  "chapter": "m04",
+  "title": "ጎረቤት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጂብሪል መከሩኝ",
+      "body": "ነቢዩ ﷺ፦ «ጂብሪል ስለ ጎረቤት ደጋግሞ ከመከረኝ የተነሳ ወራሽ ሊያደርገው ይመስለኝ ነበር» ብለዋል። ጎረቤት የመልካምነትና የእርዳታ ሐቅ አለው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_heir"
+    },
+    {
+      "type": "read",
+      "title": "ከጉዳትህ የዳነ",
+      "body": "ነቢዩ ﷺ ሦስት ጊዜ፦ «ወላሂ አያምንም» አሉ። ማን ነው? ተብለው ተጠየቁ። «ጎረቤቱ ከክፋቱ ያልዳነለት» አሉ።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m04_harm_tf"
+    }
+  ]
+}

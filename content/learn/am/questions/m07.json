@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m07_sacred",
+    "type": "choose",
+    "prompt": "በአት-ተውባ 9:36 አላህ ስለ አራቱ የተከበሩ ወራት ምን ይላል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በውስጣቸው ነፍሶቻችሁን አትበድሉ"
+      },
+      {
+        "id": "b",
+        "text": "በየቀኑ ጹሙባቸው"
+      },
+      {
+        "id": "c",
+        "text": "በውስጣቸው አትጓዙ"
+      },
+      {
+        "id": "d",
+        "text": "ልዩ ሶላት ስገዱባቸው"
+      }
+    ],
+    "explanation": "አላህ፦ በውስጣቸው ነፍሶቻችሁን አትበድሉ ይላል። በእነርሱ ውስጥ መበደል የበለጠ ከባድ ነው።",
+    "source": "Quran 9:36; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_raghaib_tf",
+    "type": "truefalse",
+    "prompt": "በረጀብ የመጀመሪያ የጁሙዓ ሌሊት የሚሰገደው የረጋኢብ ሶላት ሱና ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አን-ነወዊ የተወገዘ ቢድዓ ብለውታል። ለረጀብ ተለይቶ የተደነገገ ሶላት የለም።",
+    "source": "Fatawa al-Nawawi; Ibn Baz, Majmu' Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_hand",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት አላህ የኃጢአተኞችን ተውባ መቼ ይቀበላል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በሌሊትም በቀንም፣ ፀሐይ ከምዕራብ እስክትወጣ"
+      },
+      {
+        "id": "b",
+        "text": "በረመዳን ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "በጁሙዓ ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "በዕድሜ አንድ ጊዜ ብቻ"
+      }
+    ],
+    "explanation": "አላህ በቀን የበደለ ተውባ እንዲያደርግ በሌሊት እጁን ይዘረጋል፤ በሌሊት የበደለ እንዲመለስም በቀን ይዘረጋል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_seventy",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በቀን ስንት ጊዜ የአላህን ምሕረት እንደሚጠይቁ ተናገሩ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሰባ ጊዜ በላይ"
+      },
+      {
+        "id": "b",
+        "text": "አንድ ጊዜ"
+      },
+      {
+        "id": "c",
+        "text": "ሦስት ጊዜ"
+      },
+      {
+        "id": "d",
+        "text": "አስር ጊዜ"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ወላሂ በቀን ከሰባ ጊዜ በላይ አላህን ምሕረት እጠይቃለሁ፤ ወደ እርሱም እመለሳለሁ ብለዋል።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_niyyah",
+    "type": "choose",
+    "prompt": "ሐዲሱን አሟሉ፦ «ሥራዎች በኒያዎች ብቻ ናቸው፤ ለእያንዳንዱ ሰው...»",
+    "options": [
+      {
+        "id": "a",
+        "text": "ያሰበው ብቻ አለው"
+      },
+      {
+        "id": "b",
+        "text": "ሰዎች ስለ እርሱ የሚሉት አለው"
+      },
+      {
+        "id": "c",
+        "text": "እንደ ሌላው ሁሉ አለው"
+      },
+      {
+        "id": "d",
+        "text": "ሌሎች ከእርሱ የሚያዩት አለው"
+      }
+    ],
+    "explanation": "ሥራዎች በኒያዎች ብቻ ናቸው፤ ለእያንዳንዱ ሰው ያሰበው ብቻ አለው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_riya_tf",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ ይዩልኝን (ሪያእ) «ትንሹ ሺርክ» ብለው ጠሩት፤ በሶሐቦቻቸውም ላይ ፈሩት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በእናንተ ላይ ከምፈራው በላይ የምፈራው ትንሹን ሺርክ ነው አሉ፤ ምንድን ነው ሲባሉ ሪያእ ነው አሉ።",
+    "source": "Musnad Ahmad (sahih per al-Albani, al-Silsila al-Sahiha 951)",
+    "needs_review": true
+  }
+]

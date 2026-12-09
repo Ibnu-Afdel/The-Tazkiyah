@@ -1,0 +1,28 @@
+{
+  "id": "m05_l2",
+  "chapter": "m05",
+  "title": "Little but steady",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "What Allah loves",
+      "body": "The Prophet ﷺ said the most beloved deeds to Allah are the most consistent, even if they are small. A few ayat every day is a real habit.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m05_consistent_tf"
+    },
+    {
+      "type": "read",
+      "title": "A friend on that Day",
+      "body": "\"Read the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.\" Its companions are those who keep reading it and acting on it.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_intercessor"
+    }
+  ]
+}

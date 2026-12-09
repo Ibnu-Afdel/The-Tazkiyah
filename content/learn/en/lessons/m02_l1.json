@@ -1,0 +1,28 @@
+{
+  "id": "m02_l1",
+  "chapter": "m02",
+  "title": "No bad omens",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Safar is not unlucky",
+      "body": "Before Islam, many people saw Safar as an unlucky month. The Prophet ﷺ denied this: there is no bad omen and no Safar. Good and harm come only by the decree of Allah.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_safar_tf"
+    },
+    {
+      "type": "read",
+      "title": "A good word",
+      "body": "Instead of bad omens, the Prophet ﷺ liked al-fa'l: a good word that gives hope. Expect good from Allah, and keep going with your plans.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_fal"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m11_l1",
+  "chapter": "m11",
+  "title": "شهر حرام للاستعداد",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "من أشهر الحج",
+      "body": "ذو القعدة شهر حرام، وهو من أشهر الحج. قال ابن عمر: أشهر الحج شوال وذو القعدة وعشر من ذي الحجة.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m11_hajj_tf"
+    },
+    {
+      "type": "read",
+      "title": "شهر عُمَره",
+      "body": "قال أنس: اعتمر رسول الله ﷺ أربع عُمَر، كلهن في ذي القعدة إلا التي كانت مع حجته.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_umrah"
+    }
+  ]
+}

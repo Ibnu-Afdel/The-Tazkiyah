@@ -1,0 +1,150 @@
+[
+  {
+    "id": "q_m03_uswa",
+    "type": "choose",
+    "prompt": "የአላህ መልክተኛ ﷺ ለእኛ መልካም አርአያ እንደሆኑ የሚናገረው የትኛው ሱራ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አል-አሕዛብ"
+      },
+      {
+        "id": "b",
+        "text": "አል-ፋቲሓ"
+      },
+      {
+        "id": "c",
+        "text": "አል-ከውሠር"
+      },
+      {
+        "id": "d",
+        "text": "አል-ኢኽላስ"
+      }
+    ],
+    "explanation": "አል-አሕዛብ 33:21፦ በአላህ መልክተኛ ውስጥ ለእናንተ መልካም አርአያ አለላችሁ።",
+    "source": "Quran 33:21; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_follow",
+    "type": "choose",
+    "prompt": "በአል ዒምራን 3:31 መሠረት እውነተኛ የአላህ ውዴታ የሚገለጸው በምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ነቢዩን ﷺ በመከተል"
+      },
+      {
+        "id": "b",
+        "text": "ብዙ ጊዜ በመናገር"
+      },
+      {
+        "id": "c",
+        "text": "በልብ ስሜት ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "ከዑለማእ ቤተሰብ በመሆን"
+      }
+    ],
+    "explanation": "«አላህን የምትወዱ ከሆናችሁ ተከተሉኝ፤ አላህ ይወዳችኋል» በሉ። ኢብኑ ከሢር፦ ይህ አንቀጽ የአላህን ውዴታ የሚሞግት ሁሉ ላይ ፈራጅ ነው።",
+    "source": "Quran 3:31; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_khuluq",
+    "type": "choose",
+    "prompt": "ዓኢሻ የነቢዩን ﷺ ስነ ምግባር እንዴት ገለጹት?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ስነ ምግባራቸው ቁርአን ነበር"
+      },
+      {
+        "id": "b",
+        "text": "ብዙም አይናገሩም ነበር"
+      },
+      {
+        "id": "c",
+        "text": "ሁልጊዜ ኮስታራ ነበሩ"
+      },
+      {
+        "id": "d",
+        "text": "ሰዎችን ይርቁ ነበር"
+      }
+    ],
+    "explanation": "«ስነ ምግባራቸው ቁርአን ነበር» አሉ። ኢብኑ ባዝ፦ ትእዛዙን ይፈጽሙ፣ ከከለከለውም ይርቁ ነበር።",
+    "source": "Sahih Muslim; Ibn Baz, Majmu' Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_bidah_tf",
+    "type": "truefalse",
+    "prompt": "ከዲኑ ያልሆነ አዲስ የአምልኮ ተግባር ኒያው ጥሩ ከሆነ ተቀባይነት አለው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በዚህ ጉዳያችን ውስጥ ከእርሱ ያልሆነን ነገር ያስገባ ሰው ተመላሽ ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_love",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ከማን በላይ ተወዳጅ እስኪሆኑ ድረስ እምነት አይሟላም?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከአባቱ፣ ከልጁና ከሰዎች ሁሉ"
+      },
+      {
+        "id": "b",
+        "text": "ከጓደኞቹ ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "ከማያውቃቸው ሰዎች ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "ከማንም፤ ፍቅር የእምነት ክፍል አይደለም"
+      }
+    ],
+    "explanation": "ከአባቱ፣ ከልጁና ከሰዎች ሁሉ በላይ እኔ ይበልጥ ተወዳጅ እስክሆንለት ድረስ ከእናንተ ማንም አያምንም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_ten",
+    "type": "choose",
+    "prompt": "በነቢዩ ﷺ ላይ አንድ ሰለዋት ያወረደ ሰው አላህ በእርሱ ላይ ስንት ያወርዳል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አሥር"
+      },
+      {
+        "id": "b",
+        "text": "አንድ"
+      },
+      {
+        "id": "c",
+        "text": "ሰባ"
+      },
+      {
+        "id": "d",
+        "text": "ሁለት"
+      }
+    ],
+    "explanation": "በእኔ ላይ አንድ ሰለዋት ያወረደ አላህ በእርሱ ላይ አሥር ያወርድለታል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d18",
+  "chapter": "e09",
+  "title": "Those who cannot fast",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Feeding instead",
+      "body": "Ibn Abbas said about the verse on ransom (2:184): it is for the old man and the old woman who cannot fast; they feed a poor person in place of each day.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_18a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_18b"
+    }
+  ]
+}

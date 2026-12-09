@@ -1,0 +1,28 @@
+{
+  "id": "m05_l2",
+  "chapter": "m05",
+  "title": "ትንሽ ግን ዘወትር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አላህ የሚወደው",
+      "body": "ነቢዩ ﷺ ወደ አላህ ተወዳጁ ሥራ ትንሽም ቢሆን ዘወትር የሚሠራው ነው ብለዋል። በየቀኑ ጥቂት አንቀጾች እውነተኛ ልማድ ናቸው።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m05_consistent_tf"
+    },
+    {
+      "type": "read",
+      "title": "በዚያ ቀን ወዳጅ",
+      "body": "«ቁርአንን አንብቡ፤ በቂያማ ቀን ለባለቤቶቹ አማላጅ ሆኖ ይመጣልና።» ባለቤቶቹ ዘወትር የሚያነቡትና በእርሱ የሚሠሩ ናቸው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_intercessor"
+    }
+  ]
+}

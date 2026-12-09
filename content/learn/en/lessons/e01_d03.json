@@ -1,0 +1,22 @@
+{
+  "id": "e01_d03",
+  "chapter": "e01",
+  "title": "Suraqa and the horse",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Protected on the road",
+      "body": "Quraysh offered a reward for the Prophet ﷺ and Abu Bakr. Suraqa ibn Malik rode after them. Near them, his horse's forelegs sank into the ground up to the knees. He asked for safety, and the Prophet ﷺ had it written for him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_03b"
+    }
+  ]
+}

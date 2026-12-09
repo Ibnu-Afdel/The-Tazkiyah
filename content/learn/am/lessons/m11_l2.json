@@ -1,0 +1,28 @@
+{
+  "id": "m11_l2",
+  "chapter": "m11",
+  "title": "ትዕግስት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በትዕግስትና በሶላት መታገዝ",
+      "body": "«እናንተ ያመናችሁ ሆይ! በትዕግስትና በሶላት ተረዱ፤ አላህ ከታጋሾች ጋር ነው» (አል-በቀራ 2:153)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_patient"
+    },
+    {
+      "type": "read",
+      "title": "ሁሉም መልካም ነው",
+      "body": "«የአማኝ ነገር ይገርማል፤ ጉዳዩ ሁሉ መልካም ነው። መልካም ቢደርሰው ያመሰግናል፤ ያም ለእርሱ መልካም ነው። ጉዳት ቢደርሰው ይታገሳል፤ ያም ለእርሱ መልካም ነው።»",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_ajaban"
+    }
+  ]
+}

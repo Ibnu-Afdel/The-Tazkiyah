@@ -1,0 +1,574 @@
+[
+  {
+    "id": "q_e12_01a",
+    "type": "choose",
+    "prompt": "In al-Fajr 89:2 Allah swears by \"ten nights\". Many scholars explain them as what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first ten nights of Dhul Hijjah"
+      },
+      {
+        "id": "b",
+        "text": "The last ten nights of Sha'ban"
+      },
+      {
+        "id": "c",
+        "text": "Ten nights of Safar"
+      },
+      {
+        "id": "d",
+        "text": "Any ten nights"
+      }
+    ],
+    "explanation": "Ibn Kathir and Ibn Rajab mention that many explained them as the ten of Dhul Hijjah.",
+    "source": "Quran 89:1–2; Tafsir Ibn Kathir; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_01b",
+    "type": "truefalse",
+    "prompt": "Surah al-Fajr opens with an oath by the dawn and by ten nights.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "By the dawn, and by ten nights.",
+    "source": "Quran 89:1–2; Tafsir Ibn Kathir; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_02a",
+    "type": "choose",
+    "prompt": "Hajj to the House is one of how many pillars that Islam is built on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Five"
+      },
+      {
+        "id": "b",
+        "text": "Three"
+      },
+      {
+        "id": "c",
+        "text": "Seven"
+      },
+      {
+        "id": "d",
+        "text": "Ten"
+      }
+    ],
+    "explanation": "Islam is built on five, and Hajj to the House is one of them.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_02b",
+    "type": "truefalse",
+    "prompt": "Hajj is obligatory every year for whoever is able.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: Hajj is once; whoever does more, it is voluntary.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_03a",
+    "type": "choose",
+    "prompt": "Whoever performs Hajj without obscenity or wrongdoing returns like what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The day his mother bore him"
+      },
+      {
+        "id": "b",
+        "text": "A king"
+      },
+      {
+        "id": "c",
+        "text": "A scholar"
+      },
+      {
+        "id": "d",
+        "text": "Someone who never sinned before"
+      }
+    ],
+    "explanation": "He returns like the day his mother bore him.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_03b",
+    "type": "truefalse",
+    "prompt": "An accepted Hajj (mabrur) has no reward except Paradise.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The accepted Hajj has no reward except Paradise.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_04a",
+    "type": "choose",
+    "prompt": "The talbiyah declares that Allah has no what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Partner"
+      },
+      {
+        "id": "b",
+        "text": "Mercy"
+      },
+      {
+        "id": "c",
+        "text": "Names"
+      },
+      {
+        "id": "d",
+        "text": "House"
+      }
+    ],
+    "explanation": "Here I am, You have no partner, here I am.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_04b",
+    "type": "truefalse",
+    "prompt": "The talbiyah says that all praise, blessing and dominion belong to Allah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "All praise and blessing are Yours, and the dominion.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_05a",
+    "type": "choose",
+    "prompt": "Who raised the foundations of the House, according to al-Baqarah 2:127?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ibrahim and Isma'il"
+      },
+      {
+        "id": "b",
+        "text": "Musa and Harun"
+      },
+      {
+        "id": "c",
+        "text": "Nuh and his sons"
+      },
+      {
+        "id": "d",
+        "text": "Dawud and Sulayman"
+      }
+    ],
+    "explanation": "When Ibrahim was raising the foundations of the House, and Isma'il.",
+    "source": "Quran 2:127; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_05b",
+    "type": "truefalse",
+    "prompt": "While building the House they asked: \"Our Lord, accept from us.\"",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Our Lord, accept from us; You are the All-Hearing, the All-Knowing.",
+    "source": "Quran 2:127; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_06a",
+    "type": "choose",
+    "prompt": "In Surah as-Saffat, what did Ibrahim see in a dream?",
+    "options": [
+      {
+        "id": "a",
+        "text": "That he was sacrificing his son"
+      },
+      {
+        "id": "b",
+        "text": "That he was building a city"
+      },
+      {
+        "id": "c",
+        "text": "That he was travelling to Egypt"
+      },
+      {
+        "id": "d",
+        "text": "That the Ka'bah was falling"
+      }
+    ],
+    "explanation": "I see in a dream that I am sacrificing you.",
+    "source": "Quran 37:102–107; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_06b",
+    "type": "truefalse",
+    "prompt": "Allah ransomed the son with a great sacrifice.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "And We ransomed him with a great sacrifice (37:107).",
+    "source": "Quran 37:102–107; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_07a",
+    "type": "choose",
+    "prompt": "The verse \"Today I have perfected your religion\" came down on which day?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The day of Arafah"
+      },
+      {
+        "id": "b",
+        "text": "The day of Eid"
+      },
+      {
+        "id": "c",
+        "text": "The first day of Ramadan"
+      },
+      {
+        "id": "d",
+        "text": "The day of the Hijrah"
+      }
+    ],
+    "explanation": "Umar said: it came down while the Prophet ﷺ stood at Arafah, on a Friday.",
+    "source": "Quran 5:3; Sahih al-Bukhari; Sahih Muslim; Tafsir Ibn Rajab",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_07b",
+    "type": "truefalse",
+    "prompt": "Umar said he knew the day and the place where this verse came down.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He said: we know that day and the place.",
+    "source": "Quran 5:3; Sahih al-Bukhari; Sahih Muslim; Tafsir Ibn Rajab",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_08a",
+    "type": "choose",
+    "prompt": "On the 8th of Dhul Hijjah, the day of Tarwiyah, where do the pilgrims go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mina"
+      },
+      {
+        "id": "b",
+        "text": "Arafah"
+      },
+      {
+        "id": "c",
+        "text": "Muzdalifah"
+      },
+      {
+        "id": "d",
+        "text": "Madinah"
+      }
+    ],
+    "explanation": "On the day of Tarwiyah they go out to Mina.",
+    "source": "Sahih Muslim (hadith of Jabir); Ibn Taymiyya, Sharh Umdat al-Fiqh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_08b",
+    "type": "truefalse",
+    "prompt": "At Mina the Prophet ﷺ prayed Zuhr, Asr, Maghrib, Isha and the next Fajr.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He prayed these five prayers at Mina, then went on to Arafah.",
+    "source": "Sahih Muslim (hadith of Jabir); Ibn Taymiyya, Sharh Umdat al-Fiqh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_09a",
+    "type": "choose",
+    "prompt": "On which day does Allah free the most servants from the Fire?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The day of Arafah"
+      },
+      {
+        "id": "b",
+        "text": "The day of Eid"
+      },
+      {
+        "id": "c",
+        "text": "The day of Tarwiyah"
+      },
+      {
+        "id": "d",
+        "text": "The first day of Dhul Hijjah"
+      }
+    ],
+    "explanation": "There is no day on which Allah frees more servants from the Fire than the day of Arafah.",
+    "source": "Sahih Muslim; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_09b",
+    "type": "truefalse",
+    "prompt": "The best du'a is the du'a of the day of Arafah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The best du'a is the du'a of the day of Arafah.",
+    "source": "Sahih Muslim; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_10a",
+    "type": "choose",
+    "prompt": "According to this hadith, which is the greatest day with Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The day of sacrifice"
+      },
+      {
+        "id": "b",
+        "text": "The first day of the year"
+      },
+      {
+        "id": "c",
+        "text": "The day of Tarwiyah"
+      },
+      {
+        "id": "d",
+        "text": "The last day of Tashriq"
+      }
+    ],
+    "explanation": "The greatest day with Allah is the day of sacrifice, then the day after it.",
+    "source": "Sunan Abi Dawud (sahih per al-Albani); Ibn al-Qayyim, Tahdhib al-Sunan; Quran 108:2",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_10b",
+    "type": "truefalse",
+    "prompt": "In Surah al-Kawthar Allah says: \"So pray to your Lord and sacrifice.\"",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "So pray to your Lord and sacrifice (108:2).",
+    "source": "Sunan Abi Dawud (sahih per al-Albani); Ibn al-Qayyim, Tahdhib al-Sunan; Quran 108:2",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_11a",
+    "type": "choose",
+    "prompt": "When is the Eid sacrifice made, according to the Sunnah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After the Eid prayer"
+      },
+      {
+        "id": "b",
+        "text": "Before Fajr on Eid"
+      },
+      {
+        "id": "c",
+        "text": "The night before Eid"
+      },
+      {
+        "id": "d",
+        "text": "Any day of the month"
+      }
+    ],
+    "explanation": "First we pray, then we go back and sacrifice.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_11b",
+    "type": "truefalse",
+    "prompt": "An animal slaughtered before the Eid prayer counts as the Eid sacrifice.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "It is only meat he gave his family, not a sacrifice.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_12a",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ say to do with the meat of the sacrifice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eat, store and give in charity"
+      },
+      {
+        "id": "b",
+        "text": "Give all of it away"
+      },
+      {
+        "id": "c",
+        "text": "Sell it"
+      },
+      {
+        "id": "d",
+        "text": "Leave it untouched"
+      }
+    ],
+    "explanation": "Eat, store and give in charity.",
+    "source": "Sahih Muslim; Ibn Uthaymin, Ahkam al-Udhiya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_12b",
+    "type": "truefalse",
+    "prompt": "The one who sacrifices may eat from his own sacrifice.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Eat, store and give in charity.",
+    "source": "Sahih Muslim; Ibn Uthaymin, Ahkam al-Udhiya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_13a",
+    "type": "choose",
+    "prompt": "According to Ibn Abbas, which days are the \"counted days\" of al-Baqarah 2:203?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The days of Tashriq"
+      },
+      {
+        "id": "b",
+        "text": "The ten days of Dhul Hijjah"
+      },
+      {
+        "id": "c",
+        "text": "The days of Ramadan"
+      },
+      {
+        "id": "d",
+        "text": "The six days of Shawwal"
+      }
+    ],
+    "explanation": "Ibn Abbas said: the counted days are the days of Tashriq.",
+    "source": "Quran 2:203; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_13b",
+    "type": "truefalse",
+    "prompt": "Fasting in the days of Tashriq is allowed only for a pilgrim who has no sacrificial animal.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "It was not allowed to fast in the days of Tashriq except for one who did not find a sacrificial animal.",
+    "source": "Quran 2:203; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  }
+]

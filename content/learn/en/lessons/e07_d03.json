@@ -1,0 +1,22 @@
+{
+  "id": "e07_d03",
+  "chapter": "e07",
+  "title": "Five prayers, fifty in reward",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The gift of that night",
+      "body": "On the night of the Mi'raj, fifty prayers were made obligatory. The Prophet ﷺ kept asking his Lord to lighten them until they became five. Allah said: \"They are five, and they are fifty; My word does not change.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_03b"
+    }
+  ]
+}

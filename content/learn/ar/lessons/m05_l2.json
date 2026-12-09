@@ -1,0 +1,28 @@
+{
+  "id": "m05_l2",
+  "chapter": "m05",
+  "title": "قليل دائم",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ما يحبه الله",
+      "body": "قال النبي ﷺ: أحبّ الأعمال إلى الله أدومها وإن قلّ. فآيات قليلة كل يوم عادة حقيقية.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m05_consistent_tf"
+    },
+    {
+      "type": "read",
+      "title": "شفيع يوم القيامة",
+      "body": "«اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه». وأصحابه الذين يداومون على قراءته والعمل به.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_intercessor"
+    }
+  ]
+}

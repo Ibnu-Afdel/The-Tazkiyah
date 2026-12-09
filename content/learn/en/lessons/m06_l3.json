@@ -1,0 +1,28 @@
+{
+  "id": "m06_l3",
+  "chapter": "m06",
+  "title": "Du'a",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Du'a is worship",
+      "body": "The Prophet ﷺ said: \"Du'a is worship.\" Then he recited: \"Your Lord says: call upon Me, I will answer you\" (Ghafir 40:60). So du'a is made to Allah alone.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_ibadah"
+    },
+    {
+      "type": "read",
+      "title": "A time of answer",
+      "body": "Some times are better for du'a. The Prophet ﷺ said: \"Du'a between the adhan and the iqamah is not rejected.\" Use those minutes in the mosque.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m06_iqamah_tf"
+    }
+  ]
+}

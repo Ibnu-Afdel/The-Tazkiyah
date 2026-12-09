@@ -1,0 +1,22 @@
+{
+  "id": "e09_d24",
+  "chapter": "e09",
+  "title": "الاعتكاف",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "الاعتكاف في العشر",
+      "body": "قالت عائشة: كان النبي ﷺ يعتكف العشر الأواخر من رمضان حتى توفاه الله، ثم اعتكف أزواجه من بعده.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_24a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_24b"
+    }
+  ]
+}

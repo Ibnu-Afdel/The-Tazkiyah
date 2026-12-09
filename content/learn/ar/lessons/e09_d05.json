@@ -1,0 +1,22 @@
+{
+  "id": "e09_d05",
+  "chapter": "e09",
+  "title": "بركة السحور",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "تسحروا",
+      "body": "قال النبي ﷺ: «تسحّروا فإن في السحور بركة». ولو بتمرات أو جرعة ماء قبل الفجر.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_05b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d29",
+  "chapter": "e09",
+  "title": "ዘካተል ፊጥር፦ ለምን",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ማጥሪያና ምግብ",
+      "body": "ኢብኑ ዐባስ፦ የአላህ መልእክተኛ ﷺ ዘካተል ፊጥርን ለጿሚው ከከንቱና ከብልግና ንግግር ማጥሪያ፣ ለድሆችም ምግብ እንዲሆን ግዴታ አደረጉ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_29a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_29b"
+    }
+  ]
+}

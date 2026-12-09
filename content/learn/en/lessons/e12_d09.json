@@ -1,0 +1,22 @@
+{
+  "id": "e12_d09",
+  "chapter": "e12",
+  "title": "The day of Arafah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Freed from the Fire",
+      "body": "The Prophet ﷺ said: there is no day on which Allah frees more servants from the Fire than the day of Arafah. And: the best du'a is the du'a of the day of Arafah, and the best of what I and the prophets before me said is: none has the right to be worshipped but Allah alone, with no partner.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_09b"
+    }
+  ]
+}

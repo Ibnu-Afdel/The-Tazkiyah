@@ -1,0 +1,22 @@
+{
+  "id": "e09_d19",
+  "chapter": "e09",
+  "title": "Waking up in janabah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The fast is valid",
+      "body": "Aisha and Umm Salamah said: Fajr would come while the Prophet ﷺ was in a state of janabah from his wives; then he would make ghusl and fast.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_19a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_19b"
+    }
+  ]
+}

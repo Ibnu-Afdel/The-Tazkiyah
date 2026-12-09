@@ -1,0 +1,310 @@
+[
+  {
+    "id": "q_e07_01a",
+    "type": "choose",
+    "prompt": "በአል-ኢስራእ 17:1 መሠረት የሌሊቱ ጉዞ ከተከበረው መስጊድ ወደ የት ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ወደ አል-መስጂድ አል-አቅሷ"
+      },
+      {
+        "id": "b",
+        "text": "ወደ ቁባእ መስጊድ"
+      },
+      {
+        "id": "c",
+        "text": "ወደ ሲና ተራራ"
+      },
+      {
+        "id": "d",
+        "text": "ወደ መዲና"
+      }
+    ],
+    "explanation": "«...ከተከበረው መስጊድ ወደ ሩቁ መስጊድ (አል-አቅሷ)።»",
+    "source": "Quran 17:1; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_01b",
+    "type": "truefalse",
+    "prompt": "አላህ የአል-አቅሷን ዙሪያ እንደባረከ ይናገራል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "«...ዙሪያውን ወደባረክነው ሩቁ መስጊድ» (17:1)።",
+    "source": "Quran 17:1; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_02a",
+    "type": "choose",
+    "prompt": "ኢብኑ ባዝ ስለ ኢስራእና ሚዕራጅ ቀን ምን አሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የሚወስነው ትክክለኛ ሐዲስ የለም"
+      },
+      {
+        "id": "b",
+        "text": "በእርግጥ የረጀብ 27ኛ ነው"
+      },
+      {
+        "id": "c",
+        "text": "የረጀብ የመጀመሪያው ጁሙዓ ነው"
+      },
+      {
+        "id": "d",
+        "text": "የሻዕባን አጋማሽ ሌሊት ነው"
+      }
+    ],
+    "explanation": "በረጀብም ሆነ በሌላ ወር የሚወስነው ትክክለኛ ሐዲስ የለም።",
+    "source": "Ibn Baz, al-Tahdhir min al-Bida' (in Majmu' Fatawa wa Maqalat); Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_02b",
+    "type": "truefalse",
+    "prompt": "ሶሐቦች በኢስራእ ሌሊት ዓመታዊ በዓል ያደርጉ ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ኢብኑ ባዝ ነቢዩ ﷺ እና ሶሐቦቻቸው አላከበሩትም፤ አልለዩትምም ብለዋል።",
+    "source": "Ibn Baz, al-Tahdhir min al-Bida' (in Majmu' Fatawa wa Maqalat); Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_03a",
+    "type": "choose",
+    "prompt": "ሶላቶቹ ወደ አምስት ከቀለሉ በኋላ አላህ ምን አለ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እነርሱ አምስት ናቸው፤ ሃምሳም ናቸው"
+      },
+      {
+        "id": "b",
+        "text": "አምስት ናቸው፤ ምንዳውም አምስት"
+      },
+      {
+        "id": "c",
+        "text": "አሁን አምስት፣ በኋላ ሃምሳ"
+      },
+      {
+        "id": "d",
+        "text": "የቻላችሁትን ያህል ስገዱ"
+      }
+    ],
+    "explanation": "እነርሱ አምስት ናቸው፤ እነርሱም ሃምሳ ናቸው፤ ቃሌ አይለወጥም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_03b",
+    "type": "truefalse",
+    "prompt": "አምስቱ የዕለት ሶላቶች ግዴታ የሆኑት በሚዕራጅ ሌሊት ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በዚያ ሌሊት ተሰጡ፤ ሃምሳ ነበሩ፤ ወደ አምስት ቀለሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_04a",
+    "type": "choose",
+    "prompt": "ከዚያ ሌሊት ሦስት ስጦታዎች መካከል የየትኛው ሱራ የመጨረሻ አንቀጾች ይገኛሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አል-በቀራ"
+      },
+      {
+        "id": "b",
+        "text": "አል-ከህፍ"
+      },
+      {
+        "id": "c",
+        "text": "ያሲን"
+      },
+      {
+        "id": "d",
+        "text": "አል-ሙልክ"
+      }
+    ],
+    "explanation": "አምስቱ ሶላቶች፣ የአል-በቀራ የመጨረሻ አንቀጾችና የከባድ ኃጢአቶች ምሕረት ተሰጡ።",
+    "source": "Sahih Muslim; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_04b",
+    "type": "truefalse",
+    "prompt": "በዚያ ሌሊት የተሰጠው የምሕረት ቃል በአላህ ምንም ላላጋሩ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ከኡመታቸው በአላህ ምንም ላላጋሩ ከባድ ኃጢአቶች ምሕረት።",
+    "source": "Sahih Muslim; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_05a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ወተቱን ሲመርጡ ጂብሪል ምን አለ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ወደ ፊጥራ ተመራህ"
+      },
+      {
+        "id": "b",
+        "text": "ሁለቱንም መውሰድ ነበረብህ"
+      },
+      {
+        "id": "c",
+        "text": "ወተት ለልጆች ብቻ ነው"
+      },
+      {
+        "id": "d",
+        "text": "የወይን ጠጁ ይሻል ነበር"
+      }
+    ],
+    "explanation": "ወደ ፊጥራ ተመራህ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_05b",
+    "type": "truefalse",
+    "prompt": "ጂብሪል የወይን ጠጁን ቢወስድ ኖሮ ኡመቱ ይጠፋ ነበር አለ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የወይን ጠጁን ብትወስድ ኖሮ ኡመትህ ይጠፋ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_06a",
+    "type": "choose",
+    "prompt": "በውስጣቸው ለዒባዳ ተብሎ ወደ የትኞቹ ቦታዎች ጉዞ ይደረጋል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ወደ ሐረም፣ የነቢዩ መስጊድና አል-አቅሷ"
+      },
+      {
+        "id": "b",
+        "text": "ወደ ማንኛውም ታዋቂ ቦታ"
+      },
+      {
+        "id": "c",
+        "text": "ወደ ደጋግ ሰዎች መቃብር"
+      },
+      {
+        "id": "d",
+        "text": "ወደ ማንኛውም ጥንታዊ መስጊድ"
+      }
+    ],
+    "explanation": "ከሦስት መስጊዶች በስተቀር ጉዞ አትጀምሩ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_06b",
+    "type": "truefalse",
+    "prompt": "አል-መስጂድ አል-አቅሷ በዚህ ሐዲስ ከተጠቀሱት ሦስት መስጊዶች አንዱ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የተከበረው መስጊድ፣ የመልክተኛው ﷺ መስጊድና አል-አቅሷ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_07a",
+    "type": "choose",
+    "prompt": "አንድ ሙስሊም በረጀብ እንዴት ይጹም?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እንደ ሌሎቹ ወራት፣ ለምሳሌ ሰኞና ሐሙስ"
+      },
+      {
+        "id": "b",
+        "text": "የወሩን ቀናት ሁሉ"
+      },
+      {
+        "id": "c",
+        "text": "የመጀመሪያውን ሐሙስ ብቻ ከልዩ ሶላት ጋር"
+      },
+      {
+        "id": "d",
+        "text": "በጭራሽ አይጹም"
+      }
+    ],
+    "explanation": "ረጀብ የተለየ ጾም የለውም፤ እንደ ሌሎቹ ወራት ይጾምበታል።",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_07b",
+    "type": "truefalse",
+    "prompt": "ትክክለኛ ሐዲስ በረጀብ መጾምን ከሌሎቹ ወራት የበለጠ ልዩ ምንዳ ሰጥቶታል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ኢብኑ ተይሚያ ረጀብን ለይቶ ስለመጾም የመጡ ሐዲሶች ሁሉ ደካማ፣ እንዲያውም የተቀጠፉ ናቸው ብለዋል።",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  }
+]

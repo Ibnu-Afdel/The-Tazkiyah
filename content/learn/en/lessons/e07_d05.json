@@ -1,0 +1,22 @@
+{
+  "id": "e07_d05",
+  "chapter": "e07",
+  "title": "Milk, the fitrah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A choice that night",
+      "body": "On the night of the Isra, the Prophet ﷺ was brought two cups, one of wine and one of milk. He took the milk. Jibril said: \"You have been guided to the fitrah. Had you taken the wine, your nation would have gone astray.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_05b"
+    }
+  ]
+}

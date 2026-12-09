@@ -1,0 +1,28 @@
+{
+  "id": "m08_l3",
+  "chapter": "m08",
+  "title": "الصدقة",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ما نقصت صدقة من مال",
+      "body": "قال النبي ﷺ: «ما نقصت صدقة من مال، وما زاد الله عبدًا بعفو إلا عزًّا، وما تواضع أحد لله إلا رفعه».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_wealth"
+    },
+    {
+      "type": "read",
+      "title": "ولو بشق تمرة",
+      "body": "لا تحقرن من المعروف شيئًا. قال النبي ﷺ: «اتقوا النار ولو بشق تمرة، فمن لم يجد فبكلمة طيبة».",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_date_tf"
+    }
+  ]
+}

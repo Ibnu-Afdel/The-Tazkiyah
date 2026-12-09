@@ -1,0 +1,22 @@
+{
+  "id": "e09_d09",
+  "chapter": "e09",
+  "title": "ረስታችሁ ብትበሉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አላህ አበላህ",
+      "body": "ነቢዩ ﷺ፦ ጾመኛ ሆኖ ረስቶ የበላ ወይም የጠጣ ጾሙን ይሙላ፤ ያበላውና ያጠጣው አላህ ነውና ብለዋል። ስታስታውስ አቁም።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_09b"
+    }
+  ]
+}

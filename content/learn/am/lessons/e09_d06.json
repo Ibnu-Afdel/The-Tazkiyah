@@ -1,0 +1,22 @@
+{
+  "id": "e09_d06",
+  "chapter": "e09",
+  "title": "ፍጥርን አፍጥኑ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አትዘግዩ",
+      "body": "ነቢዩ ﷺ፦ «ሰዎች ፍጥርን እስካፈጠኑ ድረስ በመልካም ላይ ይቆያሉ» ብለዋል። ፀሐይ ስትጠልቅ ሳትጠብቅ አፍጥር።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_06b"
+    }
+  ]
+}

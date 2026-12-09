@@ -1,0 +1,22 @@
+{
+  "id": "e09_d21",
+  "chapter": "e09",
+  "title": "العشر الأواخر",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "الاجتهاد في العشر",
+      "body": "قالت عائشة: كان النبي ﷺ إذا دخل العشر أحيا الليل، وأيقظ أهله، وجدّ وشدّ المئزر.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_21a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_21b"
+    }
+  ]
+}

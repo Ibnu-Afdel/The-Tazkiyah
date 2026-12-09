@@ -1,0 +1,22 @@
+{
+  "id": "e09_d17",
+  "chapter": "e09",
+  "title": "ما تقضيه الحائض",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "الصوم لا الصلاة",
+      "body": "قالت عائشة في أيام الحيض: «كان يصيبنا ذلك فنؤمر بقضاء الصوم ولا نؤمر بقضاء الصلاة». وهذا من رحمة الله.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_17a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_17b"
+    }
+  ]
+}

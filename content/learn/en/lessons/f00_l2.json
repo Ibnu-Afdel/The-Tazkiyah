@@ -1,0 +1,32 @@
+{
+  "id": "f00_l2",
+  "chapter": "f00",
+  "title": "The week",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Friday",
+      "body": "The Prophet ﷺ said: \"The best day on which the sun rises is Friday. On it Adam was created, on it he entered Paradise, and on it he was sent out of it.\" He also told us to send many blessings upon him on Friday.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_friday"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_f00_salawat_tf"
+    },
+    {
+      "type": "read",
+      "title": "Mondays and Thursdays",
+      "body": "The Prophet ﷺ used to fast on Mondays and Thursdays. He said: \"Deeds are shown on Monday and Thursday, and I love that my deeds are shown while I am fasting.\" Two days every week make an easy habit.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_weekly_fast"
+    }
+  ]
+}

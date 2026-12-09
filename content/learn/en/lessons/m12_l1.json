@@ -1,0 +1,28 @@
+{
+  "id": "m12_l1",
+  "chapter": "m12",
+  "title": "The best ten days",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "More beloved than any days",
+      "body": "\"There are no days in which good deeds are more beloved to Allah than these ten days.\" They asked: not even jihad? He ﷺ said: not even jihad, except a man who went out with himself and his wealth and came back with nothing.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m12_ten"
+    },
+    {
+      "type": "read",
+      "title": "Takbir in the streets",
+      "body": "Ibn Umar and Abu Hurayra used to go out to the market in the ten days saying takbir, and the people said takbir with them.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m12_takbir"
+    }
+  ]
+}

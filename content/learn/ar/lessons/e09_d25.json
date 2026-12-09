@@ -1,0 +1,22 @@
+{
+  "id": "e09_d25",
+  "chapter": "e09",
+  "title": "القيام مع الإمام حتى ينصرف",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "قيام ليلة",
+      "body": "قال النبي ﷺ: «إن الرجل إذا صلى مع الإمام حتى ينصرف حُسب له قيام ليلة».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_25a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_25b"
+    }
+  ]
+}

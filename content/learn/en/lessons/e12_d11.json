@@ -1,0 +1,22 @@
+{
+  "id": "e12_d11",
+  "chapter": "e12",
+  "title": "After the prayer, not before",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The time of the sacrifice",
+      "body": "The Prophet ﷺ said on the day of Eid: the first thing we do on this day is to pray, then we go back and sacrifice. Whoever does that has followed our Sunnah. Whoever slaughtered before it, it is only meat he gave his family, not a sacrifice.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_11a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_11b"
+    }
+  ]
+}

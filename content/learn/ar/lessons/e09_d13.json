@@ -1,0 +1,22 @@
+{
+  "id": "e09_d13",
+  "chapter": "e09",
+  "title": "باب الريان",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "باب الصائمين",
+      "body": "قال النبي ﷺ: «إن في الجنة بابًا يقال له الريّان، يدخل منه الصائمون يوم القيامة، لا يدخل منه أحد غيرهم».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_13a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_13b"
+    }
+  ]
+}

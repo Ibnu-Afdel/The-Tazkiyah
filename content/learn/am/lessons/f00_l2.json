@@ -1,0 +1,32 @@
+{
+  "id": "f00_l2",
+  "chapter": "f00",
+  "title": "ሳምንቱ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጁሙዓ",
+      "body": "ነቢዩ ﷺ፦ «ፀሐይ ከወጣችባቸው ቀናት በላጩ ጁሙዓ ነው። በእርሱ አደም ተፈጠረ፤ በእርሱ ጀነት ገባ፤ በእርሱም ከእርሷ ወጣ» ብለዋል። በጁሙዓ ቀን በእርሳቸው ላይ ሶለዋትን እንድናበዛም አዘዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_friday"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_f00_salawat_tf"
+    },
+    {
+      "type": "read",
+      "title": "ሰኞና ሐሙስ",
+      "body": "ነቢዩ ﷺ ሰኞንና ሐሙስን ይጾሙ ነበር። «ሥራዎች በሰኞና በሐሙስ ይቀርባሉ፤ ሥራዬ ጿሚ ሆኜ እንዲቀርብ እወዳለሁ» ብለዋል። በየሳምንቱ ሁለት ቀናት ቀላል ልማድ ናቸው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_weekly_fast"
+    }
+  ]
+}

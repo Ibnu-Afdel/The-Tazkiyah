@@ -1,0 +1,22 @@
+{
+  "id": "e09_d12",
+  "chapter": "e09",
+  "title": "በሮች ተከፈቱ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የዕድል ወር",
+      "body": "ነቢዩ ﷺ፦ ረመዳን ሲመጣ የጀነት በሮች ይከፈታሉ፣ የእሳት በሮች ይዘጋሉ፣ ሰይጣናትም ይታሰራሉ ብለዋል። ተጠቀሙበት።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_12b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m11_l3",
+  "chapter": "m11",
+  "title": "Truthfulness",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Truth leads to Paradise",
+      "body": "The Prophet ﷺ said: \"Hold to truthfulness, for truthfulness leads to righteousness, and righteousness leads to Paradise. A man keeps telling the truth until he is written with Allah as truthful.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_sidq"
+    },
+    {
+      "type": "read",
+      "title": "Signs of the hypocrite",
+      "body": "The Prophet ﷺ said: \"The signs of the hypocrite are three: when he speaks, he lies; when he promises, he breaks it; and when he is trusted, he betrays.\" Keep your word, even in small things.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m11_promise_tf"
+    }
+  ]
+}

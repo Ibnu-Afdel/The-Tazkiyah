@@ -1,0 +1,28 @@
+{
+  "id": "m08_l1",
+  "chapter": "m08",
+  "title": "The month people neglect",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "His most fasted month",
+      "body": "Aisha said: I never saw the Messenger of Allah ﷺ fast a whole month except Ramadan, and I never saw him fast more in any month than in Sha'ban.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_shaban"
+    },
+    {
+      "type": "read",
+      "title": "Deeds are raised",
+      "body": "Usama ibn Zayd asked him why. He ﷺ said: it is a month people neglect, between Rajab and Ramadan, and in it deeds are raised to the Lord of the worlds, and I love that my deeds are raised while I am fasting.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_raised_tf"
+    }
+  ]
+}

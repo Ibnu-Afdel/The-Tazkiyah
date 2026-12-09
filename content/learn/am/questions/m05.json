@@ -1,0 +1,150 @@
+[
+  {
+    "id": "q_m05_best",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ከእናንተ በላጮቹ እነማን ናቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ቁርአንን የተማሩና ያስተማሩ"
+      },
+      {
+        "id": "b",
+        "text": "ብዙ ሀብት ያላቸው"
+      },
+      {
+        "id": "c",
+        "text": "ብዙ የሚናገሩ"
+      },
+      {
+        "id": "d",
+        "text": "ብዙ ተከታይ ያላቸው"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ከእናንተ በላጩ ቁርአንን የተማረና ያስተማረ ነው ብለዋል።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_letter",
+    "type": "choose",
+    "prompt": "ከአላህ ኪታብ አንድ ፊደል ማንበብ ምንዳው ምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አንድ ምንዳ፣ በአስር እጥፍ"
+      },
+      {
+        "id": "b",
+        "text": "ሙሉ ሱራ ካልተነበበ ምንም"
+      },
+      {
+        "id": "c",
+        "text": "አንድ ምንዳ ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "ሰባ ምንዳ"
+      }
+    ],
+    "explanation": "ከአላህ ኪታብ አንድ ፊደል ያነበበ አንድ ምንዳ አለው፤ ምንዳውም በአስር እጥፍ ነው።",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_consistent_tf",
+    "type": "truefalse",
+    "prompt": "ወደ አላህ በጣም ተወዳጅ ሥራዎች ትንሽም ቢሆኑ ዘወትር የሚሠሩት ናቸው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ወደ አላህ ተወዳጁ ሥራ ትንሽም ቢሆን ዘወትር የሚሠራው ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_intercessor",
+    "type": "choose",
+    "prompt": "ቁርአን በቂያማ ቀን ለባለቤቶቹ ምን ሆኖ ይመጣል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አማላጅ ሆኖ"
+      },
+      {
+        "id": "b",
+        "text": "በእነርሱ ላይ መስካሪ ሆኖ"
+      },
+      {
+        "id": "c",
+        "text": "ለዑለማእ ብቻ ብርሃን ሆኖ"
+      },
+      {
+        "id": "d",
+        "text": "ለሀብታሞች ምንዳ ሆኖ"
+      }
+    ],
+    "explanation": "ቁርአንን አንብቡ፤ በቂያማ ቀን ለባለቤቶቹ አማላጅ ሆኖ ይመጣልና።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_night",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ከግዴታ ሶላቶች ቀጥሎ በላጩ ሶላት የትኛው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የሌሊት ሶላት"
+      },
+      {
+        "id": "b",
+        "text": "የዱሓ ሶላት"
+      },
+      {
+        "id": "c",
+        "text": "ፀሐይ ስትወጣ ሁለት ረከዓ"
+      },
+      {
+        "id": "d",
+        "text": "በጀመዓ የሚሰገድ ማንኛውም ሶላት"
+      }
+    ],
+    "explanation": "ከግዴታ ሶላቶች ቀጥሎ በላጩ ሶላት የሌሊት ሶላት ነው።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_third",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ጌታችን ወደ ቅርቢቱ ሰማይ የሚወርደው መቼ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በየሌሊቱ የመጨረሻው ሲሶ ሲቀር"
+      },
+      {
+        "id": "b",
+        "text": "በጁሙዓ ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "በረመዳን ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "በሸዕባን አጋማሽ ሌሊት ብቻ"
+      }
+    ],
+    "explanation": "ጌታችን የሌሊቱ የመጨረሻው ሲሶ ሲቀር በየሌሊቱ ወደ ቅርቢቱ ሰማይ ይወርዳል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

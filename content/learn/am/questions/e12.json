@@ -1,0 +1,574 @@
+[
+  {
+    "id": "q_e12_01a",
+    "type": "choose",
+    "prompt": "በአል-ፈጅር 89:2 አላህ በ«አሥር ሌሊቶች» ይምላል። ብዙ ዑለማዎች ምን ብለው አብራርተዋቸዋል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የዙልሒጃ መጀመሪያ አሥር ሌሊቶች"
+      },
+      {
+        "id": "b",
+        "text": "የሸዕባን መጨረሻ አሥር ሌሊቶች"
+      },
+      {
+        "id": "c",
+        "text": "የሰፈር አሥር ሌሊቶች"
+      },
+      {
+        "id": "d",
+        "text": "ማንኛውም አሥር ሌሊቶች"
+      }
+    ],
+    "explanation": "ኢብኑ ከሢርና ኢብኑ ረጀብ ብዙዎች የዙልሒጃ አሥሩ እንደሆኑ እንዳብራሩ ጠቅሰዋል።",
+    "source": "Quran 89:1–2; Tafsir Ibn Kathir; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_01b",
+    "type": "truefalse",
+    "prompt": "ሱረቱል ፈጅር በጎህና በአሥር ሌሊቶች መሐላ ትጀምራለች።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በጎህ እምላለሁ፤ በአሥር ሌሊቶችም።",
+    "source": "Quran 89:1–2; Tafsir Ibn Kathir; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_02a",
+    "type": "choose",
+    "prompt": "የቤቱ ሐጅ ኢስላም ከተገነባባቸው ስንት ማዕዘናት አንዱ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አምስት"
+      },
+      {
+        "id": "b",
+        "text": "ሦስት"
+      },
+      {
+        "id": "c",
+        "text": "ሰባት"
+      },
+      {
+        "id": "d",
+        "text": "አሥር"
+      }
+    ],
+    "explanation": "ኢስላም በአምስት ላይ ተገንብቷል፤ የቤቱ ሐጅ አንዱ ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_02b",
+    "type": "truefalse",
+    "prompt": "ሐጅ ለሚችል ሰው በየዓመቱ ግዴታ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ሐጅ አንድ ጊዜ ነው፤ የጨመረ ትርፍ (ሱንና) ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_03a",
+    "type": "choose",
+    "prompt": "ያልተዳራና ያላመፀ ሐጅ ያደረገ ሰው እንደ ምን ሆኖ ይመለሳል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እናቱ እንደወለደችው ቀን"
+      },
+      {
+        "id": "b",
+        "text": "እንደ ንጉሥ"
+      },
+      {
+        "id": "c",
+        "text": "እንደ ዓሊም"
+      },
+      {
+        "id": "d",
+        "text": "ከዚህ በፊት ኃጢአት እንዳልሠራ"
+      }
+    ],
+    "explanation": "እናቱ እንደወለደችው ቀን ሆኖ ይመለሳል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_03b",
+    "type": "truefalse",
+    "prompt": "ተቀባይነት ያለው ሐጅ ምንዳው ጀነት ብቻ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ተቀባይነት ያለው ሐጅ ምንዳው ጀነት እንጂ ሌላ አይደለም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_04a",
+    "type": "choose",
+    "prompt": "ተልቢያ አላህ ምን የለውም ብሎ ያውጃል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ተጋሪ"
+      },
+      {
+        "id": "b",
+        "text": "እዝነት"
+      },
+      {
+        "id": "c",
+        "text": "ስሞች"
+      },
+      {
+        "id": "d",
+        "text": "ቤት"
+      }
+    ],
+    "explanation": "እነሆኝ ተጋሪ የለህም እነሆኝ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_04b",
+    "type": "truefalse",
+    "prompt": "ተልቢያ ምስጋና፣ ጸጋና ንግሥና ሁሉ የአላህ ነው ይላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ምስጋናና ጸጋ ያንተ ነው፤ ንግሥናም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_05a",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:127 መሠረት የቤቱን መሠረቶች ያነሱት እነማን ናቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ኢብራሂምና ኢስማዒል"
+      },
+      {
+        "id": "b",
+        "text": "ሙሳና ሃሩን"
+      },
+      {
+        "id": "c",
+        "text": "ኑሕና ልጆቹ"
+      },
+      {
+        "id": "d",
+        "text": "ዳውድና ሱለይማን"
+      }
+    ],
+    "explanation": "ኢብራሂምና ኢስማዒል ከቤቱ መሠረቶችን ባነሱ ጊዜ።",
+    "source": "Quran 2:127; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_05b",
+    "type": "truefalse",
+    "prompt": "ቤቱን ሲገነቡ «ጌታችን ሆይ ከእኛ ተቀበል» ብለው ለመኑ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ጌታችን ሆይ! ከእኛ ተቀበል፤ አንተ ሰሚውና ዐዋቂው ነህና።",
+    "source": "Quran 2:127; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_06a",
+    "type": "choose",
+    "prompt": "በሱረቱ አስ-ሷፋት ኢብራሂም በሕልሙ ምን አየ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ልጁን እንደሚያርድ"
+      },
+      {
+        "id": "b",
+        "text": "ከተማ እንደሚገነባ"
+      },
+      {
+        "id": "c",
+        "text": "ወደ ግብፅ እንደሚጓዝ"
+      },
+      {
+        "id": "d",
+        "text": "ካዕባ እንደሚወድቅ"
+      }
+    ],
+    "explanation": "እኔ በሕልሜ እንደማርድህ አያለሁ።",
+    "source": "Quran 37:102–107; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_06b",
+    "type": "truefalse",
+    "prompt": "አላህ ልጁን በታላቅ መሥዋዕት ተቤዠው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በታላቅ መሥዋዕትም ተቤዠነው (37:107)።",
+    "source": "Quran 37:102–107; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_07a",
+    "type": "choose",
+    "prompt": "«ዛሬ ሃይማኖታችሁን ሞላሁላችሁ» የሚለው አንቀጽ በየትኛው ቀን ወረደ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በዐረፋ ቀን"
+      },
+      {
+        "id": "b",
+        "text": "በዒድ ቀን"
+      },
+      {
+        "id": "c",
+        "text": "በረመዳን የመጀመሪያ ቀን"
+      },
+      {
+        "id": "d",
+        "text": "በሂጅራ ቀን"
+      }
+    ],
+    "explanation": "ዑመር፦ ነቢዩ ﷺ በዐረፋ ቆመው ሳሉ በጁሙዓ ቀን ወረደ አሉ።",
+    "source": "Quran 5:3; Sahih al-Bukhari; Sahih Muslim; Tafsir Ibn Rajab",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_07b",
+    "type": "truefalse",
+    "prompt": "ዑመር ይህ አንቀጽ የወረደበትን ቀንና ቦታ እንደሚያውቁ ተናገሩ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ያንን ቀንና ቦታውን እናውቃለን አሉ።",
+    "source": "Quran 5:3; Sahih al-Bukhari; Sahih Muslim; Tafsir Ibn Rajab",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_08a",
+    "type": "choose",
+    "prompt": "በዙልሒጃ 8ኛው የተርዊያ ቀን ሐጃጆች ወዴት ይሄዳሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ወደ ሚና"
+      },
+      {
+        "id": "b",
+        "text": "ወደ ዐረፋ"
+      },
+      {
+        "id": "c",
+        "text": "ወደ ሙዝደሊፋ"
+      },
+      {
+        "id": "d",
+        "text": "ወደ መዲና"
+      }
+    ],
+    "explanation": "በተርዊያ ቀን ወደ ሚና ይወጣሉ።",
+    "source": "Sahih Muslim (hadith of Jabir); Ibn Taymiyya, Sharh Umdat al-Fiqh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_08b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ በሚና ዙሁርን፣ ዐስርን፣ መግሪብን፣ ዒሻንና የሚቀጥለውን ፈጅር ሰገዱ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "እነዚህን አምስት ሶላቶች በሚና ሰግደው ወደ ዐረፋ ሄዱ።",
+    "source": "Sahih Muslim (hadith of Jabir); Ibn Taymiyya, Sharh Umdat al-Fiqh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_09a",
+    "type": "choose",
+    "prompt": "አላህ ብዙ ባሮቹን ከእሳት ነጻ የሚያወጣው በየትኛው ቀን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በዐረፋ ቀን"
+      },
+      {
+        "id": "b",
+        "text": "በዒድ ቀን"
+      },
+      {
+        "id": "c",
+        "text": "በተርዊያ ቀን"
+      },
+      {
+        "id": "d",
+        "text": "በዙልሒጃ የመጀመሪያ ቀን"
+      }
+    ],
+    "explanation": "አላህ ከዐረፋ ቀን በላይ ብዙ ባሮቹን ከእሳት ነጻ የሚያወጣበት ቀን የለም።",
+    "source": "Sahih Muslim; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_09b",
+    "type": "truefalse",
+    "prompt": "በላጩ ዱዓ የዐረፋ ቀን ዱዓ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በላጩ ዱዓ የዐረፋ ቀን ዱዓ ነው።",
+    "source": "Sahih Muslim; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_10a",
+    "type": "choose",
+    "prompt": "በዚህ ሐዲስ መሠረት በአላህ ዘንድ ታላቁ ቀን የትኛው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የእርድ ቀን"
+      },
+      {
+        "id": "b",
+        "text": "የዓመቱ የመጀመሪያ ቀን"
+      },
+      {
+        "id": "c",
+        "text": "የተርዊያ ቀን"
+      },
+      {
+        "id": "d",
+        "text": "የተሽሪቅ የመጨረሻ ቀን"
+      }
+    ],
+    "explanation": "በአላህ ዘንድ ታላቁ ቀን የእርድ ቀን ነው፤ ከዚያም ቀጣዩ ቀን።",
+    "source": "Sunan Abi Dawud (sahih per al-Albani); Ibn al-Qayyim, Tahdhib al-Sunan; Quran 108:2",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_10b",
+    "type": "truefalse",
+    "prompt": "በሱረቱል ከውሰር አላህ «ለጌታህ ስገድ፤ እረድም» ይላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ለጌታህ ስገድ፤ እረድም (108:2)።",
+    "source": "Sunan Abi Dawud (sahih per al-Albani); Ibn al-Qayyim, Tahdhib al-Sunan; Quran 108:2",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_11a",
+    "type": "choose",
+    "prompt": "በሱንና መሠረት የዒድ እርድ መቼ ይደረጋል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከዒድ ሶላት በኋላ"
+      },
+      {
+        "id": "b",
+        "text": "በዒድ ቀን ከፈጅር በፊት"
+      },
+      {
+        "id": "c",
+        "text": "ከዒድ በፊት ባለው ሌሊት"
+      },
+      {
+        "id": "d",
+        "text": "በወሩ ማንኛውም ቀን"
+      }
+    ],
+    "explanation": "መጀመሪያ እንሰግዳለን፤ ከዚያም ተመልሰን እናርዳለን።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_11b",
+    "type": "truefalse",
+    "prompt": "ከዒድ ሶላት በፊት የታረደ እንስሳ እንደ ኡድሒያ ይቆጠራል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ለቤተሰቡ ያቀረበው ሥጋ ብቻ ነው፤ ኡድሒያ አይደለም።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_12a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በኡድሒያ ሥጋ ምን እንድናደርግ አሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ብሉ፣ አስቀምጡ፣ ሰደቃም ስጡ"
+      },
+      {
+        "id": "b",
+        "text": "ሁሉንም ስጡ"
+      },
+      {
+        "id": "c",
+        "text": "ሽጡት"
+      },
+      {
+        "id": "d",
+        "text": "አትንኩት"
+      }
+    ],
+    "explanation": "ብሉ፣ አስቀምጡ፣ ሰደቃም ስጡ።",
+    "source": "Sahih Muslim; Ibn Uthaymin, Ahkam al-Udhiya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_12b",
+    "type": "truefalse",
+    "prompt": "ያረደ ሰው ከራሱ ኡድሒያ መብላት ይችላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ብሉ፣ አስቀምጡ፣ ሰደቃም ስጡ።",
+    "source": "Sahih Muslim; Ibn Uthaymin, Ahkam al-Udhiya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_13a",
+    "type": "choose",
+    "prompt": "እንደ ኢብኑ ዐባስ አባባል በአል-በቀራ 2:203 ያሉት «የተቆጠሩት ቀናት» የትኞቹ ናቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የተሽሪቅ ቀናት"
+      },
+      {
+        "id": "b",
+        "text": "የዙልሒጃ አሥር ቀናት"
+      },
+      {
+        "id": "c",
+        "text": "የረመዳን ቀናት"
+      },
+      {
+        "id": "d",
+        "text": "የሸዋል ስድስት ቀናት"
+      }
+    ],
+    "explanation": "ኢብኑ ዐባስ፦ የተቆጠሩት ቀናት የተሽሪቅ ቀናት ናቸው አሉ።",
+    "source": "Quran 2:203; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e12_13b",
+    "type": "truefalse",
+    "prompt": "በተሽሪቅ ቀናት መጾም የሚፈቀደው የሚያርደው እንስሳ ላላገኘ ሐጃጅ ብቻ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የሚያርደው እንስሳ ላላገኘ ካልሆነ በስተቀር በተሽሪቅ ቀናት መጾም አልተፈቀደም።",
+    "source": "Quran 2:203; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  }
+]

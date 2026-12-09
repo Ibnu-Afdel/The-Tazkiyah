@@ -1,0 +1,22 @@
+{
+  "id": "e09_d30",
+  "chapter": "e09",
+  "title": "Complete the count, say takbir",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The end of the month",
+      "body": "Allah says: \"...so that you complete the number of days and magnify Allah for guiding you, and so that you may be grateful\" (al-Baqarah 2:185). Saying takbir is a Sunnah from the night of Eid.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_30a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_30b"
+    }
+  ]
+}

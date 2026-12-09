@@ -1,0 +1,28 @@
+{
+  "id": "m10_l1",
+  "chapter": "m10",
+  "title": "Keep going after Ramadan",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Six of Shawwal",
+      "body": "\"Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted the whole year.\"",
+      "arabic": "من صام رمضان ثم أتبعه ستا من شوال كان كصيام الدهر"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m10_dahr"
+    },
+    {
+      "type": "read",
+      "title": "Until the certainty",
+      "body": "Worship does not end with Ramadan. Allah says: \"And worship your Lord until there comes to you the certainty\" (al-Hijr 15:99). The certainty here is death.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m10_yaqin"
+    }
+  ]
+}

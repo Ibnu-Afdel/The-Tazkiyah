@@ -1,0 +1,22 @@
+{
+  "id": "e09_d14",
+  "chapter": "e09",
+  "title": "ጾመኛን አስፈጥሩ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ተመሳሳይ ምንዳ",
+      "body": "ነቢዩ ﷺ፦ ጾመኛን ያስፈጠረ እንደ እርሱ ምንዳ አለው፤ ከጾመኛው ምንዳ ምንም ሳይቀነስ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_14a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_14b"
+    }
+  ]
+}

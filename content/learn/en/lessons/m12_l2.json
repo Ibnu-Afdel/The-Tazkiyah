@@ -1,0 +1,28 @@
+{
+  "id": "m12_l2",
+  "chapter": "m12",
+  "title": "The sacrifice and the days after",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Before the sacrifice",
+      "body": "The Prophet ﷺ said: when the ten days begin and one of you intends to sacrifice, let him not take anything of his hair or skin until he sacrifices.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m12_hair_tf"
+    },
+    {
+      "type": "read",
+      "title": "Days of Tashriq",
+      "body": "The 11th, 12th and 13th of Dhul Hijjah are the days of Tashriq. The Prophet ﷺ said they are days of eating, drinking and remembering Allah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m12_tashriq"
+    }
+  ]
+}

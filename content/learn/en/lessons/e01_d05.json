@@ -1,0 +1,22 @@
+{
+  "id": "e01_d05",
+  "chapter": "e01",
+  "title": "The first words in Madinah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Four deeds",
+      "body": "Abdullah ibn Salam said the first thing he heard the Prophet ﷺ say in Madinah was: \"O people, spread the greeting of salam, feed others, and pray at night while people sleep, and you will enter Paradise in peace.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_05b"
+    }
+  ]
+}

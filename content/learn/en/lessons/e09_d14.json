@@ -1,0 +1,22 @@
+{
+  "id": "e09_d14",
+  "chapter": "e09",
+  "title": "Feed a fasting person",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The same reward",
+      "body": "The Prophet ﷺ said: whoever gives a fasting person something to break his fast with gets a reward like his, without anything being taken from the fasting person's reward.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_14a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_14b"
+    }
+  ]
+}

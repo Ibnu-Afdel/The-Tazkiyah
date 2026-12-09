@@ -1,0 +1,22 @@
+{
+  "id": "e08_d02",
+  "chapter": "e08",
+  "title": "Teaching children to fast",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Toys of wool",
+      "body": "Al-Rubayyi' bint Mu'awwidh said about the fast of Ashura: \"We used to fast it and have our young children fast, and we made them toys of wool. When one of them cried for food, we gave him that until it was time to break the fast.\" Train them gently before Ramadan.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_02a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_02b"
+    }
+  ]
+}

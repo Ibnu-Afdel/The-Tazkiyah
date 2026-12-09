@@ -1,0 +1,22 @@
+{
+  "id": "e12_d05",
+  "chapter": "e12",
+  "title": "Building the House",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Our Lord, accept from us",
+      "body": "Allah says: \"And when Ibrahim was raising the foundations of the House, and Isma'il: our Lord, accept from us, You are the All-Hearing, the All-Knowing\" (al-Baqarah 2:127). They did a great deed and still asked Allah to accept it.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_05b"
+    }
+  ]
+}

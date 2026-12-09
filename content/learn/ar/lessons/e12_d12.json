@@ -1,0 +1,22 @@
+{
+  "id": "e12_d12",
+  "chapter": "e12",
+  "title": "كلوا وادخروا وتصدقوا",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "توزيع اللحم",
+      "body": "قال النبي ﷺ في لحوم الأضاحي: «كلوا وادّخروا وتصدّقوا». وبيّن ابن عثيمين أنه يُشرع للمضحي أن يأكل ويهدي ويتصدق.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_12b"
+    }
+  ]
+}

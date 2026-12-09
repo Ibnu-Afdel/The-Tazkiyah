@@ -1,0 +1,22 @@
+{
+  "id": "e09_d29",
+  "chapter": "e09",
+  "title": "Zakat al-Fitr: why",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Purity and food",
+      "body": "Ibn Abbas said: the Messenger of Allah ﷺ made Zakat al-Fitr obligatory as a purification for the fasting person from idle and obscene talk, and as food for the poor.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_29a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_29b"
+    }
+  ]
+}

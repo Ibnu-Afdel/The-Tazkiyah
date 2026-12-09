@@ -1,0 +1,22 @@
+{
+  "id": "e09_d02",
+  "chapter": "e09",
+  "title": "Fasting brings taqwa",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Why we fast",
+      "body": "Allah says: \"O you who believe, fasting is prescribed for you as it was prescribed for those before you, so that you may have taqwa\" (al-Baqarah 2:183). Taqwa is guarding yourself from Allah's anger by obeying Him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_02a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_02b"
+    }
+  ]
+}

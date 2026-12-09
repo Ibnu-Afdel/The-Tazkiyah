@@ -1,0 +1,22 @@
+{
+  "id": "e12_d04",
+  "chapter": "e12",
+  "title": "The talbiyah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Here I am",
+      "body": "The talbiyah of the Prophet ﷺ was: \"Here I am, O Allah, here I am. Here I am, You have no partner, here I am. All praise and blessing are Yours, and the dominion. You have no partner.\" It is a declaration of tawhid.",
+      "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_04b"
+    }
+  ]
+}

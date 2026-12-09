@@ -1,0 +1,28 @@
+{
+  "id": "m01_l1",
+  "chapter": "m01",
+  "title": "A sacred month",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Four sacred months",
+      "body": "Muharram opens the Hijri year. Allah made four months sacred: Dhul Qa'dah, Dhul Hijjah, Muharram and Rajab (at-Tawbah 9:36). In them, wronging yourself is even more serious.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m01_sacred"
+    },
+    {
+      "type": "read",
+      "title": "The month of Allah",
+      "body": "The Prophet ﷺ called Muharram \"the month of Allah\", and said the best fasting after Ramadan is fasting in it. Even a few extra days of fasting this month carry great reward.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m01_best_fast"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d01",
+  "chapter": "e09",
+  "title": "Intend from the night",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The intention",
+      "body": "The Prophet ﷺ said: whoever does not intend the fast from the night has no fast. For Ramadan, the intention is made before Fajr. It is in the heart: knowing you will fast tomorrow is the intention. Saying it aloud is not from the Sunnah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_01b"
+    }
+  ]
+}

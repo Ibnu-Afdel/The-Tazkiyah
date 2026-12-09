@@ -1,0 +1,22 @@
+{
+  "id": "e08_d28",
+  "chapter": "e08",
+  "title": "Look for the crescent",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Sighting, or thirty days",
+      "body": "The Prophet ﷺ said: \"Fast when you see it, and break your fast when you see it. If it is hidden from you, complete the count of Sha'ban as thirty days.\" Ramadan begins with the crescent, not with guessing.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_28a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_28b"
+    }
+  ]
+}

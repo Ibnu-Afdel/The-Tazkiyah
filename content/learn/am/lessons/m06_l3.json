@@ -1,0 +1,28 @@
+{
+  "id": "m06_l3",
+  "chapter": "m06",
+  "title": "ዱዓ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ዱዓ ዒባዳ ነው",
+      "body": "ነቢዩ ﷺ፦ «ዱዓ ዒባዳ ነው» አሉ። ከዚያም «ጌታችሁ፦ ለምኑኝ እመልስላችኋለሁ አለ» (ጋፊር 40:60) የሚለውን አነበቡ። ስለዚህ ዱዓ ለአላህ ብቻ ይደረጋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_ibadah"
+    },
+    {
+      "type": "read",
+      "title": "የመልስ ጊዜ",
+      "body": "አንዳንድ ጊዜያት ለዱዓ የተሻሉ ናቸው። ነቢዩ ﷺ፦ «በአዛንና በኢቃማ መካከል ያለ ዱዓ አይመለስም» ብለዋል። በመስጂድ እነዚህን ደቂቃዎች ተጠቀሙባቸው።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m06_iqamah_tf"
+    }
+  ]
+}

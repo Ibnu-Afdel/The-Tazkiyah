@@ -1,0 +1,22 @@
+{
+  "id": "e07_d02",
+  "chapter": "e07",
+  "title": "ቀኑ የማይታወቅ ሌሊት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የሚታወቀው",
+      "body": "ኢብኑ ባዝ የኢስራእና የሚዕራጅ ሌሊትን በረጀብም ሆነ በሌላ ወር የሚወስን ትክክለኛ ሐዲስ የለም ብለዋል። ቀኑ ቢታወቅ እንኳ ነቢዩ ﷺ እና ሶሐቦቻቸው በዒባዳ ወይም በበዓል አልለዩትም፤ እኛም አንለየውም።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_02a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_02b"
+    }
+  ]
+}

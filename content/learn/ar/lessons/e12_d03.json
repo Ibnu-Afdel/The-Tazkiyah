@@ -1,0 +1,22 @@
+{
+  "id": "e12_d03",
+  "chapter": "e12",
+  "title": "الحج المبرور",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "كيوم ولدته أمه",
+      "body": "قال النبي ﷺ: «من حج لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه»، وقال: «والحج المبرور ليس له جزاء إلا الجنة».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_03b"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "_source": "Qaf (api.qaf.ai) author ids, from GET /v1/catalog/lookup?type=author. Search and Learn more use only these authors.",
+  "authors": [
+    {
+      "id": 67,
+      "name": "Ibn Baz"
+    },
+    {
+      "id": 57,
+      "name": "Ibn Uthaymin"
+    },
+    {
+      "id": 414,
+      "name": "Nasir al-Din al-Albani"
+    },
+    {
+      "id": 62,
+      "name": "Salih al-Fawzan"
+    },
+    {
+      "id": 147,
+      "name": "al-Lajna al-Da'ima (the Permanent Committee)"
+    },
+    {
+      "id": 54,
+      "name": "Ibn Taymiyya"
+    },
+    {
+      "id": 14,
+      "name": "Ibn al-Qayyim"
+    },
+    {
+      "id": 3,
+      "name": "Ibn Kathir"
+    },
+    {
+      "id": 128,
+      "name": "Abd al-Rahman al-Sa'di"
+    },
+    {
+      "id": 152,
+      "name": "Muhammad ibn Abd al-Wahhab"
+    },
+    {
+      "id": 474,
+      "name": "Ibn Qudama"
+    },
+    {
+      "id": 184,
+      "name": "Ibn Rajab al-Hanbali"
+    },
+    {
+      "id": 44,
+      "name": "al-Nawawi"
+    },
+    {
+      "id": 202,
+      "name": "Ibn Hajar al-Asqalani"
+    },
+    {
+      "id": 215,
+      "name": "al-Bukhari"
+    },
+    {
+      "id": 242,
+      "name": "Muslim"
+    },
+    {
+      "id": 216,
+      "name": "Abu Dawud"
+    },
+    {
+      "id": 217,
+      "name": "al-Tirmidhi"
+    },
+    {
+      "id": 49,
+      "name": "al-Nasa'i"
+    },
+    {
+      "id": 218,
+      "name": "Ibn Majah"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e01_d04",
+  "chapter": "e01",
+  "title": "A mosque on taqwa",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Quba",
+      "body": "On arriving, the Prophet ﷺ built the mosque of Quba. He said: \"Whoever purifies himself in his house, then comes to the mosque of Quba and prays a prayer in it, has a reward like that of an Umrah.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_04b"
+    }
+  ]
+}

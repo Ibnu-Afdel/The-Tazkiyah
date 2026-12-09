@@ -1,0 +1,28 @@
+{
+  "id": "m09_l1",
+  "chapter": "m09",
+  "title": "With faith and hope",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The fast",
+      "body": "\"Whoever fasts Ramadan out of faith and hoping for reward, his past sins are forgiven.\" Faith: believing it is from Allah. Hope: seeking its reward from Him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_fast"
+    },
+    {
+      "type": "read",
+      "title": "The night prayer",
+      "body": "The same promise is given for standing in prayer in Ramadan nights (qiyam) out of faith and hoping for reward.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m09_qiyam_tf"
+    }
+  ]
+}

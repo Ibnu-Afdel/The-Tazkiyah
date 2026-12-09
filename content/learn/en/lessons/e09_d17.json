@@ -1,0 +1,22 @@
+{
+  "id": "e09_d17",
+  "chapter": "e09",
+  "title": "Days a woman misses",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Fasts, not prayers",
+      "body": "Aisha said about the days of menstruation: we were ordered to make up the fast, and we were not ordered to make up the prayer. This is a mercy from Allah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_17a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_17b"
+    }
+  ]
+}

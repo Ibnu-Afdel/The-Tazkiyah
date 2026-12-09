@@ -1,0 +1,22 @@
+{
+  "id": "e12_d13",
+  "chapter": "e12",
+  "title": "The counted days",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Days of remembrance",
+      "body": "Allah says: \"Remember Allah during the counted days\" (al-Baqarah 2:203). Ibn Abbas said: the counted days are the days of Tashriq. Fasting in them is not allowed, except for a pilgrim who has no sacrificial animal.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_13a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_13b"
+    }
+  ]
+}

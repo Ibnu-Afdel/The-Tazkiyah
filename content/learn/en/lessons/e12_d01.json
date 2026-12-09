@@ -1,0 +1,22 @@
+{
+  "id": "e12_d01",
+  "chapter": "e12",
+  "title": "An oath by ten nights",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "By the dawn",
+      "body": "Surah al-Fajr opens: \"By the dawn, and by ten nights.\" Ibn Kathir and Ibn Rajab mention that many of the early scholars explained the ten nights as the first ten of Dhul Hijjah, the days we are in now.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_01b"
+    }
+  ]
+}

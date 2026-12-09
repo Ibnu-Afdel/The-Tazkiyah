@@ -1,0 +1,22 @@
+{
+  "id": "e07_d05",
+  "chapter": "e07",
+  "title": "اللبن والفطرة",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "اختيار تلك الليلة",
+      "body": "أُتي النبي ﷺ ليلة أُسري به بإناءين من خمر ولبن، فأخذ اللبن، فقال جبريل: «هُديتَ الفطرة، ولو أخذتَ الخمر غوَتْ أمتك».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_05b"
+    }
+  ]
+}

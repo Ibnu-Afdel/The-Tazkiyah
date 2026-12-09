@@ -1,0 +1,22 @@
+{
+  "id": "e09_d21",
+  "chapter": "e09",
+  "title": "The last ten nights",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Strive harder",
+      "body": "Aisha said: when the last ten nights began, the Prophet ﷺ would stay up the night, wake his family, strive hard and tighten his waist-wrapper.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_21a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_21b"
+    }
+  ]
+}

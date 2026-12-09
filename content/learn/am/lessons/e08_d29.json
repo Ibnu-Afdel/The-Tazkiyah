@@ -1,0 +1,22 @@
+{
+  "id": "e08_d29",
+  "chapter": "e08",
+  "title": "የአዲስ ጨረቃ ዱዓእ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ስታዩት",
+      "body": "ነቢዩ ﷺ አዲስ ጨረቃን ሲያዩ፦ «አላህ ሆይ! በበረከትና በኢማን፣ በሰላምና በእስልምና በላያችን አውጣው። ጌታዬና ጌታህ አላህ ነው» ይሉ ነበር። ለየወሩ ጨረቃ ይባላል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_29a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_29b"
+    }
+  ]
+}

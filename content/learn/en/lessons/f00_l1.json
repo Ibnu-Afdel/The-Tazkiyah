@@ -1,0 +1,28 @@
+{
+  "id": "f00_l1",
+  "chapter": "f00",
+  "title": "The Hijri year",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Twelve months, by the moon",
+      "body": "Allah says the number of months with Him is twelve (at-Tawbah 9:36). And: \"They ask you about the new moons. Say: they are measures of time for people and for Hajj\" (al-Baqarah 2:189). The Islamic months follow the moon.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_moons"
+    },
+    {
+      "type": "read",
+      "title": "Counted from the Hijrah",
+      "body": "Sahl ibn Sa'd said the Companions did not count the years from the Prophet's ﷺ mission or from his death; they counted from his arrival in Madinah. They agreed on this in the time of Umar.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_hijra"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d16",
+  "chapter": "e09",
+  "title": "ለታመመና ለመንገደኛ ቀላል",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አላህ ቀላልን ይሻል",
+      "body": "አላህ፦ «ከእናንተ የታመመ ወይም በጉዞ ላይ የሆነ ከሌሎች ቀናት ቁጥሩን (ይጹም)። አላህ በእናንተ ገሩን ይሻል፤ ችግርንም አይሻባችሁም» ይላል (አል-በቀራ 2:185)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_16a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_16b"
+    }
+  ]
+}

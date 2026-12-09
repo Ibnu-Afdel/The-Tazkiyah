@@ -1,0 +1,22 @@
+{
+  "id": "e09_d07",
+  "chapter": "e09",
+  "title": "ما يُفطر عليه",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "رطب ثم تمر ثم ماء",
+      "body": "قال أنس: كان رسول الله ﷺ يفطر على رطبات قبل أن يصلي، فإن لم تكن رطبات فتمرات، فإن لم تكن حسا حسوات من ماء.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_07b"
+    }
+  ]
+}

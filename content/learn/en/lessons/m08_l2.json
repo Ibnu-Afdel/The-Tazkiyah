@@ -1,0 +1,28 @@
+{
+  "id": "m08_l2",
+  "chapter": "m08",
+  "title": "Getting ready for Ramadan",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Do not rush ahead",
+      "body": "The Prophet ﷺ said: do not go ahead of Ramadan by fasting a day or two before it, unless it is a fast you usually keep, such as Mondays and Thursdays.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_before_tf"
+    },
+    {
+      "type": "read",
+      "title": "Finish what you owe",
+      "body": "Aisha used to have Ramadan days to make up, and could only make them up in Sha'ban. Sha'ban is a good time to finish any missed fasts before the new Ramadan.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_qada"
+    }
+  ]
+}

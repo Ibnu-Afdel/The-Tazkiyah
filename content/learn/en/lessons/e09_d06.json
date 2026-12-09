@@ -1,0 +1,22 @@
+{
+  "id": "e09_d06",
+  "chapter": "e09",
+  "title": "Hasten the iftar",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Do not delay",
+      "body": "The Prophet ﷺ said: \"People will remain upon good as long as they hasten to break the fast.\" When the sun has set, break your fast without waiting.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_06b"
+    }
+  ]
+}

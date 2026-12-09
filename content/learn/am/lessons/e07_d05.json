@@ -1,0 +1,22 @@
+{
+  "id": "e07_d05",
+  "chapter": "e07",
+  "title": "ወተት፣ ፊጥራ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በዚያ ሌሊት ምርጫ",
+      "body": "በኢስራእ ሌሊት ነቢዩ ﷺ ሁለት ዋንጫዎች ቀረቡላቸው፤ አንዱ የወይን ጠጅ፣ ሌላው ወተት። ወተቱን ወሰዱ። ጂብሪልም፦ «ወደ ፊጥራ ተመራህ። የወይን ጠጁን ብትወስድ ኖሮ ኡመትህ ይጠፋ ነበር» አለ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_05b"
+    }
+  ]
+}

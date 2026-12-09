@@ -1,0 +1,28 @@
+{
+  "id": "m11_l1",
+  "chapter": "m11",
+  "title": "የዝግጅት የተከበረ ወር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የሐጅ ወር",
+      "body": "ዙልቀዕዳ የተከበረ ወር ነው፤ ከሐጅ ወራትም አንዱ ነው። ኢብኑ ዑመር የሐጅ ወራት ሸዋል፣ ዙልቀዕዳና የዙልሒጃ አስር ቀናት ናቸው ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m11_hajj_tf"
+    },
+    {
+      "type": "read",
+      "title": "የዑምራዎቻቸው ወር",
+      "body": "አነስ ነቢዩ ﷺ አራት ዑምራ አደረጉ፤ ከሐጃቸው ጋር ካደረጉት በስተቀር ሁሉም በዙልቀዕዳ ነበሩ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_umrah"
+    }
+  ]
+}

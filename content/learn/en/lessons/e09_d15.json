@@ -1,0 +1,22 @@
+{
+  "id": "e09_d15",
+  "chapter": "e09",
+  "title": "Umrah in Ramadan",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Like a Hajj",
+      "body": "The Prophet ﷺ said: \"An Umrah in Ramadan equals a Hajj.\" Ibn Uthaymin explains: it equals a Hajj in reward, but it does not replace the obligatory Hajj.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_15a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_15b"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q_m02_safar_tf",
+    "type": "truefalse",
+    "prompt": "ሰፈር ገደ ቢስ ወር ስለሆነ በውስጡ ሰርግና ጉዞ ቢቀር ይሻላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ሰፈር መጥፎ ዕድል ያመጣል የሚለውን አስተባብለዋል። በገድ ማመን የጃሂሊያ ልማድ ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Fawzan, al-Mulakhkhas fi Sharh Kitab al-Tawhid",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_fal",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በገድ ፋንታ ምን ይወዱ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "መልካምና ተስፋ ሰጪ ቃል (አል-ፈእል)"
+      },
+      {
+        "id": "b",
+        "text": "ኮከብ ማየት"
+      },
+      {
+        "id": "c",
+        "text": "አንዳንድ ቀናትን መራቅ"
+      },
+      {
+        "id": "d",
+        "text": "ወፎች ወዴት እንደሚበሩ ማየት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ገድ የለም፤ አል-ፈእልን እወዳለሁ፤ እርሱም መልካም ቃል ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_scale",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት በቂያማ ቀን በአማኙ ሚዛን ላይ ከሁሉ የሚከብደው ምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "መልካም ስነ ምግባር"
+      },
+      {
+        "id": "b",
+        "text": "ሀብት"
+      },
+      {
+        "id": "c",
+        "text": "የዘር ሐረግ"
+      },
+      {
+        "id": "d",
+        "text": "ብዙ ንግግር"
+      }
+    ],
+    "explanation": "በሚዛን ላይ ከመልካም ስነ ምግባር የሚከብድ ነገር የለም።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_smile_tf",
+    "type": "truefalse",
+    "prompt": "በወንድምህ ፊት ፈገግ ማለት እንደ ሶደቃ ይቆጠራል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በወንድምህ ፊት ፈገግ ማለትህ ሶደቃ ነው ብለዋል።",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani); Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_thorn",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ሙስሊምን የሚወጋው እሾህ እንኳ ምን ያስገኝለታል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አላህ በእርሱ ከኃጢአቶቹ ያብሳል"
+      },
+      {
+        "id": "b",
+        "text": "አላህ እንደተቆጣው ምልክት ነው"
+      },
+      {
+        "id": "c",
+        "text": "ምንም፤ ትልልቅ ፈተናዎች ብቻ ይቆጠራሉ"
+      },
+      {
+        "id": "d",
+        "text": "ለቀኑ በሙሉ መጥፎ ዕድል"
+      }
+    ],
+    "explanation": "ሙስሊምን የሚነካው ድካም፣ ሕመም፣ ጭንቀትና ሐዘን፣ እሾህም ቢሆን፣ አላህ በእርሱ ከኃጢአቶቹ ያብሳል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_visit_tf",
+    "type": "truefalse",
+    "prompt": "የታመመ ወንድሙን የሚጠይቅ ሙስሊም እስኪመለስ ድረስ በጀነት ፍሬ መልቀሚያ ውስጥ ይቆያል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ሙስሊም የታመመ ወንድሙን ሲጠይቅ እስኪመለስ ድረስ በጀነት ፍሬ መልቀሚያ ውስጥ ይቆያል ብለዋል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

@@ -1,0 +1,287 @@
+{
+  "_source": "Listen: whole-surah recordings and ayah timings from mp3quran.net (timings in quran/listen-timings/<id>.json). Memorize: verse-by-verse audio from cdn.islamic.network.",
+  "listen": [
+    {
+      "id": "alafasy",
+      "name": "Mishary Alafasy",
+      "nameAr": "مشاري العفاسي",
+      "popular": true,
+      "mp3quranRead": 123,
+      "missingSurahs": []
+    },
+    {
+      "id": "sudais",
+      "name": "Abdur-Rahman As-Sudais",
+      "nameAr": "عبد الرحمن السديس",
+      "popular": true,
+      "mp3quranRead": 54,
+      "missingSurahs": []
+    },
+    {
+      "id": "husary",
+      "name": "Mahmoud Khalil Al-Husary",
+      "nameAr": "محمود خليل الحصري",
+      "popular": true,
+      "mp3quranRead": 118,
+      "missingSurahs": [
+        1
+      ]
+    },
+    {
+      "id": "abdulbasit",
+      "name": "Abdul Basit Abdus-Samad",
+      "nameAr": "عبد الباسط عبد الصمد",
+      "popular": true,
+      "mp3quranRead": 53,
+      "missingSurahs": []
+    },
+    {
+      "id": "ghamdi",
+      "name": "Sa'd Al-Ghamdi",
+      "nameAr": "سعد الغامدي",
+      "popular": true,
+      "mp3quranRead": 30,
+      "missingSurahs": []
+    },
+    {
+      "id": "dosari",
+      "name": "Yasser Ad-Dosari",
+      "nameAr": "ياسر الدوسري",
+      "popular": true,
+      "mp3quranRead": 92,
+      "missingSurahs": []
+    },
+    {
+      "id": "tunaiji",
+      "name": "Khalifa At-Tunaiji",
+      "nameAr": "خليفة الطنيجي",
+      "popular": true,
+      "mp3quranRead": 24,
+      "missingSurahs": []
+    },
+    {
+      "id": "maher",
+      "name": "Maher Al-Muaiqly",
+      "nameAr": "ماهر المعيقلي",
+      "popular": true,
+      "mp3quranRead": 102,
+      "quranComTimingsRecitation": 159,
+      "missingSurahs": [
+        11,
+        13,
+        20,
+        23,
+        35
+      ]
+    },
+    {
+      "id": "haitham",
+      "name": "Haitham Al-Dukhain",
+      "nameAr": "هيثم الدخين",
+      "popular": true,
+      "mp3quranRead": 273,
+      "missingSurahs": []
+    },
+    {
+      "id": "minshawi",
+      "name": "Muhammad Siddiq Al-Minshawi",
+      "nameAr": "محمد صديق المنشاوي",
+      "popular": false,
+      "mp3quranRead": 112,
+      "missingSurahs": [
+        9
+      ]
+    },
+    {
+      "id": "qatami",
+      "name": "Nasser Al-Qatami",
+      "nameAr": "ناصر القطامي",
+      "popular": false,
+      "mp3quranRead": 86,
+      "missingSurahs": []
+    },
+    {
+      "id": "juhani",
+      "name": "Abdullah Al-Juhani",
+      "nameAr": "عبد الله الجهني",
+      "popular": false,
+      "mp3quranRead": 62,
+      "missingSurahs": [
+        4
+      ]
+    },
+    {
+      "id": "ajamy",
+      "name": "Ahmed Al-Ajamy",
+      "nameAr": "أحمد العجمي",
+      "popular": false,
+      "mp3quranRead": 5,
+      "missingSurahs": []
+    },
+    {
+      "id": "shaatree",
+      "name": "Abu Bakr Ash-Shaatree",
+      "nameAr": "أبو بكر الشاطري",
+      "popular": false,
+      "mp3quranRead": 4,
+      "missingSurahs": []
+    },
+    {
+      "id": "ayyoub",
+      "name": "Muhammad Ayyoub",
+      "nameAr": "محمد أيوب",
+      "popular": false,
+      "mp3quranRead": 109,
+      "missingSurahs": []
+    },
+    {
+      "id": "hanirifai",
+      "name": "Hani Ar-Rifai",
+      "nameAr": "هاني الرفاعي",
+      "popular": false,
+      "mp3quranRead": 89,
+      "missingSurahs": []
+    },
+    {
+      "id": "abdulbasitmujawwad",
+      "name": "Abdul Basit (Mujawwad)",
+      "nameAr": "عبد الباسط (مجود)",
+      "popular": false,
+      "mp3quranRead": 51,
+      "missingSurahs": [
+        9
+      ]
+    }
+  ],
+  "memorize": {
+    "urlPattern": "https://cdn.islamic.network/quran/audio/{bitrate}/{id}/{globalAyah}.mp3",
+    "reciters": [
+      {
+        "id": "ar.alafasy",
+        "bitrate": 128,
+        "name": "Mishary Alafasy",
+        "nameAr": "مشاري العفاسي",
+        "popular": true
+      },
+      {
+        "id": "ar.abdurrahmaansudais",
+        "bitrate": 64,
+        "name": "Abdur-Rahman As-Sudais",
+        "nameAr": "عبد الرحمن السديس",
+        "popular": true
+      },
+      {
+        "id": "ar.saoodshuraym",
+        "bitrate": 64,
+        "name": "Sa'ud Ash-Shuraym",
+        "nameAr": "سعود الشريم",
+        "popular": true
+      },
+      {
+        "id": "ar.husary",
+        "bitrate": 128,
+        "name": "Mahmoud Khalil Al-Husary",
+        "nameAr": "محمود خليل الحصري",
+        "popular": true
+      },
+      {
+        "id": "ar.abdulbasitmurattal",
+        "bitrate": 64,
+        "name": "Abdul Basit Abdus-Samad",
+        "nameAr": "عبد الباسط عبد الصمد",
+        "popular": true
+      },
+      {
+        "id": "ar.minshawi",
+        "bitrate": 128,
+        "name": "Muhammad Siddiq Al-Minshawi",
+        "nameAr": "محمد صديق المنشاوي",
+        "popular": false
+      },
+      {
+        "id": "ar.mahermuaiqly",
+        "bitrate": 128,
+        "name": "Maher Al-Muaiqly",
+        "nameAr": "ماهر المعيقلي",
+        "popular": false
+      },
+      {
+        "id": "ar.husarymujawwad",
+        "bitrate": 128,
+        "name": "Al-Husary (Mujawwad)",
+        "nameAr": "الحصري (مجود)",
+        "popular": false
+      },
+      {
+        "id": "ar.abdulsamad",
+        "bitrate": 64,
+        "name": "Abdul Basit (Mujawwad)",
+        "nameAr": "عبد الباسط (مجود)",
+        "popular": false
+      },
+      {
+        "id": "ar.hudhaify",
+        "bitrate": 128,
+        "name": "Ali Al-Hudhaify",
+        "nameAr": "علي الحذيفي",
+        "popular": false
+      },
+      {
+        "id": "ar.ahmedajamy",
+        "bitrate": 128,
+        "name": "Ahmed Al-Ajamy",
+        "nameAr": "أحمد العجمي",
+        "popular": false
+      },
+      {
+        "id": "ar.shaatree",
+        "bitrate": 128,
+        "name": "Abu Bakr Ash-Shaatree",
+        "nameAr": "أبو بكر الشاطري",
+        "popular": false
+      },
+      {
+        "id": "ar.muhammadayyoub",
+        "bitrate": 128,
+        "name": "Muhammad Ayyoub",
+        "nameAr": "محمد أيوب",
+        "popular": false
+      },
+      {
+        "id": "ar.muhammadjibreel",
+        "bitrate": 128,
+        "name": "Muhammad Jibreel",
+        "nameAr": "محمد جبريل",
+        "popular": false
+      },
+      {
+        "id": "ar.abdullahbasfar",
+        "bitrate": 64,
+        "name": "Abdullah Basfar",
+        "nameAr": "عبد الله بصفر",
+        "popular": false
+      },
+      {
+        "id": "ar.hanirifai",
+        "bitrate": 64,
+        "name": "Hani Ar-Rifai",
+        "nameAr": "هاني الرفاعي",
+        "popular": false
+      },
+      {
+        "id": "ar.aymanswoaid",
+        "bitrate": 64,
+        "name": "Ayman Suwaid",
+        "nameAr": "أيمن سويد",
+        "popular": false
+      },
+      {
+        "id": "ar.ibrahimakhbar",
+        "bitrate": 32,
+        "name": "Ibrahim Al-Akhdar",
+        "nameAr": "إبراهيم الأخضر",
+        "popular": false
+      }
+    ]
+  }
+}

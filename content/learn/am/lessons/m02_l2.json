@@ -1,0 +1,28 @@
+{
+  "id": "m02_l2",
+  "chapter": "m02",
+  "title": "መልካም ስነ ምግባር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ከሁሉ የሚከብደው ሥራ",
+      "body": "በቂያማ ቀን በአማኙ ሚዛን ላይ ከመልካም ስነ ምግባር የሚከብድ ነገር የለም። ቀኑን ሙሉ ከምታገኘው ሰው ሁሉ ጋር የምትሠራው ሥራ ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_scale"
+    },
+    {
+      "type": "read",
+      "title": "በትንሽ ይጀምራል",
+      "body": "«ከመልካም ሥራ ምንንም አትናቅ፤ ወንድምህን በፈገግታ ፊት መገናኘት ቢሆንም እንኳ።» ደግሞም፦ «በወንድምህ ፊት ፈገግ ማለትህ ሶደቃ ነው።»",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_smile_tf"
+    }
+  ]
+}

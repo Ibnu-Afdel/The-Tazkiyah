@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q_m08_shaban",
+    "type": "choose",
+    "prompt": "Outside Ramadan, in which month did the Prophet ﷺ fast the most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sha'ban"
+      },
+      {
+        "id": "b",
+        "text": "Rajab"
+      },
+      {
+        "id": "c",
+        "text": "Muharram"
+      },
+      {
+        "id": "d",
+        "text": "Shawwal"
+      }
+    ],
+    "explanation": "Aisha said she never saw him fast more in any month than in Sha'ban.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_raised_tf",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ described Sha'ban as a month people neglect, in which deeds are raised to Allah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ said: it is a month people neglect, between Rajab and Ramadan, and deeds are raised in it to the Lord of the worlds.",
+    "source": "Sunan al-Nasa'i (hasan per al-Albani); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_before_tf",
+    "type": "truefalse",
+    "prompt": "It is recommended to fast the day or two right before Ramadan to welcome it.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Do not go ahead of Ramadan with a fast of a day or two, unless it is a fast you usually keep.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_qada",
+    "type": "choose",
+    "prompt": "Aisha made up her missed Ramadan fasts in which month?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sha'ban"
+      },
+      {
+        "id": "b",
+        "text": "Shawwal"
+      },
+      {
+        "id": "c",
+        "text": "Muharram"
+      },
+      {
+        "id": "d",
+        "text": "Dhul Hijjah"
+      }
+    ],
+    "explanation": "She said: I would have fasts to make up from Ramadan, and could only make them up in Sha'ban.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_wealth",
+    "type": "choose",
+    "prompt": "According to the hadith, what does charity do to wealth?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It does not decrease it"
+      },
+      {
+        "id": "b",
+        "text": "It cuts it in half"
+      },
+      {
+        "id": "c",
+        "text": "It removes its blessing"
+      },
+      {
+        "id": "d",
+        "text": "It makes it unlawful"
+      }
+    ],
+    "explanation": "Charity does not decrease wealth, and Allah raises whoever humbles himself for Him.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_date_tf",
+    "type": "truefalse",
+    "prompt": "Charity only counts if it is a large amount.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: protect yourselves from the Fire even with half a date, and if you cannot, with a good word.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

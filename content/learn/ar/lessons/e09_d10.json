@@ -1,0 +1,22 @@
+{
+  "id": "e09_d10",
+  "chapter": "e09",
+  "title": "حفظ اللسان",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "أكثر من الطعام والشراب",
+      "body": "قال النبي ﷺ: «من لم يدع قول الزور والعمل به فليس لله حاجة في أن يدع طعامه وشرابه». فالصوم عن الكذب والغيبة والأذى أيضًا.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_10b"
+    }
+  ]
+}

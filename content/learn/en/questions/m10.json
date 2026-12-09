@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m10_dahr",
+    "type": "choose",
+    "prompt": "Fasting Ramadan and then six days of Shawwal is like fasting how long?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The whole year"
+      },
+      {
+        "id": "b",
+        "text": "One month"
+      },
+      {
+        "id": "c",
+        "text": "Two months"
+      },
+      {
+        "id": "d",
+        "text": "Ten days"
+      }
+    ],
+    "explanation": "Whoever fasts Ramadan and follows it with six of Shawwal, it is like fasting the whole year.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_yaqin",
+    "type": "choose",
+    "prompt": "In al-Hijr 15:99, \"worship your Lord until the certainty comes to you\". What is the certainty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Death"
+      },
+      {
+        "id": "b",
+        "text": "The end of Ramadan"
+      },
+      {
+        "id": "c",
+        "text": "The next Eid"
+      },
+      {
+        "id": "d",
+        "text": "Feeling sure in the heart"
+      }
+    ],
+    "explanation": "Al-yaqin here is death, as Salim said (in al-Bukhari) and the scholars of tafsir explain. Worship continues all life.",
+    "source": "Quran 15:99; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_dates",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ eat before going out on the morning of Eid al-Fitr?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An odd number of dates"
+      },
+      {
+        "id": "b",
+        "text": "Nothing at all"
+      },
+      {
+        "id": "c",
+        "text": "Meat from a sacrifice"
+      },
+      {
+        "id": "d",
+        "text": "Bread and milk"
+      }
+    ],
+    "explanation": "He ﷺ would not go out on the day of al-Fitr until he ate some dates, and he ate an odd number.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_shawwal_tf",
+    "type": "truefalse",
+    "prompt": "Marrying in Shawwal brings bad luck.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Aisha was married in Shawwal and said none of his wives was more favoured. Al-Nawawi: she meant to refute this old belief.",
+    "source": "Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_istiqama",
+    "type": "choose",
+    "prompt": "After \"Say: I believe in Allah\", what did the Prophet ﷺ tell Sufyan ibn Abdullah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Then be upright"
+      },
+      {
+        "id": "b",
+        "text": "Then leave your family"
+      },
+      {
+        "id": "c",
+        "text": "Then travel to seek knowledge"
+      },
+      {
+        "id": "d",
+        "text": "Then fast every day"
+      }
+    ],
+    "explanation": "He ﷺ said: say \"I believe in Allah\", then be upright.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_angels_tf",
+    "type": "truefalse",
+    "prompt": "In Fussilat 41:30, the angels descend upon those who say \"Our Lord is Allah\" and then stay upright.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The angels tell them: do not fear and do not grieve, and receive good news of Paradise.",
+    "source": "Quran 41:30; Tafsir al-Sa'di",
+    "needs_review": true
+  }
+]

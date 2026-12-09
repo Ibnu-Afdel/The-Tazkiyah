@@ -1,0 +1,22 @@
+{
+  "id": "e09_d19",
+  "chapter": "e09",
+  "title": "من أصبح جنبًا",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "صومه صحيح",
+      "body": "قالت عائشة وأم سلمة: كان رسول الله ﷺ يدركه الفجر وهو جنب من أهله، ثم يغتسل ويصوم.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_19a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_19b"
+    }
+  ]
+}

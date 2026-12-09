@@ -1,0 +1,22 @@
+{
+  "id": "e09_d24",
+  "chapter": "e09",
+  "title": "ኢዕቲካፍ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በመስጂድ መቆየት",
+      "body": "ዓኢሻ፦ ነቢዩ ﷺ አላህ እስኪወስዳቸው ድረስ በረመዳን የመጨረሻዎቹ አሥር ቀናት ኢዕቲካፍ ያደርጉ ነበር፤ ከእርሳቸው በኋላ ሚስቶቻቸው ኢዕቲካፍ አደረጉ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_24a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_24b"
+    }
+  ]
+}

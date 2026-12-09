@@ -1,0 +1,28 @@
+{
+  "id": "m09_l2",
+  "chapter": "m09",
+  "title": "Quran and giving",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The month of the Quran",
+      "body": "The Prophet ﷺ was the most generous of people, and most generous in Ramadan, when Jibril met him every night of Ramadan and they studied the Quran together.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_jibril"
+    },
+    {
+      "type": "read",
+      "title": "Zakat al-Fitr",
+      "body": "At the end of Ramadan comes Zakat al-Fitr. The Prophet ﷺ ordered that it be given before the people go out to the Eid prayer.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_fitr"
+    }
+  ]
+}

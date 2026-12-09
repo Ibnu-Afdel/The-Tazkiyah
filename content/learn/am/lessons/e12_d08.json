@@ -1,0 +1,22 @@
+{
+  "id": "e12_d08",
+  "chapter": "e12",
+  "title": "የተርዊያ ቀን",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ወደ ሚና",
+      "body": "የዙልሒጃ 8ኛው ቀን የተርዊያ ቀን ነው። ሐጃጆች ለሐጅ ኢሕራም አድርገው ወደ ሚና ይሄዳሉ፤ ነቢዩ ﷺ በዚያ ዙሁርን፣ ዐስርን፣ መግሪብን፣ ዒሻንና የሚቀጥለውን ፈጅር ሰግደው ከዚያ ወደ ዐረፋ ሄዱ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_08a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_08b"
+    }
+  ]
+}

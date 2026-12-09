@@ -1,0 +1,310 @@
+[
+  {
+    "id": "q_e08_01a",
+    "type": "choose",
+    "prompt": "«እስልምና በአምስት ላይ ተገነባ» በሚለው ሐዲስ ከአምስቱ የትኛው ጾም ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ረመዳንን መጾም"
+      },
+      {
+        "id": "b",
+        "text": "ዓሹራእን መጾም"
+      },
+      {
+        "id": "c",
+        "text": "ነጫጭ ቀናትን መጾም"
+      },
+      {
+        "id": "d",
+        "text": "ሰኞን መጾም"
+      }
+    ],
+    "explanation": "እስልምና በአምስት ላይ ተገነባ ... ረመዳንን መጾም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_01b",
+    "type": "truefalse",
+    "prompt": "ሶላትን ማቋቋም እስልምና ከተገነባባቸው አምስቱ አንዱ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "እስልምና በአምስት ላይ ተገነባ፤ ሶላትን ማቋቋም ከእነርሱ አንዱ ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_02a",
+    "type": "choose",
+    "prompt": "ሶሐቦች ለምግብ ለሚያለቅስ ጿሚ ልጅ ምን ይሰጡት ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሱፍ የተሠራ መጫወቻ"
+      },
+      {
+        "id": "b",
+        "text": "ቁራሽ ዳቦ"
+      },
+      {
+        "id": "c",
+        "text": "ምንም፤ ያባርሩት ነበር"
+      },
+      {
+        "id": "d",
+        "text": "ገንዘብ"
+      }
+    ],
+    "explanation": "ከሱፍ መጫወቻ እንሠራላቸው ነበር፤ ለምግብ ለሚያለቅስ እንሰጠው ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_02b",
+    "type": "truefalse",
+    "prompt": "ሶሐቦች ትንንሽ ልጆቻቸውን ለማለማመድ ያስጾሟቸው ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "እንጾመው ነበር፤ ትንንሽ ልጆቻችንንም እናስጾማቸው ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_03a",
+    "type": "choose",
+    "prompt": "በሰኞና በሐሙስ የማን ምሕረት ይቆያል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ቂም ያለባቸው ሁለት ሰዎች እስኪታረቁ"
+      },
+      {
+        "id": "b",
+        "text": "በዚያ ቀን ያልጾመ ሁሉ"
+      },
+      {
+        "id": "c",
+        "text": "የሱንና ሶላት ያመለጠው ሁሉ"
+      },
+      {
+        "id": "d",
+        "text": "መንገደኞች"
+      }
+    ],
+    "explanation": "እነዚህን ሁለቱን እስኪታረቁ ድረስ ተዉአቸው።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_03b",
+    "type": "truefalse",
+    "prompt": "ሥራዎች በየሰኞና በየሐሙስ ለአላህ ይቀርባሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሥራዎች በየሐሙስና በየሰኞ ይቀርባሉ።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_15a",
+    "type": "choose",
+    "prompt": "በሻዕባን አጋማሽ ሐዲስ በዚያ ሌሊት የማይማረው ማን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በአላህ የሚያጋራ ወይም ቂም የያዘ"
+      },
+      {
+        "id": "b",
+        "text": "ቀድሞ የሚተኛ"
+      },
+      {
+        "id": "c",
+        "text": "መቶ ረከዓ ያልሰገደ"
+      },
+      {
+        "id": "d",
+        "text": "መቃብር ያልጎበኘ"
+      }
+    ],
+    "explanation": "ሁሉንም ይምራል፤ በእርሱ የሚያጋራን ወይም ቂም የያዘን ሲቀር።",
+    "source": "al-Albani, al-Silsila al-Sahiha (1144); Ibn Baz, al-Tahdhir min al-Bida' (Fatawa Muhimma)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_15b",
+    "type": "truefalse",
+    "prompt": "በሻዕባን አጋማሽ ሌሊት ልዩ ሶላት መስገድ ሱንና ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ኢብኑ ባዝ ያንን ሌሊት በሶላት ወይም በሌላ ማክበር መሠረት የሌለው ቢድዓ ነው ብለዋል።",
+    "source": "al-Albani, al-Silsila al-Sahiha (1144); Ibn Baz, al-Tahdhir min al-Bida' (Fatawa Muhimma)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_16a",
+    "type": "choose",
+    "prompt": "በኢብኑ ባዝ መሠረት «ሻዕባን ሲጋመስ አትጹሙ» የሚከለክለው ምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከአጋማሹ በኋላ የፈቃድ ጾም መጀመርን"
+      },
+      {
+        "id": "b",
+        "text": "ያመለጡ የረመዳን ቀናትን ቀዳ ማውጣትን"
+      },
+      {
+        "id": "c",
+        "text": "የሰኞን ልማድ መጾምን"
+      },
+      {
+        "id": "d",
+        "text": "በመጀመሪያው አጋማሽ መጾምን"
+      }
+    ],
+    "explanation": "ከአጋማሹ በኋላ ጾም መጀመርን ይከለክላል፤ ብዙውን ወር የጾመ ሱንናን አግኝቷል።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Ibn Baz, Majmu' Fatawa wa Maqalat (vol. 15); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_16b",
+    "type": "truefalse",
+    "prompt": "ያመለጡ የረመዳን ቀናትን ቀዳ የሚያወጣ በሻዕባን ሁለተኛ አጋማሽ ሊጾማቸው ይችላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ክልከላው የፈቃድ ጾም መጀመር ላይ ነው፤ የግዴታ ቀዳ አይጨምርም።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Ibn Baz, Majmu' Fatawa wa Maqalat (vol. 15); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_28a",
+    "type": "choose",
+    "prompt": "የረመዳን ጨረቃ በደመና ከተሰወረ ምን እናደርጋለን?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሻዕባንን ሠላሳ እናሟላለን"
+      },
+      {
+        "id": "b",
+        "text": "ለማንኛውም በሚቀጥለው ቀን እንጾማለን"
+      },
+      {
+        "id": "c",
+        "text": "ሦስት ቀን ተጨማሪ እንጠብቃለን"
+      },
+      {
+        "id": "d",
+        "text": "እያንዳንዱ ይወስናል"
+      }
+    ],
+    "explanation": "ከተሰወረባችሁ የሻዕባንን ቁጥር ሠላሳ ሙሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_28b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ የረመዳንን መጀመር ጨረቃን ከማየት ጋር አቆራኙት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ስታዩት ጹሙ፤ ስታዩትም አፍጥሩ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_29a",
+    "type": "choose",
+    "prompt": "የአዲስ ጨረቃ ዱዓእ በምን ይጨርሳል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጌታዬና ጌታህ አላህ ነው"
+      },
+      {
+        "id": "b",
+        "text": "በዚህ ወር ሀብት ስጠኝ"
+      },
+      {
+        "id": "c",
+        "text": "ይህን ወር ዕድለኛ አድርገው"
+      },
+      {
+        "id": "d",
+        "text": "ያየህን ሁሉ ማረው"
+      }
+    ],
+    "explanation": "አላህ ሆይ! በበረከትና በኢማን፣ በሰላምና በእስልምና አውጣው። ጌታዬና ጌታህ አላህ ነው።",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani, al-Silsila al-Sahiha); al-Nawawi, al-Adhkar",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_29b",
+    "type": "truefalse",
+    "prompt": "ይህ ዱዓእ ለረመዳን ብቻ ሳይሆን ለየወሩ ጨረቃ ይባላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ አዲስ ጨረቃን ባዩ ቁጥር ይሉት ነበር።",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani, al-Silsila al-Sahiha); al-Nawawi, al-Adhkar",
+    "needs_review": true
+  }
+]

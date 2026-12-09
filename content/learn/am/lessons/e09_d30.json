@@ -1,0 +1,22 @@
+{
+  "id": "e09_d30",
+  "chapter": "e09",
+  "title": "ቁጥሩን አሟሉ፣ ተክቢር በሉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የወሩ መጨረሻ",
+      "body": "አላህ፦ «...ቁጥሩንም ልትሞሉ፣ አላህንም ስለመራችሁ ልታከብሩት (ተክቢር ልትሉ)፣ ምናልባትም ልታመሰግኑ» ይላል (አል-በቀራ 2:185)። ከዒድ ሌሊት ጀምሮ ተክቢር ማለት ሱንና ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_30a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_30b"
+    }
+  ]
+}

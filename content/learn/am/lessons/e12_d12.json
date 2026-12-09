@@ -1,0 +1,22 @@
+{
+  "id": "e12_d12",
+  "chapter": "e12",
+  "title": "ብሉ፣ አስቀምጡ፣ ስጡ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሥጋውን ማካፈል",
+      "body": "ስለ ኡድሒያ ሥጋ ነቢዩ ﷺ፦ «ብሉ፣ አስቀምጡ፣ ሰደቃም ስጡ» ብለዋል። ኢብኑ ዑሠይሚን ያረደ ሰው ከእርሱ መብላት፣ ስጦታ መስጠትና ሰደቃ መስጠት እንደሚችል አብራርተዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_12b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e01_d10",
+  "chapter": "e01",
+  "title": "Ashura: a day of fasting",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Only what is reported",
+      "body": "The Sunnah of Ashura is fasting. Ibn Taymiyyah said that the customs people add, such as special baths, kohl and festive meals, or mourning, wailing and tearing clothes, have no authentic report from the Prophet ﷺ or his Companions.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_10b"
+    }
+  ]
+}

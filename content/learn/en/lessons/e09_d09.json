@@ -1,0 +1,22 @@
+{
+  "id": "e09_d09",
+  "chapter": "e09",
+  "title": "If you eat forgetting",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Allah fed you",
+      "body": "The Prophet ﷺ said: whoever forgets while fasting and eats or drinks, let him complete his fast, for it was Allah who fed him and gave him drink. Once you remember, stop.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_09b"
+    }
+  ]
+}

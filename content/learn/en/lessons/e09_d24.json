@@ -1,0 +1,22 @@
+{
+  "id": "e09_d24",
+  "chapter": "e09",
+  "title": "I'tikaf",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Staying in the mosque",
+      "body": "Aisha said: the Prophet ﷺ used to do i'tikaf in the last ten days of Ramadan until Allah took him, then his wives did i'tikaf after him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_24a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_24b"
+    }
+  ]
+}

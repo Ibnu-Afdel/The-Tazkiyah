@@ -1,0 +1,22 @@
+{
+  "id": "e01_d01",
+  "chapter": "e01",
+  "title": "They plot, and Allah plans",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The night of the Hijrah",
+      "body": "Allah says: \"And when those who disbelieved plotted against you to restrain you, kill you or drive you out. They plot, and Allah plans, and Allah is the best of planners\" (al-Anfal 8:30). Quraysh agreed to kill the Prophet ﷺ, and Allah brought him out safely.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_01b"
+    }
+  ]
+}

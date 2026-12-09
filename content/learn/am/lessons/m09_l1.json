@@ -1,0 +1,28 @@
+{
+  "id": "m09_l1",
+  "chapter": "m09",
+  "title": "በእምነትና በተስፋ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጾሙ",
+      "body": "«ረመዳንን በእምነትና ምንዳን በመከጀል የጾመ ያለፈው ኃጢአቱ ይማርለታል።» እምነት፦ ከአላህ መሆኑን ማመን። መከጀል፦ ምንዳውን ከእርሱ መፈለግ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_fast"
+    },
+    {
+      "type": "read",
+      "title": "የሌሊት ሶላት",
+      "body": "ተመሳሳይ ቃል በረመዳን ሌሊቶች በእምነትና ምንዳን በመከጀል ለሚቆም (ቂያም ለሚሰግድ) ተሰጥቷል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m09_qiyam_tf"
+    }
+  ]
+}

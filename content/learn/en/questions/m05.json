@@ -1,0 +1,150 @@
+[
+  {
+    "id": "q_m05_best",
+    "type": "choose",
+    "prompt": "According to the hadith, who are the best of you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Those who learn the Quran and teach it"
+      },
+      {
+        "id": "b",
+        "text": "Those with the most wealth"
+      },
+      {
+        "id": "c",
+        "text": "Those who speak the most"
+      },
+      {
+        "id": "d",
+        "text": "Those with the most followers"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: the best of you are those who learn the Quran and teach it.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_letter",
+    "type": "choose",
+    "prompt": "What is the reward for reading one letter of the Book of Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A good deed, multiplied ten times"
+      },
+      {
+        "id": "b",
+        "text": "Nothing unless a whole surah is read"
+      },
+      {
+        "id": "c",
+        "text": "One good deed only"
+      },
+      {
+        "id": "d",
+        "text": "Seventy good deeds"
+      }
+    ],
+    "explanation": "Whoever reads a letter of the Book of Allah has a good deed, and a good deed is multiplied ten times.",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_consistent_tf",
+    "type": "truefalse",
+    "prompt": "The deeds most beloved to Allah are the most consistent ones, even if they are small.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: the most beloved deeds to Allah are the most consistent, even if small.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_intercessor",
+    "type": "choose",
+    "prompt": "The Quran will come on the Day of Resurrection as what for its companions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An intercessor"
+      },
+      {
+        "id": "b",
+        "text": "A witness against them"
+      },
+      {
+        "id": "c",
+        "text": "A light only for scholars"
+      },
+      {
+        "id": "d",
+        "text": "A reward for the rich"
+      }
+    ],
+    "explanation": "Read the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_night",
+    "type": "choose",
+    "prompt": "According to the hadith, which prayer is best after the obligatory prayers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The prayer at night"
+      },
+      {
+        "id": "b",
+        "text": "The Duha prayer"
+      },
+      {
+        "id": "c",
+        "text": "Two rak'ahs at sunrise"
+      },
+      {
+        "id": "d",
+        "text": "Any prayer prayed in a group"
+      }
+    ],
+    "explanation": "The best prayer after the obligatory prayers is the prayer at night.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m05_third",
+    "type": "choose",
+    "prompt": "According to the hadith, when does our Lord descend to the lowest heaven?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every night, when the last third remains"
+      },
+      {
+        "id": "b",
+        "text": "Only on Fridays"
+      },
+      {
+        "id": "c",
+        "text": "Only in Ramadan"
+      },
+      {
+        "id": "d",
+        "text": "Only on the night of mid-Sha'ban"
+      }
+    ],
+    "explanation": "Our Lord descends every night to the lowest heaven when the last third of the night remains.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

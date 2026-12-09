@@ -1,0 +1,22 @@
+{
+  "id": "e08_d03",
+  "chapter": "e08",
+  "title": "Make peace before the month",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Two who are held back",
+      "body": "The Prophet ﷺ said deeds are shown every Monday and Thursday, and Allah forgives every servant who associates nothing with Him, except two who hold a grudge against each other. It is said: \"Wait for these two until they make peace.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_03b"
+    }
+  ]
+}

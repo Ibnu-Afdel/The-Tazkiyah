@@ -1,0 +1,28 @@
+{
+  "id": "m09_l2",
+  "chapter": "m09",
+  "title": "ቁርአንና ልግስና",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የቁርአን ወር",
+      "body": "ነቢዩ ﷺ ከሰዎች ሁሉ ቸር ነበሩ፤ ይበልጥ ቸር የሚሆኑት በረመዳን ጂብሪል በየሌሊቱ ሲያገኛቸውና ቁርአንን አብረው ሲያጠኑ ነበር።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_jibril"
+    },
+    {
+      "type": "read",
+      "title": "ዘካቱል ፊጥር",
+      "body": "በረመዳን መጨረሻ ዘካቱል ፊጥር ይመጣል። ነቢዩ ﷺ ሰዎች ወደ ዒድ ሶላት ከመውጣታቸው በፊት እንዲሰጥ አዘዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_fitr"
+    }
+  ]
+}

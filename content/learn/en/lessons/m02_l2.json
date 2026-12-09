@@ -1,0 +1,28 @@
+{
+  "id": "m02_l2",
+  "chapter": "m02",
+  "title": "Good character",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The heaviest deed",
+      "body": "Nothing is heavier on the believer's scale on the Day of Judgement than good character. It is a deed you can do all day, with everyone you meet.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_scale"
+    },
+    {
+      "type": "read",
+      "title": "It starts small",
+      "body": "\"Do not belittle any good deed, even meeting your brother with a cheerful face.\" And: \"Your smile in your brother's face is charity.\"",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_smile_tf"
+    }
+  ]
+}

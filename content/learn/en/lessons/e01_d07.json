@@ -1,0 +1,22 @@
+{
+  "id": "e01_d07",
+  "chapter": "e01",
+  "title": "My Lord is with me",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "At the sea",
+      "body": "Pharaoh's army reached Musa and his people at the sea. They said: \"We are surely overtaken!\" Musa said: \"No! My Lord is with me; He will guide me\" (ash-Shu'ara 26:61-62). Then Allah split the sea for them.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_07b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m11_l1",
+  "chapter": "m11",
+  "title": "A sacred month of preparation",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A month of Hajj",
+      "body": "Dhul Qa'dah is a sacred month, and one of the months of Hajj. Ibn Umar said the months of Hajj are Shawwal, Dhul Qa'dah and the ten days of Dhul Hijjah.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m11_hajj_tf"
+    },
+    {
+      "type": "read",
+      "title": "The month of his Umrahs",
+      "body": "Anas said the Prophet ﷺ made four Umrahs, all of them in Dhul Qa'dah except the one he made with his Hajj.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_umrah"
+    }
+  ]
+}

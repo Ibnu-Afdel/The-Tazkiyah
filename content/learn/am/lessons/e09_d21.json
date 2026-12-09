@@ -1,0 +1,22 @@
+{
+  "id": "e09_d21",
+  "chapter": "e09",
+  "title": "የመጨረሻዎቹ አሥር ሌሊቶች",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የበለጠ ተጣጣሩ",
+      "body": "ዓኢሻ፦ የመጨረሻዎቹ አሥር ሌሊቶች ሲገቡ ነቢዩ ﷺ ሌሊቱን ያነቁ፣ ቤተሰባቸውን ይቀሰቅሱ፣ ይበልጥ ይተጉና ወገባቸውን ያጠብቁ ነበር ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_21a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_21b"
+    }
+  ]
+}

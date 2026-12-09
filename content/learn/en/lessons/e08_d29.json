@@ -1,0 +1,22 @@
+{
+  "id": "e08_d29",
+  "chapter": "e08",
+  "title": "The du'a for the new moon",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "When you see it",
+      "body": "When the Prophet ﷺ saw the new crescent, he said: \"O Allah, bring it over us with blessing and faith, with safety and Islam. My Lord and your Lord is Allah.\" It is said for every month's crescent.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_29a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_29b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m03_l1",
+  "chapter": "m03",
+  "title": "The best example",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "An excellent example",
+      "body": "Allah says: \"There has certainly been for you in the Messenger of Allah an excellent example\" (al-Ahzab 33:21). Ibn Uthaymin explained that this covers all of his Sunnah, not only one part of his life.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m03_uswa"
+    },
+    {
+      "type": "read",
+      "title": "Love means following",
+      "body": "\"Say: If you love Allah, then follow me; Allah will love you\" (Al Imran 3:31). Ibn Kathir said this verse judges everyone who claims to love Allah: the proof is following the Prophet ﷺ in word and deed.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m03_follow"
+    }
+  ]
+}

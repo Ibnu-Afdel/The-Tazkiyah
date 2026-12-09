@@ -1,0 +1,22 @@
+{
+  "id": "e01_d04",
+  "chapter": "e01",
+  "title": "በተቅዋ ላይ የተመሠረተ መስጊድ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ቁባእ",
+      "body": "ነቢዩ ﷺ እንደደረሱ የቁባእን መስጊድ ገነቡ። እንዲህም አሉ፦ «በቤቱ ውስጥ ተጣጥቦ ወደ ቁባእ መስጊድ መጥቶ በውስጡ የሰገደ ሰው እንደ ዑምራ ምንዳ አለው።»",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_04b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m07_l3",
+  "chapter": "m07",
+  "title": "Sincerity",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Deeds are by intentions",
+      "body": "The Prophet ﷺ said: \"Actions are only by intentions, and each person gets only what he intended.\" A deed is accepted when it is for Allah alone and follows the Sunnah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_niyyah"
+    },
+    {
+      "type": "read",
+      "title": "The minor shirk",
+      "body": "The Prophet ﷺ said: \"What I fear most for you is the minor shirk.\" They asked what it is. He said: \"Showing off (riya').\" Check your heart before and during a good deed.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m07_riya_tf"
+    }
+  ]
+}

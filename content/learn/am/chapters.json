@@ -1,0 +1,559 @@
+{
+  "reviewPassRatio": 0.7,
+  "chapters": [
+    {
+      "id": "f00",
+      "month": null,
+      "title": "መሠረታዊ፦ የጊዜ ሪትም",
+      "theme": "ዓመቱ፣ ሳምንቱና ቀኑ",
+      "lessonIds": [
+        "f00_l1",
+        "f00_l2",
+        "f00_l3"
+      ],
+      "reviewQuestionIds": [
+        "q_f00_moons",
+        "q_f00_hijra",
+        "q_f00_friday",
+        "q_f00_salawat_tf",
+        "q_weekly_fast",
+        "q_f00_ontime",
+        "q_f00_twelve",
+        "q_f00_duha_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m01",
+      "month": 1,
+      "title": "ሙሐረም",
+      "theme": "ጾምና ንስሐ",
+      "lessonIds": [
+        "m01_l1",
+        "m01_l2",
+        "m01_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m01_sacred",
+        "q_m01_best_fast",
+        "q_m01_musa",
+        "q_m01_ashura_tf",
+        "q_m01_cave",
+        "q_m01_emigrant_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "e01",
+      "month": 1,
+      "kind": "event",
+      "title": "ሙሐረም፣ በየቀኑ",
+      "theme": "ሂጅራና ሙሳ፣ እስከ ዓሹራእ",
+      "lessonIds": [
+        "e01_d01",
+        "e01_d02",
+        "e01_d03",
+        "e01_d04",
+        "e01_d05",
+        "e01_d06",
+        "e01_d07",
+        "e01_d08",
+        "e01_d09",
+        "e01_d10"
+      ],
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reviewQuestionIds": [
+        "q_e01_01a",
+        "q_e01_02a",
+        "q_e01_03a",
+        "q_e01_04a",
+        "q_e01_05a",
+        "q_e01_06a",
+        "q_e01_07a",
+        "q_e01_08a",
+        "q_e01_09a",
+        "q_e01_10a"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m02",
+      "month": 2,
+      "title": "ሰፈር",
+      "theme": "መልካም ስነ ምግባር",
+      "lessonIds": [
+        "m02_l1",
+        "m02_l2",
+        "m02_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m02_safar_tf",
+        "q_m02_fal",
+        "q_m02_scale",
+        "q_m02_smile_tf",
+        "q_m02_thorn",
+        "q_m02_visit_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m03",
+      "month": 3,
+      "title": "ረቢዑል አወል",
+      "theme": "የነቢዩን ﷺ አርአያ መማር",
+      "lessonIds": [
+        "m03_l1",
+        "m03_l2",
+        "m03_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m03_uswa",
+        "q_m03_follow",
+        "q_m03_khuluq",
+        "q_m03_bidah_tf",
+        "q_m03_love",
+        "q_m03_ten"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m04",
+      "month": 4,
+      "title": "ረቢዑል ሳኒ",
+      "theme": "የዘመድ ግንኙነትና ለወላጆች መልካም መሆን",
+      "lessonIds": [
+        "m04_l1",
+        "m04_l2",
+        "m04_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m04_uff",
+        "q_m04_mother",
+        "q_m04_rizq",
+        "q_m04_wasil_tf",
+        "q_m04_heir",
+        "q_m04_harm_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m05",
+      "month": 5,
+      "title": "ጁማደል አወል",
+      "theme": "ከቁርአን ጋር መዘውተር",
+      "lessonIds": [
+        "m05_l1",
+        "m05_l2",
+        "m05_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m05_best",
+        "q_m05_letter",
+        "q_m05_consistent_tf",
+        "q_m05_intercessor",
+        "q_m05_night",
+        "q_m05_third"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m06",
+      "month": 6,
+      "title": "ጁማደል ሳኒ",
+      "theme": "የጠዋትና የማታ አዝካር",
+      "lessonIds": [
+        "m06_l1",
+        "m06_l2",
+        "m06_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m06_morning",
+        "q_m06_foam",
+        "q_m06_sayyid_tf",
+        "q_m06_muawwidhat",
+        "q_m06_ibadah",
+        "q_m06_iqamah_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m07",
+      "month": 7,
+      "title": "ረጀብ",
+      "theme": "የተከበረ ወር፡ ከኃጢአት መራቅና ምሕረት መጠየቅ",
+      "lessonIds": [
+        "m07_l1",
+        "m07_l2",
+        "m07_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m07_sacred",
+        "q_m07_raghaib_tf",
+        "q_m07_hand",
+        "q_m07_seventy",
+        "q_m07_niyyah",
+        "q_m07_riya_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "e07",
+      "month": 7,
+      "kind": "event",
+      "title": "ረጀብ፣ በየቀኑ",
+      "theme": "የሌሊት ጉዞ (ኢስራእ) እና ስለ ረጀብ ትክክለኛው",
+      "lessonIds": [
+        "e07_d01",
+        "e07_d02",
+        "e07_d03",
+        "e07_d04",
+        "e07_d05",
+        "e07_d06",
+        "e07_d07"
+      ],
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reviewQuestionIds": [
+        "q_e07_01a",
+        "q_e07_02a",
+        "q_e07_03a",
+        "q_e07_04a",
+        "q_e07_05a",
+        "q_e07_06a",
+        "q_e07_07a"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m08",
+      "month": 8,
+      "title": "ሸዕባን",
+      "theme": "ለረመዳን መዘጋጀት",
+      "lessonIds": [
+        "m08_l1",
+        "m08_l2",
+        "m08_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m08_shaban",
+        "q_m08_raised_tf",
+        "q_m08_before_tf",
+        "q_m08_qada",
+        "q_m08_wealth",
+        "q_m08_date_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "e08",
+      "month": 8,
+      "kind": "event",
+      "title": "ሻዕባን፣ በየቀኑ",
+      "theme": "ለረመዳን መዘጋጀት",
+      "lessonIds": [
+        "e08_d01",
+        "e08_d02",
+        "e08_d03",
+        "e08_d15",
+        "e08_d16",
+        "e08_d28",
+        "e08_d29"
+      ],
+      "days": [
+        1,
+        2,
+        3,
+        15,
+        16,
+        28,
+        29
+      ],
+      "reviewQuestionIds": [
+        "q_e08_01a",
+        "q_e08_02a",
+        "q_e08_03a",
+        "q_e08_15a",
+        "q_e08_16a",
+        "q_e08_28a",
+        "q_e08_29a"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m09",
+      "month": 9,
+      "title": "ረመዳን",
+      "theme": "ጾም፣ ቂያም፣ ቁርአንና ምጽዋት",
+      "lessonIds": [
+        "m09_l1",
+        "m09_l2"
+      ],
+      "reviewQuestionIds": [
+        "q_m09_fast",
+        "q_m09_qiyam_tf",
+        "q_m09_jibril",
+        "q_m09_fitr"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "e09",
+      "month": 9,
+      "kind": "event",
+      "title": "ረመዳን በየቀኑ",
+      "theme": "ለወሩ እያንዳንዱ ቀን አጭር ትምህርት",
+      "lessonIds": [
+        "e09_d01",
+        "e09_d02",
+        "e09_d03",
+        "e09_d04",
+        "e09_d05",
+        "e09_d06",
+        "e09_d07",
+        "e09_d08",
+        "e09_d09",
+        "e09_d10",
+        "e09_d11",
+        "e09_d12",
+        "e09_d13",
+        "e09_d14",
+        "e09_d15",
+        "e09_d16",
+        "e09_d17",
+        "e09_d18",
+        "e09_d19",
+        "e09_d20",
+        "e09_d21",
+        "e09_d22",
+        "e09_d23",
+        "e09_d24",
+        "e09_d25",
+        "e09_d26",
+        "e09_d27",
+        "e09_d28",
+        "e09_d29",
+        "e09_d30"
+      ],
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "reviewQuestionIds": [
+        "q_e09_03a",
+        "q_e09_05a",
+        "q_e09_06a",
+        "q_e09_09a",
+        "q_e09_13a",
+        "q_e09_16a",
+        "q_e09_21a",
+        "q_e09_22a",
+        "q_e09_24a",
+        "q_e09_28a"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m10",
+      "month": 10,
+      "title": "ሸዋል",
+      "theme": "የሸዋል ስድስት ቀናትና ልማዶችን መቀጠል",
+      "lessonIds": [
+        "m10_l1",
+        "m10_l2",
+        "m10_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m10_dahr",
+        "q_m10_yaqin",
+        "q_m10_dates",
+        "q_m10_shawwal_tf",
+        "q_m10_istiqama",
+        "q_m10_angels_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m11",
+      "month": 11,
+      "title": "ዙልቀዕዳ",
+      "theme": "የተከበረ ወር፡ ትዕግስትና ዝግጅት",
+      "lessonIds": [
+        "m11_l1",
+        "m11_l2",
+        "m11_l3"
+      ],
+      "days": [
+        1,
+        1,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_m11_hajj_tf",
+        "q_m11_umrah",
+        "q_m11_patient",
+        "q_m11_ajaban",
+        "q_m11_sidq",
+        "q_m11_promise_tf"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "m12",
+      "month": 12,
+      "title": "ዙልሒጃ",
+      "theme": "አስሩ ቀናት፣ አረፋና ዒድ አል-አድሃ",
+      "lessonIds": [
+        "m12_l1",
+        "m12_l2"
+      ],
+      "reviewQuestionIds": [
+        "q_m12_ten",
+        "q_m12_takbir",
+        "q_m12_hair_tf",
+        "q_m12_tashriq"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "e12",
+      "month": 12,
+      "kind": "event",
+      "title": "ዙልሒጃ በየቀኑ",
+      "theme": "ከመጀመሪያው ሌሊት እስከ ተሽሪቅ ቀናት",
+      "lessonIds": [
+        "e12_d01",
+        "e12_d02",
+        "e12_d03",
+        "e12_d04",
+        "e12_d05",
+        "e12_d06",
+        "e12_d07",
+        "e12_d08",
+        "e12_d09",
+        "e12_d10",
+        "e12_d11",
+        "e12_d12",
+        "e12_d13"
+      ],
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "reviewQuestionIds": [
+        "q_e12_02a",
+        "q_e12_03a",
+        "q_e12_04a",
+        "q_e12_05a",
+        "q_e12_07a",
+        "q_e12_08a",
+        "q_e12_09a",
+        "q_e12_10a",
+        "q_e12_11a",
+        "q_e12_12a"
+      ],
+      "status": "needs_review"
+    }
+  ]
+}

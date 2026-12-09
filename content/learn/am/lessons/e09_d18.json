@@ -1,0 +1,22 @@
+{
+  "id": "e09_d18",
+  "chapter": "e09",
+  "title": "መጾም የማይችሉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በምትኩ ማብላት",
+      "body": "ኢብኑ ዐባስ ስለ ፊድያ አንቀጽ (2:184)፦ መጾም ለማይችሉ ሽማግሌና አሮጊት ነው፤ ለእያንዳንዱ ቀን አንድ ድሀ ያበላሉ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_18a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_18b"
+    }
+  ]
+}

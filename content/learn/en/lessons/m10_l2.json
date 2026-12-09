@@ -1,0 +1,28 @@
+{
+  "id": "m10_l2",
+  "chapter": "m10",
+  "title": "Eid and Shawwal",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Eid morning",
+      "body": "On the morning of Eid al-Fitr, the Prophet ﷺ did not go out until he had eaten some dates, and he ate an odd number of them.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m10_dates"
+    },
+    {
+      "type": "read",
+      "title": "A blessed month to marry",
+      "body": "Aisha said: the Messenger of Allah ﷺ married me in Shawwal and the marriage was completed in Shawwal, and which of his wives was more favoured than me? Al-Nawawi explained she said this against the old belief that marrying in Shawwal was unlucky.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m10_shawwal_tf"
+    }
+  ]
+}

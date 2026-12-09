@@ -1,0 +1,22 @@
+{
+  "id": "e09_d20",
+  "chapter": "e09",
+  "title": "القيء",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "عمدًا أو غلبة",
+      "body": "قال النبي ﷺ: «من ذرعه القيء فليس عليه قضاء، ومن استقاء عمدًا فليقض».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_20a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_20b"
+    }
+  ]
+}

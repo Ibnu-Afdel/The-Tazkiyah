@@ -1,0 +1,28 @@
+{
+  "id": "m04_l2",
+  "chapter": "m04",
+  "title": "صلة الرحم",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "بركة في الرزق",
+      "body": "قال النبي ﷺ: «من أحب أن يُبسط له في رزقه ويُنسأ له في أثره فليصل رحمه».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_rizq"
+    },
+    {
+      "type": "read",
+      "title": "أكثر من المكافأة",
+      "body": "«ليس الواصل بالمكافئ، ولكن الواصل الذي إذا قُطعت رحمه وصلها». فاتّصل بقريبك الذي انقطع عنك.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m04_wasil_tf"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e07_d01",
+  "chapter": "e07",
+  "title": "የሌሊቱ ጉዞ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ከመካ ወደ አል-አቅሷ",
+      "body": "አላህ፦ «ያ ባሪያውን ከተከበረው መስጊድ ወደዚያ ዙሪያውን ወደባረክነው ሩቁ መስጊድ ከተአምራቶቻችን ልናሳየው በሌሊት ያስኬደው (ጌታ) ጥራት ይገባው» ይላል (አል-ኢስራእ 17:1)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_01b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e01_d09",
+  "chapter": "e01",
+  "title": "صيام التاسع",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "تاسوعاء",
+      "body": "صام النبي ﷺ يوم عاشوراء، وقال: «لئن بقيت إلى قابل لأصومن التاسع»، فيُسنّ صيام التاسع مع العاشر.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_09b"
+    }
+  ]
+}

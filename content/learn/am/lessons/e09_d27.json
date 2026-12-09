@@ -1,0 +1,22 @@
+{
+  "id": "e09_d27",
+  "chapter": "e09",
+  "title": "የቁርኣን ወር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በረመዳን የወረደ",
+      "body": "አላህ፦ «የረመዳን ወር ያ ለሰዎች መሪ፣ ከመምሪያና (እውነትን ከውሸት) ከሚለየውም ግልጽ አስረጂዎች ሆኖ ቁርኣን በእርሱ ውስጥ የተወረደበት ነው» ይላል (አል-በቀራ 2:185)። ለቁርኣን ብዙ ጊዜ ስጡ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_27a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_27b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d12",
+  "chapter": "e09",
+  "title": "The gates are opened",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A month of opportunity",
+      "body": "The Prophet ﷺ said: when Ramadan comes, the gates of Paradise are opened, the gates of the Fire are closed, and the devils are chained. Make use of it.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_12b"
+    }
+  ]
+}

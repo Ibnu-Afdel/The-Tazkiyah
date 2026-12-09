@@ -1,0 +1,22 @@
+{
+  "id": "e09_d17",
+  "chapter": "e09",
+  "title": "ሴት የምታመልጣቸው ቀናት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጾምን እንጂ ሶላትን አይደለም",
+      "body": "ዓኢሻ ስለ ወር አበባ ቀናት፦ ጾምን እንድንከፍል ታዘዝን፤ ሶላትን እንድንከፍል አልታዘዝንም ብለዋል። ይህ ከአላህ የሆነ እዝነት ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_17a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_17b"
+    }
+  ]
+}

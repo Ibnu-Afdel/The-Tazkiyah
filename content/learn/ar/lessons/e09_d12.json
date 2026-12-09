@@ -1,0 +1,22 @@
+{
+  "id": "e09_d12",
+  "chapter": "e09",
+  "title": "تفتح أبواب الجنة",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "شهر الفرص",
+      "body": "قال النبي ﷺ: «إذا جاء رمضان فُتّحت أبواب الجنة، وغُلّقت أبواب النار، وصُفّدت الشياطين». فاغتنمه.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_12b"
+    }
+  ]
+}

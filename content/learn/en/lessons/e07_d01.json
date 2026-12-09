@@ -1,0 +1,22 @@
+{
+  "id": "e07_d01",
+  "chapter": "e07",
+  "title": "The Night Journey",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "From Makkah to al-Aqsa",
+      "body": "Allah says: \"Glory be to the One who took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa, whose surroundings We have blessed, to show him some of Our signs\" (al-Isra 17:1).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_01b"
+    }
+  ]
+}

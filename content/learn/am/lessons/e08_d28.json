@@ -1,0 +1,22 @@
+{
+  "id": "e08_d28",
+  "chapter": "e08",
+  "title": "ጨረቃዋን ፈልጉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ማየት ወይም ሠላሳ ቀናት",
+      "body": "ነቢዩ ﷺ፦ «ስታዩት ጹሙ፤ ስታዩትም አፍጥሩ። ከተሰወረባችሁ የሻዕባንን ቁጥር ሠላሳ ሙሉ» ብለዋል። ረመዳን የሚጀምረው በጨረቃ እንጂ በግምት አይደለም።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_28a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_28b"
+    }
+  ]
+}

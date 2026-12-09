@@ -1,0 +1,28 @@
+{
+  "id": "m08_l3",
+  "chapter": "m08",
+  "title": "ሰደቃ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሰደቃ ገንዘብን አይቀንስም",
+      "body": "ነቢዩ ﷺ፦ «ሰደቃ ከገንዘብ ምንም አይቀንስም። ይቅር የሚል ባሪያን አላህ ክብር እንጂ አይጨምርለትም። ለአላህ ብሎ የተዋረደን አላህ ከፍ ያደርገዋል» ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_wealth"
+    },
+    {
+      "type": "read",
+      "title": "የተምር ግማሽ እንኳ",
+      "body": "ምንም ስጦታ አያንስም። ነቢዩ ﷺ፦ «በተምር ግማሽ እንኳ ቢሆን ራሳችሁን ከእሳት ጠብቁ፤ ያላገኘ በመልካም ቃል» ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_date_tf"
+    }
+  ]
+}

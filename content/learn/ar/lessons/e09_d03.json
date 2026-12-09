@@ -1,0 +1,22 @@
+{
+  "id": "e09_d03",
+  "chapter": "e09",
+  "title": "الصوم لي وأنا أجزي به",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "الصوم لله",
+      "body": "في الحديث القدسي: «كل عمل ابن آدم له إلا الصوم، فإنه لي وأنا أجزي به»، وقال ﷺ: «الصيام جُنّة».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_03b"
+    }
+  ]
+}

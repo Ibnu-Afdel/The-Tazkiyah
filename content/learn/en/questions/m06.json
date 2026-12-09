@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m06_morning",
+    "type": "choose",
+    "prompt": "In al-Ahzab 33:42, when are the believers told to glorify Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Morning and evening"
+      },
+      {
+        "id": "b",
+        "text": "Only on Fridays"
+      },
+      {
+        "id": "c",
+        "text": "Only in Ramadan"
+      },
+      {
+        "id": "d",
+        "text": "Only at night"
+      }
+    ],
+    "explanation": "Remember Allah with much remembrance, and glorify Him morning and evening.",
+    "source": "Quran 33:41–42; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_foam",
+    "type": "choose",
+    "prompt": "Saying \"Subhan Allah wa bihamdih\" 100 times in a day wipes away sins even if they are like what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The foam of the sea"
+      },
+      {
+        "id": "b",
+        "text": "The sand of the desert"
+      },
+      {
+        "id": "c",
+        "text": "The leaves of a tree"
+      },
+      {
+        "id": "d",
+        "text": "The stars of the sky"
+      }
+    ],
+    "explanation": "Whoever says it a hundred times in a day, his sins are wiped away even if they are like the foam of the sea.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_sayyid_tf",
+    "type": "truefalse",
+    "prompt": "Whoever says Sayyid al-Istighfar in the day with firm belief and dies before evening is among the people of Paradise.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said this of Sayyid al-Istighfar, and the same for one who says it at night and dies before morning.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_muawwidhat",
+    "type": "choose",
+    "prompt": "In this hadith, how many times are al-Ikhlas, al-Falaq and an-Nas read in the morning and evening?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Three times"
+      },
+      {
+        "id": "b",
+        "text": "Once"
+      },
+      {
+        "id": "c",
+        "text": "Seven times"
+      },
+      {
+        "id": "d",
+        "text": "Ten times"
+      }
+    ],
+    "explanation": "Recite Qul huwa Allahu ahad and the two surahs of refuge three times evening and morning; they suffice you against everything.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_ibadah",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ call du'a?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Worship"
+      },
+      {
+        "id": "b",
+        "text": "A custom"
+      },
+      {
+        "id": "c",
+        "text": "Something only for scholars"
+      },
+      {
+        "id": "d",
+        "text": "Something only for hard times"
+      }
+    ],
+    "explanation": "He ﷺ said: du'a is worship, then recited: \"Call upon Me, I will answer you\" (40:60).",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Quran 40:60",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_iqamah_tf",
+    "type": "truefalse",
+    "prompt": "Du'a between the adhan and the iqamah is not rejected.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: du'a between the adhan and the iqamah is not rejected.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani, Irwa' al-Ghalil 244)",
+    "needs_review": true
+  }
+]

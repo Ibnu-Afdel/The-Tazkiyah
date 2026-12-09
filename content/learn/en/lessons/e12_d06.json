@@ -1,0 +1,22 @@
+{
+  "id": "e12_d06",
+  "chapter": "e12",
+  "title": "The great sacrifice",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Ibrahim's dream",
+      "body": "Allah tells in Surah as-Saffat that Ibrahim said to his son: \"I see in a dream that I am sacrificing you.\" The son said: \"Do as you are commanded.\" When both submitted, Allah ransomed him with a great sacrifice (37:102–107).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_06b"
+    }
+  ]
+}

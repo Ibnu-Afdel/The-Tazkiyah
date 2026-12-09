@@ -1,0 +1,22 @@
+{
+  "id": "e09_d05",
+  "chapter": "e09",
+  "title": "የሱሑር በረከት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሱሑር ብሉ",
+      "body": "ነቢዩ ﷺ፦ «ሱሑር ብሉ፤ በሱሑር ውስጥ በረከት አለና» ብለዋል። ከፈጅር በፊት ጥቂት ተምር ወይም ትንሽ ውሃ እንኳ ይህን ሱንና መከተል ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_05b"
+    }
+  ]
+}

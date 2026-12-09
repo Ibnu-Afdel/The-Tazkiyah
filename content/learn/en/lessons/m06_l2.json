@@ -1,0 +1,28 @@
+{
+  "id": "m06_l2",
+  "chapter": "m06",
+  "title": "Forgiveness and protection",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The master of seeking forgiveness",
+      "body": "Sayyid al-Istighfar begins \"Allahumma anta rabbi\". The Prophet ﷺ said: whoever says it in the day with firm belief and dies that day before evening is among the people of Paradise, and the same for the night.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m06_sayyid_tf"
+    },
+    {
+      "type": "read",
+      "title": "The three Quls",
+      "body": "The Prophet ﷺ told Abdullah ibn Khubayb: recite Qul huwa Allahu ahad and the two surahs of refuge (al-Falaq and an-Nas) three times in the evening and the morning; they will suffice you against everything.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_muawwidhat"
+    }
+  ]
+}

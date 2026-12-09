@@ -1,0 +1,22 @@
+{
+  "id": "e12_d11",
+  "chapter": "e12",
+  "title": "ከሶላት በኋላ እንጂ በፊት አይደለም",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የእርዱ ጊዜ",
+      "body": "ነቢዩ ﷺ በዒድ ቀን፦ በዚህ ቀን የምንጀምረው መስገድ ነው፤ ከዚያም ተመልሰን እናርዳለን። ይህን ያደረገ ሱንናችንን አገኘ። ከዚያ በፊት ያረደ ለቤተሰቡ ያቀረበው ሥጋ ብቻ ነው፤ ኡድሒያ አይደለም ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_11a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_11b"
+    }
+  ]
+}

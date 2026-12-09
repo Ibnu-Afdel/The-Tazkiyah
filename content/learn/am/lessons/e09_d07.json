@@ -1,0 +1,22 @@
+{
+  "id": "e09_d07",
+  "chapter": "e09",
+  "title": "በምን እናፍጥር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ተምር፣ ከዚያም ውሃ",
+      "body": "አነስ፦ ነቢዩ ﷺ ከመስገዳቸው በፊት በእርጥብ ተምር ያፈጥሩ ነበር፤ ካልተገኘ በደረቅ ተምር፤ ያም ካልተገኘ ጥቂት ውሃ ይጎነጩ ነበር ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_07b"
+    }
+  ]
+}

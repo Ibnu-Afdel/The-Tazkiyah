@@ -1,0 +1,194 @@
+[
+  {
+    "id": "q_f00_moons",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:189 መሠረት አዲስ ጨረቃዎች ምንድን ናቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ለሰዎችና ለሐጅ የጊዜ መለኪያዎች"
+      },
+      {
+        "id": "b",
+        "text": "የመልካም ወይም የመጥፎ ዕድል ምልክቶች"
+      },
+      {
+        "id": "c",
+        "text": "የአየር ሁኔታ ምልክት ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "ለእርሻ ብቻ የሚሆኑ ጊዜያት"
+      }
+    ],
+    "explanation": "«ስለ ጨረቃዎች ይጠይቁሃል። እነርሱ ለሰዎችና ለሐጅ የጊዜ መለኪያዎች ናቸው በላቸው።»",
+    "source": "Quran 2:189, 9:36; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_hijra",
+    "type": "choose",
+    "prompt": "ሶሐቦች የእስልምና ዓመታትን መቁጠር የጀመሩት ከምን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ነቢዩ ﷺ መዲና ከገቡበት"
+      },
+      {
+        "id": "b",
+        "text": "ነቢዩ ﷺ ከተወለዱበት"
+      },
+      {
+        "id": "c",
+        "text": "ከመጀመሪያው ወሕይ"
+      },
+      {
+        "id": "d",
+        "text": "ነቢዩ ﷺ ካረፉበት"
+      }
+    ],
+    "explanation": "ሰህል ኢብኑ ሰዕድ፦ ከተላኩበትም ሆነ ካረፉበት አልቆጠሩም፤ መዲና ከገቡበት እንጂ።",
+    "source": "Sahih al-Bukhari; Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_friday",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ፀሐይ ከወጣችባቸው ቀናት በላጩ የትኛው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጁሙዓ (ዐርብ)"
+      },
+      {
+        "id": "b",
+        "text": "ሰኞ"
+      },
+      {
+        "id": "c",
+        "text": "ሐሙስ"
+      },
+      {
+        "id": "d",
+        "text": "ቅዳሜ"
+      }
+    ],
+    "explanation": "ፀሐይ ከወጣችባቸው ቀናት በላጩ ጁሙዓ ነው፤ በእርሱ አደም ተፈጠረ።",
+    "source": "Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_salawat_tf",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ በጁሙዓ ቀን በእርሳቸው ላይ ሶለዋትን እንድናበዛ አዘዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በጁሙዓ ቀን በእኔ ላይ ሶለዋትን አብዙ፤ ሶለዋታችሁ ለእኔ ይቀርባልና ብለዋል።",
+    "source": "Sunan Abi Dawud (sahih per al-Albani, al-Silsila al-Sahiha 1527)",
+    "needs_review": true
+  },
+  {
+    "id": "q_weekly_fast",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በየሳምንቱ አዘውትረው የትኞቹን ሁለት ቀናት ይጾሙ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሰኞ እና ሐሙስ"
+      },
+      {
+        "id": "b",
+        "text": "ማክሰኞ እና አርብ"
+      },
+      {
+        "id": "c",
+        "text": "ረቡዕ እና ቅዳሜ"
+      },
+      {
+        "id": "d",
+        "text": "ቅዳሜ እና እሑድ"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ በሰኞና በሐሙስ ይጾሙ ነበር።",
+    "source": "Jami at-Tirmidhi; Sunan an-Nasa'i",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_ontime",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ወደ አላህ በጣም ተወዳጅ ብለው መጀመሪያ የጠቀሱት ሥራ የትኛው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሶላትን በወቅቱ መስገድ"
+      },
+      {
+        "id": "b",
+        "text": "መስጊድ መገንባት"
+      },
+      {
+        "id": "c",
+        "text": "በየቀኑ መጾም"
+      },
+      {
+        "id": "d",
+        "text": "ለዑምራ መጓዝ"
+      }
+    ],
+    "explanation": "ኢብኑ መስዑድ ወደ አላህ በጣም ተወዳጅ ሥራ የትኛው ነው ብለው ጠየቁ። ሶላት በወቅቱ አሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_twelve",
+    "type": "choose",
+    "prompt": "በየቀኑና በየሌሊቱ ዐሥራ ሁለት የፈቃድ ረከዓዎችን ለሚሰግድ ምን ቃል ተገብቷል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በጀነት ውስጥ ቤት"
+      },
+      {
+        "id": "b",
+        "text": "በዚህ ዓለም ሀብት"
+      },
+      {
+        "id": "c",
+        "text": "ረጅም ዕድሜ"
+      },
+      {
+        "id": "d",
+        "text": "ከግዴታው በላይ ምንም"
+      }
+    ],
+    "explanation": "በቀንና በሌሊት ዐሥራ ሁለት ረከዓ የሰገደ በጀነት ቤት ይገነባለታል።",
+    "source": "Sahih Muslim; Sunan al-Nasa'i (Sahih Sunan al-Nasa'i, al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_duha_tf",
+    "type": "truefalse",
+    "prompt": "ሁለት የዱሓ ረከዓዎች ለእያንዳንዱ የሰውነት መገጣጠሚያ የሚገባውን ሶደቃ ይበቃሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በየማለዳው በእያንዳንዱ መገጣጠሚያ ላይ ሶደቃ አለ፤ ሁለት የዱሓ ረከዓዎችም ይበቁታል።",
+    "source": "Sahih Muslim; Ibn Rajab, Jami' al-Ulum wa al-Hikam",
+    "needs_review": true
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q_m12_ten",
+    "type": "choose",
+    "prompt": "According to the hadith, good deeds in which days are most beloved to Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first ten days of Dhul Hijjah"
+      },
+      {
+        "id": "b",
+        "text": "The last ten days of Sha'ban"
+      },
+      {
+        "id": "c",
+        "text": "The first ten days of Muharram"
+      },
+      {
+        "id": "d",
+        "text": "The days of Shawwal"
+      }
+    ],
+    "explanation": "There are no days in which good deeds are more beloved to Allah than these ten days.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_takbir",
+    "type": "choose",
+    "prompt": "What did Ibn Umar and Abu Hurayra do in the market during the ten days?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Said takbir, and people said it with them"
+      },
+      {
+        "id": "b",
+        "text": "Sold food at no profit"
+      },
+      {
+        "id": "c",
+        "text": "Gave speeches about Hajj"
+      },
+      {
+        "id": "d",
+        "text": "Stayed silent all day"
+      }
+    ],
+    "explanation": "They went out to the market in the ten days saying takbir, and the people said takbir with them.",
+    "source": "Sahih al-Bukhari (Ibn Umar and Abu Hurayra); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_hair_tf",
+    "type": "truefalse",
+    "prompt": "Someone who intends to sacrifice should not cut their hair or nails from the start of Dhul Hijjah until they sacrifice.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "When the ten days begin and one of you intends to sacrifice, let him not take anything of his hair or skin.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_tashriq",
+    "type": "choose",
+    "prompt": "The Prophet ﷺ described the days of Tashriq as days of what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eating, drinking and remembering Allah"
+      },
+      {
+        "id": "b",
+        "text": "Fasting"
+      },
+      {
+        "id": "c",
+        "text": "Mourning"
+      },
+      {
+        "id": "d",
+        "text": "Silence"
+      }
+    ],
+    "explanation": "The days of Tashriq are days of eating, drinking and remembering Allah.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

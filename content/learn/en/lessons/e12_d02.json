@@ -1,0 +1,22 @@
+{
+  "id": "e12_d02",
+  "chapter": "e12",
+  "title": "Hajj, a pillar of Islam",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Built on five",
+      "body": "The Prophet ﷺ said: Islam is built on five: the testimony that none has the right to be worshipped but Allah and that Muhammad is the Messenger of Allah, prayer, zakah, Hajj to the House, and the fast of Ramadan. Hajj is due once in a lifetime for whoever is able.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_02a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_02b"
+    }
+  ]
+}

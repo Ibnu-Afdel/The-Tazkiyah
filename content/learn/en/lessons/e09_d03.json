@@ -1,0 +1,22 @@
+{
+  "id": "e09_d03",
+  "chapter": "e09",
+  "title": "A reward Allah keeps",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Fasting is for Allah",
+      "body": "In a hadith qudsi Allah says: every deed of the son of Adam is for him except fasting; it is for Me, and I reward it. And the Prophet ﷺ said: fasting is a shield.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_03b"
+    }
+  ]
+}

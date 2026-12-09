@@ -1,0 +1,22 @@
+{
+  "id": "e01_d09",
+  "chapter": "e01",
+  "title": "ዘጠነኛውን ከዐሥረኛው ጋር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ታሱዓእ",
+      "body": "ነቢዩ ﷺ የሙሐረምን ዐሥረኛ ቀን (ዓሹራእን) ጾሙ። ከዚያም፦ «እስከሚቀጥለው ዓመት በሕይወት ብቆይ ዘጠነኛውን እጾማለሁ» አሉ። ስለዚህ ዘጠነኛውን ከዐሥረኛው ጋር መጾም ሱንና ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_09b"
+    }
+  ]
+}

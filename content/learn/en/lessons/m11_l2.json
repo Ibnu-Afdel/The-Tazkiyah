@@ -1,0 +1,28 @@
+{
+  "id": "m11_l2",
+  "chapter": "m11",
+  "title": "Patience",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Help through patience and prayer",
+      "body": "\"O you who believe, seek help through patience and prayer. Indeed, Allah is with the patient\" (al-Baqarah 2:153).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_patient"
+    },
+    {
+      "type": "read",
+      "title": "All of it is good",
+      "body": "\"How wonderful is the affair of the believer: all of it is good. If something good reaches him he is thankful, and that is good for him. If harm reaches him he is patient, and that is good for him.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m11_ajaban"
+    }
+  ]
+}

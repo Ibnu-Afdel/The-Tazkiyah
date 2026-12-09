@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m10_dahr",
+    "type": "choose",
+    "prompt": "ረመዳንን ጾሞ ከዚያ የሸዋልን ስድስት ቀናት መጾም ምን ያህል እንደመጾም ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ዓመቱን ሙሉ"
+      },
+      {
+        "id": "b",
+        "text": "አንድ ወር"
+      },
+      {
+        "id": "c",
+        "text": "ሁለት ወር"
+      },
+      {
+        "id": "d",
+        "text": "አስር ቀን"
+      }
+    ],
+    "explanation": "ረመዳንን ጾሞ ከሸዋል ስድስትን ያስከተለ ዓመቱን ሙሉ እንደጾመ ነው።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_yaqin",
+    "type": "choose",
+    "prompt": "በአል-ሒጅር 15:99 «እርግጠኛው ነገር እስኪመጣህ ጌታህን ተገዛ» ይላል። እርግጠኛው ነገር ምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሞት"
+      },
+      {
+        "id": "b",
+        "text": "የረመዳን መጨረሻ"
+      },
+      {
+        "id": "c",
+        "text": "ቀጣዩ ዒድ"
+      },
+      {
+        "id": "d",
+        "text": "በልብ እርግጠኛ መሆን"
+      }
+    ],
+    "explanation": "እዚህ ላይ «አል-የቂን» ሞት ነው፤ ሳሊምና የተፍሲር ሊቃውንት እንዳብራሩት። አምልኮ ዕድሜ ልክ ይቀጥላል።",
+    "source": "Quran 15:99; Sahih al-Bukhari; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_dates",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በዒድ አል-ፊጥር ጠዋት ከመውጣታቸው በፊት ምን ይመገቡ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጎዶሎ ቁጥር ያላቸው ተምሮች"
+      },
+      {
+        "id": "b",
+        "text": "ምንም"
+      },
+      {
+        "id": "c",
+        "text": "የእርድ ሥጋ"
+      },
+      {
+        "id": "d",
+        "text": "ዳቦና ወተት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ በፊጥር ቀን ተምሮችን ሳይበሉ አይወጡም ነበር፤ በጎዶሎ ቁጥርም ይበሏቸው ነበር።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_shawwal_tf",
+    "type": "truefalse",
+    "prompt": "በሸዋል መጋባት መጥፎ ዕድል ያመጣል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ዓኢሻ በሸዋል ተጋብተው ከሚስቶቻቸው ማን ከእኔ ይበልጥ ዕድለኛ ነበር አሉ። አን-ነወዊ፦ ይህን የቆየ እምነት ለማስተባበል ነው።",
+    "source": "Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_istiqama",
+    "type": "choose",
+    "prompt": "«በአላህ አመንኩ በል» ካሉ በኋላ ነቢዩ ﷺ ሱፍያንን ምን አሉት?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከዚያም ቀጥ በል"
+      },
+      {
+        "id": "b",
+        "text": "ከዚያም ቤተሰብህን ተው"
+      },
+      {
+        "id": "c",
+        "text": "ከዚያም ዕውቀት ለመፈለግ ተጓዝ"
+      },
+      {
+        "id": "d",
+        "text": "ከዚያም በየቀኑ ጹም"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በአላህ አመንኩ በል፤ ከዚያም ቀጥ በል አሉ።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m10_angels_tf",
+    "type": "truefalse",
+    "prompt": "በፉሲለት 41:30 «ጌታችን አላህ ነው» ብለው ቀጥ ባሉት ላይ መላእክት ይወርዳሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "መላእክት፦ አትፍሩ፣ አትዘኑ፤ በጀነትም ተበሰሩ ይሏቸዋል።",
+    "source": "Quran 41:30; Tafsir al-Sa'di",
+    "needs_review": true
+  }
+]

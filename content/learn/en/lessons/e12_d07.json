@@ -1,0 +1,22 @@
+{
+  "id": "e12_d07",
+  "chapter": "e12",
+  "title": "The religion completed",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Revealed at Arafah",
+      "body": "Allah says: \"Today I have perfected your religion for you, completed My favour upon you, and chosen Islam as your religion\" (al-Ma'idah 5:3). Umar said he knew the day and the place: it came down while the Prophet ﷺ stood at Arafah, on a Friday.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_07b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e07_d03",
+  "chapter": "e07",
+  "title": "አምስት ሶላቶች፣ በምንዳ ሃምሳ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የዚያ ሌሊት ስጦታ",
+      "body": "በሚዕራጅ ሌሊት ሃምሳ ሶላቶች ግዴታ ተደረጉ። ነቢዩ ﷺ ጌታቸውን እንዲያቀልላቸው ደጋግመው ለመኑ፤ አምስት ሆኑ። አላህም፦ «እነርሱ አምስት ናቸው፤ እነርሱም ሃምሳ ናቸው፤ ቃሌ አይለወጥም» አለ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_03b"
+    }
+  ]
+}

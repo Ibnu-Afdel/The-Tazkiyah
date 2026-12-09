@@ -1,0 +1,22 @@
+{
+  "id": "e01_d09",
+  "chapter": "e01",
+  "title": "The ninth with the tenth",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Tasu'a",
+      "body": "The Prophet ﷺ fasted Ashura, the tenth of Muharram. He then said: \"If I live until next year, I will fast the ninth.\" So it is Sunnah to fast the ninth together with the tenth.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_09b"
+    }
+  ]
+}

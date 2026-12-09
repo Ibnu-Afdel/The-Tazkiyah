@@ -1,0 +1,28 @@
+{
+  "id": "m05_l3",
+  "chapter": "m05",
+  "title": "The night prayer",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The best voluntary prayer",
+      "body": "The Prophet ﷺ said: \"The best prayer after the obligatory prayers is the prayer at night.\" Even two rak'ahs before Fajr or before sleeping count.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_night"
+    },
+    {
+      "type": "read",
+      "title": "The last third of the night",
+      "body": "The Prophet ﷺ said: our Lord descends every night to the lowest heaven when the last third of the night remains, and says: who calls upon Me, that I may answer him? Who asks Me, that I may give him? Who seeks My forgiveness, that I may forgive him? We affirm this as He told us, without likening Him to His creation.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_third"
+    }
+  ]
+}

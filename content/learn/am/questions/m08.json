@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q_m08_shaban",
+    "type": "choose",
+    "prompt": "ከረመዳን ውጪ ነቢዩ ﷺ በብዛት የጾሙት በየትኛው ወር ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሸዕባን"
+      },
+      {
+        "id": "b",
+        "text": "ረጀብ"
+      },
+      {
+        "id": "c",
+        "text": "ሙሐረም"
+      },
+      {
+        "id": "d",
+        "text": "ሸዋል"
+      }
+    ],
+    "explanation": "ዓኢሻ ከሸዕባን የበለጠ በሌላ ወር ሲጾሙ አላየኋቸውም አሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_raised_tf",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ ሸዕባንን ሰዎች የሚዘነጉትና ሥራዎች ወደ አላህ የሚነሱበት ወር ብለው ገልጸውታል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በረጀብና በረመዳን መካከል ሰዎች የሚዘነጉት ወር ነው፤ ሥራዎች ወደ ዓለማት ጌታ የሚነሱበት ወር ነው ብለዋል።",
+    "source": "Sunan al-Nasa'i (hasan per al-Albani); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_before_tf",
+    "type": "truefalse",
+    "prompt": "ረመዳንን ለመቀበል ከእርሱ በፊት ያሉትን አንድ ወይም ሁለት ቀናት መጾም ይወደዳል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ረመዳንን በአንድ ወይም በሁለት ቀን ጾም አትቅደሙት፤ የለመዳችሁት ጾም ካልሆነ በስተቀር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_qada",
+    "type": "choose",
+    "prompt": "ዓኢሻ ያመለጣቸውን የረመዳን ጾም የሚያካክሱት በየትኛው ወር ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሸዕባን"
+      },
+      {
+        "id": "b",
+        "text": "ሸዋል"
+      },
+      {
+        "id": "c",
+        "text": "ሙሐረም"
+      },
+      {
+        "id": "d",
+        "text": "ዙልሒጃ"
+      }
+    ],
+    "explanation": "«የረመዳን ቀዷ ይኖርብኝ ነበር፤ ማካካስ የምችለው በሸዕባን ብቻ ነበር» አሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_wealth",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ሰደቃ በገንዘብ ላይ ምን ያደርጋል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አይቀንሰውም"
+      },
+      {
+        "id": "b",
+        "text": "በግማሽ ይቀንሰዋል"
+      },
+      {
+        "id": "c",
+        "text": "በረከቱን ያጠፋል"
+      },
+      {
+        "id": "d",
+        "text": "ሐራም ያደርገዋል"
+      }
+    ],
+    "explanation": "ሰደቃ ከገንዘብ ምንም አይቀንስም፤ ለአላህ ብሎ የተዋረደን አላህ ከፍ ያደርገዋል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m08_date_tf",
+    "type": "truefalse",
+    "prompt": "ሰደቃ የሚቆጠረው ብዙ ሲሆን ብቻ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በተምር ግማሽ እንኳ ቢሆን ራሳችሁን ከእሳት ጠብቁ፤ ያላገኘ በመልካም ቃል ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

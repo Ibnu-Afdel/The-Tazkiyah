@@ -1,0 +1,28 @@
+{
+  "id": "m02_l3",
+  "chapter": "m02",
+  "title": "Sickness and patience",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Nothing is wasted",
+      "body": "The Prophet ﷺ said that no tiredness, illness, worry, grief, harm or sadness reaches a Muslim, not even a thorn that pricks him, except that Allah wipes away some of his sins by it.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_thorn"
+    },
+    {
+      "type": "read",
+      "title": "Visit the sick",
+      "body": "Visiting a sick Muslim is a great deed. The Prophet ﷺ said: when a Muslim visits his sick brother, he stays in the harvest of Paradise until he returns.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_visit_tf"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d08",
+  "chapter": "e09",
+  "title": "The du'a at iftar",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "When you break your fast",
+      "body": "When the Prophet ﷺ broke his fast he said: \"The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.\" The time of breaking the fast is a time for du'a.",
+      "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_08a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_08b"
+    }
+  ]
+}

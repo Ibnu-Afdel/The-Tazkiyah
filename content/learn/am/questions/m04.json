@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m04_uff",
+    "type": "choose",
+    "prompt": "በአል-ኢስራእ 17:23 አላህ ለወላጆች መናገርን የከለከለው ትንሹ ቃል የቱ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "«ኡፍ»፣ የመሰላቸት ድምጽ"
+      },
+      {
+        "id": "b",
+        "text": "መሳደብ ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "መጮህ ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "መዋሸት ብቻ"
+      }
+    ],
+    "explanation": "«ኡፍ» እንኳ ተከልክሏል፤ ከዚያ የከፋው ደግሞ የበለጠ ነው። መልካም ቃልን ተናገሯቸው።",
+    "source": "Quran 17:23; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_mother",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ «አባትህ» ከማለታቸው በፊት «እናትህ» የሚለውን ስንት ጊዜ ደገሙ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሦስት"
+      },
+      {
+        "id": "b",
+        "text": "አንድ"
+      },
+      {
+        "id": "c",
+        "text": "ሁለት"
+      },
+      {
+        "id": "d",
+        "text": "አራት"
+      }
+    ],
+    "explanation": "ለመልካም አብሮነት ማን ይበልጥ ይገባዋል ሲባሉ፦ እናትህ፣ ከዚያም እናትህ፣ ከዚያም እናትህ፣ ከዚያም አባትህ አሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_rizq",
+    "type": "choose",
+    "prompt": "በሐዲሱ ውስጥ ዝምድናን መቀጠል ከምን ጋር ተያይዟል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሲሳይ መስፋትና ከዕድሜ መራዘም"
+      },
+      {
+        "id": "b",
+        "text": "ከመታወቅ"
+      },
+      {
+        "id": "c",
+        "text": "ፈጽሞ ችግር ካለማግኘት"
+      },
+      {
+        "id": "d",
+        "text": "ከሶላት ነፃ ከመሆን"
+      }
+    ],
+    "explanation": "ሲሳዩ እንዲሰፋለትና ዕድሜው እንዲረዝምለት የሚወድ ዝምድናውን ይቀጥል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_wasil_tf",
+    "type": "truefalse",
+    "prompt": "ዝምድናን መቀጠል ማለት የሚጠይቁህን ዘመዶች ብቻ መጠየቅ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ቀጣዩ ውለታን የሚመልስ አይደለም፤ ቀጣዩ ዝምድናው ሲቆረጥበት የሚቀጥል ነው።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_heir",
+    "type": "choose",
+    "prompt": "ጂብሪል ስለ ጎረቤት ደጋግሞ ስለመከሩ ነቢዩ ﷺ ምን መሰላቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጎረቤት ወራሽ ሊደረግ ነው"
+      },
+      {
+        "id": "b",
+        "text": "ጎረቤቶች አንድ ቤት መጋራት አለባቸው"
+      },
+      {
+        "id": "c",
+        "text": "መዲናን መልቀቅ አለባቸው"
+      },
+      {
+        "id": "d",
+        "text": "ጎረቤት ምንም ሐቅ የለውም"
+      }
+    ],
+    "explanation": "ጂብሪል ስለ ጎረቤት ደጋግሞ ከመከረኝ የተነሳ ወራሽ ሊያደርገው ይመስለኝ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_harm_tf",
+    "type": "truefalse",
+    "prompt": "ሶላት እስከሰገድክ ድረስ ጎረቤትን መጉዳት ትንሽ ነገር ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ጎረቤቱ ከክፋቱ ያልዳነለት ሰው (በሙሉ) አያምንም ብለው ምለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

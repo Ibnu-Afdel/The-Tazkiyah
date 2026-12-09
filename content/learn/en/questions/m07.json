@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m07_sacred",
+    "type": "choose",
+    "prompt": "What does Allah say about the four sacred months in at-Tawbah 9:36?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Do not wrong yourselves in them"
+      },
+      {
+        "id": "b",
+        "text": "Fast every day in them"
+      },
+      {
+        "id": "c",
+        "text": "Do not travel in them"
+      },
+      {
+        "id": "d",
+        "text": "Pray a special prayer in them"
+      }
+    ],
+    "explanation": "Allah says: so do not wrong yourselves in them. Wrongdoing in them is even more serious.",
+    "source": "Quran 9:36; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_raghaib_tf",
+    "type": "truefalse",
+    "prompt": "The Ragha'ib prayer on the first Friday night of Rajab is a Sunnah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Al-Nawawi called it a blameworthy innovation. No prayer is established specially for Rajab.",
+    "source": "Fatawa al-Nawawi; Ibn Baz, Majmu' Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_hand",
+    "type": "choose",
+    "prompt": "According to the hadith, when does Allah accept the repentance of those who sinned?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By night and by day, until the sun rises from the west"
+      },
+      {
+        "id": "b",
+        "text": "Only in Ramadan"
+      },
+      {
+        "id": "c",
+        "text": "Only on Fridays"
+      },
+      {
+        "id": "d",
+        "text": "Only once in a lifetime"
+      }
+    ],
+    "explanation": "Allah stretches out His hand at night for the one who sinned by day, and by day for the one who sinned at night.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_seventy",
+    "type": "choose",
+    "prompt": "How many times a day did the Prophet ﷺ say he sought Allah's forgiveness?",
+    "options": [
+      {
+        "id": "a",
+        "text": "More than seventy"
+      },
+      {
+        "id": "b",
+        "text": "Once"
+      },
+      {
+        "id": "c",
+        "text": "Three"
+      },
+      {
+        "id": "d",
+        "text": "Ten"
+      }
+    ],
+    "explanation": "He ﷺ said: by Allah, I seek Allah's forgiveness and repent to Him more than seventy times a day.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_niyyah",
+    "type": "choose",
+    "prompt": "Complete the hadith: \"Actions are only by intentions, and each person gets...\"",
+    "options": [
+      {
+        "id": "a",
+        "text": "only what he intended"
+      },
+      {
+        "id": "b",
+        "text": "what people say about him"
+      },
+      {
+        "id": "c",
+        "text": "the same as everyone else"
+      },
+      {
+        "id": "d",
+        "text": "what others see of him"
+      }
+    ],
+    "explanation": "Actions are only by intentions, and each person gets only what he intended.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m07_riya_tf",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ called showing off (riya') \"the minor shirk\" and feared it for his Companions.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ said: what I fear most for you is the minor shirk. They asked what it is. He said: showing off.",
+    "source": "Musnad Ahmad (sahih per al-Albani, al-Silsila al-Sahiha 951)",
+    "needs_review": true
+  }
+]

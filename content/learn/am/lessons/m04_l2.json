@@ -1,0 +1,28 @@
+{
+  "id": "m04_l2",
+  "chapter": "m04",
+  "title": "ዝምድናን መቀጠል",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በሲሳይ ላይ በረከት",
+      "body": "ነቢዩ ﷺ፦ «ሲሳዩ እንዲሰፋለትና ዕድሜው እንዲረዝምለት የሚወድ ዝምድናውን ይቀጥል» ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_rizq"
+    },
+    {
+      "type": "read",
+      "title": "ጉብኝትን ከመመለስ በላይ",
+      "body": "«ቀጣዩ ውለታን የሚመልስ ብቻ አይደለም፤ ቀጣዩ ዝምድናው ሲቆረጥበት የሚቀጥል ነው።» መደወል ያቆመውን ዘመድህን ደውልለት።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m04_wasil_tf"
+    }
+  ]
+}

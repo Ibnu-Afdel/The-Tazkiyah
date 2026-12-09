@@ -1,0 +1,22 @@
+{
+  "id": "e09_d04",
+  "chapter": "e09",
+  "title": "ሁለት ደስታዎች",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የጿሚው ደስታዎች",
+      "body": "ነቢዩ ﷺ፦ ለጿሚ ሁለት ደስታዎች አሉት፤ ሲያፈጥር ደስታ፣ ጌታውን ሲገናኝም ደስታ ብለዋል። የጿሚ አፍ ሽታ በአላህ ዘንድ ከሚስክ መዓዛ የተሻለ ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_04b"
+    }
+  ]
+}

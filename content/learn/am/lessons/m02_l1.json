@@ -1,0 +1,28 @@
+{
+  "id": "m02_l1",
+  "chapter": "m02",
+  "title": "ገድ የለም",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሰፈር ገደ ቢስ አይደለም",
+      "body": "ከኢስላም በፊት ብዙ ሰዎች ሰፈርን ገደ ቢስ ወር አድርገው ያዩት ነበር። ነቢዩ ﷺ ይህን አስተባብለዋል፦ ገድ የለም፤ ሰፈርም የለም። መልካምም ሆነ ጉዳት የሚመጣው በአላህ ውሳኔ ብቻ ነው።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_safar_tf"
+    },
+    {
+      "type": "read",
+      "title": "መልካም ቃል",
+      "body": "ነቢዩ ﷺ በገድ ፋንታ አል-ፈእልን ይወዱ ነበር፤ እርሱም ተስፋ የሚሰጥ መልካም ቃል ነው። ከአላህ መልካምን ጠብቅ፤ በዕቅድህም ቀጥል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_fal"
+    }
+  ]
+}

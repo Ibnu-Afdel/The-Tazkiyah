@@ -1,0 +1,22 @@
+{
+  "id": "e09_d11",
+  "chapter": "e09",
+  "title": "ጾመኛ ነኝ በሉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሰው ሲሰድብህ",
+      "body": "ነቢዩ ﷺ፦ አንድ ሰው ጾመኛውን ቢሰድበው ወይም ቢጣላው «እኔ ጾመኛ ነኝ» ይበል ብለዋል። ጾም ነፍስን እንድትረጋ ያለማምዳታል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_11a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_11b"
+    }
+  ]
+}

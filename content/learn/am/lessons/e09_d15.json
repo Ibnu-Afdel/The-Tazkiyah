@@ -1,0 +1,22 @@
+{
+  "id": "e09_d15",
+  "chapter": "e09",
+  "title": "በረመዳን ዑምራ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "እንደ ሐጅ",
+      "body": "ነቢዩ ﷺ፦ «በረመዳን የሚደረግ ዑምራ ከሐጅ ጋር እኩል ነው» ብለዋል። ኢብኑ ዑሠይሚን እንዳብራሩት በምንዳ እኩል ነው፤ ግዴታውን ሐጅ ግን አይተካም።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_15a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_15b"
+    }
+  ]
+}

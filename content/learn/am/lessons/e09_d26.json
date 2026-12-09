@@ -1,0 +1,22 @@
+{
+  "id": "e09_d26",
+  "chapter": "e09",
+  "title": "አሥራ አንድ ረከዓ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የሌሊት ሶላታቸው",
+      "body": "ዓኢሻ፦ ነቢዩ ﷺ በረመዳንም ሆነ በሌላ ጊዜ በሌሊት ከአሥራ አንድ ረከዓ አይጨምሩም ነበር። አራት ይሰግዳሉ፤ ስለ ውበታቸውና ርዝመታቸው አትጠይቅ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_26a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_26b"
+    }
+  ]
+}

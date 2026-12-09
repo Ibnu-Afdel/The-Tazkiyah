@@ -1,0 +1,22 @@
+{
+  "id": "e09_d14",
+  "chapter": "e09",
+  "title": "تفطير الصائم",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "مثل أجره",
+      "body": "قال النبي ﷺ: «من فطّر صائمًا كان له مثل أجره، غير أنه لا ينقص من أجر الصائم شيئًا».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_14a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_14b"
+    }
+  ]
+}

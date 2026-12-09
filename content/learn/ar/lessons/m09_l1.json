@@ -1,0 +1,28 @@
+{
+  "id": "m09_l1",
+  "chapter": "m09",
+  "title": "إيمانًا واحتسابًا",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "الصيام",
+      "body": "«من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه». الإيمان: التصديق بأنه من الله، والاحتساب: طلب الأجر منه.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m09_fast"
+    },
+    {
+      "type": "read",
+      "title": "القيام",
+      "body": "وجاء الوعد نفسه لمن قام ليالي رمضان إيمانًا واحتسابًا.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m09_qiyam_tf"
+    }
+  ]
+}

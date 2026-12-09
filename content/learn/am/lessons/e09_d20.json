@@ -1,0 +1,22 @@
+{
+  "id": "e09_d20",
+  "chapter": "e09",
+  "title": "ማስመለስ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በምርጫ ወይስ ያለ ምርጫ",
+      "body": "ነቢዩ ﷺ፦ ትውከት ያሸነፈው ሰው ምንም አይከፍልም፤ ሆን ብሎ ያስመለሰ ግን ቀኑን ይክፈል ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_20a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_20b"
+    }
+  ]
+}

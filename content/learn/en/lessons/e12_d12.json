@@ -1,0 +1,22 @@
+{
+  "id": "e12_d12",
+  "chapter": "e12",
+  "title": "Eat, store and give",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Sharing the meat",
+      "body": "About the meat of the sacrifice, the Prophet ﷺ said: \"Eat, store and give in charity.\" Ibn Uthaymin explains that the one who sacrifices may eat from it, give gifts and give charity.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_12a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_12b"
+    }
+  ]
+}

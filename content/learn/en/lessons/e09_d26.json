@@ -1,0 +1,22 @@
+{
+  "id": "e09_d26",
+  "chapter": "e09",
+  "title": "Eleven rak'ahs",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "His night prayer",
+      "body": "Aisha said: the Prophet ﷺ did not pray more than eleven rak'ahs at night, in Ramadan or outside it. He prayed four, and do not ask about their beauty and length.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_26a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_26b"
+    }
+  ]
+}

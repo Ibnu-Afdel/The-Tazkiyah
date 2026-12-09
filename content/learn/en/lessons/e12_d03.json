@@ -1,0 +1,22 @@
+{
+  "id": "e12_d03",
+  "chapter": "e12",
+  "title": "A Hajj that is accepted",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Like the day he was born",
+      "body": "The Prophet ﷺ said: whoever performs Hajj for Allah and does not commit obscenity or wrongdoing returns like the day his mother bore him. And: an accepted Hajj (mabrur) has no reward except Paradise.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_03b"
+    }
+  ]
+}

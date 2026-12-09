@@ -1,0 +1,22 @@
+{
+  "id": "e09_d13",
+  "chapter": "e09",
+  "title": "የረያን በር",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የጿሚዎች በር",
+      "body": "ነቢዩ ﷺ፦ በጀነት ውስጥ ረያን የሚባል በር አለ፤ በትንሣኤ ቀን ጿሚዎች በእርሱ ይገባሉ፤ ከእነርሱ ሌላ ማንም አይገባበትም ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_13a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_13b"
+    }
+  ]
+}

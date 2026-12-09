@@ -1,0 +1,22 @@
+{
+  "id": "e09_d11",
+  "chapter": "e09",
+  "title": "Say: I am fasting",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "When someone insults you",
+      "body": "The Prophet ﷺ said: if someone insults the fasting person or fights him, let him say: \"I am fasting.\" The fast trains the self to stay calm.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_11a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_11b"
+    }
+  ]
+}

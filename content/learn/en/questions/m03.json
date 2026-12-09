@@ -1,0 +1,150 @@
+[
+  {
+    "id": "q_m03_uswa",
+    "type": "choose",
+    "prompt": "Which surah says the Messenger of Allah ﷺ is an excellent example for us?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Al-Ahzab"
+      },
+      {
+        "id": "b",
+        "text": "Al-Fatiha"
+      },
+      {
+        "id": "c",
+        "text": "Al-Kawthar"
+      },
+      {
+        "id": "d",
+        "text": "Al-Ikhlas"
+      }
+    ],
+    "explanation": "Al-Ahzab 33:21: there has certainly been for you in the Messenger of Allah an excellent example.",
+    "source": "Quran 33:21; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_follow",
+    "type": "choose",
+    "prompt": "According to Al Imran 3:31, what shows true love of Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Following the Prophet ﷺ"
+      },
+      {
+        "id": "b",
+        "text": "Saying it often"
+      },
+      {
+        "id": "c",
+        "text": "A feeling in the heart only"
+      },
+      {
+        "id": "d",
+        "text": "Coming from a family of scholars"
+      }
+    ],
+    "explanation": "Say: if you love Allah, then follow me; Allah will love you. Ibn Kathir: this verse judges every claim of loving Allah.",
+    "source": "Quran 3:31; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_khuluq",
+    "type": "choose",
+    "prompt": "How did Aisha describe the character of the Prophet ﷺ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "His character was the Quran"
+      },
+      {
+        "id": "b",
+        "text": "He rarely spoke"
+      },
+      {
+        "id": "c",
+        "text": "He was always serious"
+      },
+      {
+        "id": "d",
+        "text": "He avoided people"
+      }
+    ],
+    "explanation": "She said: his character was the Quran. Ibn Baz: he acted on its commands and kept away from what it forbids.",
+    "source": "Sahih Muslim; Ibn Baz, Majmu' Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_bidah_tf",
+    "type": "truefalse",
+    "prompt": "A new act of worship that is not from the religion is accepted if the intention is good.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: whoever introduces into this matter of ours what is not from it, it is rejected.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_love",
+    "type": "choose",
+    "prompt": "Faith is not complete until the Prophet ﷺ is more beloved to a person than whom?",
+    "options": [
+      {
+        "id": "a",
+        "text": "His father, his child and all people"
+      },
+      {
+        "id": "b",
+        "text": "Only his friends"
+      },
+      {
+        "id": "c",
+        "text": "Only strangers"
+      },
+      {
+        "id": "d",
+        "text": "No one, love is not part of faith"
+      }
+    ],
+    "explanation": "None of you truly believes until I am more beloved to him than his father, his child and all people.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m03_ten",
+    "type": "choose",
+    "prompt": "Whoever sends one blessing (salah) upon the Prophet ﷺ, Allah sends how many upon him?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ten"
+      },
+      {
+        "id": "b",
+        "text": "One"
+      },
+      {
+        "id": "c",
+        "text": "Seventy"
+      },
+      {
+        "id": "d",
+        "text": "Two"
+      }
+    ],
+    "explanation": "Whoever sends one blessing upon me, Allah sends ten upon him.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

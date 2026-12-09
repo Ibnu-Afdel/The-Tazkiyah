@@ -1,0 +1,28 @@
+{
+  "id": "m07_l2",
+  "chapter": "m07",
+  "title": "Coming back to Allah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "An open door",
+      "body": "\"Allah stretches out His hand at night so that the one who sinned by day may repent, and stretches out His hand by day so that the one who sinned by night may repent, until the sun rises from the west.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_hand"
+    },
+    {
+      "type": "read",
+      "title": "Every day",
+      "body": "The Prophet ﷺ said: \"By Allah, I seek Allah's forgiveness and repent to Him more than seventy times a day.\" Saying astaghfirullah is a habit for every day.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_seventy"
+    }
+  ]
+}

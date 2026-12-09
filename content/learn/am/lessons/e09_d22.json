@@ -1,0 +1,22 @@
+{
+  "id": "e09_d22",
+  "chapter": "e09",
+  "title": "ከሺህ ወራት የተሻለ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የመወሰኛ ሌሊት",
+      "body": "አላህ፦ «የመወሰኛ ሌሊት ከሺህ ወራት በላጭ ናት። በእርሷ ውስጥ መላእክትና መንፈሱ በጌታቸው ፈቃድ ይወርዳሉ» ይላል (አል-ቀድር 97:3–4)። መንፈሱ ጂብሪል ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_22a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_22b"
+    }
+  ]
+}

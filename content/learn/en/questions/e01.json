@@ -1,0 +1,442 @@
+[
+  {
+    "id": "q_e01_01a",
+    "type": "choose",
+    "prompt": "In al-Anfal 8:30, what does Allah say about the plot against the Prophet ﷺ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They plot, and Allah plans, and He is the best of planners"
+      },
+      {
+        "id": "b",
+        "text": "Their plot succeeded"
+      },
+      {
+        "id": "c",
+        "text": "Allah left the matter to people"
+      },
+      {
+        "id": "d",
+        "text": "The Prophet ﷺ planned against them first"
+      }
+    ],
+    "explanation": "They plot, and Allah plans, and Allah is the best of planners.",
+    "source": "Quran 8:30; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_01b",
+    "type": "truefalse",
+    "prompt": "Quraysh plotted to restrain, kill or drive out the Prophet ﷺ.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Allah names all three in al-Anfal 8:30.",
+    "source": "Quran 8:30; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_02a",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ say about Makkah as he left it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is the best and most beloved land to Allah"
+      },
+      {
+        "id": "b",
+        "text": "He was glad to leave it"
+      },
+      {
+        "id": "c",
+        "text": "Madinah was better in every way"
+      },
+      {
+        "id": "d",
+        "text": "He said nothing about it"
+      }
+    ],
+    "explanation": "By Allah, you are the best of Allah's land and the most beloved land to Allah.",
+    "source": "Sunan al-Tirmidhi; al-Nasa'i, al-Sunan al-Kubra (sahih per al-Albani); Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_02b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ left Makkah because he no longer loved it.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He loved it. He said: had I not been driven out of you, I would not have left.",
+    "source": "Sunan al-Tirmidhi; al-Nasa'i, al-Sunan al-Kubra (sahih per al-Albani); Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_03a",
+    "type": "choose",
+    "prompt": "What happened to Suraqa's horse when he came near the Prophet ﷺ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its forelegs sank into the ground"
+      },
+      {
+        "id": "b",
+        "text": "It ran away into the desert"
+      },
+      {
+        "id": "c",
+        "text": "It threw him into a well"
+      },
+      {
+        "id": "d",
+        "text": "Nothing happened to it"
+      }
+    ],
+    "explanation": "His horse's forelegs sank into the ground up to the knees.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_03b",
+    "type": "truefalse",
+    "prompt": "Suraqa asked for safety, and it was written for him.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He asked for a written guarantee, and the Prophet ﷺ had it written.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_04a",
+    "type": "choose",
+    "prompt": "Purifying at home, then praying in the mosque of Quba, has a reward like what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An Umrah"
+      },
+      {
+        "id": "b",
+        "text": "A Hajj"
+      },
+      {
+        "id": "c",
+        "text": "A month of fasting"
+      },
+      {
+        "id": "d",
+        "text": "Freeing a slave"
+      }
+    ],
+    "explanation": "It has a reward like that of an Umrah.",
+    "source": "Sunan Ibn Majah (sahih per al-Albani, Sahih al-Targhib); Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_04b",
+    "type": "truefalse",
+    "prompt": "The reward of Quba is only for someone who purifies himself inside the mosque.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The hadith says: whoever purifies himself in his house, then comes to the mosque of Quba.",
+    "source": "Sunan Ibn Majah (sahih per al-Albani, Sahih al-Targhib); Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_05a",
+    "type": "choose",
+    "prompt": "Which of these was in the first words the Prophet ﷺ said in Madinah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Spread the salam and feed others"
+      },
+      {
+        "id": "b",
+        "text": "Build high houses"
+      },
+      {
+        "id": "c",
+        "text": "Gather wealth for hard days"
+      },
+      {
+        "id": "d",
+        "text": "Avoid the people of Madinah"
+      }
+    ],
+    "explanation": "Spread the salam, feed others, and pray at night while people sleep.",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani, al-Silsila al-Sahiha)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_05b",
+    "type": "truefalse",
+    "prompt": "In this hadith, praying at night while people sleep leads to Paradise in peace.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Pray at night while people sleep, and you will enter Paradise in peace.",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani, al-Silsila al-Sahiha)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_06a",
+    "type": "choose",
+    "prompt": "In al-Hashr 59:9, the Ansar preferred the emigrants over themselves even when?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They were in need themselves"
+      },
+      {
+        "id": "b",
+        "text": "They were paid for it"
+      },
+      {
+        "id": "c",
+        "text": "They had more than enough"
+      },
+      {
+        "id": "d",
+        "text": "The Prophet ﷺ ordered each case"
+      }
+    ],
+    "explanation": "\"...and they prefer them over themselves, even if they are in need.\"",
+    "source": "Quran 59:9; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_06b",
+    "type": "truefalse",
+    "prompt": "Allah says the Ansar loved those who emigrated to them.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "\"They love those who emigrated to them\" (al-Hashr 59:9).",
+    "source": "Quran 59:9; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_07a",
+    "type": "choose",
+    "prompt": "When his people said \"We are surely overtaken!\", what did Musa reply?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No! My Lord is with me; He will guide me"
+      },
+      {
+        "id": "b",
+        "text": "Let us go back to Pharaoh"
+      },
+      {
+        "id": "c",
+        "text": "Let us fight them now"
+      },
+      {
+        "id": "d",
+        "text": "Let us scatter and hide"
+      }
+    ],
+    "explanation": "\"No! My Lord is with me; He will guide me\" (26:62).",
+    "source": "Quran 26:61-63; Tafsir Ibn Kathir; Ibn Uthaymin, Tafsir Surat al-Shu'ara",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_07b",
+    "type": "truefalse",
+    "prompt": "After Musa's reply, Allah split the sea for him and his people.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Allah told Musa to strike the sea with his staff, and it split (26:63).",
+    "source": "Quran 26:61-63; Tafsir Ibn Kathir; Ibn Uthaymin, Tafsir Surat al-Shu'ara",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_08a",
+    "type": "choose",
+    "prompt": "When did Pharaoh say \"I believe\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When drowning overtook him"
+      },
+      {
+        "id": "b",
+        "text": "When Musa first came to him"
+      },
+      {
+        "id": "c",
+        "text": "After the magicians believed"
+      },
+      {
+        "id": "d",
+        "text": "Never, he stayed silent"
+      }
+    ],
+    "explanation": "\"Until, when drowning overtook him, he said: I believe\" (10:90).",
+    "source": "Quran 10:90-92; Ibn Kathir, al-Bidaya wa al-Nihaya; Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_08b",
+    "type": "truefalse",
+    "prompt": "Pharaoh's faith at the moment of drowning was accepted from him.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Allah said: \"Now? When you disobeyed before?\" Faith does not help once death is seen.",
+    "source": "Quran 10:90-92; Ibn Kathir, al-Bidaya wa al-Nihaya; Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_09a",
+    "type": "choose",
+    "prompt": "\"If I live until next year, I will fast...\" Which day did the Prophet ﷺ mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The ninth of Muharram"
+      },
+      {
+        "id": "b",
+        "text": "The first of Muharram"
+      },
+      {
+        "id": "c",
+        "text": "The fifteenth of Muharram"
+      },
+      {
+        "id": "d",
+        "text": "The last day of the year"
+      }
+    ],
+    "explanation": "If I live until next year, I will fast the ninth.",
+    "source": "Sahih Muslim; Ibn Hajar, al-Talkhis al-Habir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_09b",
+    "type": "truefalse",
+    "prompt": "Fasting the ninth together with the tenth of Muharram is Sunnah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said he would fast the ninth if he lived to the next year.",
+    "source": "Sahih Muslim; Ibn Hajar, al-Talkhis al-Habir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_10a",
+    "type": "choose",
+    "prompt": "What is the Sunnah on the day of Ashura?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To fast it"
+      },
+      {
+        "id": "b",
+        "text": "To hold a festive meal"
+      },
+      {
+        "id": "c",
+        "text": "To mourn and wail"
+      },
+      {
+        "id": "d",
+        "text": "To wear kohl for the year"
+      }
+    ],
+    "explanation": "The Sunnah of Ashura is fasting; the added customs have no authentic report.",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Taymiyyah, Minhaj al-Sunna",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_10b",
+    "type": "truefalse",
+    "prompt": "Mourning rituals on Ashura come from the Sunnah of the Prophet ﷺ.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Ibn Taymiyyah said none of this is reported authentically from the Prophet ﷺ or his Companions.",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Taymiyyah, Minhaj al-Sunna",
+    "needs_review": true
+  }
+]

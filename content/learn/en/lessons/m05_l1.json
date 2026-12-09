@@ -1,0 +1,28 @@
+{
+  "id": "m05_l1",
+  "chapter": "m05",
+  "title": "The reward of the Quran",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Learn it and teach it",
+      "body": "The Prophet ﷺ said: \"The best of you are those who learn the Quran and teach it.\" Teaching can start at home, with one ayah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_best"
+    },
+    {
+      "type": "read",
+      "title": "Every letter counts",
+      "body": "\"Whoever reads a letter from the Book of Allah has a good deed, and a good deed is multiplied ten times. I do not say Alif Lam Mim is a letter: Alif is a letter, Lam is a letter and Mim is a letter.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m05_letter"
+    }
+  ]
+}

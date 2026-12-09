@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q_m09_fast",
+    "type": "choose",
+    "prompt": "Fasting Ramadan out of faith and hoping for reward leads to what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Past sins are forgiven"
+      },
+      {
+        "id": "b",
+        "text": "Wealth increases"
+      },
+      {
+        "id": "c",
+        "text": "No need to pray"
+      },
+      {
+        "id": "d",
+        "text": "Hajj is no longer due"
+      }
+    ],
+    "explanation": "Whoever fasts Ramadan out of faith and hoping for reward, his past sins are forgiven.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m09_qiyam_tf",
+    "type": "truefalse",
+    "prompt": "Praying at night in Ramadan out of faith and hoping for reward is a reason for past sins to be forgiven.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Whoever stands in prayer in Ramadan out of faith and hoping for reward, his past sins are forgiven.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m09_jibril",
+    "type": "choose",
+    "prompt": "Who met the Prophet ﷺ every night of Ramadan to study the Quran with him?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Jibril"
+      },
+      {
+        "id": "b",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "c",
+        "text": "Umar"
+      },
+      {
+        "id": "d",
+        "text": "Ibn Abbas"
+      }
+    ],
+    "explanation": "He ﷺ was most generous in Ramadan, when Jibril met him every night and studied the Quran with him.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m09_fitr",
+    "type": "choose",
+    "prompt": "When did the Prophet ﷺ order Zakat al-Fitr to be given?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Before people go out to the Eid prayer"
+      },
+      {
+        "id": "b",
+        "text": "Any time after the Eid prayer"
+      },
+      {
+        "id": "c",
+        "text": "Only at the start of Ramadan"
+      },
+      {
+        "id": "d",
+        "text": "On the day of Arafah"
+      }
+    ],
+    "explanation": "He ﷺ ordered that it be given before the people go out to the prayer.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

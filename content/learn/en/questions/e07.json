@@ -1,0 +1,310 @@
+[
+  {
+    "id": "q_e07_01a",
+    "type": "choose",
+    "prompt": "According to al-Isra 17:1, the Night Journey went from al-Masjid al-Haram to where?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Al-Masjid al-Aqsa"
+      },
+      {
+        "id": "b",
+        "text": "The mosque of Quba"
+      },
+      {
+        "id": "c",
+        "text": "Mount Sinai"
+      },
+      {
+        "id": "d",
+        "text": "Madinah"
+      }
+    ],
+    "explanation": "\"...from al-Masjid al-Haram to al-Masjid al-Aqsa.\"",
+    "source": "Quran 17:1; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_01b",
+    "type": "truefalse",
+    "prompt": "Allah says He blessed the surroundings of al-Masjid al-Aqsa.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "\"...al-Masjid al-Aqsa, whose surroundings We have blessed\" (17:1).",
+    "source": "Quran 17:1; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_02a",
+    "type": "choose",
+    "prompt": "What did Ibn Baz say about the date of the Isra and Mi'raj?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No authentic hadith fixes it"
+      },
+      {
+        "id": "b",
+        "text": "It is the 27th of Rajab for certain"
+      },
+      {
+        "id": "c",
+        "text": "It is the first Friday of Rajab"
+      },
+      {
+        "id": "d",
+        "text": "It is the night of mid-Sha'ban"
+      }
+    ],
+    "explanation": "No authentic hadith fixes it, in Rajab or any other month.",
+    "source": "Ibn Baz, al-Tahdhir min al-Bida' (in Majmu' Fatawa wa Maqalat); Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_02b",
+    "type": "truefalse",
+    "prompt": "The Companions held a yearly celebration on the night of the Isra.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Ibn Baz said the Prophet ﷺ and his Companions did not celebrate it or single it out.",
+    "source": "Ibn Baz, al-Tahdhir min al-Bida' (in Majmu' Fatawa wa Maqalat); Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_03a",
+    "type": "choose",
+    "prompt": "After the prayers were lightened to five, what did Allah say?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are five, and they are fifty"
+      },
+      {
+        "id": "b",
+        "text": "Five, and the reward is five"
+      },
+      {
+        "id": "c",
+        "text": "Five now, fifty later"
+      },
+      {
+        "id": "d",
+        "text": "Pray as many as you can"
+      }
+    ],
+    "explanation": "They are five, and they are fifty; My word does not change.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_03b",
+    "type": "truefalse",
+    "prompt": "The five daily prayers were made obligatory on the night of the Mi'raj.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "They were given that night: fifty, lightened to five.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_04a",
+    "type": "choose",
+    "prompt": "Which surah's closing verses were among the three gifts of that night?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Al-Baqarah"
+      },
+      {
+        "id": "b",
+        "text": "Al-Kahf"
+      },
+      {
+        "id": "c",
+        "text": "Ya-Sin"
+      },
+      {
+        "id": "d",
+        "text": "Al-Mulk"
+      }
+    ],
+    "explanation": "He was given the five prayers, the closing verses of al-Baqarah, and forgiveness of the gravest sins.",
+    "source": "Sahih Muslim; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_04b",
+    "type": "truefalse",
+    "prompt": "The promise of forgiveness that night was for those who associate nothing with Allah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Forgiveness of the gravest sins for those of his nation who associate nothing with Allah.",
+    "source": "Sahih Muslim; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_05a",
+    "type": "choose",
+    "prompt": "When the Prophet ﷺ chose the milk, what did Jibril say?",
+    "options": [
+      {
+        "id": "a",
+        "text": "You have been guided to the fitrah"
+      },
+      {
+        "id": "b",
+        "text": "You should have taken both"
+      },
+      {
+        "id": "c",
+        "text": "Milk is only for children"
+      },
+      {
+        "id": "d",
+        "text": "Wine was better"
+      }
+    ],
+    "explanation": "You have been guided to the fitrah.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_05b",
+    "type": "truefalse",
+    "prompt": "Jibril said that had he taken the wine, his nation would have gone astray.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Had you taken the wine, your nation would have gone astray.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Hajar, Fath al-Bari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_06a",
+    "type": "choose",
+    "prompt": "To which places may one set out on a journey for worship in them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Al-Haram, the Prophet's mosque and al-Aqsa"
+      },
+      {
+        "id": "b",
+        "text": "Any famous shrine"
+      },
+      {
+        "id": "c",
+        "text": "Graves of righteous people"
+      },
+      {
+        "id": "d",
+        "text": "Any old mosque"
+      }
+    ],
+    "explanation": "Do not set out on a journey except to three mosques.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_06b",
+    "type": "truefalse",
+    "prompt": "Al-Masjid al-Aqsa is one of the three mosques named in this hadith.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Al-Masjid al-Haram, the mosque of the Messenger ﷺ, and al-Masjid al-Aqsa.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_07a",
+    "type": "choose",
+    "prompt": "How should a Muslim fast in Rajab?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As in other months, such as Mondays and Thursdays"
+      },
+      {
+        "id": "b",
+        "text": "Every day of the month"
+      },
+      {
+        "id": "c",
+        "text": "The first Thursday only, with a special prayer"
+      },
+      {
+        "id": "d",
+        "text": "Not at all"
+      }
+    ],
+    "explanation": "Rajab has no special fast; fast in it as in other months.",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e07_07b",
+    "type": "truefalse",
+    "prompt": "An authentic hadith gives fasting in Rajab a special reward above other months.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Ibn Taymiyyah said the hadiths on fasting Rajab in particular are all weak, even fabricated.",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  }
+]

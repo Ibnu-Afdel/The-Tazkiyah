@@ -1,0 +1,22 @@
+{
+  "id": "e09_d25",
+  "chapter": "e09",
+  "title": "ከኢማሙ ጋር እስከ መጨረሻ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሙሉ ሌሊት ይጻፍለታል",
+      "body": "ነቢዩ ﷺ፦ ኢማሙ እስኪጨርስ ድረስ ከእርሱ ጋር የሰገደ የሙሉ ሌሊት ሶላት ይጻፍለታል ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_25a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_25b"
+    }
+  ]
+}

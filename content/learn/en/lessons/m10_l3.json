@@ -1,0 +1,28 @@
+{
+  "id": "m10_l3",
+  "chapter": "m10",
+  "title": "Staying firm",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Believe, then be upright",
+      "body": "Sufyan ibn Abdullah asked: tell me something about Islam that I will not need to ask anyone else about. The Prophet ﷺ said: \"Say: I believe in Allah, then be upright.\" Ramadan has gone; keep going.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m10_istiqama"
+    },
+    {
+      "type": "read",
+      "title": "Good news for the upright",
+      "body": "Allah says: \"Those who say: our Lord is Allah, and then stay upright, the angels descend upon them: do not fear and do not grieve, and receive good news of the Paradise you were promised\" (Fussilat 41:30).",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m10_angels_tf"
+    }
+  ]
+}

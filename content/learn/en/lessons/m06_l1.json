@@ -1,0 +1,28 @@
+{
+  "id": "m06_l1",
+  "chapter": "m06",
+  "title": "Remember Allah, morning and evening",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Two times a day",
+      "body": "\"O you who believe, remember Allah with much remembrance, and glorify Him morning and evening\" (al-Ahzab 33:41–42). The morning and evening adhkar fill these two times.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_morning"
+    },
+    {
+      "type": "read",
+      "title": "Light words, heavy reward",
+      "body": "\"Whoever says Subhan Allah wa bihamdih a hundred times in a day, his sins are wiped away even if they are like the foam of the sea.\"",
+      "arabic": "سبحان الله وبحمده"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_foam"
+    }
+  ]
+}

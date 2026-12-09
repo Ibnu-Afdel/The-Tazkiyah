@@ -1,0 +1,22 @@
+{
+  "id": "e12_d08",
+  "chapter": "e12",
+  "title": "The day of Tarwiyah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "To Mina",
+      "body": "The 8th of Dhul Hijjah is the day of Tarwiyah. The pilgrims enter ihram for Hajj and go to Mina, where the Prophet ﷺ prayed Zuhr, Asr, Maghrib, Isha and the next Fajr, before going on to Arafah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_08a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_08b"
+    }
+  ]
+}

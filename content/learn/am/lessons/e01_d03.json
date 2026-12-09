@@ -1,0 +1,22 @@
+{
+  "id": "e01_d03",
+  "chapter": "e01",
+  "title": "ሱራቃና ፈረሱ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በመንገድ ላይ ጥበቃ",
+      "body": "ቁረይሽ ነቢዩን ﷺ እና አቡበክርን ለሚያመጣ ሽልማት አዘጋጁ። ሱራቃ ኢብኑ ማሊክ ተከተላቸው። ሲቀርባቸው የፈረሱ የፊት እግሮች እስከ ጉልበቱ መሬት ውስጥ ሰጠሙ። ደህንነትን ጠየቀ፤ ነቢዩም ﷺ እንዲጻፍለት አደረጉ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_03b"
+    }
+  ]
+}

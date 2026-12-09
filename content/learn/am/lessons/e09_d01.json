@@ -1,0 +1,22 @@
+{
+  "id": "e09_d01",
+  "chapter": "e09",
+  "title": "ከሌሊቱ ኒያ አድርጉ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ኒያ",
+      "body": "ነቢዩ ﷺ፦ ጾምን ከሌሊቱ ያላሰበ ጾም የለውም ብለዋል። ለረመዳን ኒያው ከፈጅር በፊት ይደረጋል። ቦታው ልብ ነው፤ ነገ እንደምትጾም ማወቅህ ኒያ ነው። በድምፅ መናገር ከሱንና አይደለም።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_01b"
+    }
+  ]
+}

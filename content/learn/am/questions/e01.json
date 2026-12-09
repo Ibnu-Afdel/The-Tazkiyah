@@ -1,0 +1,442 @@
+[
+  {
+    "id": "q_e01_01a",
+    "type": "choose",
+    "prompt": "በአል-አንፋል 8:30 አላህ በነቢዩ ﷺ ላይ ስለተደረገው ሴራ ምን ይላል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ያሴራሉ፤ አላህም ያሴርባቸዋል፤ እርሱም በላጭ ነው"
+      },
+      {
+        "id": "b",
+        "text": "ሴራቸው ተሳካ"
+      },
+      {
+        "id": "c",
+        "text": "አላህ ጉዳዩን ለሰዎች ተወው"
+      },
+      {
+        "id": "d",
+        "text": "ነቢዩ ﷺ ቀድመው አሴሩባቸው"
+      }
+    ],
+    "explanation": "ያሴራሉ፤ አላህም ያሴርባቸዋል፤ አላህም ከአሻጣሪዎች ሁሉ በላጭ ነው።",
+    "source": "Quran 8:30; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_01b",
+    "type": "truefalse",
+    "prompt": "ቁረይሽ ነቢዩን ﷺ ለማሰር፣ ለመግደል ወይም ለማባረር አሴሩ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አላህ ሦስቱንም በአል-አንፋል 8:30 ጠቅሷቸዋል።",
+    "source": "Quran 8:30; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_02a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ መካን ሲለቁ ስለ እርሷ ምን አሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከአላህ ምድር በላጯና በጣም የተወደደችው ናት"
+      },
+      {
+        "id": "b",
+        "text": "በመልቀቃቸው ተደሰቱ"
+      },
+      {
+        "id": "c",
+        "text": "መዲና በሁሉ ነገር ትበልጣለች"
+      },
+      {
+        "id": "d",
+        "text": "ምንም አላሉም"
+      }
+    ],
+    "explanation": "ወላሂ! አንቺ ከአላህ ምድር በላጯና ወደ አላህ በጣም የተወደድሽ ነሽ።",
+    "source": "Sunan al-Tirmidhi; al-Nasa'i, al-Sunan al-Kubra (sahih per al-Albani); Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_02b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ መካን የለቀቁት ስለማይወዷት ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ይወዷት ነበር። ከአንቺ ባልተባረርኩ ኖሮ አልወጣም ነበር ብለዋል።",
+    "source": "Sunan al-Tirmidhi; al-Nasa'i, al-Sunan al-Kubra (sahih per al-Albani); Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_03a",
+    "type": "choose",
+    "prompt": "ሱራቃ ወደ ነቢዩ ﷺ ሲቀርብ ፈረሱ ምን ሆነ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የፊት እግሮቹ መሬት ውስጥ ሰጠሙ"
+      },
+      {
+        "id": "b",
+        "text": "ወደ በረሃ ሸሸ"
+      },
+      {
+        "id": "c",
+        "text": "ጉድጓድ ውስጥ ጣለው"
+      },
+      {
+        "id": "d",
+        "text": "ምንም አልሆነም"
+      }
+    ],
+    "explanation": "የፈረሱ የፊት እግሮች እስከ ጉልበቱ መሬት ውስጥ ሰጠሙ።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_03b",
+    "type": "truefalse",
+    "prompt": "ሱራቃ ደህንነትን ጠየቀ፤ ተጻፈለትም።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የጽሑፍ ዋስትና ጠየቀ፤ ነቢዩም ﷺ እንዲጻፍለት አደረጉ።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_04a",
+    "type": "choose",
+    "prompt": "በቤት ተጣጥቦ በቁባእ መስጊድ መስገድ እንደ ምን ምንዳ አለው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እንደ ዑምራ"
+      },
+      {
+        "id": "b",
+        "text": "እንደ ሐጅ"
+      },
+      {
+        "id": "c",
+        "text": "እንደ አንድ ወር ጾም"
+      },
+      {
+        "id": "d",
+        "text": "ባሪያ ነጻ እንደማውጣት"
+      }
+    ],
+    "explanation": "እንደ ዑምራ ምንዳ አለው።",
+    "source": "Sunan Ibn Majah (sahih per al-Albani, Sahih al-Targhib); Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_04b",
+    "type": "truefalse",
+    "prompt": "የቁባእ ምንዳ በመስጊዱ ውስጥ ለሚጣጠብ ብቻ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሐዲሱ፦ በቤቱ ውስጥ ተጣጥቦ ወደ ቁባእ መስጊድ የመጣ ይላል።",
+    "source": "Sunan Ibn Majah (sahih per al-Albani, Sahih al-Targhib); Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_05a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በመዲና ከተናገሯቸው የመጀመሪያ ቃላት ውስጥ የትኛው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሰላምታን አስፋፉ፣ ምግብን አብሉ"
+      },
+      {
+        "id": "b",
+        "text": "ረጃጅም ቤቶችን ገንቡ"
+      },
+      {
+        "id": "c",
+        "text": "ለክፉ ቀን ገንዘብ አከማቹ"
+      },
+      {
+        "id": "d",
+        "text": "የመዲናን ሰዎች ራቁ"
+      }
+    ],
+    "explanation": "ሰላምታን አስፋፉ፣ ምግብን አብሉ፣ ሰዎች ተኝተው ሳሉ ስገዱ።",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani, al-Silsila al-Sahiha)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_05b",
+    "type": "truefalse",
+    "prompt": "በዚህ ሐዲስ ሰዎች ተኝተው ሳሉ በሌሊት መስገድ ጀነትን በሰላም ያስገባል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሰዎች ተኝተው ሳሉ ስገዱ፤ ጀነትን በሰላም ትገባላችሁ።",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani, al-Silsila al-Sahiha)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_06a",
+    "type": "choose",
+    "prompt": "በአል-ሐሽር 59:9 አንሷሮች ስደተኞችን ከራሳቸው ያስበለጡት መቼም ቢሆን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ራሳቸው ችግረኛ ቢሆኑም"
+      },
+      {
+        "id": "b",
+        "text": "ክፍያ ሲያገኙ"
+      },
+      {
+        "id": "c",
+        "text": "ከበቂ በላይ ሲኖራቸው"
+      },
+      {
+        "id": "d",
+        "text": "ነቢዩ ﷺ በየጉዳዩ ሲያዙ"
+      }
+    ],
+    "explanation": "«...በእነርሱም ላይ ችግር ቢኖርባቸውም እንኳ ከነፍሶቻቸው ያስበልጧቸዋል።»",
+    "source": "Quran 59:9; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_06b",
+    "type": "truefalse",
+    "prompt": "አላህ አንሷሮች ወደ እነርሱ የተሰደዱትን ይወዱ ነበር ይላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "«ወደ እነርሱ የተሰደዱትን ይወዳሉ» (አል-ሐሽር 59:9)።",
+    "source": "Quran 59:9; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_07a",
+    "type": "choose",
+    "prompt": "ሕዝቡ «እኛ በእርግጥ ተደረሰብን» ሲሉ ሙሳ ምን መለሰ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በፍጹም! ጌታዬ ከእኔ ጋር ነው፤ ይመራኛል"
+      },
+      {
+        "id": "b",
+        "text": "ወደ ፊርዐውን እንመለስ"
+      },
+      {
+        "id": "c",
+        "text": "አሁኑኑ እንዋጋቸው"
+      },
+      {
+        "id": "d",
+        "text": "ተበታትነን እንደበቅ"
+      }
+    ],
+    "explanation": "«በፍጹም! ጌታዬ ከእኔ ጋር ነው፤ በእርግጥ ይመራኛል» (26:62)።",
+    "source": "Quran 26:61-63; Tafsir Ibn Kathir; Ibn Uthaymin, Tafsir Surat al-Shu'ara",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_07b",
+    "type": "truefalse",
+    "prompt": "ከሙሳ መልስ በኋላ አላህ ባሕሩን ለእርሱና ለሕዝቡ ከፈለ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አላህ ሙሳን ባሕሩን በበትሩ እንዲመታ አዘዘው፤ ተከፈለም (26:63)።",
+    "source": "Quran 26:61-63; Tafsir Ibn Kathir; Ibn Uthaymin, Tafsir Surat al-Shu'ara",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_08a",
+    "type": "choose",
+    "prompt": "ፊርዐውን «አመንኩ» ያለው መቼ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "መስጠም በደረሰበት ጊዜ"
+      },
+      {
+        "id": "b",
+        "text": "ሙሳ መጀመሪያ ሲመጣለት"
+      },
+      {
+        "id": "c",
+        "text": "ጠንቋዮቹ ካመኑ በኋላ"
+      },
+      {
+        "id": "d",
+        "text": "በጭራሽ፣ ዝም አለ"
+      }
+    ],
+    "explanation": "«መስጠም በደረሰበት ጊዜ አመንኩ አለ» (10:90)።",
+    "source": "Quran 10:90-92; Ibn Kathir, al-Bidaya wa al-Nihaya; Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_08b",
+    "type": "truefalse",
+    "prompt": "ፊርዐውን በመስጠም ሰዓት ያሳየው እምነት ተቀባይነት አገኘ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አላህ፦ «አሁን? ከዚህ በፊት አምጸህ ነበር» አለ። ሞት ከታየ በኋላ እምነት አይጠቅምም።",
+    "source": "Quran 10:90-92; Ibn Kathir, al-Bidaya wa al-Nihaya; Ibn Uthaymin, al-Liqa' al-Shahri",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_09a",
+    "type": "choose",
+    "prompt": "«እስከሚቀጥለው ዓመት ብቆይ ... እጾማለሁ»። ነቢዩ ﷺ የትኛውን ቀን ማለታቸው ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የሙሐረም ዘጠነኛ ቀን"
+      },
+      {
+        "id": "b",
+        "text": "የሙሐረም መጀመሪያ ቀን"
+      },
+      {
+        "id": "c",
+        "text": "የሙሐረም ዐሥራ አምስተኛ ቀን"
+      },
+      {
+        "id": "d",
+        "text": "የዓመቱ መጨረሻ ቀን"
+      }
+    ],
+    "explanation": "እስከሚቀጥለው ዓመት ብቆይ ዘጠነኛውን እጾማለሁ።",
+    "source": "Sahih Muslim; Ibn Hajar, al-Talkhis al-Habir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_09b",
+    "type": "truefalse",
+    "prompt": "የሙሐረምን ዘጠነኛ ከዐሥረኛው ጋር መጾም ሱንና ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ እስከሚቀጥለው ዓመት ቢቆዩ ዘጠነኛውን እንደሚጾሙ ተናግረዋል።",
+    "source": "Sahih Muslim; Ibn Hajar, al-Talkhis al-Habir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_10a",
+    "type": "choose",
+    "prompt": "በዓሹራእ ቀን ሱንናው ምንድን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "መጾም"
+      },
+      {
+        "id": "b",
+        "text": "የበዓል ድግስ ማድረግ"
+      },
+      {
+        "id": "c",
+        "text": "ማዘንና ማልቀስ"
+      },
+      {
+        "id": "d",
+        "text": "ለዓመቱ ኩሕል መኳል"
+      }
+    ],
+    "explanation": "የዓሹራእ ሱንና ጾም ነው፤ የተጨመሩት ልማዶች ትክክለኛ ዘገባ የላቸውም።",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Taymiyyah, Minhaj al-Sunna",
+    "needs_review": true
+  },
+  {
+    "id": "q_e01_10b",
+    "type": "truefalse",
+    "prompt": "በዓሹራእ የሐዘን ሥርዓቶች ከነቢዩ ﷺ ሱንና የመጡ ናቸው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ኢብኑ ተይሚያ ከእነዚህ አንዱም ከነቢዩ ﷺ ወይም ከሶሐቦች በትክክል አልተዘገበም ብለዋል።",
+    "source": "Ibn Taymiyyah, Majmu' al-Fatawa (vol. 25); Ibn Taymiyyah, Minhaj al-Sunna",
+    "needs_review": true
+  }
+]

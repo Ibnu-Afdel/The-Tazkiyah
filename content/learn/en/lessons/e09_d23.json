@@ -1,0 +1,22 @@
+{
+  "id": "e09_d23",
+  "chapter": "e09",
+  "title": "The du'a of Laylat al-Qadr",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Ask for pardon",
+      "body": "Aisha asked: if I know which night is Laylat al-Qadr, what should I say? He ﷺ said: say, \"O Allah, You are pardoning and You love to pardon, so pardon me.\"",
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_23a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_23b"
+    }
+  ]
+}

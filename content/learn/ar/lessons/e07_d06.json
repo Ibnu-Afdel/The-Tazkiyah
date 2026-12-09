@@ -1,0 +1,22 @@
+{
+  "id": "e07_d06",
+  "chapter": "e07",
+  "title": "المساجد الثلاثة",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "شد الرحال",
+      "body": "قال النبي ﷺ: «لا تُشدّ الرحال إلا إلى ثلاثة مساجد: المسجد الحرام، ومسجد الرسول ﷺ، والمسجد الأقصى».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_06b"
+    }
+  ]
+}

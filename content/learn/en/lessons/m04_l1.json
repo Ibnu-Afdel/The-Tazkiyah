@@ -1,0 +1,28 @@
+{
+  "id": "m04_l1",
+  "chapter": "m04",
+  "title": "Kindness to parents",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Not even \"uff\"",
+      "body": "Allah commands kindness to parents, and says: \"Do not say to them uff, and do not repel them, but speak to them a noble word\" (al-Isra 17:23).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_uff"
+    },
+    {
+      "type": "read",
+      "title": "Your mother, then your mother",
+      "body": "A man asked the Prophet ﷺ: who most deserves my good company? He said: your mother. Then who? Your mother. Then who? Your mother. Then who? Your father.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_mother"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e01_d06",
+  "chapter": "e01",
+  "title": "Brothers who gave",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The Ansar",
+      "body": "The people of Madinah, the Ansar, welcomed the emigrants. Allah praised them: \"They love those who emigrated to them ... and they prefer them over themselves, even if they are in need\" (al-Hashr 59:9).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_06b"
+    }
+  ]
+}

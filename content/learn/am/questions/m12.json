@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q_m12_ten",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት በየትኞቹ ቀናት የሚሠራ መልካም ሥራ ወደ አላህ ይበልጥ ተወዳጅ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የዙልሒጃ የመጀመሪያዎቹ አስር ቀናት"
+      },
+      {
+        "id": "b",
+        "text": "የሸዕባን የመጨረሻ አስር ቀናት"
+      },
+      {
+        "id": "c",
+        "text": "የሙሐረም የመጀመሪያ አስር ቀናት"
+      },
+      {
+        "id": "d",
+        "text": "የሸዋል ቀናት"
+      }
+    ],
+    "explanation": "በውስጣቸው መልካም ሥራ ወደ አላህ ከእነዚህ አስር ቀናት ይበልጥ የሚወደድባቸው ቀናት የሉም።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_takbir",
+    "type": "choose",
+    "prompt": "ኢብኑ ዑመርና አቡ ሁረይራ በአስሩ ቀናት በገበያ ውስጥ ምን ያደርጉ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ተክቢራ ያደርጉ ነበር፤ ሰዎችም አብረዋቸው ያደርጉ ነበር"
+      },
+      {
+        "id": "b",
+        "text": "ምግብ ያለ ትርፍ ይሸጡ ነበር"
+      },
+      {
+        "id": "c",
+        "text": "ስለ ሐጅ ይሰብኩ ነበር"
+      },
+      {
+        "id": "d",
+        "text": "ቀኑን ሙሉ ዝም ይሉ ነበር"
+      }
+    ],
+    "explanation": "በአስሩ ቀናት ተክቢራ እያደረጉ ወደ ገበያ ይወጡ ነበር፤ ሰዎችም በተክቢራቸው ተክቢራ ያደርጉ ነበር።",
+    "source": "Sahih al-Bukhari (Ibn Umar and Abu Hurayra); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_hair_tf",
+    "type": "truefalse",
+    "prompt": "ኡድሒያ ለማረድ ያሰበ ሰው ከዙልሒጃ መግቢያ እስኪያርድ ድረስ ፀጉሩንና ጥፍሩን መቁረጥ የለበትም።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አስሩ ቀናት ሲገቡና ከእናንተ አንዱ ማረድ ሲፈልግ ከፀጉሩና ከቆዳው ምንም አይንካ።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m12_tashriq",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ የተሽሪቅ ቀናትን የምን ቀናት ብለው ገለጿቸው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የመብላት፣ የመጠጣትና አላህን የማውሳት"
+      },
+      {
+        "id": "b",
+        "text": "የጾም"
+      },
+      {
+        "id": "c",
+        "text": "የሐዘን"
+      },
+      {
+        "id": "d",
+        "text": "የዝምታ"
+      }
+    ],
+    "explanation": "የተሽሪቅ ቀናት የመብላት፣ የመጠጣትና አላህን የማውሳት ቀናት ናቸው።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

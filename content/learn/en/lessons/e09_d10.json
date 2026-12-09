@@ -1,0 +1,22 @@
+{
+  "id": "e09_d10",
+  "chapter": "e09",
+  "title": "Guard the tongue",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "More than food and drink",
+      "body": "The Prophet ﷺ said: \"Whoever does not leave false speech and acting on it, Allah has no need of him leaving his food and drink.\" The fast is also from lies, backbiting and harm.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_10b"
+    }
+  ]
+}

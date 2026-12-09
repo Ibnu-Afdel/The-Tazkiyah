@@ -1,0 +1,22 @@
+{
+  "id": "e09_d27",
+  "chapter": "e09",
+  "title": "The month of the Quran",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Sent down in Ramadan",
+      "body": "Allah says: \"The month of Ramadan in which the Quran was sent down, a guidance for people and clear proofs of guidance and the criterion\" (al-Baqarah 2:185). Give the Quran more of your time.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_27a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_27b"
+    }
+  ]
+}

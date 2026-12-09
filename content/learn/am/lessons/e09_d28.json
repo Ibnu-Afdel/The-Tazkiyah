@@ -1,0 +1,22 @@
+{
+  "id": "e09_d28",
+  "chapter": "e09",
+  "title": "ዘካተል ፊጥር፦ ምን ያህል",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አንድ ሷዕ ምግብ",
+      "body": "ኢብኑ ዑመር፦ የአላህ መልእክተኛ ﷺ ዘካተል ፊጥርን ግዴታ አደረጉ፤ አንድ ሷዕ ተምር ወይም አንድ ሷዕ ገብስ፣ በእያንዳንዱ ሙስሊም ላይ፣ ባሪያና ነጻ፣ ወንድና ሴት፣ ትንሽና ትልቅ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_28a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_28b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m07_l2",
+  "chapter": "m07",
+  "title": "ወደ አላህ መመለስ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ክፍት በር",
+      "body": "«አላህ በቀን የበደለ ተውባ እንዲያደርግ በሌሊት እጁን ይዘረጋል፤ በሌሊት የበደለ ተውባ እንዲያደርግ በቀን እጁን ይዘረጋል፤ ፀሐይ ከምዕራብ እስክትወጣ ድረስ።»",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_hand"
+    },
+    {
+      "type": "read",
+      "title": "በየቀኑ",
+      "body": "ነቢዩ ﷺ፦ «ወላሂ በቀን ከሰባ ጊዜ በላይ አላህን ምሕረት እጠይቃለሁ፤ ወደ እርሱም እመለሳለሁ» ብለዋል። አስተግፊሩላህ ማለት የየቀኑ ልማድ ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m07_seventy"
+    }
+  ]
+}

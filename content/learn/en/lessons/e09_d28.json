@@ -1,0 +1,22 @@
+{
+  "id": "e09_d28",
+  "chapter": "e09",
+  "title": "Zakat al-Fitr: how much",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A sa' of food",
+      "body": "Ibn Umar said: the Messenger of Allah ﷺ made Zakat al-Fitr obligatory: a sa' of dates or a sa' of barley, on every Muslim, slave and free, male and female, young and old.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_28a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_28b"
+    }
+  ]
+}

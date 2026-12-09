@@ -1,0 +1,22 @@
+{
+  "id": "e09_d22",
+  "chapter": "e09",
+  "title": "Better than a thousand months",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The Night of Decree",
+      "body": "Allah says: \"The Night of Decree is better than a thousand months. The angels and the Spirit descend in it by the permission of their Lord\" (al-Qadr 97:3–4). The Spirit is Jibril.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_22a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_22b"
+    }
+  ]
+}

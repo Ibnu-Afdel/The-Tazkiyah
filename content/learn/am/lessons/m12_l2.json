@@ -1,0 +1,28 @@
+{
+  "id": "m12_l2",
+  "chapter": "m12",
+  "title": "እርዱና ተከታዮቹ ቀናት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ከእርዱ በፊት",
+      "body": "ነቢዩ ﷺ፦ አስሩ ቀናት ሲገቡና ከእናንተ አንዱ ኡድሒያ ማረድ ሲፈልግ እስኪያርድ ድረስ ከፀጉሩና ከቆዳው ምንም አይንካ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m12_hair_tf"
+    },
+    {
+      "type": "read",
+      "title": "የተሽሪቅ ቀናት",
+      "body": "የዙልሒጃ 11ኛ፣ 12ኛና 13ኛ ቀናት የተሽሪቅ ቀናት ናቸው። ነቢዩ ﷺ የመብላት፣ የመጠጣትና አላህን የማውሳት ቀናት ናቸው ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m12_tashriq"
+    }
+  ]
+}

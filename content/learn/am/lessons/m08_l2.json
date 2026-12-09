@@ -1,0 +1,28 @@
+{
+  "id": "m08_l2",
+  "chapter": "m08",
+  "title": "ለረመዳን መዘጋጀት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አትቅደሙ",
+      "body": "ነቢዩ ﷺ፦ ረመዳንን ከእርሱ በፊት አንድ ወይም ሁለት ቀን በመጾም አትቅደሙት፤ እንደ ሰኞና ሐሙስ የለመዳችሁት ጾም ካልሆነ በስተቀር ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m08_before_tf"
+    },
+    {
+      "type": "read",
+      "title": "ዕዳህን ጨርስ",
+      "body": "ዓኢሻ የረመዳን ቀዷ ይኖርባቸው ነበር፤ ማካካስ የሚችሉት በሸዕባን ብቻ ነበር። አዲሱ ረመዳን ከመድረሱ በፊት ያመለጡ ጾሞችን ለመጨረስ ሸዕባን ጥሩ ጊዜ ነው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m08_qada"
+    }
+  ]
+}

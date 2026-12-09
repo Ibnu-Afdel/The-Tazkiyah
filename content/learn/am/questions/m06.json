@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m06_morning",
+    "type": "choose",
+    "prompt": "በአል-አሕዛብ 33:42 አማኞች አላህን እንዲያወድሱ የታዘዙት መቼ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በጠዋትና በማታ"
+      },
+      {
+        "id": "b",
+        "text": "በጁሙዓ ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "በረመዳን ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "በሌሊት ብቻ"
+      }
+    ],
+    "explanation": "አላህን በብዙ ዝክር አውሱት፤ በጠዋትና በማታም አጥሩት።",
+    "source": "Quran 33:41–42; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_foam",
+    "type": "choose",
+    "prompt": "«ሱብሓነላሂ ወቢሐምዲሂ»ን በቀን መቶ ጊዜ ማለት ኃጢአቶችን እንደ ምን ቢሆኑም ያብሳል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እንደ ባሕር አረፋ"
+      },
+      {
+        "id": "b",
+        "text": "እንደ በረሃ አሸዋ"
+      },
+      {
+        "id": "c",
+        "text": "እንደ ዛፍ ቅጠል"
+      },
+      {
+        "id": "d",
+        "text": "እንደ ሰማይ ከዋክብት"
+      }
+    ],
+    "explanation": "በቀን መቶ ጊዜ ያላት ሰው ኃጢአቱ እንደ ባሕር አረፋ ቢሆንም ይታበስለታል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_sayyid_tf",
+    "type": "truefalse",
+    "prompt": "ሰዪዱል ኢስቲግፋርን ቀን ላይ አምኖበት ያለና ከማታ በፊት የሞተ ከጀነት ሰዎች ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ስለ ሰዪዱል ኢስቲግፋር ይህን ብለዋል፤ ሌሊት ብሎ ከጠዋት በፊት የሞተም እንዲሁ ነው።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_muawwidhat",
+    "type": "choose",
+    "prompt": "በዚህ ሐዲስ አል-ኢኽላስ፣ አል-ፈለቅና አን-ናስ በጠዋትና በማታ ስንት ጊዜ ይነበባሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሦስት ጊዜ"
+      },
+      {
+        "id": "b",
+        "text": "አንድ ጊዜ"
+      },
+      {
+        "id": "c",
+        "text": "ሰባት ጊዜ"
+      },
+      {
+        "id": "d",
+        "text": "አስር ጊዜ"
+      }
+    ],
+    "explanation": "ቁል ሁወላሁ አሐድንና ሁለቱን የመጠበቂያ ሱራዎች በማታና በጠዋት ሦስት ጊዜ አንብብ፤ ከሁሉም ነገር ይበቁሃል።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_ibadah",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ዱዓን ምን ብለው ጠሩት?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ዒባዳ"
+      },
+      {
+        "id": "b",
+        "text": "ልማድ"
+      },
+      {
+        "id": "c",
+        "text": "ለዑለማ ብቻ የሆነ ነገር"
+      },
+      {
+        "id": "d",
+        "text": "ለችግር ጊዜ ብቻ የሆነ ነገር"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ዱዓ ዒባዳ ነው አሉ፤ ከዚያም «ለምኑኝ እመልስላችኋለሁ» (40:60) የሚለውን አነበቡ።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Quran 40:60",
+    "needs_review": true
+  },
+  {
+    "id": "q_m06_iqamah_tf",
+    "type": "truefalse",
+    "prompt": "በአዛንና በኢቃማ መካከል ያለ ዱዓ አይመለስም።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ በአዛንና በኢቃማ መካከል ያለ ዱዓ አይመለስም ብለዋል።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani, Irwa' al-Ghalil 244)",
+    "needs_review": true
+  }
+]

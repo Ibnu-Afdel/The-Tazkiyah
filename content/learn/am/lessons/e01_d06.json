@@ -1,0 +1,22 @@
+{
+  "id": "e01_d06",
+  "chapter": "e01",
+  "title": "የሰጡ ወንድሞች",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አንሷሮች",
+      "body": "የመዲና ሰዎች (አንሷሮች) ስደተኞችን ተቀበሉ። አላህም አወደሳቸው፦ «ወደ እነርሱ የተሰደዱትን ይወዳሉ ... በእነርሱም ላይ ችግር ቢኖርባቸውም እንኳ ከነፍሶቻቸው ያስበልጧቸዋል» (አል-ሐሽር 59:9)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_06b"
+    }
+  ]
+}

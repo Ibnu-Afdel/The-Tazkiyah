@@ -1,0 +1,22 @@
+{
+  "id": "e07_d02",
+  "chapter": "e07",
+  "title": "A night with no known date",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "What is known",
+      "body": "Ibn Baz said no authentic hadith fixes the night of the Isra and Mi'raj, in Rajab or any other month. And even if its date were known, the Prophet ﷺ and his Companions did not single it out with worship or a celebration, so neither do we.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_02a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_02b"
+    }
+  ]
+}

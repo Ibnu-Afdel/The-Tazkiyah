@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m01_sacred",
+    "type": "choose",
+    "prompt": "ከእነዚህ ውስጥ ከአራቱ የተከበሩ ወራት አንዱ የቱ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሙሐረም"
+      },
+      {
+        "id": "b",
+        "text": "ረመዳን"
+      },
+      {
+        "id": "c",
+        "text": "ሸዋል"
+      },
+      {
+        "id": "d",
+        "text": "ሰፈር"
+      }
+    ],
+    "explanation": "አራቱ የተከበሩ ወራት ዙልቀዕዳ፣ ዙልሒጃ፣ ሙሐረምና ረጀብ ናቸው።",
+    "source": "Quran 9:36; Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_best_fast",
+    "type": "choose",
+    "prompt": "በሐዲሱ መሠረት ከረመዳን ቀጥሎ በላጩ ጾም በየትኛው ወር ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የአላህ ወር ሙሐረም"
+      },
+      {
+        "id": "b",
+        "text": "ሸዕባን"
+      },
+      {
+        "id": "c",
+        "text": "ረጀብ"
+      },
+      {
+        "id": "d",
+        "text": "ሸዋል"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ከረመዳን ቀጥሎ በላጩ ጾም የአላህ ወር በሆነው በሙሐረም ነው ብለዋል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_musa",
+    "type": "choose",
+    "prompt": "አሹራ አላህ የትኛውን ነቢይና ሕዝቡን ያዳነበት ቀን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሙሳ"
+      },
+      {
+        "id": "b",
+        "text": "ኑሕ"
+      },
+      {
+        "id": "c",
+        "text": "ኢብራሂም"
+      },
+      {
+        "id": "d",
+        "text": "ዩኑስ"
+      }
+    ],
+    "explanation": "አላህ ሙሳንና የእስራኤልን ልጆች ከጠላታቸው ያዳነበት ቀን ነው፤ ሙሳም ጾሙት።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_ashura_tf",
+    "type": "truefalse",
+    "prompt": "የአሹራን ቀን መጾም ያለፈውን ዓመት ያስምራል ተብሎ ይከጀላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ የአሹራ ጾም ያለፈውን ዓመት እንዲያስምር ከአላህ እከጅላለሁ ብለዋል።",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_cave",
+    "type": "choose",
+    "prompt": "በሂጅራ ወቅት በዋሻው ውስጥ ነቢዩ ﷺ ለአቡበክር ምን አሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "«አላህ ሦስተኛቸው የሆነ ሁለት ሰዎችን ምን ትጠረጥራለህ?»"
+      },
+      {
+        "id": "b",
+        "text": "«ወደ መካ እንመለስ»"
+      },
+      {
+        "id": "c",
+        "text": "«በመግቢያው ላይ እንዋጋቸዋለን»"
+      },
+      {
+        "id": "d",
+        "text": "«እስክመለስ እዚህ ቆይ»"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ አላህ ሦስተኛቸው የሆነ ሁለት ሰዎችን ምን ትጠረጥራለህ አሉ። አላህም፦ አትዘን አላህ ከእኛ ጋር ነው ይላል (9:40)።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Quran 9:40",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_emigrant_tf",
+    "type": "truefalse",
+    "prompt": "በሐዲሱ መሠረት ስደተኛ ማለት አላህ የከለከለውን የተወ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሙስሊም ሙስሊሞች ከምላሱና ከእጁ የዳኑለት ነው፤ ስደተኛም አላህ የከለከለውን የተወ ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

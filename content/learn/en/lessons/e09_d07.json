@@ -1,0 +1,22 @@
+{
+  "id": "e09_d07",
+  "chapter": "e09",
+  "title": "What to break the fast with",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Dates, then water",
+      "body": "Anas said: the Prophet ﷺ used to break his fast before praying with fresh dates; if there were none, then with dried dates; and if there were none, he took a few sips of water.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_07b"
+    }
+  ]
+}

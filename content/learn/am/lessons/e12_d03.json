@@ -1,0 +1,22 @@
+{
+  "id": "e12_d03",
+  "chapter": "e12",
+  "title": "ተቀባይነት ያለው ሐጅ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "እንደተወለደበት ቀን",
+      "body": "ነቢዩ ﷺ፦ ለአላህ ብሎ ሐጅ አድርጎ ያልተዳራና ያላመፀ እናቱ እንደወለደችው ቀን ሆኖ ይመለሳል ብለዋል። ደግሞም፦ ተቀባይነት ያለው (መብሩር) ሐጅ ምንዳው ጀነት እንጂ ሌላ አይደለም ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_03b"
+    }
+  ]
+}

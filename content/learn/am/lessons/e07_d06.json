@@ -1,0 +1,22 @@
+{
+  "id": "e07_d06",
+  "chapter": "e07",
+  "title": "ሦስት መስጊዶች",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ለዒባዳ የሚደረጉ ጉዞዎች",
+      "body": "ነቢዩ ﷺ፦ «ከሦስት መስጊዶች በስተቀር ጉዞ አትጀምሩ፦ የተከበረው መስጊድ፣ የመልክተኛው ﷺ መስጊድና አል-መስጂድ አል-አቅሷ» ብለዋል። በውስጣቸው ለመስገድ ተብሎ የሚጓዝባቸው እነዚህ ብቻ ናቸው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_06b"
+    }
+  ]
+}

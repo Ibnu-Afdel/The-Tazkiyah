@@ -1,0 +1,28 @@
+{
+  "id": "m02_l2",
+  "chapter": "m02",
+  "title": "حسن الخلق",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "أثقل ما في الميزان",
+      "body": "ما من شيء أثقل في ميزان المؤمن يوم القيامة من حسن الخلق، وهو عمل تعمله طوال يومك مع كل من تلقاه.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m02_scale"
+    },
+    {
+      "type": "read",
+      "title": "يبدأ بالصغير",
+      "body": "«لا تحقرنّ من المعروف شيئًا، ولو أن تلقى أخاك بوجه طليق». و«تبسّمك في وجه أخيك لك صدقة».",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m02_smile_tf"
+    }
+  ]
+}

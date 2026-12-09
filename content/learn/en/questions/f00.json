@@ -1,0 +1,194 @@
+[
+  {
+    "id": "q_f00_moons",
+    "type": "choose",
+    "prompt": "According to al-Baqarah 2:189, what are the new moons?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measures of time for people and for Hajj"
+      },
+      {
+        "id": "b",
+        "text": "Signs of good or bad luck"
+      },
+      {
+        "id": "c",
+        "text": "Only a sign of the weather"
+      },
+      {
+        "id": "d",
+        "text": "Times for farming alone"
+      }
+    ],
+    "explanation": "\"They ask you about the new moons. Say: they are measures of time for people and for Hajj.\"",
+    "source": "Quran 2:189, 9:36; Tafsir al-Sa'di; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_hijra",
+    "type": "choose",
+    "prompt": "From what did the Companions start counting the Islamic years?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Prophet's ﷺ arrival in Madinah"
+      },
+      {
+        "id": "b",
+        "text": "The Prophet's ﷺ birth"
+      },
+      {
+        "id": "c",
+        "text": "The first revelation"
+      },
+      {
+        "id": "d",
+        "text": "The Prophet's ﷺ death"
+      }
+    ],
+    "explanation": "Sahl ibn Sa'd: they did not count from his mission or his death, only from his arrival in Madinah.",
+    "source": "Sahih al-Bukhari; Ibn Kathir, al-Bidaya wa al-Nihaya",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_friday",
+    "type": "choose",
+    "prompt": "According to the hadith, what is the best day on which the sun rises?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Friday"
+      },
+      {
+        "id": "b",
+        "text": "Monday"
+      },
+      {
+        "id": "c",
+        "text": "Thursday"
+      },
+      {
+        "id": "d",
+        "text": "Saturday"
+      }
+    ],
+    "explanation": "The best day on which the sun rises is Friday: on it Adam was created.",
+    "source": "Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_salawat_tf",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ told us to send many blessings upon him on Friday.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "He ﷺ said: send many blessings upon me on Friday, for your blessings are shown to me.",
+    "source": "Sunan Abi Dawud (sahih per al-Albani, al-Silsila al-Sahiha 1527)",
+    "needs_review": true
+  },
+  {
+    "id": "q_weekly_fast",
+    "type": "choose",
+    "prompt": "Which two days of the week did the Prophet ﷺ regularly fast?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monday and Thursday"
+      },
+      {
+        "id": "b",
+        "text": "Tuesday and Friday"
+      },
+      {
+        "id": "c",
+        "text": "Wednesday and Saturday"
+      },
+      {
+        "id": "d",
+        "text": "Saturday and Sunday"
+      }
+    ],
+    "explanation": "He ﷺ used to fast on Mondays and Thursdays.",
+    "source": "Jami at-Tirmidhi; Sunan an-Nasa'i",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_ontime",
+    "type": "choose",
+    "prompt": "Which deed did the Prophet ﷺ name first as most beloved to Allah?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The prayer at its time"
+      },
+      {
+        "id": "b",
+        "text": "Building a mosque"
+      },
+      {
+        "id": "c",
+        "text": "Fasting every day"
+      },
+      {
+        "id": "d",
+        "text": "Travelling for Umrah"
+      }
+    ],
+    "explanation": "Ibn Mas'ud asked which deed is most beloved to Allah. He said: the prayer at its time.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_twelve",
+    "type": "choose",
+    "prompt": "What is promised for praying twelve voluntary rak'ahs every day and night?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A house in Paradise"
+      },
+      {
+        "id": "b",
+        "text": "Wealth in this life"
+      },
+      {
+        "id": "c",
+        "text": "A long life"
+      },
+      {
+        "id": "d",
+        "text": "Nothing beyond the obligatory"
+      }
+    ],
+    "explanation": "Whoever prays twelve rak'ahs in a day and night, a house is built for him in Paradise.",
+    "source": "Sahih Muslim; Sunan al-Nasa'i (Sahih Sunan al-Nasa'i, al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_f00_duha_tf",
+    "type": "truefalse",
+    "prompt": "Two rak'ahs of Duha are enough for the charity due on every joint of the body.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Charity is due on every joint each morning, and two rak'ahs of Duha suffice for it.",
+    "source": "Sahih Muslim; Ibn Rajab, Jami' al-Ulum wa al-Hikam",
+    "needs_review": true
+  }
+]

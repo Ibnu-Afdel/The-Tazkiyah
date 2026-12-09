@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m11_hajj_tf",
+    "type": "truefalse",
+    "prompt": "Dhul Qa'dah is one of the months of Hajj.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Ibn Umar said the months of Hajj are Shawwal, Dhul Qa'dah and the ten days of Dhul Hijjah.",
+    "source": "Quran 2:197; Sahih al-Bukhari (Ibn Umar)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m11_umrah",
+    "type": "choose",
+    "prompt": "Except the one with his Hajj, in which month were all the Umrahs of the Prophet ﷺ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dhul Qa'dah"
+      },
+      {
+        "id": "b",
+        "text": "Ramadan"
+      },
+      {
+        "id": "c",
+        "text": "Rajab"
+      },
+      {
+        "id": "d",
+        "text": "Muharram"
+      }
+    ],
+    "explanation": "Anas said he ﷺ made four Umrahs, all in Dhul Qa'dah except the one with his Hajj.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m11_patient",
+    "type": "choose",
+    "prompt": "In al-Baqarah 2:153, the believers are told to seek help through what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patience and prayer"
+      },
+      {
+        "id": "b",
+        "text": "Wealth and power"
+      },
+      {
+        "id": "c",
+        "text": "Friends and family only"
+      },
+      {
+        "id": "d",
+        "text": "Luck"
+      }
+    ],
+    "explanation": "O you who believe, seek help through patience and prayer. Indeed, Allah is with the patient.",
+    "source": "Quran 2:153; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m11_ajaban",
+    "type": "choose",
+    "prompt": "In the hadith \"How wonderful is the affair of the believer\", what does the believer do when harm reaches him?",
+    "options": [
+      {
+        "id": "a",
+        "text": "He is patient, and that is good for him"
+      },
+      {
+        "id": "b",
+        "text": "He complains to everyone"
+      },
+      {
+        "id": "c",
+        "text": "He gives up"
+      },
+      {
+        "id": "d",
+        "text": "He blames others"
+      }
+    ],
+    "explanation": "If good reaches him he is thankful, and if harm reaches him he is patient, and both are good for him.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m11_sidq",
+    "type": "choose",
+    "prompt": "Truthfulness leads to righteousness, and righteousness leads to what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Paradise"
+      },
+      {
+        "id": "b",
+        "text": "Wealth"
+      },
+      {
+        "id": "c",
+        "text": "Fame"
+      },
+      {
+        "id": "d",
+        "text": "A long life"
+      }
+    ],
+    "explanation": "Truthfulness leads to righteousness, and righteousness leads to Paradise.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m11_promise_tf",
+    "type": "truefalse",
+    "prompt": "Breaking promises is one of the signs of the hypocrite named in the hadith.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The signs of the hypocrite are three: when he speaks he lies, when he promises he breaks it, and when he is trusted he betrays.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

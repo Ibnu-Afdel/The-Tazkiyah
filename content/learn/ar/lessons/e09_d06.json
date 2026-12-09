@@ -1,0 +1,22 @@
+{
+  "id": "e09_d06",
+  "chapter": "e09",
+  "title": "تعجيل الفطر",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "لا تؤخر",
+      "body": "قال النبي ﷺ: «لا يزال الناس بخير ما عجّلوا الفطر». فإذا غربت الشمس فأفطر ولا تؤخر.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_06b"
+    }
+  ]
+}

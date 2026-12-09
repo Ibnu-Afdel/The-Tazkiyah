@@ -1,0 +1,28 @@
+{
+  "id": "m06_l2",
+  "chapter": "m06",
+  "title": "ምሕረትና ጥበቃ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የምሕረት መጠየቂያዎች ቁንጮ",
+      "body": "ሰዪዱል ኢስቲግፋር «አላሁመ አንተ ረቢ» ብሎ ይጀምራል። ነቢዩ ﷺ፦ ቀን ላይ አምኖበት ያለና ከማታ በፊት የሞተ ከጀነት ሰዎች ነው፤ ሌሊትም እንዲሁ ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m06_sayyid_tf"
+    },
+    {
+      "type": "read",
+      "title": "ሦስቱ ቁሎች",
+      "body": "ነቢዩ ﷺ ዐብደላህ ኢብኑ ኹበይብን፦ ቁል ሁወላሁ አሐድንና ሁለቱን የመጠበቂያ ሱራዎች (አል-ፈለቅና አን-ናስ) በማታና በጠዋት ሦስት ጊዜ አንብብ፤ ከሁሉም ነገር ይበቁሃል አሉት።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m06_muawwidhat"
+    }
+  ]
+}

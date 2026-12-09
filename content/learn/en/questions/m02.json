@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q_m02_safar_tf",
+    "type": "truefalse",
+    "prompt": "Safar is an unlucky month, so weddings and travel are best avoided in it.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ denied that Safar brings bad luck. Taking bad omens is from the time of ignorance.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Fawzan, al-Mulakhkhas fi Sharh Kitab al-Tawhid",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_fal",
+    "type": "choose",
+    "prompt": "What did the Prophet ﷺ like, in place of bad omens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A good, hopeful word (al-fa'l)"
+      },
+      {
+        "id": "b",
+        "text": "Checking the stars"
+      },
+      {
+        "id": "c",
+        "text": "Avoiding certain days"
+      },
+      {
+        "id": "d",
+        "text": "Watching which way birds fly"
+      }
+    ],
+    "explanation": "He ﷺ said: there is no bad omen, and I like al-fa'l: a good word.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_scale",
+    "type": "choose",
+    "prompt": "According to the hadith, what is heaviest on the believer's scale on the Day of Judgement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Good character"
+      },
+      {
+        "id": "b",
+        "text": "Wealth"
+      },
+      {
+        "id": "c",
+        "text": "Family lineage"
+      },
+      {
+        "id": "d",
+        "text": "Many words"
+      }
+    ],
+    "explanation": "Nothing is heavier on the scale than good character.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_smile_tf",
+    "type": "truefalse",
+    "prompt": "Smiling in your brother's face is counted as charity.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: your smile in your brother's face is charity.",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani); Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_thorn",
+    "type": "choose",
+    "prompt": "According to the hadith, what does even a thorn that pricks a Muslim bring him?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allah wipes away some of his sins by it"
+      },
+      {
+        "id": "b",
+        "text": "A sign that Allah is angry with him"
+      },
+      {
+        "id": "c",
+        "text": "Nothing, only big trials count"
+      },
+      {
+        "id": "d",
+        "text": "Bad luck for the rest of the day"
+      }
+    ],
+    "explanation": "No tiredness, illness, worry or grief reaches a Muslim, even a thorn, except that Allah wipes away some of his sins by it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m02_visit_tf",
+    "type": "truefalse",
+    "prompt": "A Muslim who visits his sick brother stays in the harvest of Paradise until he returns.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said: when a Muslim visits his sick brother, he stays in the harvest of Paradise until he returns.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  }
+]

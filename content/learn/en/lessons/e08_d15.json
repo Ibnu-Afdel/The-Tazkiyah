@@ -1,0 +1,22 @@
+{
+  "id": "e08_d15",
+  "chapter": "e08",
+  "title": "The night of mid-Sha'ban",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "What is right, what is added",
+      "body": "Al-Albani graded as authentic: \"Allah looks at His creation on the night of mid-Sha'ban and forgives them all, except one who associates partners with Him or one who holds a grudge.\" Ibn Baz said celebrating the night with special prayers, or singling out its day for fasting, is an innovation.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_15a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_15b"
+    }
+  ]
+}

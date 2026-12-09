@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m01_sacred",
+    "type": "choose",
+    "prompt": "Which of these is one of the four sacred months?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Muharram"
+      },
+      {
+        "id": "b",
+        "text": "Ramadan"
+      },
+      {
+        "id": "c",
+        "text": "Shawwal"
+      },
+      {
+        "id": "d",
+        "text": "Safar"
+      }
+    ],
+    "explanation": "The four sacred months are Dhul Qa'dah, Dhul Hijjah, Muharram and Rajab.",
+    "source": "Quran 9:36; Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_best_fast",
+    "type": "choose",
+    "prompt": "According to the hadith, the best fasting after Ramadan is in which month?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Muharram, the month of Allah"
+      },
+      {
+        "id": "b",
+        "text": "Sha'ban"
+      },
+      {
+        "id": "c",
+        "text": "Rajab"
+      },
+      {
+        "id": "d",
+        "text": "Shawwal"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said the best fasting after Ramadan is in Allah's month, Muharram.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_musa",
+    "type": "choose",
+    "prompt": "Ashura is the day Allah saved which prophet and his people?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Musa"
+      },
+      {
+        "id": "b",
+        "text": "Nuh"
+      },
+      {
+        "id": "c",
+        "text": "Ibrahim"
+      },
+      {
+        "id": "d",
+        "text": "Yunus"
+      }
+    ],
+    "explanation": "It is the day Allah saved Musa and the Children of Israel from their enemy, so Musa fasted it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_ashura_tf",
+    "type": "truefalse",
+    "prompt": "Fasting the day of Ashura is hoped to expiate the year before it.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said he hoped from Allah that fasting Ashura expiates the year before it.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_cave",
+    "type": "choose",
+    "prompt": "In the cave on the Hijrah, what did the Prophet ﷺ say to Abu Bakr?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"What do you think of two when Allah is their third?\""
+      },
+      {
+        "id": "b",
+        "text": "\"Let us go back to Makkah.\""
+      },
+      {
+        "id": "c",
+        "text": "\"We will fight them at the entrance.\""
+      },
+      {
+        "id": "d",
+        "text": "\"Wait here until I return.\""
+      }
+    ],
+    "explanation": "He ﷺ said: what do you think of two when Allah is their third. Allah says: do not grieve, Allah is with us (9:40).",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Quran 9:40",
+    "needs_review": true
+  },
+  {
+    "id": "q_m01_emigrant_tf",
+    "type": "truefalse",
+    "prompt": "According to the hadith, the emigrant is the one who leaves what Allah has forbidden.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Muslim is the one from whose tongue and hand the Muslims are safe, and the emigrant is the one who leaves what Allah forbade.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

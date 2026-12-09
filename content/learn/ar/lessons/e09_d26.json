@@ -1,0 +1,22 @@
+{
+  "id": "e09_d26",
+  "chapter": "e09",
+  "title": "إحدى عشرة ركعة",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "صلاته بالليل",
+      "body": "قالت عائشة: ما كان رسول الله ﷺ يزيد في رمضان ولا في غيره على إحدى عشرة ركعة، يصلي أربعًا فلا تسأل عن حسنهن وطولهن.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_26a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_26b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d04",
+  "chapter": "e09",
+  "title": "Two joys",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The joys of the fasting person",
+      "body": "The Prophet ﷺ said: the fasting person has two joys: a joy when he breaks his fast, and a joy when he meets his Lord. And the smell of the fasting person's mouth is better to Allah than the scent of musk.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_04b"
+    }
+  ]
+}

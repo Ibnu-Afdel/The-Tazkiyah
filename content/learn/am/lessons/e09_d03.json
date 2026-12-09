@@ -1,0 +1,22 @@
+{
+  "id": "e09_d03",
+  "chapter": "e09",
+  "title": "አላህ የያዘው ምንዳ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ጾም ለአላህ ነው",
+      "body": "በሐዲሰል ቁድሲ አላህ፦ የአደም ልጅ ሥራ ሁሉ ለእርሱ ነው፤ ጾም ሲቀር፤ እርሱ የእኔ ነው፤ እኔም እመነዳበታለሁ ይላል። ነቢዩ ﷺም፦ ጾም ጋሻ ነው ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_03a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_03b"
+    }
+  ]
+}

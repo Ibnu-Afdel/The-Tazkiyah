@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q_m04_uff",
+    "type": "choose",
+    "prompt": "In al-Isra 17:23, what is the smallest word Allah forbids saying to parents?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Uff\", a sigh of annoyance"
+      },
+      {
+        "id": "b",
+        "text": "Only cursing them"
+      },
+      {
+        "id": "c",
+        "text": "Only shouting at them"
+      },
+      {
+        "id": "d",
+        "text": "Only lying to them"
+      }
+    ],
+    "explanation": "Even \"uff\" is forbidden, so anything harsher is worse. Speak to them a noble word.",
+    "source": "Quran 17:23; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_mother",
+    "type": "choose",
+    "prompt": "How many times did the Prophet ﷺ say \"your mother\" before he said \"your father\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Three"
+      },
+      {
+        "id": "b",
+        "text": "One"
+      },
+      {
+        "id": "c",
+        "text": "Two"
+      },
+      {
+        "id": "d",
+        "text": "Four"
+      }
+    ],
+    "explanation": "Asked who most deserves good company, he ﷺ said: your mother, then your mother, then your mother, then your father.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_rizq",
+    "type": "choose",
+    "prompt": "In the hadith, keeping ties of kinship is linked to what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "More provision and a longer life"
+      },
+      {
+        "id": "b",
+        "text": "Being famous"
+      },
+      {
+        "id": "c",
+        "text": "Never facing hardship"
+      },
+      {
+        "id": "d",
+        "text": "Being excused from prayer"
+      }
+    ],
+    "explanation": "Whoever would like his provision increased and his life extended, let him keep ties of kinship.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_wasil_tf",
+    "type": "truefalse",
+    "prompt": "Keeping ties of kinship means visiting only the relatives who visit you.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The one who keeps ties is not the one who only returns the favour, but the one who reconnects when cut off.",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_heir",
+    "type": "choose",
+    "prompt": "Jibril kept advising the Prophet ﷺ about the neighbour until he thought what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "That the neighbour would be made an heir"
+      },
+      {
+        "id": "b",
+        "text": "That neighbours must share one house"
+      },
+      {
+        "id": "c",
+        "text": "That he should leave Madinah"
+      },
+      {
+        "id": "d",
+        "text": "That neighbours have no rights"
+      }
+    ],
+    "explanation": "Jibril kept advising me about the neighbour until I thought he would make him an heir.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_m04_harm_tf",
+    "type": "truefalse",
+    "prompt": "Harming a neighbour is a small matter as long as you pray.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ swore that the one whose neighbour is not safe from his harm does not truly believe.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "e09_d29",
+  "chapter": "e09",
+  "title": "زكاة الفطر: حكمتها",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "طهرة وطعمة",
+      "body": "قال ابن عباس: فرض رسول الله ﷺ زكاة الفطر طهرةً للصائم من اللغو والرفث، وطعمةً للمساكين.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_29a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_29b"
+    }
+  ]
+}

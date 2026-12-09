@@ -1,0 +1,28 @@
+{
+  "id": "m03_l2",
+  "chapter": "m03",
+  "title": "His character",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "The Quran in action",
+      "body": "When Aisha was asked about the character of the Prophet ﷺ, she said: \"His character was the Quran.\" Ibn Baz explained: he acted on its commands, kept away from what it forbids, and followed its way.",
+      "arabic": "كان خلقه القرآن"
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m03_khuluq"
+    },
+    {
+      "type": "read",
+      "title": "Nothing added",
+      "body": "Following him means following what he brought, without adding to the religion. He ﷺ said: \"Whoever introduces into this matter of ours something that is not from it, it is rejected.\"",
+      "arabic": "من أحدث في أمرنا هذا ما ليس منه فهو رد"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m03_bidah_tf"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e12_d06",
+  "chapter": "e12",
+  "title": "ታላቁ መሥዋዕት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የኢብራሂም ሕልም",
+      "body": "አላህ በሱረቱ አስ-ሷፋት ኢብራሂም ለልጁ፦ «እኔ በሕልሜ እንደማርድህ አያለሁ» እንዳለ ይነግረናል። ልጁም፦ «የታዘዝከውን ሥራ» አለ። ሁለቱም በታዘዙ ጊዜ አላህ በታላቅ መሥዋዕት ተቤዠው (37:102–107)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_06a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_06b"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "f00_l3",
+  "chapter": "f00",
+  "title": "The day",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Prayer at its time",
+      "body": "Ibn Mas'ud asked the Prophet ﷺ which deed is most beloved to Allah. He said: \"The prayer at its time.\" Then kindness to parents, then striving in Allah's path. The five prayers give every day its shape.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_ontime"
+    },
+    {
+      "type": "read",
+      "title": "Twelve rak'ahs and Duha",
+      "body": "The Prophet ﷺ said: \"Whoever prays twelve rak'ahs in a day and night, a house is built for him in Paradise.\" These are the regular sunnah prayers with the obligatory ones. And two rak'ahs of Duha in the morning are a charity for the whole body.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_twelve"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_f00_duha_tf"
+    }
+  ]
+}

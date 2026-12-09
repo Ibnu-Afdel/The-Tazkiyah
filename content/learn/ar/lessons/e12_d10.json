@@ -1,0 +1,22 @@
+{
+  "id": "e12_d10",
+  "chapter": "e12",
+  "title": "يوم النحر",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "عيد الأضحى",
+      "body": "قال النبي ﷺ: «إن أعظم الأيام عند الله تبارك وتعالى يوم النحر ثم يوم القَرّ». وقال تعالى: ﴿فَصَلِّ لِرَبِّكَ وَانْحَرْ﴾ (الكوثر ٢).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_10b"
+    }
+  ]
+}

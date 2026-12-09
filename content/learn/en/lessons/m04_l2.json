@@ -1,0 +1,28 @@
+{
+  "id": "m04_l2",
+  "chapter": "m04",
+  "title": "Keeping family ties",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Blessing in provision",
+      "body": "The Prophet ﷺ said: \"Whoever would like his provision to be increased and his life to be extended, let him keep ties of kinship.\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m04_rizq"
+    },
+    {
+      "type": "read",
+      "title": "More than returning visits",
+      "body": "\"The one who keeps ties is not the one who only returns the favour. The one who keeps ties is the one who reconnects when his relatives cut him off.\" Call the relative who stopped calling you.",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m04_wasil_tf"
+    }
+  ]
+}

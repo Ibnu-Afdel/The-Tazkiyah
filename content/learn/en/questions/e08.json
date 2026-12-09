@@ -1,0 +1,310 @@
+[
+  {
+    "id": "q_e08_01a",
+    "type": "choose",
+    "prompt": "In the hadith \"Islam is built on five\", which fast is one of the five?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fasting Ramadan"
+      },
+      {
+        "id": "b",
+        "text": "Fasting Ashura"
+      },
+      {
+        "id": "c",
+        "text": "Fasting the White Days"
+      },
+      {
+        "id": "d",
+        "text": "Fasting Mondays"
+      }
+    ],
+    "explanation": "Islam is built on five ... and fasting Ramadan.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_01b",
+    "type": "truefalse",
+    "prompt": "Establishing the prayer is one of the five things Islam is built on.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Islam is built on five, and establishing the prayer is one of them.",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_02a",
+    "type": "choose",
+    "prompt": "What did the Companions give a fasting child who cried for food?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A toy made of wool"
+      },
+      {
+        "id": "b",
+        "text": "A piece of bread"
+      },
+      {
+        "id": "c",
+        "text": "Nothing, they sent him away"
+      },
+      {
+        "id": "d",
+        "text": "Money"
+      }
+    ],
+    "explanation": "We made them toys of wool, and gave the toy to a child who cried for food.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_02b",
+    "type": "truefalse",
+    "prompt": "The Companions had their young children fast to train them.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "We used to fast it and have our young children fast.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_03a",
+    "type": "choose",
+    "prompt": "On Mondays and Thursdays, whose forgiveness is held back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two people with a grudge until they make peace"
+      },
+      {
+        "id": "b",
+        "text": "Anyone who did not fast that day"
+      },
+      {
+        "id": "c",
+        "text": "Anyone who missed a sunnah prayer"
+      },
+      {
+        "id": "d",
+        "text": "Travellers"
+      }
+    ],
+    "explanation": "Wait for these two until they make peace.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_03b",
+    "type": "truefalse",
+    "prompt": "Deeds are shown to Allah every Monday and Thursday.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Deeds are shown every Thursday and Monday.",
+    "source": "Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_15a",
+    "type": "choose",
+    "prompt": "In the hadith of mid-Sha'ban, who is not forgiven that night?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One who associates partners with Allah, or holds a grudge"
+      },
+      {
+        "id": "b",
+        "text": "One who sleeps early"
+      },
+      {
+        "id": "c",
+        "text": "One who did not pray a hundred rak'ahs"
+      },
+      {
+        "id": "d",
+        "text": "One who did not visit graves"
+      }
+    ],
+    "explanation": "He forgives them all, except one who associates partners with Him or holds a grudge.",
+    "source": "al-Albani, al-Silsila al-Sahiha (1144); Ibn Baz, al-Tahdhir min al-Bida' (Fatawa Muhimma)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_15b",
+    "type": "truefalse",
+    "prompt": "A special prayer on the night of mid-Sha'ban is a Sunnah.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Ibn Baz said celebrating that night with prayer or other acts has no basis and is an innovation.",
+    "source": "al-Albani, al-Silsila al-Sahiha (1144); Ibn Baz, al-Tahdhir min al-Bida' (Fatawa Muhimma)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_16a",
+    "type": "choose",
+    "prompt": "According to Ibn Baz, what does \"When Sha'ban is half over, do not fast\" forbid?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Starting voluntary fasts after the middle"
+      },
+      {
+        "id": "b",
+        "text": "Making up missed Ramadan days"
+      },
+      {
+        "id": "c",
+        "text": "Fasting a regular Monday habit"
+      },
+      {
+        "id": "d",
+        "text": "Fasting in the first half"
+      }
+    ],
+    "explanation": "It forbids starting to fast after the middle; whoever fasted most of the month followed the Sunnah.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Ibn Baz, Majmu' Fatawa wa Maqalat (vol. 15); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_16b",
+    "type": "truefalse",
+    "prompt": "Someone making up missed Ramadan days may fast them in the second half of Sha'ban.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The prohibition is on starting voluntary fasts; making up obligatory days is not included.",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani); Ibn Baz, Majmu' Fatawa wa Maqalat (vol. 15); Ibn Rajab, Lata'if al-Ma'arif",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_28a",
+    "type": "choose",
+    "prompt": "If the crescent of Ramadan is hidden by clouds, what do we do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Complete Sha'ban as thirty days"
+      },
+      {
+        "id": "b",
+        "text": "Fast the next day anyway"
+      },
+      {
+        "id": "c",
+        "text": "Wait three more days"
+      },
+      {
+        "id": "d",
+        "text": "Each person decides"
+      }
+    ],
+    "explanation": "If it is hidden from you, complete the count of Sha'ban as thirty.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_28b",
+    "type": "truefalse",
+    "prompt": "The Prophet ﷺ tied the start of Ramadan to seeing the crescent.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "Fast when you see it, and break your fast when you see it.",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_29a",
+    "type": "choose",
+    "prompt": "How does the du'a for the new crescent end?",
+    "options": [
+      {
+        "id": "a",
+        "text": "My Lord and your Lord is Allah"
+      },
+      {
+        "id": "b",
+        "text": "Grant me wealth this month"
+      },
+      {
+        "id": "c",
+        "text": "Make this month lucky"
+      },
+      {
+        "id": "d",
+        "text": "Forgive whoever sees you"
+      }
+    ],
+    "explanation": "O Allah, bring it over us with blessing and faith, with safety and Islam. My Lord and your Lord is Allah.",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani, al-Silsila al-Sahiha); al-Nawawi, al-Adhkar",
+    "needs_review": true
+  },
+  {
+    "id": "q_e08_29b",
+    "type": "truefalse",
+    "prompt": "This du'a is said at the crescent of every month, not only Ramadan.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "explanation": "The Prophet ﷺ said it whenever he saw the new crescent.",
+    "source": "Sunan al-Tirmidhi (sahih per al-Albani, al-Silsila al-Sahiha); al-Nawawi, al-Adhkar",
+    "needs_review": true
+  }
+]

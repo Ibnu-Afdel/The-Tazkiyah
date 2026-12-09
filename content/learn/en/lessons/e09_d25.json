@@ -1,0 +1,22 @@
+{
+  "id": "e09_d25",
+  "chapter": "e09",
+  "title": "Pray with the imam to the end",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A whole night written",
+      "body": "The Prophet ﷺ said: whoever prays with the imam until he finishes, the prayer of a whole night is written for him.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_25a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_25b"
+    }
+  ]
+}

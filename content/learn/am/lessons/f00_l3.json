@@ -1,0 +1,32 @@
+{
+  "id": "f00_l3",
+  "chapter": "f00",
+  "title": "ቀኑ",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ሶላት በወቅቱ",
+      "body": "ኢብኑ መስዑድ ነቢዩን ﷺ ወደ አላህ በጣም ተወዳጁ ሥራ የትኛው ነው ብለው ጠየቁ። «ሶላት በወቅቱ» አሉ። ከዚያ ለወላጆች መልካም መሆን፣ ከዚያ በአላህ መንገድ መታገል። አምስቱ ሶላቶች ለየቀኑ ቅርፅ ይሰጣሉ።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_ontime"
+    },
+    {
+      "type": "read",
+      "title": "ዐሥራ ሁለት ረከዓና ዱሓ",
+      "body": "ነቢዩ ﷺ፦ «በቀንና በሌሊት ዐሥራ ሁለት ረከዓ የሰገደ በጀነት ቤት ይገነባለታል» ብለዋል። እነዚህ ከግዴታዎቹ ጋር የሚሰገዱ የሱንና ሶላቶች ናቸው። በማለዳ ሁለት የዱሓ ረከዓዎች ለመላው ሰውነት ሶደቃ ናቸው።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_f00_twelve"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_f00_duha_tf"
+    }
+  ]
+}

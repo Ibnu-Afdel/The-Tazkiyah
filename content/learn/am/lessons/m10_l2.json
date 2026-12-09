@@ -1,0 +1,28 @@
+{
+  "id": "m10_l2",
+  "chapter": "m10",
+  "title": "ዒድና ሸዋል",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "የዒድ ጠዋት",
+      "body": "በዒድ አል-ፊጥር ጠዋት ነቢዩ ﷺ ተምሮችን ሳይበሉ አይወጡም ነበር፤ በጎዶሎ ቁጥርም ይበሏቸው ነበር።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m10_dates"
+    },
+    {
+      "type": "read",
+      "title": "ለጋብቻ የተባረከ ወር",
+      "body": "ዓኢሻ፦ የአላህ መልክተኛ ﷺ በሸዋል አገቡኝ፤ በሸዋልም ተገናኘን፤ ከሚስቶቻቸው ማን ከእኔ ይበልጥ ዕድለኛ ነበር? አሉ። አን-ነወዊ ይህን ያሉት በሸዋል መጋባት ገደ ቢስ ነው የሚለውን የቆየ እምነት ለማስተባበል ነው ብለዋል።",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m10_shawwal_tf"
+    }
+  ]
+}

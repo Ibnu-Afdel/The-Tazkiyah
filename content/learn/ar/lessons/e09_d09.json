@@ -1,0 +1,22 @@
+{
+  "id": "e09_d09",
+  "chapter": "e09",
+  "title": "من أكل ناسيًا",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "أطعمه الله وسقاه",
+      "body": "قال النبي ﷺ: «من نسي وهو صائم فأكل أو شرب فليُتمّ صومه، فإنما أطعمه الله وسقاه». فإذا تذكر أمسك.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_09a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_09b"
+    }
+  ]
+}

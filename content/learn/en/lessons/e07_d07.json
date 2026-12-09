@@ -1,0 +1,22 @@
+{
+  "id": "e07_d07",
+  "chapter": "e07",
+  "title": "Fasting in Rajab",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Like the other months",
+      "body": "Ibn Taymiyyah said the hadiths about fasting Rajab in particular are all weak, even fabricated. Ibn Uthaymin said Rajab is a sacred month, but it has no special fast or prayer. Fast in it as in other months: Mondays, Thursdays and the White Days.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_07a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_07b"
+    }
+  ]
+}

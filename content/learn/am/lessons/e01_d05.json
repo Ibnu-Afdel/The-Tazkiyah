@@ -1,0 +1,22 @@
+{
+  "id": "e01_d05",
+  "chapter": "e01",
+  "title": "በመዲና የመጀመሪያዎቹ ቃላት",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "አራት ሥራዎች",
+      "body": "ዐብደላህ ኢብኑ ሰላም በመዲና ከነቢዩ ﷺ የሰማው የመጀመሪያ ቃል ይህ ነው አለ፦ «እናንተ ሰዎች ሆይ! ሰላምታን አስፋፉ፣ ምግብን አብሉ፣ ሰዎች ተኝተው ሳሉ በሌሊት ስገዱ፤ ጀነትን በሰላም ትገባላችሁ።»",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_05b"
+    }
+  ]
+}

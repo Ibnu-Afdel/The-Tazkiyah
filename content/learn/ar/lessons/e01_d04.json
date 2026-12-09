@@ -1,0 +1,22 @@
+{
+  "id": "e01_d04",
+  "chapter": "e01",
+  "title": "مسجد أُسّس على التقوى",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "قباء",
+      "body": "لما قدم النبي ﷺ بنى مسجد قباء، وقال: «من تطهّر في بيته ثم أتى مسجد قباء فصلى فيه صلاة كان له كأجر عمرة».",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_04b"
+    }
+  ]
+}

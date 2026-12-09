@@ -1,0 +1,22 @@
+{
+  "id": "e09_d05",
+  "chapter": "e09",
+  "title": "The blessing of suhoor",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Eat suhoor",
+      "body": "The Prophet ﷺ said: \"Eat suhoor, for in suhoor there is blessing.\" Even a few dates or a sip of water before Fajr follows this Sunnah.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_05a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_05b"
+    }
+  ]
+}

@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "q_e09_01a",
+    "type": "choose",
+    "prompt": "ለረመዳን ጾም ኒያ መቼ ይደረጋል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሌሊቱ፣ ከፈጅር በፊት"
+      },
+      {
+        "id": "b",
+        "text": "ከቀትር በፊት በማንኛውም ጊዜ"
+      },
+      {
+        "id": "c",
+        "text": "ከዐስር በኋላ"
+      },
+      {
+        "id": "d",
+        "text": "አያስፈልግም"
+      }
+    ],
+    "explanation": "ጾምን ከሌሊቱ ያላሰበ ጾም የለውም።",
+    "source": "Sunan Abi Dawud; Sunan al-Nasa'i (sahih per al-Albani); Ibn Uthaymin, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_01b",
+    "type": "truefalse",
+    "prompt": "የጾም ኒያ በድምፅ መነገር አለበት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ኒያ ቦታው ልብ ነው። እንደ ኢብኑ ዑሠይሚን ያሉ ዑለማዎች በዒባዳ ኒያን በድምፅ መናገር ቢድዓ ነው ብለዋል።",
+    "source": "Sunan Abi Dawud; Sunan al-Nasa'i (sahih per al-Albani); Ibn Uthaymin, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_02a",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:183 መሠረት ጾም የተጻፈው ምን እንድናገኝ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ተቅዋ"
+      },
+      {
+        "id": "b",
+        "text": "ሀብት"
+      },
+      {
+        "id": "c",
+        "text": "ጤና ብቻ"
+      },
+      {
+        "id": "d",
+        "text": "የሰዎች ሙገሳ"
+      }
+    ],
+    "explanation": "«...ተቅዋ ይኖራችሁ ዘንድ።»",
+    "source": "Quran 2:183; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_02b",
+    "type": "truefalse",
+    "prompt": "ጾም ከእኛ በፊት ለነበሩ ሕዝቦችም ተጽፎ ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አላህ፦ ከእናንተ በፊት በነበሩት ላይ እንደተጻፈ ይላል።",
+    "source": "Quran 2:183; Tafsir Ibn Kathir; Tafsir al-Sa'di",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_03a",
+    "type": "choose",
+    "prompt": "በሐዲሰል ቁድሲ አላህ ጾም ለማን ነው ይላል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ለእርሱ ነው፤ እርሱም ይመነዳበታል"
+      },
+      {
+        "id": "b",
+        "text": "ለመላእክት"
+      },
+      {
+        "id": "c",
+        "text": "ለድሆች"
+      },
+      {
+        "id": "d",
+        "text": "ለጿሚው ቤተሰብ"
+      }
+    ],
+    "explanation": "የአደም ልጅ ሥራ ሁሉ ለእርሱ ነው፤ ጾም ሲቀር፤ እርሱ የእኔ ነው፤ እኔም እመነዳበታለሁ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_03b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ ጾምን ጋሻ ብለውታል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ጾም ጋሻ ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_04a",
+    "type": "choose",
+    "prompt": "ጿሚ ሁለት ደስታዎች አሉት፤ አንዱ ሲያፈጥር፣ ሁለተኛው መቼ ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጌታውን ሲገናኝ"
+      },
+      {
+        "id": "b",
+        "text": "ዒድ ሲመጣ"
+      },
+      {
+        "id": "c",
+        "text": "ሲተኛ"
+      },
+      {
+        "id": "d",
+        "text": "ሰዎች ሲያመሰግኑት"
+      }
+    ],
+    "explanation": "ሲያፈጥር ደስታ፣ ጌታውን ሲገናኝም ደስታ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_04b",
+    "type": "truefalse",
+    "prompt": "የጿሚ አፍ ሽታ በአላህ ዘንድ ከሚስክ የተሻለ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የጿሚ አፍ ሽታ በአላህ ዘንድ ከሚስክ መዓዛ የተሻለ ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_05a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በሱሑር ውስጥ ምን አለ አሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በረከት"
+      },
+      {
+        "id": "b",
+        "text": "ጉዳት"
+      },
+      {
+        "id": "c",
+        "text": "ምንም የተለየ ነገር የለም"
+      },
+      {
+        "id": "d",
+        "text": "ጾምን ማፍረስ"
+      }
+    ],
+    "explanation": "ሱሑር ብሉ፤ በሱሑር ውስጥ በረከት አለና።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_05b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ ተከታዮቻቸውን ሱሑር እንዲበሉ አዘዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ሱሑር ብሉ፤ በሱሑር ውስጥ በረከት አለና ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_06a",
+    "type": "choose",
+    "prompt": "ሰዎች ምን እስካደረጉ ድረስ በመልካም ላይ ይቆያሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ፍጥርን እስካፈጠኑ"
+      },
+      {
+        "id": "b",
+        "text": "ፍጥርን እስከ ዒሻ እስካዘገዩ"
+      },
+      {
+        "id": "c",
+        "text": "ሱሑርን እስከተዉ"
+      },
+      {
+        "id": "d",
+        "text": "ብዙ ምግብ እስከበሉ"
+      }
+    ],
+    "explanation": "ሰዎች ፍጥርን እስካፈጠኑ ድረስ በመልካም ላይ ይቆያሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_06b",
+    "type": "truefalse",
+    "prompt": "ለጥንቃቄ ብሎ ፀሐይ ከጠለቀች በኋላ ፍጥርን ማዘግየት ሱንና ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሱንናው ፀሐይ ስትጠልቅ ፍጥርን ማፍጠን ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_07a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ካገኙ መጀመሪያ በምን ያፈጥሩ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በእርጥብ ተምር"
+      },
+      {
+        "id": "b",
+        "text": "በወተት"
+      },
+      {
+        "id": "c",
+        "text": "በዳቦ"
+      },
+      {
+        "id": "d",
+        "text": "በማር"
+      }
+    ],
+    "explanation": "በእርጥብ ተምር፣ ከዚያም በደረቅ ተምር፣ ከዚያም በጥቂት ውሃ ያፈጥሩ ነበር።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_07b",
+    "type": "truefalse",
+    "prompt": "ተምር ካላገኙ በጥቂት ውሃ ያፈጥሩ ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ተምር ካልተገኘ ጥቂት ውሃ ይጎነጩ ነበር።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (hasan sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_08a",
+    "type": "choose",
+    "prompt": "ዱዓውን አሟሉ፦ «ጥሙ ሄደ፣ ደም ሥሮች ረጠቡ፣ ...»",
+    "options": [
+      {
+        "id": "a",
+        "text": "ምንዳውም ጸና፣ አላህ ቢሻ"
+      },
+      {
+        "id": "b",
+        "text": "ቀኑ አለቀ"
+      },
+      {
+        "id": "c",
+        "text": "ጠገብን"
+      },
+      {
+        "id": "d",
+        "text": "ሌሊቱ መጣ"
+      }
+    ],
+    "explanation": "ጥሙ ሄደ፣ ደም ሥሮች ረጠቡ፣ ምንዳውም ጸና፣ አላህ ቢሻ።",
+    "source": "Sunan Abi Dawud (hasan per al-Albani); Ibn Uthaymin, Majalis Shahr Ramadan",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_08b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ ይህን ዱዓ ያሉት ሲያፈጥሩ ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ሲያፈጥሩ ይህን ይሉ እንደነበር ተዘግቧል።",
+    "source": "Sunan Abi Dawud (hasan per al-Albani); Ibn Uthaymin, Majalis Shahr Ramadan",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_09a",
+    "type": "choose",
+    "prompt": "ረስቶ የበላ ወይም የጠጣ ጾመኛ ምን ያድርግ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጾሙን ይሙላ፤ አላህ አበላው"
+      },
+      {
+        "id": "b",
+        "text": "ጾሙን አፍርሶ ይክፈል"
+      },
+      {
+        "id": "c",
+        "text": "በምትኩ ሁለት ቀን ይጹም"
+      },
+      {
+        "id": "d",
+        "text": "በምትኩ ሰደቃ ይስጥ"
+      }
+    ],
+    "explanation": "ጾሙን ይሙላ፤ ያበላውና ያጠጣው አላህ ነውና።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_09b",
+    "type": "truefalse",
+    "prompt": "ረስቶ የበላ ሰው ያንን ቀን በኋላ መክፈል አለበት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ጾሙን ይሞላል፤ የሚከፍለው የለበትም፤ ኢብኑ ዑሠይሚን እንዳብራሩት።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Liqa' al-Bab al-Maftuh",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_10a",
+    "type": "choose",
+    "prompt": "የሐሰት ንግግርን ያልተወ ሰው ምኑ ለአላህ አያስፈልገውም?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ምግቡንና መጠጡን መተዉ"
+      },
+      {
+        "id": "b",
+        "text": "ሰደቃው"
+      },
+      {
+        "id": "c",
+        "text": "የሌሊት ሶላቱ"
+      },
+      {
+        "id": "d",
+        "text": "ሱሑሩ"
+      }
+    ],
+    "explanation": "ምግቡንና መጠጡን መተዉ ለአላህ ምንም አያስፈልገውም።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_10b",
+    "type": "truefalse",
+    "prompt": "ጾም ስለ ምግብና መጠጥ ብቻ ነው፤ አነጋገርህ ግድ አይሰጥም።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "የሐሰት ንግግርንና በእርሱ መሥራትን ያልተወ ምግቡንና መጠጡን መተዉ ለአላህ አያስፈልገውም።",
+    "source": "Sahih al-Bukhari",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_11a",
+    "type": "choose",
+    "prompt": "አንድ ሰው ጾመኛን ቢሰድበው ወይም ቢጣላው ጾመኛው ምን ይበል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "«እኔ ጾመኛ ነኝ»"
+      },
+      {
+        "id": "b",
+        "text": "መልሶ ይሳደብ"
+      },
+      {
+        "id": "c",
+        "text": "ምንም፤ ጾሙንም ያፍርስ"
+      },
+      {
+        "id": "d",
+        "text": "«ከፍጥር በኋላ እመልስልሃለሁ»"
+      }
+    ],
+    "explanation": "«እኔ ጾመኛ ነኝ» ይበል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_11b",
+    "type": "truefalse",
+    "prompt": "ጾመኛ ስድብን በስድብ መመለስ ይችላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "«እኔ ጾመኛ ነኝ» ይላል፤ መልሶ አይሳደብም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_12a",
+    "type": "choose",
+    "prompt": "ረመዳን ሲመጣ የጀነት በሮች ምን ይሆናሉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ይከፈታሉ"
+      },
+      {
+        "id": "b",
+        "text": "ይዘጋሉ"
+      },
+      {
+        "id": "c",
+        "text": "ምንም አይለወጥም"
+      },
+      {
+        "id": "d",
+        "text": "አንዱ ብቻ ይከፈታል"
+      }
+    ],
+    "explanation": "የጀነት በሮች ይከፈታሉ፤ የእሳት በሮች ይዘጋሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_12b",
+    "type": "truefalse",
+    "prompt": "በረመዳን ሰይጣናት ይታሰራሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ፦ ሰይጣናትም ይታሰራሉ ብለዋል።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_13a",
+    "type": "choose",
+    "prompt": "የጿሚዎች የጀነት በር ስሙ ማን ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ረያን"
+      },
+      {
+        "id": "b",
+        "text": "ፊርደውስ"
+      },
+      {
+        "id": "c",
+        "text": "ሰላም"
+      },
+      {
+        "id": "d",
+        "text": "ከውሰር"
+      }
+    ],
+    "explanation": "በጀነት ውስጥ ረያን የሚባል በር አለ፤ ጿሚዎች በእርሱ ይገባሉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_13b",
+    "type": "truefalse",
+    "prompt": "ያልጾሙ ሰዎችም በረያን በር ሊገቡ ይችላሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ከጿሚዎች በስተቀር ማንም አይገባበትም።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_14a",
+    "type": "choose",
+    "prompt": "ጾመኛን ያስፈጠረ ምን ያገኛል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "እንደ እርሱ ምንዳ፣ ሳይቀነስ"
+      },
+      {
+        "id": "b",
+        "text": "የምንዳውን ግማሽ"
+      },
+      {
+        "id": "c",
+        "text": "ኃጢአቱን"
+      },
+      {
+        "id": "d",
+        "text": "የተለየ ነገር የለም"
+      }
+    ],
+    "explanation": "እንደ እርሱ ምንዳ ያገኛል፤ ከጾመኛው ምንዳ ምንም ሳይቀነስ።",
+    "source": "Sunan al-Tirmidhi; Musnad Ahmad (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_14b",
+    "type": "truefalse",
+    "prompt": "ጾመኛን ማስፈጠር የጾመኛውን ምንዳ ይቀንሳል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ከጾመኛው ምንዳ ምንም አይቀነስም።",
+    "source": "Sunan al-Tirmidhi; Musnad Ahmad (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_15a",
+    "type": "choose",
+    "prompt": "በረመዳን የሚደረግ ዑምራ በምንዳ ከምን ጋር እኩል ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሐጅ"
+      },
+      {
+        "id": "b",
+        "text": "ከአሥር ዑምራዎች"
+      },
+      {
+        "id": "c",
+        "text": "ከአንድ ዓመት ጾም"
+      },
+      {
+        "id": "d",
+        "text": "ከሌሎች ወራት አይበልጥም"
+      }
+    ],
+    "explanation": "በረመዳን የሚደረግ ዑምራ ከሐጅ ጋር እኩል ነው።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_15b",
+    "type": "truefalse",
+    "prompt": "በረመዳን የሚደረግ ዑምራ የግዴታውን ሐጅ ያስቀራል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በምንዳ እንጂ ግዴታውን በመወጣት ከሐጅ ጋር እኩል አይደለም (ኢብኑ ዑሠይሚን)።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_16a",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:185 አላህ በጾም ለእኛ ምን ይሻል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ገርን እንጂ ችግርን አይደለም"
+      },
+      {
+        "id": "b",
+        "text": "ሊፈትነን ችግርን"
+      },
+      {
+        "id": "c",
+        "text": "ታመንም እንድንጾም"
+      },
+      {
+        "id": "d",
+        "text": "መንገደኞች ፈጽሞ እንዳይጾሙ"
+      }
+    ],
+    "explanation": "አላህ በእናንተ ገሩን ይሻል፤ ችግርንም አይሻባችሁም።",
+    "source": "Quran 2:184–185; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_16b",
+    "type": "truefalse",
+    "prompt": "ያልጾመ የታመመ ወይም መንገደኛ ቀናቱን በኋላ ይከፍላል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ከሌሎች ቀናት ቁጥሩን ይጹም።",
+    "source": "Quran 2:184–185; Ibn Baz, Fatawa Nur ala al-Darb",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_17a",
+    "type": "choose",
+    "prompt": "በወር አበባ ምክንያት ለቀሩ ቀናት ምን ይከፈላል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ጾም እንጂ ሶላት አይደለም"
+      },
+      {
+        "id": "b",
+        "text": "ጾምም ሶላትም"
+      },
+      {
+        "id": "c",
+        "text": "ሁለቱም አይከፈሉም"
+      },
+      {
+        "id": "d",
+        "text": "ሶላት ብቻ"
+      }
+    ],
+    "explanation": "ጾምን እንድንከፍል ታዘዝን፤ ሶላትን እንድንከፍል አልታዘዝንም።",
+    "source": "Sahih Muslim; Sunan Abi Dawud (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_17b",
+    "type": "truefalse",
+    "prompt": "ዓኢሻ ሴቶች በወር አበባ ጊዜ ያመለጣቸውን ሶላት እንዲከፍሉ ታዘዙ ብለዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ጾምን እንድንከፍል ታዘዝን፤ ሶላትን አይደለም ብለዋል።",
+    "source": "Sahih Muslim; Sunan Abi Dawud (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_18a",
+    "type": "choose",
+    "prompt": "መጾም የማይችሉ ሽማግሌ ወይም አሮጊት ለእያንዳንዱ ቀን ምን ያድርጉ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አንድ ድሀ ያብሉ"
+      },
+      {
+        "id": "b",
+        "text": "ምንም"
+      },
+      {
+        "id": "c",
+        "text": "በኋላ ሁለት ጊዜ ይጹሙ"
+      },
+      {
+        "id": "d",
+        "text": "ተጨማሪ ረከዓ ይስገዱ"
+      }
+    ],
+    "explanation": "ለእያንዳንዱ ቀን አንድ ድሀ ያበላሉ።",
+    "source": "Sahih al-Bukhari; Fatawa al-Lajna al-Da'ima",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_18b",
+    "type": "truefalse",
+    "prompt": "ኢብኑ ዐባስ የፊድያውን አንቀጽ መጾም ለማይችሉ አዛውንቶች አድርገውታል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "መጾም ለማይችሉ ሽማግሌና አሮጊት ነው ብለዋል።",
+    "source": "Sahih al-Bukhari; Fatawa al-Lajna al-Da'ima",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_19a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በጀናባ ላይ ሳሉ ፈጅር ቢደርስ ምን ያደርጉ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ታጥበው ይጾሙ ነበር"
+      },
+      {
+        "id": "b",
+        "text": "ያንን ጾም ያፈርሱ ነበር"
+      },
+      {
+        "id": "c",
+        "text": "በምትኩ ሌላ ቀን ይጾሙ ነበር"
+      },
+      {
+        "id": "d",
+        "text": "ሰደቃ ይሰጡ ነበር"
+      }
+    ],
+    "explanation": "ከዚያም ገላቸውን ታጥበው ይጾሙ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_19b",
+    "type": "truefalse",
+    "prompt": "ከፈጅር በኋላ በጀናባ መንቃት ጾምን ያፈርሳል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ነቢዩ ﷺ ታጥበው ይጾሙ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_20a",
+    "type": "choose",
+    "prompt": "ጾመኛን ትውከት ቢያሸንፈው ምን ይጠበቅበታል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ምንም፤ መክፈል የለበትም"
+      },
+      {
+        "id": "b",
+        "text": "ቀኑን መክፈል አለበት"
+      },
+      {
+        "id": "c",
+        "text": "ድሀ ማብላት አለበት"
+      },
+      {
+        "id": "d",
+        "text": "ሁለት ቀን መጾም አለበት"
+      }
+    ],
+    "explanation": "ትውከት ያሸነፈው ሰው ምንም አይከፍልም።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_20b",
+    "type": "truefalse",
+    "prompt": "ሆን ብሎ ያስመለሰ ሰው ቀኑን መክፈል አለበት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ሆን ብሎ ያስመለሰ ቀኑን ይክፈል።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_21a",
+    "type": "choose",
+    "prompt": "የመጨረሻዎቹ አሥር ሌሊቶች ሲገቡ ነቢዩ ﷺ ምን ያደርጉ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ሌሊቱን ያነቁ፣ ቤተሰባቸውን ይቀሰቅሱና ይበልጥ ይተጉ ነበር"
+      },
+      {
+        "id": "b",
+        "text": "ከወትሮው በላይ ያርፉ ነበር"
+      },
+      {
+        "id": "c",
+        "text": "ለንግድ ይጓዙ ነበር"
+      },
+      {
+        "id": "d",
+        "text": "የሌሊት ሶላትን ይተዉ ነበር"
+      }
+    ],
+    "explanation": "ሌሊቱን ያነቁ፣ ቤተሰባቸውን ይቀሰቅሱ፣ ይተጉና ወገባቸውን ያጠብቁ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_21b",
+    "type": "truefalse",
+    "prompt": "ነቢዩ ﷺ በመጨረሻዎቹ አሥር ሌሊቶች ከመጀመሪያዎቹ ሃያ ያነሰ ዒባዳ ያደርጉ ነበር።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በመጨረሻዎቹ አሥር ሌሊቶች ከማንኛውም ጊዜ በላይ ይተጉ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; al-Nawawi, Sharh Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_22a",
+    "type": "choose",
+    "prompt": "ለይለተል ቀድር ከስንት ወራት ትበልጣለች?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከሺህ"
+      },
+      {
+        "id": "b",
+        "text": "ከሰባ"
+      },
+      {
+        "id": "c",
+        "text": "ከመቶ"
+      },
+      {
+        "id": "d",
+        "text": "ከአሥራ ሁለት"
+      }
+    ],
+    "explanation": "የመወሰኛ ሌሊት ከሺህ ወራት በላጭ ናት።",
+    "source": "Quran 97:3–4; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_22b",
+    "type": "truefalse",
+    "prompt": "በለይለተል ቀድር መላእክትና መንፈሱ በጌታቸው ፈቃድ ይወርዳሉ።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በእርሷ ውስጥ መላእክትና መንፈሱ በጌታቸው ፈቃድ ይወርዳሉ።",
+    "source": "Quran 97:3–4; Ibn Uthaymin, Majmu' al-Fatawa",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_23a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ ለዓኢሻ በለይለተል ቀድር ምን እንዲሉ አስተማሩ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "«አላህ ሆይ! ይቅር ባይ ነህ፤ ይቅርታን ትወዳለህ፤ ይቅር በለኝ»"
+      },
+      {
+        "id": "b",
+        "text": "«አላህ ሆይ! ሀብት ስጠኝ»"
+      },
+      {
+        "id": "c",
+        "text": "«አላህ ሆይ! ሌሊቱን አሳየኝ»"
+      },
+      {
+        "id": "d",
+        "text": "የተለየ ነገር የለም"
+      }
+    ],
+    "explanation": "«አላህ ሆይ! አንተ ይቅር ባይ ነህ፤ ይቅርታን ትወዳለህ፤ ይቅር በለኝ» በዪ።",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_23b",
+    "type": "truefalse",
+    "prompt": "ለለይለተል ቀድር የተማረው ዱዓ ከአላህ ይቅርታን ይጠይቃል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አላህ ሆይ! ይቅር ባይ ነህ፤ ይቅርታን ትወዳለህ፤ ይቅር በለኝ።",
+    "source": "Sunan al-Tirmidhi; Sunan Ibn Majah (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_24a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ እስኪሞቱ ድረስ በየትኛው የረመዳን ክፍል ኢዕቲካፍ ያደርጉ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "በመጨረሻዎቹ አሥር ቀናት"
+      },
+      {
+        "id": "b",
+        "text": "በመጀመሪያዎቹ አሥር ቀናት"
+      },
+      {
+        "id": "c",
+        "text": "በመካከለኞቹ አሥር ቀናት"
+      },
+      {
+        "id": "d",
+        "text": "በወሩ ሙሉ"
+      }
+    ],
+    "explanation": "አላህ እስኪወስዳቸው ድረስ በመጨረሻዎቹ አሥር ቀናት ኢዕቲካፍ ያደርጉ ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_24b",
+    "type": "truefalse",
+    "prompt": "የነቢዩ ﷺ ሚስቶች ከእርሳቸው በኋላ ኢዕቲካፍ አድርገዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ከእርሳቸው በኋላ ሚስቶቻቸው ኢዕቲካፍ አደረጉ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_25a",
+    "type": "choose",
+    "prompt": "ኢማሙ እስኪጨርስ ድረስ ከእርሱ ጋር የሰገደ ምን ይጻፍለታል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "የሙሉ ሌሊት ሶላት"
+      },
+      {
+        "id": "b",
+        "text": "ሁለት ረከዓ ብቻ"
+      },
+      {
+        "id": "c",
+        "text": "የአንድ ቀን ጾም"
+      },
+      {
+        "id": "d",
+        "text": "ምንም ተጨማሪ የለም"
+      }
+    ],
+    "explanation": "ኢማሙ እስኪጨርስ ከእርሱ ጋር የሰገደ የሙሉ ሌሊት ሶላት ይቆጠርለታል።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi; Sunan al-Nasa'i (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_25b",
+    "type": "truefalse",
+    "prompt": "ይህን ምንዳ ለማግኘት ኢማሙ ከመጨረሱ በፊት መውጣት አለበት።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ምንዳው ኢማሙ እስኪጨርስ ከእርሱ ጋር ለቆየ ነው።",
+    "source": "Sunan Abi Dawud; Sunan al-Tirmidhi; Sunan al-Nasa'i (sahih per al-Albani)",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_26a",
+    "type": "choose",
+    "prompt": "ነቢዩ ﷺ በረመዳንም ሆነ በሌላ ጊዜ በሌሊት ስንት ረከዓ ይሰግዱ ነበር?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከአሥራ አንድ አይበልጥም"
+      },
+      {
+        "id": "b",
+        "text": "ሁልጊዜ ሃያ ሦስት"
+      },
+      {
+        "id": "c",
+        "text": "ሠላሳ ስድስት"
+      },
+      {
+        "id": "d",
+        "text": "ሦስት ብቻ"
+      }
+    ],
+    "explanation": "በረመዳንም ሆነ በሌላ ጊዜ ከአሥራ አንድ ረከዓ አይጨምሩም ነበር።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_26b",
+    "type": "truefalse",
+    "prompt": "ዓኢሻ ረከዓዎቻቸውን ስለ ውበታቸውና ርዝመታቸው አትጠይቅ ብለው ገልጸዋቸዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "አራት ይሰግዳሉ፤ ስለ ውበታቸውና ርዝመታቸው አትጠይቅ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim; Ibn Uthaymin, Sharh Riyad al-Salihin",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_27a",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:185 መሠረት በረመዳን ምን ተወረደ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ቁርኣን"
+      },
+      {
+        "id": "b",
+        "text": "ተውራት"
+      },
+      {
+        "id": "c",
+        "text": "ዘቡር"
+      },
+      {
+        "id": "d",
+        "text": "ምንም አልተጠቀሰም"
+      }
+    ],
+    "explanation": "የረመዳን ወር ቁርኣን በእርሱ ውስጥ የተወረደበት ነው።",
+    "source": "Quran 2:185; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_27b",
+    "type": "truefalse",
+    "prompt": "አንቀጹ ቁርኣንን ለሰዎች መሪና ግልጽ አስረጂዎች ብሎ ይገልጸዋል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ለሰዎች መሪ፣ ከመምሪያና ከሚለየው ግልጽ አስረጂዎች።",
+    "source": "Quran 2:185; Tafsir Ibn Kathir",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_28a",
+    "type": "choose",
+    "prompt": "ዘካተል ፊጥር ለእያንዳንዱ ሰው ስንት ነው?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አንድ ሷዕ ምግብ፣ እንደ ተምር ወይም ገብስ"
+      },
+      {
+        "id": "b",
+        "text": "አንድ የወርቅ ዲናር"
+      },
+      {
+        "id": "c",
+        "text": "የቁጠባ አንድ አሥረኛ"
+      },
+      {
+        "id": "d",
+        "text": "የተወሰነ መጠን የለውም"
+      }
+    ],
+    "explanation": "በእያንዳንዱ ሙስሊም ላይ አንድ ሷዕ ተምር ወይም አንድ ሷዕ ገብስ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_28b",
+    "type": "truefalse",
+    "prompt": "ዘካተል ፊጥር ለልጆችም ይወጣል።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "በሙስሊሞች ትንሹም ትልቁም ላይ።",
+    "source": "Sahih al-Bukhari; Sahih Muslim",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_29a",
+    "type": "choose",
+    "prompt": "ዘካተል ፊጥር ጿሚውን ከምን ያጠራል?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ከከንቱና ከብልግና ንግግር"
+      },
+      {
+        "id": "b",
+        "text": "ካለፉ ኃጢአቶች ሁሉ"
+      },
+      {
+        "id": "c",
+        "text": "ካመለጡ ሶላቶች"
+      },
+      {
+        "id": "d",
+        "text": "ከዕዳ"
+      }
+    ],
+    "explanation": "ለጿሚው ከከንቱና ከብልግና ንግግር ማጥሪያ።",
+    "source": "Sunan Abi Dawud; Sunan Ibn Majah (hasan per al-Albani); Ibn Uthaymin, Fath Dhi al-Jalal",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_29b",
+    "type": "truefalse",
+    "prompt": "ዘካተል ፊጥር ለድሆችም ምግብ ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "ለድሆችም ምግብ እንዲሆን።",
+    "source": "Sunan Abi Dawud; Sunan Ibn Majah (hasan per al-Albani); Ibn Uthaymin, Fath Dhi al-Jalal",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_30a",
+    "type": "choose",
+    "prompt": "በአል-በቀራ 2:185 ቀናቱን ከሞላን በኋላ ምን እንድናደርግ ታዘዝን?",
+    "options": [
+      {
+        "id": "a",
+        "text": "አላህን እንድናከብርና እንድናመሰግን"
+      },
+      {
+        "id": "b",
+        "text": "ወዲያው ስድስት ቀን እንድንጾም"
+      },
+      {
+        "id": "c",
+        "text": "እንድንጓዝ"
+      },
+      {
+        "id": "d",
+        "text": "ከዒባዳ እንድናርፍ"
+      }
+    ],
+    "explanation": "ቁጥሩን ልትሞሉ፣ አላህንም ስለመራችሁ ልታከብሩት፣ ልታመሰግኑም።",
+    "source": "Quran 2:185; Ibn Uthaymin, al-Sharh al-Mumti'; Ibn Qudama, al-Mughni",
+    "needs_review": true
+  },
+  {
+    "id": "q_e09_30b",
+    "type": "truefalse",
+    "prompt": "ከዒደል ፊጥር ሌሊት ጀምሮ ተክቢር ማለት ሱንና ነው።",
+    "options": [
+      {
+        "id": "true",
+        "text": "እውነት"
+      },
+      {
+        "id": "false",
+        "text": "ሐሰት"
+      }
+    ],
+    "explanation": "እንደ ኢብኑ ዑሠይሚንና ኢብኑ ቁዳማ ያሉ ዑለማዎች በሁለቱ ዒዶች ሌሊት ተክቢርን ጠቅሰዋል።",
+    "source": "Quran 2:185; Ibn Uthaymin, al-Sharh al-Mumti'; Ibn Qudama, al-Mughni",
+    "needs_review": true
+  }
+]

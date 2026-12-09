@@ -1,0 +1,22 @@
+{
+  "id": "e12_d10",
+  "chapter": "e12",
+  "title": "The day of sacrifice",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Eid al-Adha",
+      "body": "The Prophet ﷺ said: the greatest day with Allah is the day of sacrifice (Yawm an-Nahr), then the day after it. Allah says: \"So pray to your Lord and sacrifice\" (al-Kawthar 108:2).",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_10b"
+    }
+  ]
+}

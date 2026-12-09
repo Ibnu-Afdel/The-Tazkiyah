@@ -1,0 +1,28 @@
+{
+  "id": "m01_l3",
+  "chapter": "m01",
+  "title": "Lessons of the Hijrah",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Two in the cave",
+      "body": "On the Hijrah, the Prophet ﷺ and Abu Bakr hid in a cave while the Quraysh searched for them. Abu Bakr feared they would be seen. The Prophet ﷺ said: \"What do you think of two when Allah is their third?\"",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_m01_cave"
+    },
+    {
+      "type": "read",
+      "title": "The emigrant today",
+      "body": "The Hijrah from Makkah is over, but its meaning stays. The Prophet ﷺ said: \"The Muslim is the one from whose tongue and hand the Muslims are safe, and the emigrant is the one who leaves what Allah has forbidden.\"",
+      "arabic": null
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_m01_emigrant_tf"
+    }
+  ]
+}

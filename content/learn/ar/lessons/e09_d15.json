@@ -1,0 +1,22 @@
+{
+  "id": "e09_d15",
+  "chapter": "e09",
+  "title": "عمرة في رمضان",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "تعدل حجة",
+      "body": "قال النبي ﷺ: «عمرة في رمضان تعدل حجة». قال ابن عثيمين: تعدلها في الأجر لا في الإجزاء، فلا تسقط بها فريضة الحج.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e09_15a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e09_15b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "e08_d01",
+  "chapter": "e08",
+  "title": "A pillar of Islam",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "Built on five",
+      "body": "The Prophet ﷺ said: \"Islam is built on five: testifying that none has the right to be worshipped but Allah and that Muhammad is the Messenger of Allah, establishing the prayer, giving zakat, Hajj to the House, and fasting Ramadan.\" The month we prepare for is a pillar.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e08_01a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e08_01b"
+    }
+  ]
+}

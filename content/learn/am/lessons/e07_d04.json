@@ -1,0 +1,22 @@
+{
+  "id": "e07_d04",
+  "chapter": "e07",
+  "title": "ሦስት ስጦታዎች",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "በሲድረቱል ሙንተሃ",
+      "body": "ኢብኑ መስዑድ እንደዘገቡት በዚያ ሌሊት ነቢዩ ﷺ ሦስት ነገሮች ተሰጡ፦ አምስቱ ሶላቶች፣ የሱረቱል በቀራ የመጨረሻ አንቀጾች፣ ከኡመታቸው በአላህ ምንም ላላጋሩ ከባድ ኃጢአቶች ምሕረት።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e07_04a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e07_04b"
+    }
+  ]
+}

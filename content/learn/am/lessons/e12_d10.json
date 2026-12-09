@@ -1,0 +1,22 @@
+{
+  "id": "e12_d10",
+  "chapter": "e12",
+  "title": "የእርድ ቀን",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "ዒደል አድሓ",
+      "body": "ነቢዩ ﷺ፦ በአላህ ዘንድ ታላቁ ቀን የእርድ ቀን (የውሙ ነሕር) ነው፤ ከዚያም ቀጣዩ ቀን ብለዋል። አላህም፦ «ለጌታህ ስገድ፤ እረድም» ይላል (አል-ከውሰር 108:2)።",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e12_10a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e12_10b"
+    }
+  ]
+}

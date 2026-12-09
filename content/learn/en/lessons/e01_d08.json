@@ -1,0 +1,22 @@
+{
+  "id": "e01_d08",
+  "chapter": "e01",
+  "title": "Too late for Pharaoh",
+  "needs_review": true,
+  "steps": [
+    {
+      "type": "read",
+      "title": "A lesson for those after him",
+      "body": "When drowning overtook Pharaoh, he said: \"I believe.\" Allah said: \"Now? When you disobeyed before?\" and: \"Today We will save your body, so that you may be a sign for those after you\" (Yunus 10:90-92). Faith must come before death is seen.",
+      "arabic": null
+    },
+    {
+      "type": "choose",
+      "questionId": "q_e01_08a"
+    },
+    {
+      "type": "truefalse",
+      "questionId": "q_e01_08b"
+    }
+  ]
+}
