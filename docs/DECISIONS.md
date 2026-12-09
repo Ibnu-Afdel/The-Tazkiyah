@@ -1,0 +1,15 @@
+# DECISIONS
+
+Format: `D-NNN | decision | reason`. Agents and humans append here when they make a choice the docs did not make, or change one they did.
+
+| ID | Decision | Reason |
+|---|---|---|
+| D-001 | A PWA served by one Cloudflare Worker (Vue + Hono + D1), not a native app | Judges and users open a link; installable; free tier; one deploy |
+| D-002 | "Try it now" guest accounts; Quran ID optional; no email/password | Judges must get in without help; no email infrastructure |
+| D-003 | No XP for worship (prayer, fasting, charity, Quran reading), Ramadan logs or Iftar Together | Avoid showing off and false reporting |
+| D-004 | Quiz answers are graded on the server; keys never reach the browser | Fair leagues |
+| D-005 | Hijri dates are calculated (Umm al-Qura) with a server offset and a per-user adjustment | No admin needed to run the calendar; local sightings differ |
+| D-006 | Ramadan preview and demo iftars, only when `DEMO_MODE=1` | Judging happens in December; Ramadan is in February |
+| D-007 | Iftar places: exact location only for the host and accepted guests; public area rounded to 0.01° | Safety and privacy |
+| D-008 | No free text between users (preset notes only) | No moderation load; safer |
+| D-009 | Content in `content/` is shipped as is and never rewritten by agents | It is already researched with sources |
