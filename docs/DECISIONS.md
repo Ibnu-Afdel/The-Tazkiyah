@@ -15,3 +15,5 @@ Format: `D-NNN | decision | reason`. Agents and humans append here when they mak
 | D-009 | Content in `content/` is shipped as is and never rewritten by agents | It is already researched with sources |
 | D-010 | Verified `Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn')` works in `workerd`; no build-time Hijri table needed | Tested inside `@cloudflare/vitest-plugin` Workers runtime with 2026–2027 vectors |
 | D-011 | Verified `vite-plugin-pwa@2.0.0` works with `@cloudflare/vite-plugin` | Emits `sw.js`, `workbox-*.js`, and `manifest.webmanifest` into `dist/client/` with `/api/` excluded from navigation fallback and cached with `NetworkOnly` |
+| D-012 | Worker, D1 and KV are named `the-tazkiyah` / `the-tazkiyah-kv` | The name `tazkiyah` is already used by another Worker on the account; deploying under it would replace that Worker |
+| D-013 | Cron trigger left empty for now | Account is at the free limit of 5 cron triggers; restore `*/10 * * * *` once a slot is freed (PROGRESS.md, Known issues) |

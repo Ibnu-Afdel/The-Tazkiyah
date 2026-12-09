@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tazkiyah",
+  "name": "the-tazkiyah",
   "compatibility_date": "2026-12-07",
   "main": "worker/index.ts",
   "assets": {
@@ -15,24 +15,26 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "tazkiyah",
+      "database_name": "the-tazkiyah",
+      "database_id": "4282341e-2a65-452e-b231-f22647abf2ba",
       "migrations_dir": "migrations",
     },
   ],
   "kv_namespaces": [
     {
       "binding": "KV",
+      "id": "6a1cdea01fd145099b32082136fb4ac6",
     },
   ],
   "ai": {
     "binding": "AI",
   },
   "triggers": {
-    "crons": ["*/10 * * * *"],
+    "crons": [],
   },
   "vars": {
-    "APP_URL": "http://localhost:5173",
-    "ENV": "development",
+    "APP_URL": "https://the-tazkiyah.weamv3.workers.dev",
+    "ENV": "production",
     "DEMO_MODE": "1",
     "HIJRI_OFFSET_DAYS": "0",
     "QF_ENV": "prelive",
