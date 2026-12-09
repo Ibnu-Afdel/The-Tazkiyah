@@ -1,0 +1,8 @@
+# Local secrets for `wrangler dev` (copy to .dev.vars; never commit .dev.vars)
+# Non-secret vars (APP_URL, ENV, DEMO_MODE, HIJRI_OFFSET_DAYS, QF_ENV, VAPID_PUBLIC_KEY) live in wrangler.jsonc
+
+QF_CLIENT_ID=
+QF_CLIENT_SECRET=
+QAF_API_KEY=
+VAPID_PRIVATE_KEY=
+ADMIN_TOKEN=

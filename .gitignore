@@ -28,9 +28,9 @@ coverage
 
 .eslintcache
 
-# Cypress
-/cypress/videos/
-/cypress/screenshots/
+# Playwright
+playwright-report
+test-results
 
 # Vitest
 __screenshots__/
@@ -38,14 +38,13 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 
-# wrangler files
+# Generated content and Worker artifacts
+public/content
+worker/generated
+
+# Cloudflare / wrangler
 .wrangler
 .dev.vars*
 !.dev.vars.example
 .env*
 !.env.example
-
-# Cloudflare
-.wrangler
-.dev.vars*
-!.dev.vars.example

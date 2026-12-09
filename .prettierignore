@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+public/content/
+worker/generated/
+worker-configuration.d.ts
+content/
+docs/
+AGENTS.md
+CLAUDE.md
+README.md
+package-lock.json
