@@ -1,7 +1,8 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import { isValidNickname, normalizeNickname } from '@shared/alias'
-import type { CalendarDates, SessionResponse } from '@shared/types'
+import { computeCalendarDates } from '@shared/calendar'
+import type { SessionResponse } from '@shared/types'
 import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
 import {
@@ -49,25 +50,12 @@ const PutSettingsSchema = v.object({
   ),
 })
 
-function computeMinimalDates(tz: string): CalendarDates {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: tz,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date())
-
-  const year = Number(parts.find((p) => p.type === 'year')?.value ?? '2026')
-  const month = Number(parts.find((p) => p.type === 'month')?.value ?? '1')
-  const day = Number(parts.find((p) => p.type === 'day')?.value ?? '1')
-  const localDate = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-
-  return {
-    localDate,
-    gregorian: { year, month, day },
-    hijri: { year: 1448, month: 6, day: 1, monthKey: 'jumada_ii', isPreview: false },
-    ethiopian: { year: 2019, month: 4, day: 1, monthKey: 'tahsas' },
+function parseServerHijriOffset(raw: string | undefined): number {
+  const parsed = Number(raw ?? '0')
+  if (parsed === -1 || parsed === 0 || parsed === 1) {
+    return parsed
   }
+  return 0
 }
 
 export const meRoutes = new Hono<WorkerEnv>()
@@ -104,15 +92,21 @@ meRoutes.post('/session', async (c) => {
     throw new AppError(401, 'unauthorized', 'Account not found')
   }
 
-  const dates = computeMinimalDates(bundle.user.tz)
+  const settings = mapSettingsRow(bundle.settings)
+  const stats = mapStatsRow(bundle.stats)
+  const dates = computeCalendarDates({
+    tz: bundle.user.tz,
+    serverHijriOffsetDays: parseServerHijriOffset(c.env.HIJRI_OFFSET_DAYS),
+    userHijriAdjust: settings.hijriAdjust,
+    ramadanPreviewDay: settings.ramadanPreviewDay,
+    demoMode: c.env.DEMO_MODE === '1',
+  })
+
   const dayLog = await c.env.DB.prepare(
     'SELECT * FROM day_log WHERE user_id = ?1 AND local_date = ?2',
   )
     .bind(authUser.id, dates.localDate)
     .first<DayLogRow>()
-
-  const settings = mapSettingsRow(bundle.settings)
-  const stats = mapStatsRow(bundle.stats)
 
   const response: SessionResponse = {
     user: mapUserRow(bundle.user),
