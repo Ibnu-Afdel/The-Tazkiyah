@@ -30,7 +30,7 @@
     "binding": "AI",
   },
   "triggers": {
-    "crons": [],
+    "crons": ["*/10 * * * *"],
   },
   "vars": {
     "APP_URL": "https://the-tazkiyah.weamv3.workers.dev",
