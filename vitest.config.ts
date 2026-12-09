@@ -1,6 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitest/config'
-import { cloudflareTest } from '@cloudflare/vitest-plugin'
+import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin'
+
+const migrationsPath = fileURLToPath(new URL('./migrations', import.meta.url))
 
 export default defineConfig({
   test: {
@@ -21,8 +23,15 @@ export default defineConfig({
       },
       {
         plugins: [
-          cloudflareTest({
-            wrangler: { configPath: './wrangler.jsonc' },
+          cloudflareTest(async () => {
+            const migrations = await readD1Migrations(migrationsPath)
+            return {
+              wrangler: { configPath: './wrangler.jsonc' },
+              remoteBindings: false,
+              miniflare: {
+                bindings: { TEST_MIGRATIONS: migrations },
+              },
+            }
           }),
         ],
         resolve: {
