@@ -14,3 +14,4 @@ Format: `D-NNN | decision | reason`. Agents and humans append here when they mak
 | D-008 | No free text between users (preset notes only) | No moderation load; safer |
 | D-009 | Content in `content/` is shipped as is and never rewritten by agents | It is already researched with sources |
 | D-010 | Verified `Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn')` works in `workerd`; no build-time Hijri table needed | Tested inside `@cloudflare/vitest-plugin` Workers runtime with 2026–2027 vectors |
+| D-011 | Verified `vite-plugin-pwa@2.0.0` works with `@cloudflare/vite-plugin` | Emits `sw.js`, `workbox-*.js`, and `manifest.webmanifest` into `dist/client/` with `/api/` excluded from navigation fallback and cached with `NetworkOnly` |

@@ -1,13 +1,34 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterView } from 'vue-router'
-import { Toaster } from 'vue-sonner'
+import { Toaster, toast } from 'vue-sonner'
 import 'vue-sonner/style.css'
 import AppShell from '@/components/AppShell.vue'
+import { bindInstallListeners, usePwaUpdate } from '@/lib/pwa'
 import { isDarkActive } from '@/lib/theme'
 import { useSessionStore } from '@/stores/session'
 
+const { t } = useI18n()
 const session = useSessionStore()
+const { needRefresh, updateServiceWorker } = usePwaUpdate()
+
+watch(
+  needRefresh,
+  (ready) => {
+    if (!ready) return
+    toast(t('pwa.updateReady'), {
+      duration: Number.POSITIVE_INFINITY,
+      action: {
+        label: t('pwa.refresh'),
+        onClick: () => {
+          void updateServiceWorker(true)
+        },
+      },
+    })
+  },
+  { immediate: true },
+)
 
 const toasterTheme = computed(() => {
   const appearance = session.settings?.appearance ?? 'auto'
@@ -25,6 +46,7 @@ function handleOffline(): void {
 }
 
 onMounted(() => {
+  bindInstallListeners()
   window.addEventListener('online', handleOnline)
   window.addEventListener('offline', handleOffline)
 })
