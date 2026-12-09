@@ -1,0 +1,253 @@
+import { Hono } from 'hono'
+import * as v from 'valibot'
+import { isValidNickname, normalizeNickname } from '@shared/alias'
+import type { CalendarDates, SessionResponse } from '@shared/types'
+import versionJson from '../../content/version.json'
+import { requireAuth } from '../auth/middleware'
+import {
+  getUserBundle,
+  mapSettingsRow,
+  mapStatsRow,
+  mapUserRow,
+  normalizeTimeZone,
+  type DayLogRow,
+} from '../db/users'
+import type { WorkerEnv } from '../env'
+import { AppError } from '../lib/errors'
+import { rateLimitMiddleware } from '../lib/rateLimit'
+import { parseJsonBody } from '../lib/validate'
+
+const SessionSchema = v.object({
+  tz: v.string(),
+  lang: v.optional(v.picklist(['en', 'am', 'ar'])),
+})
+
+const PatchMeSchema = v.object({
+  lang: v.optional(v.picklist(['en', 'am', 'ar'])),
+  name_mode: v.optional(v.picklist(['alias', 'nickname', 'quran'])),
+  nickname: v.optional(v.nullable(v.string())),
+  seeker_kind: v.optional(v.nullable(v.picklist(['brother', 'sister']))),
+  onboarded: v.optional(v.boolean()),
+})
+
+const PutSettingsSchema = v.object({
+  daily_goal: v.optional(v.picklist([20, 30, 50])),
+  appearance: v.optional(v.picklist(['light', 'dark', 'auto'])),
+  hijri_adjust: v.optional(v.picklist([-1, 0, 1])),
+  prayer_lat: v.optional(v.nullable(v.pipe(v.number(), v.minValue(-90), v.maxValue(90)))),
+  prayer_lon: v.optional(v.nullable(v.pipe(v.number(), v.minValue(-180), v.maxValue(180)))),
+  prayer_city: v.optional(v.nullable(v.pipe(v.string(), v.maxLength(80)))),
+  prayer_method: v.optional(v.picklist(['MWL', 'UQ', 'EGY', 'KHI', 'ISNA'])),
+  asr_method: v.optional(v.picklist(['standard', 'hanafi'])),
+  show_ethiopian: v.optional(v.boolean()),
+  reminder_hour: v.optional(
+    v.nullable(v.pipe(v.number(), v.integer(), v.minValue(6), v.maxValue(21))),
+  ),
+  streak_nudge: v.optional(v.boolean()),
+  ramadan_preview_day: v.optional(
+    v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(30))),
+  ),
+})
+
+function computeMinimalDates(tz: string): CalendarDates {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date())
+
+  const year = Number(parts.find((p) => p.type === 'year')?.value ?? '2026')
+  const month = Number(parts.find((p) => p.type === 'month')?.value ?? '1')
+  const day = Number(parts.find((p) => p.type === 'day')?.value ?? '1')
+  const localDate = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+
+  return {
+    localDate,
+    gregorian: { year, month, day },
+    hijri: { year: 1448, month: 6, day: 1, monthKey: 'jumada_ii', isPreview: false },
+    ethiopian: { year: 2019, month: 4, day: 1, monthKey: 'tahsas' },
+  }
+}
+
+export const meRoutes = new Hono<WorkerEnv>()
+
+const authGuard = requireAuth()
+const defaultRateLimit = rateLimitMiddleware({
+  bucket: 'api_default',
+  limit: 60,
+  windowSeconds: 60,
+})
+
+meRoutes.use('/session', authGuard, defaultRateLimit)
+meRoutes.use('/me', authGuard, defaultRateLimit)
+meRoutes.use('/settings', authGuard, defaultRateLimit)
+
+meRoutes.post('/session', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, SessionSchema)
+  const tz = normalizeTimeZone(body.tz)
+  const nowIso = new Date().toISOString()
+
+  if (body.lang && body.lang !== authUser.lang) {
+    await c.env.DB.prepare('UPDATE users SET tz = ?1, lang = ?2, last_seen_at = ?3 WHERE id = ?4')
+      .bind(tz, body.lang, nowIso, authUser.id)
+      .run()
+  } else if (tz !== authUser.tz) {
+    await c.env.DB.prepare('UPDATE users SET tz = ?1, last_seen_at = ?2 WHERE id = ?3')
+      .bind(tz, nowIso, authUser.id)
+      .run()
+  }
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  if (!bundle) {
+    throw new AppError(401, 'unauthorized', 'Account not found')
+  }
+
+  const dates = computeMinimalDates(bundle.user.tz)
+  const dayLog = await c.env.DB.prepare(
+    'SELECT * FROM day_log WHERE user_id = ?1 AND local_date = ?2',
+  )
+    .bind(authUser.id, dates.localDate)
+    .first<DayLogRow>()
+
+  const settings = mapSettingsRow(bundle.settings)
+  const stats = mapStatsRow(bundle.stats)
+
+  const response: SessionResponse = {
+    user: mapUserRow(bundle.user),
+    settings,
+    stats,
+    today: {
+      localDate: dates.localDate,
+      xp: dayLog?.xp ?? 0,
+      goal: settings.dailyGoal,
+      status: dayLog?.status ?? 'open',
+      checkinDone: dayLog?.checkin !== null && dayLog?.checkin !== undefined,
+    },
+    dates,
+    contentVersion: versionJson.version,
+    flags: {
+      learnMore: Boolean(c.env.QAF_API_KEY),
+      quranId: Boolean(c.env.QF_CLIENT_ID),
+      push: Boolean(c.env.VAPID_PUBLIC_KEY && c.env.VAPID_PRIVATE_KEY),
+      demo: c.env.DEMO_MODE === '1',
+    },
+    unseenIftarUpdates: 0,
+  }
+
+  return c.json(response)
+})
+
+meRoutes.patch('/me', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, PatchMeSchema)
+
+  const current = await getUserBundle(c.env.DB, authUser.id)
+  if (!current) {
+    throw new AppError(404, 'user_not_found', 'User not found')
+  }
+
+  let nextNickname = current.user.nickname
+  if (body.nickname !== undefined) {
+    if (body.nickname === null || body.nickname.trim() === '') {
+      nextNickname = null
+    } else {
+      const cleaned = normalizeNickname(body.nickname)
+      if (!isValidNickname(cleaned)) {
+        throw new AppError(400, 'invalid_nickname', 'Nickname must be 3-20 safe characters')
+      }
+      nextNickname = cleaned
+    }
+  }
+
+  const nextLang = body.lang ?? current.user.lang
+  const nextNameMode = body.name_mode ?? current.user.name_mode
+  const nextSeekerKind =
+    body.seeker_kind !== undefined ? body.seeker_kind : current.user.seeker_kind
+  const nextOnboarded =
+    body.onboarded !== undefined ? (body.onboarded ? 1 : 0) : current.user.onboarded
+
+  if (nextNameMode === 'nickname' && !nextNickname) {
+    throw new AppError(400, 'nickname_required', 'A valid nickname is required for nickname mode')
+  }
+
+  await c.env.DB.prepare(
+    `UPDATE users
+     SET lang = ?1, name_mode = ?2, nickname = ?3, seeker_kind = ?4, onboarded = ?5
+     WHERE id = ?6`,
+  )
+    .bind(nextLang, nextNameMode, nextNickname, nextSeekerKind, nextOnboarded, authUser.id)
+    .run()
+
+  const updated = await getUserBundle(c.env.DB, authUser.id)
+  return c.json({ user: mapUserRow(updated!.user) })
+})
+
+meRoutes.put('/settings', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, PutSettingsSchema)
+
+  const current = await getUserBundle(c.env.DB, authUser.id)
+  if (!current) {
+    throw new AppError(404, 'user_not_found', 'User not found')
+  }
+
+  if (body.ramadan_preview_day !== undefined && c.env.DEMO_MODE !== '1') {
+    throw new AppError(403, 'demo_disabled', 'Ramadan preview is only available in demo mode')
+  }
+
+  const s = current.settings
+  const round2 = (n: number | null | undefined) =>
+    n === null || n === undefined ? null : Math.round(n * 100) / 100
+
+  const nextGoal = body.daily_goal ?? s.daily_goal
+  const nextAppearance = body.appearance ?? s.appearance
+  const nextHijriAdjust = body.hijri_adjust ?? s.hijri_adjust
+  const nextLat = body.prayer_lat !== undefined ? round2(body.prayer_lat) : s.prayer_lat
+  const nextLon = body.prayer_lon !== undefined ? round2(body.prayer_lon) : s.prayer_lon
+  const nextCity = body.prayer_city !== undefined ? body.prayer_city : s.prayer_city
+  const nextMethod = body.prayer_method ?? s.prayer_method
+  const nextAsr = body.asr_method ?? s.asr_method
+  const nextEthiopian =
+    body.show_ethiopian !== undefined ? (body.show_ethiopian ? 1 : 0) : s.show_ethiopian
+  const nextReminderHour = body.reminder_hour !== undefined ? body.reminder_hour : s.reminder_hour
+  const nextStreakNudge =
+    body.streak_nudge !== undefined ? (body.streak_nudge ? 1 : 0) : s.streak_nudge
+  const nextPreviewDay =
+    body.ramadan_preview_day !== undefined ? body.ramadan_preview_day : s.ramadan_preview_day
+
+  await c.env.DB.prepare(
+    `UPDATE settings
+     SET daily_goal = ?1, appearance = ?2, hijri_adjust = ?3,
+         prayer_lat = ?4, prayer_lon = ?5, prayer_city = ?6,
+         prayer_method = ?7, asr_method = ?8, show_ethiopian = ?9,
+         reminder_hour = ?10, streak_nudge = ?11, ramadan_preview_day = ?12
+     WHERE user_id = ?13`,
+  )
+    .bind(
+      nextGoal,
+      nextAppearance,
+      nextHijriAdjust,
+      nextLat,
+      nextLon,
+      nextCity,
+      nextMethod,
+      nextAsr,
+      nextEthiopian,
+      nextReminderHour,
+      nextStreakNudge,
+      nextPreviewDay,
+      authUser.id,
+    )
+    .run()
+
+  const updated = await getUserBundle(c.env.DB, authUser.id)
+  return c.json({ settings: mapSettingsRow(updated!.settings) })
+})
+
+meRoutes.delete('/me', async (c) => {
+  const authUser = c.get('user')!
+  await c.env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(authUser.id).run()
+  return c.body(null, 204)
+})

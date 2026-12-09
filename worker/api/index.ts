@@ -2,7 +2,9 @@ import { Hono } from 'hono'
 import type { WorkerEnv } from '../env'
 import { registerErrorHandlers } from '../lib/errors'
 import { securityHeadersMiddleware } from '../lib/security'
+import { authRoutes } from './auth'
 import { healthRoutes } from './health'
+import { meRoutes } from './me'
 
 export function createApiApp(): Hono<WorkerEnv> {
   const app = new Hono<WorkerEnv>().basePath('/api/v1')
@@ -11,6 +13,8 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.use('*', securityHeadersMiddleware())
 
   app.route('/', healthRoutes)
+  app.route('/', authRoutes)
+  app.route('/', meRoutes)
 
   return app
 }

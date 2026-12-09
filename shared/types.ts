@@ -5,6 +5,7 @@ export type PrayerMethod = 'MWL' | 'UQ' | 'EGY' | 'KHI' | 'ISNA'
 export type AsrMethod = 'standard' | 'hanafi'
 export type NameMode = 'alias' | 'nickname' | 'quran'
 export type SeekerKind = 'brother' | 'sister'
+export type DayStatus = 'open' | 'met' | 'rest' | 'frozen' | 'missed'
 
 export interface ApiErrorBody {
   error: {
@@ -17,4 +18,98 @@ export interface HealthResponse {
   ok: boolean
   version: string
   time: string
+}
+
+export interface UserProfile {
+  id: number
+  lang: Lang
+  tz: string
+  nameMode: NameMode
+  nickname: string | null
+  alias: string
+  displayName: string
+  seekerKind: SeekerKind | null
+  onboarded: boolean
+}
+
+export interface UserSettings {
+  dailyGoal: DailyGoal
+  appearance: Appearance
+  hijriAdjust: -1 | 0 | 1
+  prayerLat: number | null
+  prayerLon: number | null
+  prayerCity: string | null
+  prayerMethod: PrayerMethod
+  asrMethod: AsrMethod
+  showEthiopian: boolean
+  reminderHour: number | null
+  streakNudge: boolean
+  ramadanPreviewDay: number | null
+}
+
+export interface UserStats {
+  xpTotal: number
+  level: number
+  trophies: number
+  leagueTier: number
+  streakCurrent: number
+  streakBest: number
+  streakLastMet: string | null
+  freezes: number
+  repairOpen: boolean
+  repairDate: string | null
+  repairTarget: number | null
+  restUsed: number
+  restPeriod: string | null
+}
+
+export interface CalendarDates {
+  localDate: string
+  gregorian: {
+    year: number
+    month: number
+    day: number
+  }
+  hijri: {
+    year: number
+    month: number
+    day: number
+    monthKey: string
+    isPreview: boolean
+  }
+  ethiopian: {
+    year: number
+    month: number
+    day: number
+    monthKey: string
+  }
+}
+
+export interface FeatureFlags {
+  learnMore: boolean
+  quranId: boolean
+  push: boolean
+  demo: boolean
+}
+
+export interface GuestAuthResponse {
+  token: string
+  user: UserProfile
+}
+
+export interface SessionResponse {
+  user: UserProfile
+  settings: UserSettings
+  stats: UserStats
+  today: {
+    localDate: string
+    xp: number
+    goal: DailyGoal
+    status: DayStatus
+    checkinDone: boolean
+  }
+  dates: CalendarDates
+  contentVersion: string
+  flags: FeatureFlags
+  unseenIftarUpdates: number
 }
