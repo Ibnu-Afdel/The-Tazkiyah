@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --text: #0e1512;
+  --muted: #5b6762;
+  --hairline: #e3e8e6;
+  --accent: oklch(0.56 0.11 165);
+  --accent-fg: #ffffff;
+  --gold: oklch(0.78 0.14 85);
+  --flame: oklch(0.62 0.21 28);
+  --sand: oklch(0.96 0.015 85);
+  --night: #0b3326;
+  --danger: #c2410c;
+  --shadow-float: 0 8px 24px rgb(14 21 18 / 0.08);
+}
+
+.dark {
+  --bg: #000000;
+  --surface: #131716;
+  --text: #eef2f0;
+  --muted: #93a09a;
+  --hairline: #232a28;
+  --accent: oklch(0.72 0.13 165);
+  --accent-fg: oklch(0.2 0.03 165);
+  --gold: oklch(0.84 0.14 88);
+  --flame: oklch(0.7 0.19 30);
+  --sand: oklch(0.26 0.01 85);
+  --night: #06201a;
+  --danger: #fb923c;
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-gold: var(--gold);
+  --color-flame: var(--flame);
+  --color-sand: var(--sand);
+  --color-night: var(--night);
+  --color-danger: var(--danger);
+  --radius-card: 20px;
+  --radius-button: 14px;
+  --radius-chip: 999px;
+  --radius-sheet: 28px;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-am: 'Noto Sans Ethiopic', 'Manrope', system-ui, sans-serif;
+  --font-ar: 'Noto Naskh Arabic', 'Manrope', system-ui, sans-serif;
+}

@@ -1,0 +1,329 @@
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import { toast } from 'vue-sonner'
+import type {
+  Appearance,
+  CalendarDates,
+  DailyGoal,
+  FeatureFlags,
+  GuestAuthResponse,
+  Lang,
+  SessionResponse,
+  UserProfile,
+  UserSettings,
+  UserStats,
+} from '@shared/types'
+import { applyLanguage, detectInitialLang, i18n } from '@/i18n'
+import { ApiClientError, apiRequest, getStoredToken, setStoredToken } from '@/lib/api'
+import { applyTheme } from '@/lib/theme'
+
+const CACHE_KEY = 'tazkiyah_session_meta'
+const VISIT_COUNT_KEY = 'tazkiyah_visit_count'
+
+interface CachedMeta {
+  user: UserProfile
+  settings: UserSettings
+  stats: UserStats
+  today: SessionResponse['today']
+  dates: CalendarDates
+  contentVersion: string
+  flags: FeatureFlags
+}
+
+export const useSessionStore = defineStore('session', () => {
+  const token = ref<string | null>(getStoredToken())
+  const user = ref<UserProfile | null>(null)
+  const settings = ref<UserSettings | null>(null)
+  const stats = ref<UserStats | null>(null)
+  const today = ref<SessionResponse['today'] | null>(null)
+  const dates = ref<CalendarDates | null>(null)
+  const contentVersion = ref<string>('2026.12.09')
+  const flags = ref<FeatureFlags>({
+    learnMore: false,
+    quranId: false,
+    push: false,
+    demo: true,
+  })
+  const unseenIftarUpdates = ref<number>(0)
+  const ready = ref<boolean>(false)
+  const loading = ref<boolean>(false)
+  const online = ref<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true)
+  const visitCount = ref<number>(0)
+
+  const isAuthenticated = computed(() => Boolean(token.value && user.value))
+  const isOnboarded = computed(() => Boolean(user.value?.onboarded))
+
+  function getBrowserTimeZone(): string {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    } catch {
+      return 'UTC'
+    }
+  }
+
+  function persistCachedMeta(): void {
+    if (
+      typeof localStorage === 'undefined' ||
+      !user.value ||
+      !settings.value ||
+      !stats.value ||
+      !today.value ||
+      !dates.value
+    ) {
+      return
+    }
+    const payload: CachedMeta = {
+      user: user.value,
+      settings: settings.value,
+      stats: stats.value,
+      today: today.value,
+      dates: dates.value,
+      contentVersion: contentVersion.value,
+      flags: flags.value,
+    }
+    localStorage.setItem(CACHE_KEY, JSON.stringify(payload))
+  }
+
+  function restoreCachedMeta(): boolean {
+    if (typeof localStorage === 'undefined') return false
+    const raw = localStorage.getItem(CACHE_KEY)
+    if (!raw) return false
+    try {
+      const cached = JSON.parse(raw) as CachedMeta
+      user.value = cached.user
+      settings.value = cached.settings
+      stats.value = cached.stats
+      today.value = cached.today
+      dates.value = cached.dates
+      contentVersion.value = cached.contentVersion
+      flags.value = cached.flags
+      applyTheme(cached.settings.appearance)
+      void applyLanguage(cached.user.lang)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function applySessionPayload(res: SessionResponse): void {
+    user.value = res.user
+    settings.value = res.settings
+    stats.value = res.stats
+    today.value = res.today
+    dates.value = res.dates
+    contentVersion.value = res.contentVersion
+    flags.value = res.flags
+    unseenIftarUpdates.value = res.unseenIftarUpdates
+    applyTheme(res.settings.appearance)
+    void applyLanguage(res.user.lang)
+    persistCachedMeta()
+  }
+
+  function clearLocalSession(): void {
+    token.value = null
+    user.value = null
+    settings.value = null
+    stats.value = null
+    today.value = null
+    dates.value = null
+    unseenIftarUpdates.value = 0
+    setStoredToken(null)
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(CACHE_KEY)
+    }
+    applyTheme('auto')
+  }
+
+  function bumpVisitCount(): void {
+    if (typeof localStorage === 'undefined') return
+    const current = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0') || 0
+    const next = current + 1
+    visitCount.value = next
+    localStorage.setItem(VISIT_COUNT_KEY, String(next))
+  }
+
+  async function initSession(): Promise<void> {
+    if (ready.value) return
+    bumpVisitCount()
+
+    const initialLang = detectInitialLang()
+    await applyLanguage(initialLang)
+    applyTheme('auto')
+
+    const existingToken = getStoredToken()
+    token.value = existingToken
+    if (!existingToken) {
+      ready.value = true
+      return
+    }
+
+    loading.value = true
+    try {
+      const res = await apiRequest<SessionResponse>('/session', {
+        method: 'POST',
+        body: { tz: getBrowserTimeZone() },
+      })
+      applySessionPayload(res)
+    } catch (err) {
+      if (err instanceof ApiClientError && err.status === 0) {
+        restoreCachedMeta()
+      }
+    } finally {
+      loading.value = false
+      ready.value = true
+    }
+  }
+
+  async function startGuest(lang: Lang): Promise<UserProfile> {
+    loading.value = true
+    try {
+      const auth = await apiRequest<GuestAuthResponse>('/auth/guest', {
+        method: 'POST',
+        auth: false,
+        body: { lang, tz: getBrowserTimeZone() },
+      })
+      token.value = auth.token
+      setStoredToken(auth.token)
+      user.value = auth.user
+      await applyLanguage(lang)
+
+      const session = await apiRequest<SessionResponse>('/session', {
+        method: 'POST',
+        body: { tz: getBrowserTimeZone(), lang },
+      })
+      applySessionPayload(session)
+      return session.user
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function finishOnboarding(goal: DailyGoal): Promise<void> {
+    if (!user.value || !settings.value) return
+    await updateSettings({ daily_goal: goal })
+    await updateProfile({ onboarded: true })
+  }
+
+  async function updateProfile(patch: {
+    lang?: Lang
+    name_mode?: UserProfile['nameMode']
+    nickname?: string | null
+    seeker_kind?: UserProfile['seekerKind']
+    onboarded?: boolean
+  }): Promise<void> {
+    const prevUser = user.value ? { ...user.value } : null
+    if (patch.lang && user.value) {
+      user.value = { ...user.value, lang: patch.lang }
+      await applyLanguage(patch.lang)
+    }
+    try {
+      const res = await apiRequest<{ user: UserProfile }>('/me', {
+        method: 'PATCH',
+        body: patch,
+      })
+      user.value = res.user
+      await applyLanguage(res.user.lang)
+      persistCachedMeta()
+    } catch (err) {
+      if (prevUser) {
+        user.value = prevUser
+        await applyLanguage(prevUser.lang)
+      }
+      toast.error(
+        err instanceof ApiClientError ? err.message : i18n.global.t('settings.saveFailed'),
+      )
+      throw err
+    }
+  }
+
+  async function updateSettings(patch: {
+    daily_goal?: DailyGoal
+    appearance?: Appearance
+    hijri_adjust?: -1 | 0 | 1
+    show_ethiopian?: boolean
+    ramadan_preview_day?: number | null
+  }): Promise<void> {
+    const prevSettings = settings.value ? { ...settings.value } : null
+    if (settings.value) {
+      settings.value = {
+        ...settings.value,
+        dailyGoal: patch.daily_goal ?? settings.value.dailyGoal,
+        appearance: patch.appearance ?? settings.value.appearance,
+        hijriAdjust: patch.hijri_adjust ?? settings.value.hijriAdjust,
+        showEthiopian: patch.show_ethiopian ?? settings.value.showEthiopian,
+        ramadanPreviewDay:
+          patch.ramadan_preview_day !== undefined
+            ? patch.ramadan_preview_day
+            : settings.value.ramadanPreviewDay,
+      }
+      applyTheme(settings.value.appearance)
+    }
+
+    try {
+      const res = await apiRequest<{ settings: UserSettings }>('/settings', {
+        method: 'PUT',
+        body: patch,
+      })
+      settings.value = res.settings
+      applyTheme(res.settings.appearance)
+      persistCachedMeta()
+    } catch (err) {
+      if (prevSettings) {
+        settings.value = prevSettings
+        applyTheme(prevSettings.appearance)
+      }
+      toast.error(
+        err instanceof ApiClientError ? err.message : i18n.global.t('settings.saveFailed'),
+      )
+      throw err
+    }
+  }
+
+  async function logout(): Promise<void> {
+    try {
+      if (token.value) {
+        await apiRequest('/auth/logout', { method: 'POST' })
+      }
+    } catch {
+      // Ignore network failures on logout and still clear local state
+    } finally {
+      clearLocalSession()
+    }
+  }
+
+  async function deleteAccount(): Promise<void> {
+    await apiRequest('/me', { method: 'DELETE' })
+    clearLocalSession()
+  }
+
+  function setOnline(value: boolean): void {
+    online.value = value
+  }
+
+  return {
+    token,
+    user,
+    settings,
+    stats,
+    today,
+    dates,
+    contentVersion,
+    flags,
+    unseenIftarUpdates,
+    ready,
+    loading,
+    online,
+    visitCount,
+    isAuthenticated,
+    isOnboarded,
+    initSession,
+    startGuest,
+    finishOnboarding,
+    updateProfile,
+    updateSettings,
+    logout,
+    deleteAccount,
+    clearLocalSession,
+    setOnline,
+  }
+})

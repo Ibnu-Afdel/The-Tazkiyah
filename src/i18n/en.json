@@ -1,0 +1,164 @@
+{
+  "app": {
+    "name": "Tazkiyah",
+    "tagline": "Grow a little every day, and never break the fast alone.",
+    "offline": "You're offline. Reading works; changes need a connection.",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "continue": "Continue",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "today": "Today",
+    "learn": "Learn",
+    "quran": "Quran",
+    "together": "Together",
+    "me": "Me"
+  },
+  "welcome": {
+    "title": "Tazkiyah",
+    "subtitle": "One short daily lesson through the Hijri year, Quran reading, and Iftar Together.",
+    "tryNow": "Try it now",
+    "continueQuran": "Continue with Quran.com",
+    "pickLanguage": "Choose your language",
+    "pickGoal": "Choose your daily goal",
+    "goalSubtitle": "You can change this anytime in Settings.",
+    "aliasHeading": "Your name on boards",
+    "aliasCard": "You are {name}",
+    "aliasHint": "We keep your account private with a calm nature alias. You can set a nickname later.",
+    "enterApp": "Start today",
+    "creating": "Setting up your space…"
+  },
+  "goals": {
+    "light": {
+      "label": "Light",
+      "xp": "20 XP / day"
+    },
+    "steady": {
+      "label": "Steady",
+      "xp": "30 XP / day",
+      "recommended": "Recommended"
+    },
+    "serious": {
+      "label": "Serious",
+      "xp": "50 XP / day"
+    }
+  },
+  "langs": {
+    "en": "English",
+    "am": "አማርኛ",
+    "ar": "العربية"
+  },
+  "today": {
+    "title": "Today",
+    "greeting": "Assalamu alaykum, {name}",
+    "placeholder": "Today's daily practice, prayer times, and streak card arrive in Phase 3.",
+    "dailyGoal": "{xp} of {goal} XP today",
+    "streak": "{count} day streak",
+    "hijriNote": "Hijri dates are calculated; your local announcement decides."
+  },
+  "learn": {
+    "title": "Learn",
+    "placeholder": "Daily Hijri calendar chapters and lessons arrive in Phase 2."
+  },
+  "quran": {
+    "title": "Quran",
+    "placeholder": "Surah list, QPC Hafs reader, and audio arrive in Phase 5."
+  },
+  "together": {
+    "title": "Together",
+    "placeholder": "Iftar Together, circles, and leagues arrive in Phases 4 and 6."
+  },
+  "ramadan": {
+    "title": "Ramadan",
+    "previewBanner": "Preview: Ramadan day {day}",
+    "turnOffPreview": "Turn off",
+    "placeholder": "Ramadan hub, fasting log, and khatm planner arrive in Phase 3."
+  },
+  "iftar": {
+    "title": "Iftar Together",
+    "hostTitle": "Host an iftar",
+    "placeholder": "Iftar Together arrives in Phase 4."
+  },
+  "me": {
+    "title": "Me",
+    "level": "Level {level}",
+    "xpTotal": "{xp} XP total",
+    "freezes": "{count} streak freeze | {count} streak freezes",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "deleteAccount": "Delete my data",
+    "deleteConfirmTitle": "Delete all your data?",
+    "deleteConfirmBody": "This permanently removes your account, streak, progress, and logs from this server.",
+    "deleteConfirmAction": "Delete permanently"
+  },
+  "settings": {
+    "title": "Settings",
+    "appSection": "App",
+    "language": "Language",
+    "appearance": "Appearance",
+    "appearances": {
+      "auto": "Auto",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "practiceSection": "Daily practice",
+    "dailyGoal": "Daily goal",
+    "datesSection": "Dates",
+    "showEthiopian": "Show Ethiopian date",
+    "accountSection": "Account",
+    "guestHint": "You are using a guest account. Clearing browser data loses access on this device.",
+    "saved": "Saved",
+    "saveFailed": "Could not save change"
+  },
+  "pwa": {
+    "updateReady": "New version ready",
+    "refresh": "Refresh",
+    "installTitle": "Install Tazkiyah",
+    "installBody": "Open offline, keep your streak handy, and launch from your home screen.",
+    "installAction": "Install app",
+    "iosInstallBody": "Tap Share in Safari, then choose Add to Home Screen.",
+    "dismiss": "Not now"
+  },
+  "hijriMonths": {
+    "muharram": "Muharram",
+    "safar": "Safar",
+    "rabi_i": "Rabi' al-Awwal",
+    "rabi_ii": "Rabi' al-Thani",
+    "jumada_i": "Jumada al-Ula",
+    "jumada_ii": "Jumada al-Akhirah",
+    "rajab": "Rajab",
+    "shaban": "Sha'ban",
+    "ramadan": "Ramadan",
+    "shawwal": "Shawwal",
+    "dhul_qadah": "Dhul Qa'dah",
+    "dhul_hijjah": "Dhul Hijjah"
+  },
+  "ethiopianMonths": {
+    "meskerem": "Meskerem",
+    "tikimt": "Tikimt",
+    "hidar": "Hidar",
+    "tahsas": "Tahsas",
+    "tir": "Tir",
+    "yekatit": "Yekatit",
+    "megabit": "Megabit",
+    "miyazia": "Miyazia",
+    "ginbot": "Ginbot",
+    "sene": "Sene",
+    "hamle": "Hamle",
+    "nehase": "Nehase",
+    "pagume": "Pagume"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "offline": "You're offline. Connect to continue.",
+    "unauthorized": "Your session ended. Please start again.",
+    "rate_limited": "Too many requests. Please wait a moment.",
+    "validation_error": "Please check your input and try again.",
+    "invalid_nickname": "Use 3 to 20 letters without numbers or symbols.",
+    "not_found": "Not found."
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "app": {
+    "name": "ተዝኪያ",
+    "tagline": "በየቀኑ በጥቂቱ ይደጉ፤ ፆምንም ብቻዎን አይፍቱ።",
+    "offline": "ከመስመር ውጭ ነዎት። ማንበብ ይቻላል፤ ለውጦች ግን ግንኙነት ይፈልጋሉ።",
+    "back": "ተመለስ",
+    "close": "ዝጋ",
+    "retry": "እንደገና ሞክር",
+    "cancel": "ሰርዝ",
+    "save": "አስቀምጥ",
+    "continue": "ቀጥል",
+    "loading": "በመጫን ላይ…"
+  },
+  "nav": {
+    "today": "ዛሬ",
+    "learn": "ትምህርት",
+    "quran": "ቁርኣን",
+    "together": "አብረን",
+    "me": "እኔ"
+  },
+  "welcome": {
+    "title": "ተዝኪያ",
+    "subtitle": "በሂጅራ ዓመት አጭር የዕለት ትምህርት፣ የቁርኣን ንባብ እና አብሮ ኢፍጣር።",
+    "tryNow": "አሁን ጀምር",
+    "continueQuran": "በQuran.com ቀጥል",
+    "pickLanguage": "ቋንቋዎን ይምረጡ",
+    "pickGoal": "የዕለት ግብዎን ይምረጡ",
+    "goalSubtitle": "ይህን በማንኛውም ጊዜ በቅንብሮች ውስጥ መቀየር ይችላሉ።",
+    "aliasHeading": "በሰሌዳዎች ላይ ያለዎት ስም",
+    "aliasCard": "ስምዎ {name} ነው",
+    "aliasHint": "መለያዎን በተፈጥሮ ስም ሚስጥራዊ እናደርጋለን። በኋላ ቅጽል ስም ማዘጋጀት ይችላሉ።",
+    "enterApp": "ዛሬን ጀምር",
+    "creating": "ቦታዎን በማዘጋጀት ላይ…"
+  },
+  "goals": {
+    "light": {
+      "label": "ቀላል",
+      "xp": "20 XP / ቀን"
+    },
+    "steady": {
+      "label": "መደበኛ",
+      "xp": "30 XP / ቀን",
+      "recommended": "የሚመከር"
+    },
+    "serious": {
+      "label": "ጠንካራ",
+      "xp": "50 XP / ቀን"
+    }
+  },
+  "langs": {
+    "en": "English",
+    "am": "አማርኛ",
+    "ar": "العربية"
+  },
+  "today": {
+    "title": "ዛሬ",
+    "greeting": "ሰላም አለይኩም፣ {name}",
+    "placeholder": "የዛሬው የዕለት ልምምድ፣ የሶላት ጊዜያት እና የስትሪክ ካርድ በምዕራፍ 3 ይመጣሉ።",
+    "dailyGoal": "ዛሬ {xp} ከ {goal} XP",
+    "streak": "የ{count} ቀን ተከታታይነት",
+    "hijriNote": "የሂጅራ ቀናት በስሌት የቀረቡ ናቸው፤ የአካባቢዎ ማስታወቂያ ይወስናል።"
+  },
+  "learn": {
+    "title": "ትምህርት",
+    "placeholder": "የሂጅራ ቀን መቁጠሪያ ምዕራፎች እና ትምህርቶች በምዕራፍ 2 ይመጣሉ።"
+  },
+  "quran": {
+    "title": "ቁርኣን",
+    "placeholder": "የሱራ ዝርዝር፣ የቁርኣን አንባቢ እና ድምጽ በምዕራፍ 5 ይመጣሉ።"
+  },
+  "together": {
+    "title": "አብረን",
+    "placeholder": "አብሮ ኢፍጣር፣ ክቦች እና ሊጎች በምዕራፍ 4 እና 6 ይመጣሉ።"
+  },
+  "ramadan": {
+    "title": "ረመዳን",
+    "previewBanner": "ቅድመ እይታ፡ የረመዳን ቀን {day}",
+    "turnOffPreview": "አጥፋ",
+    "placeholder": "የረመዳን ማዕከል፣ የፆም መዝገብ እና የኸትም እቅድ በምዕራፍ 3 ይመጣሉ።"
+  },
+  "iftar": {
+    "title": "አብሮ ኢፍጣር",
+    "hostTitle": "ኢፍጣር አዘጋጅ",
+    "placeholder": "አብሮ ኢፍጣር በምዕራፍ 4 ይመጣል።"
+  },
+  "me": {
+    "title": "እኔ",
+    "level": "ደረጃ {level}",
+    "xpTotal": "ጠቅላላ {xp} XP",
+    "freezes": "{count} የስትሪክ ማቀዝቀዣ | {count} የስትሪክ ማቀዝቀዣዎች",
+    "settings": "ቅንብሮች",
+    "signOut": "ውጣ",
+    "deleteAccount": "መረጃዬን ሰርዝ",
+    "deleteConfirmTitle": "ሁሉም መረጃዎ ይሰረዝ?",
+    "deleteConfirmBody": "ይህ መለያዎን፣ ተከታታይነትዎን፣ እድገትዎን እና መዝገቦችዎን ከአገልጋዩ ላይ እስከመጨረሻው ያስወግዳል።",
+    "deleteConfirmAction": "እስከመጨረሻው ሰርዝ"
+  },
+  "settings": {
+    "title": "ቅንብሮች",
+    "appSection": "መተግበሪያ",
+    "language": "ቋንቋ",
+    "appearance": "ገጽታ",
+    "appearances": {
+      "auto": "ራስ-ሰር",
+      "light": "ብርሃን",
+      "dark": "ጨለማ"
+    },
+    "practiceSection": "የዕለት ልምምድ",
+    "dailyGoal": "የዕለት ግብ",
+    "datesSection": "ቀናት",
+    "showEthiopian": "የኢትዮጵያ ቀን አሳይ",
+    "accountSection": "መለያ",
+    "guestHint": "የእንግዳ መለያ እየተጠቀሙ ነው። የአሳሽ መረጃን ማጽዳት በዚህ መሳሪያ ላይ ያለውን መዳረሻ ያጠፋል።",
+    "saved": "ተቀምጧል",
+    "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም"
+  },
+  "pwa": {
+    "updateReady": "አዲስ ስሪት ዝግጁ ነው",
+    "refresh": "አድስ",
+    "installTitle": "ተዝኪያን ጫን",
+    "installBody": "ከመስመር ውጭ ይክፈቱ፣ ስትሪክዎን በቅርብ ያቆዩ እና ከመነሻ ማያ ገጽዎ ያስጀምሩ።",
+    "installAction": "መተግበሪያ ጫን",
+    "iosInstallBody": "በSafari ውስጥ Shareን ይንኩ፣ ከዚያ Add to Home Screen የሚለውን ይምረጡ።",
+    "dismiss": "አሁን አይደለም"
+  },
+  "hijriMonths": {
+    "muharram": "ሙሐረም",
+    "safar": "ሰፈር",
+    "rabi_i": "ረቢዑል አወል",
+    "rabi_ii": "ረቢዑል ሳኒ",
+    "jumada_i": "ጁማደል ኡላ",
+    "jumada_ii": "ጁማደል አኺራ",
+    "rajab": "ረጀብ",
+    "shaban": "ሻዕባን",
+    "ramadan": "ረመዳን",
+    "shawwal": "ሸዋል",
+    "dhul_qadah": "ዙልቂዕዳ",
+    "dhul_hijjah": "ዙልሒጃ"
+  },
+  "ethiopianMonths": {
+    "meskerem": "መስከረም",
+    "tikimt": "ጥቅምት",
+    "hidar": "ኅዳር",
+    "tahsas": "ታኅሣሥ",
+    "tir": "ጥር",
+    "yekatit": "የካቲት",
+    "megabit": "መጋቢት",
+    "miyazia": "ሚያዝያ",
+    "ginbot": "ግንቦት",
+    "sene": "ሰኔ",
+    "hamle": "ሐምሌ",
+    "nehase": "ነሐሴ",
+    "pagume": "ጳጉሜ"
+  },
+  "errors": {
+    "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "offline": "ከመስመር ውጭ ነዎት። ለመቀጠል ይገናኙ።",
+    "unauthorized": "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይጀምሩ።",
+    "rate_limited": "በጣም ብዙ ጥያቄዎች። እባክዎ ትንሽ ይጠብቁ።",
+    "validation_error": "እባክዎ ያስገቡትን ያረጋግጡና እንደገና ይሞክሩ።",
+    "invalid_nickname": "ከ3 እስከ 20 ፊደላትን ያለ ቁጥር ወይም ምልክት ይጠቀሙ።",
+    "not_found": "አልተገኘም።"
+  }
+}
