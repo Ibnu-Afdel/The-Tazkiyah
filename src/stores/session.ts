@@ -185,6 +185,9 @@ export const useSessionStore = defineStore('session', () => {
         body: { tz: getBrowserTimeZone() },
       })
       applySessionPayload(res)
+      if (res.unseenIftarUpdates > 0 && res.dates.hijri.month === 9) {
+        toast.info(i18n.global.t('iftar.updatesToast', { count: res.unseenIftarUpdates }))
+      }
     } catch (err) {
       if (err instanceof ApiClientError && err.status === 0) {
         restoreCachedMeta()
@@ -359,6 +362,22 @@ export const useSessionStore = defineStore('session', () => {
     persistCachedMeta()
   }
 
+  async function checkIftarUpdates(
+    options: { ack?: boolean; showToast?: boolean } = {},
+  ): Promise<void> {
+    if (!token.value || !online.value || dates.value?.hijri.month !== 9) return
+    try {
+      const qs = options.ack ? '?ack=1' : ''
+      const res = await apiRequest<{ unseenCount: number }>(`/iftars/updates${qs}`)
+      if (options.showToast && res.unseenCount > 0) {
+        toast.info(i18n.global.t('iftar.updatesToast', { count: res.unseenCount }))
+      }
+      unseenIftarUpdates.value = res.unseenCount
+    } catch {
+      // Non-fatal background check
+    }
+  }
+
   return {
     token,
     user,
@@ -386,5 +405,6 @@ export const useSessionStore = defineStore('session', () => {
     clearLocalSession,
     setOnline,
     applyXpResult,
+    checkIftarUpdates,
   }
 })

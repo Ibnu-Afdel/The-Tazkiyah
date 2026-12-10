@@ -14,9 +14,11 @@ import type { IftarDetailResponse } from '@shared/types'
 import IftarCard from '@/components/iftar/IftarCard.vue'
 import SafetyTipsModal from '@/components/iftar/SafetyTipsModal.vue'
 import SeekerKindModal from '@/components/iftar/SeekerKindModal.vue'
+import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
+import Progress from '@/components/ui/Progress.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { ApiClientError, apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
@@ -33,6 +35,7 @@ const detail = ref<IftarDetailResponse | null>(null)
 const askOpen = ref(false)
 const safetyOpen = ref(false)
 const seekerOpen = ref(false)
+const cancelOpen = ref(false)
 const people = ref(1)
 const guestNote = ref<string | null>(null)
 const submitting = ref(false)
@@ -140,6 +143,35 @@ async function withdrawRequest(): Promise<void> {
     submitting.value = false
   }
 }
+
+async function hostAction(reqId: string, action: 'accept' | 'decline' | 'remove'): Promise<void> {
+  if (!detail.value || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/iftars/${detail.value.id}/requests/${reqId}/${action}`, { method: 'POST' })
+    await Promise.all([fetchDetail(), session.checkIftarUpdates({ ack: true, showToast: false })])
+  } catch (err) {
+    if (err instanceof ApiClientError) {
+      toast.error(t(`errors.${err.code}`, err.message))
+    } else {
+      toast.error(t('errors.generic'))
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function cancelIftar(): Promise<void> {
+  if (!detail.value || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/iftars/${detail.value.id}/cancel`, { method: 'POST' })
+    cancelOpen.value = false
+    await fetchDetail()
+  } finally {
+    submitting.value = false
+  }
+}
 </script>
 
 <template>
@@ -230,6 +262,124 @@ async function withdrawRequest(): Promise<void> {
           {{ t(`iftar.${detail.myRequest.status}`) }}
         </p>
       </Card>
+
+      <!-- Host Management -->
+      <template v-if="detail.isHost">
+        <Card class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">{{ t('iftar.detail.exactPlaceTitle') }}</h2>
+            <span class="text-xs font-semibold tabular-nums text-[var(--muted)]">
+              {{
+                t('iftar.seatsMeter', {
+                  taken: detail.seatsTaken,
+                  total: detail.seats,
+                })
+              }}
+            </span>
+          </div>
+          <Progress
+            :value="detail.seatsTaken"
+            :max="detail.seats"
+            :label="t('iftar.seatsMeter', { taken: detail.seatsTaken, total: detail.seats })"
+          />
+          <p v-if="detail.addressDetails" class="text-sm text-[var(--text)]">
+            {{ detail.addressDetails }}
+          </p>
+          <p
+            v-if="detail.lat !== undefined"
+            dir="ltr"
+            class="text-xs font-mono text-[var(--muted)]"
+          >
+            {{ detail.lat.toFixed(5) }}, {{ detail.lon?.toFixed(5) }}
+          </p>
+          <div v-if="detail.status === 'open'" class="pt-1">
+            <Button
+              size="sm"
+              variant="ghost"
+              class="text-[var(--danger)]"
+              :disabled="submitting || !session.online"
+              @click="cancelOpen = true"
+            >
+              {{ t('iftar.detail.cancelIftar') }}
+            </Button>
+          </div>
+        </Card>
+
+        <Card class="space-y-3">
+          <h2 class="text-base font-bold">{{ t('iftar.detail.requestsTitle') }}</h2>
+          <p
+            v-if="!detail.requests || detail.requests.length === 0"
+            class="text-sm text-[var(--muted)]"
+          >
+            {{ t('iftar.detail.noRequests') }}
+          </p>
+
+          <div v-else class="divide-y divide-[var(--hairline)]">
+            <div
+              v-for="req in detail.requests"
+              :key="req.id"
+              class="space-y-2 py-3 first:pt-0 last:pb-0"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-[var(--text)]">{{ req.guestName }}</p>
+                  <p class="text-xs text-[var(--muted)]">
+                    {{ req.people }} ·
+                    {{ t('iftar.detail.attendedCount', { count: req.attendedCount }) }}
+                  </p>
+                  <p v-if="req.note" class="mt-1 text-xs font-medium text-[var(--accent)]">
+                    {{ t(`iftar.guestNotes.${req.note}`) }}
+                  </p>
+                </div>
+                <Badge
+                  :tone="
+                    req.status === 'accepted'
+                      ? 'accent'
+                      : req.status === 'pending'
+                        ? 'gold'
+                        : 'neutral'
+                  "
+                >
+                  {{ t(`iftar.${req.status}`) }}
+                </Badge>
+              </div>
+
+              <div v-if="req.status === 'pending' && detail.status === 'open'" class="flex gap-2">
+                <Button
+                  size="sm"
+                  :disabled="submitting || !session.online || req.people > detail.seatsLeft"
+                  @click="hostAction(req.id, 'accept')"
+                >
+                  {{ t('iftar.detail.accept') }}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  :disabled="submitting || !session.online"
+                  @click="hostAction(req.id, 'decline')"
+                >
+                  {{ t('iftar.detail.decline') }}
+                </Button>
+              </div>
+
+              <div
+                v-else-if="req.status === 'accepted' && detail.status === 'open'"
+                class="flex gap-2"
+              >
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  class="text-[var(--danger)]"
+                  :disabled="submitting || !session.online"
+                  @click="hostAction(req.id, 'remove')"
+                >
+                  {{ t('iftar.detail.remove') }}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Card>
+      </template>
     </template>
 
     <!-- Ask to join dialog -->
@@ -302,5 +452,18 @@ async function withdrawRequest(): Promise<void> {
 
     <SafetyTipsModal v-model:open="safetyOpen" @acknowledged="onSafetyDone" />
     <SeekerKindModal v-model:open="seekerOpen" @selected="onSeekerDone" />
+
+    <Dialog
+      v-model:open="cancelOpen"
+      :title="t('iftar.detail.cancelIftar')"
+      :description="t('iftar.detail.cancelConfirm')"
+    >
+      <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <Button variant="secondary" @click="cancelOpen = false">{{ t('app.cancel') }}</Button>
+        <Button variant="danger" :disabled="submitting" @click="cancelIftar">
+          {{ t('iftar.detail.cancelIftar') }}
+        </Button>
+      </div>
+    </Dialog>
   </div>
 </template>

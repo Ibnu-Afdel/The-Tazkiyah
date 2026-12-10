@@ -162,6 +162,7 @@ onMounted(() => {
   if (isRamadan.value) {
     if (searchCoords.value) void fetchNearby()
     void fetchMine()
+    void session.checkIftarUpdates({ ack: false, showToast: true })
   }
 })
 
@@ -174,6 +175,7 @@ watch([selectedDate, isRamadan], () => {
 watch(tab, (next) => {
   if (next === 'mine' && isRamadan.value) {
     void fetchMine()
+    void session.checkIftarUpdates({ ack: true, showToast: false })
   }
 })
 </script>

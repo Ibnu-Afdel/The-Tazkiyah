@@ -509,7 +509,14 @@ function dayTileClasses(entry: RamadanDayEntry): string {
       <!-- 6. Iftar Together entry -->
       <Card class="flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h2 class="text-base font-bold">{{ t('ramadan.iftarTogetherTitle') }}</h2>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-bold">{{ t('ramadan.iftarTogetherTitle') }}</h2>
+            <span
+              v-if="session.unseenIftarUpdates > 0"
+              aria-hidden="true"
+              class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]"
+            />
+          </div>
           <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('ramadan.iftarTogetherBody') }}</p>
         </div>
         <Button size="sm" variant="secondary" @click="router.push('/together')">
