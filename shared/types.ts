@@ -212,3 +212,72 @@ export interface RamadanHubResponse {
   khatm: KhatmSummary
   qada: QadaSummary
 }
+
+export type IftarPlaceKind = 'home' | 'mosque' | 'restaurant' | 'other'
+export type IftarAudience = 'brothers' | 'sisters' | 'families' | 'anyone'
+export type IftarStatus = 'open' | 'cancelled' | 'hidden'
+export type IftarRequestStatus =
+  'pending' | 'accepted' | 'declined' | 'withdrawn' | 'removed' | 'cancelled'
+export type IftarReportReason = 'unsafe' | 'fake' | 'inappropriate' | 'other'
+
+export interface IftarPublicSummary {
+  id: string
+  demo: boolean
+  hostId: number
+  hostName: string
+  date: string
+  hijriDay: number
+  meetTime: string
+  iftarTime: string
+  tz: string
+  areaLat: number
+  areaLon: number
+  areaName: string
+  placeKind: IftarPlaceKind
+  audience: IftarAudience
+  seats: number
+  seatsTaken: number
+  seatsLeft: number
+  notes: string[]
+  status: IftarStatus
+  distanceKm?: number
+  joinAllowed?: boolean
+  joinDisabledReason?: string | null
+  myRequest?: {
+    id: string
+    people: number
+    note: string | null
+    status: IftarRequestStatus
+    demoAutoAcceptMs?: number
+  } | null
+}
+
+export interface IftarHostRequestItem {
+  id: string
+  guestId: number
+  guestName: string
+  people: number
+  note: string | null
+  status: IftarRequestStatus
+  attendedCount: number
+  seenByHost: boolean
+  createdAt: string
+}
+
+export interface IftarDetailResponse extends IftarPublicSummary {
+  isHost: boolean
+  // Only present for host and accepted guests
+  lat?: number
+  lon?: number
+  addressDetails?: string | null
+  requests?: IftarHostRequestItem[]
+}
+
+export interface IftarUpdatesResponse {
+  unseenCount: number
+  items: Array<{
+    iftarId: string
+    areaName: string
+    kind: 'new_request' | 'request_accepted' | 'request_declined' | 'iftar_cancelled'
+  }>
+}
