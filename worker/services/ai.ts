@@ -48,8 +48,13 @@ export async function summarizePassagesWithAi(
     // This model answers in the chat-completions shape; older models use `response`.
     const raw = result?.choices?.[0]?.message?.content ?? result?.response
     const text = typeof raw === 'string' ? raw.trim() : ''
-    return text.length > 0 ? text : null
-  } catch {
+    if (text.length === 0) {
+      console.error('learn_more_ai_empty', JSON.stringify(result).slice(0, 300))
+      return null
+    }
+    return text
+  } catch (err) {
+    console.error('learn_more_ai_failed', err instanceof Error ? err.message : String(err))
     return null
   }
 }
