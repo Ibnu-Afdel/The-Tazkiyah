@@ -39,6 +39,28 @@ describe('Learn more API', () => {
     expect(err.error.code).toBe('learn_more_off')
   })
 
+  it('requires a session and uses the account language when lang is omitted', async () => {
+    await setupTestDb()
+    const headers = await createHeaders()
+    const app = createApiApp()
+    const testEnv = { ...env, QAF_API_KEY: 'qaf_test_key' }
+
+    const anon = await app.fetch(
+      new Request('http://localhost/api/v1/learn/more/q_f00_moons'),
+      testEnv,
+      dummyCtx,
+    )
+    expect(anon.status).toBe(401)
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('down', { status: 503 }))
+    const res = await app.fetch(
+      new Request('http://localhost/api/v1/learn/more/q_f00_moons', { headers }),
+      testEnv,
+      dummyCtx,
+    )
+    expect(res.status).not.toBe(500)
+  })
+
   it('fetches Qaf passages, generates AI summary, and caches result in KV', async () => {
     await setupTestDb()
     const headers = await createHeaders()

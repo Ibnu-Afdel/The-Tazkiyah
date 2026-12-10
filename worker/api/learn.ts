@@ -200,6 +200,7 @@ learnRoutes.use('/learn/answer', authGuard, defaultRateLimit)
 learnRoutes.use('/learn/lessons/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/review/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/chapters/*', authGuard, gradeRateLimit)
+learnRoutes.use('/learn/more/*', authGuard, defaultRateLimit)
 
 learnRoutes.get('/learn/progress', async (c) => {
   const authUser = c.get('user')!
