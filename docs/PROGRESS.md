@@ -7,7 +7,7 @@ Agents update this at the end of every phase. Keep it short and current.
 |---|---|---|---|
 | 0 Plan, content, skeleton | planners | done | Docs, `content/`, project skeleton |
 | 1 Foundation | Lead | done | Live at https://the-tazkiyah.weamv3.workers.dev |
-| 2 Learn and game core | | not started | |
+| 2 Learn and game core | Track A | done | Content build, XP/levels/streak rules, Learn schedule, XP batch write path, Learn API, Learn screen, Lesson player, Quick Review, Chapter Review |
 | 3 Today and Ramadan hub | | not started | |
 | 4 Iftar Together | | not started | |
 | 5 Quran | | not started | |
@@ -49,7 +49,7 @@ Vars: `wrangler.jsonc` holds the production values (`APP_URL` is the live URL, `
 
 ## Known issues
 - The account is at the Workers Free limit of 5 cron triggers. This app has one (`*/10 * * * *`); do not add a second schedule, put new timed work into that one handler.
-- `/content/*` returns 404 until Phase 2 task 1 (content build) copies the public content into the build.
+- UI strings for Learn (`src/i18n/am.json`, `src/i18n/ar.json`) are drafted and marked for human review.
 
 ## User conversations
 (One line per person, no names.)

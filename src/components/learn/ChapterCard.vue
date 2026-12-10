@@ -66,12 +66,14 @@ function openReview(): void {
           <span>{{ opensInLabel() }}</span>
         </Badge>
         <Badge v-else tone="accent" class="shrink-0">
-          {{
-            t('learn.progressCount', {
-              done: props.view.doneCount,
-              total: props.view.totalCount,
-            })
-          }}
+          <span dir="ltr">
+            {{
+              t('learn.progressCount', {
+                done: props.view.doneCount,
+                total: props.view.totalCount,
+              })
+            }}
+          </span>
         </Badge>
       </div>
 
