@@ -5,7 +5,10 @@ import { useRoute } from 'vue-router'
 import { toast } from 'vue-sonner'
 import IconBookmarkSimple from '~icons/ph/bookmark-simple'
 import IconBookmarkSimpleFill from '~icons/ph/bookmark-simple-fill'
+import IconCheckCircle from '~icons/ph/check-circle'
 import IconPlay from '~icons/ph/play'
+import IconPlus from '~icons/ph/plus'
+import type { HifzPlanResponse } from '@shared/types'
 import ListenPlayer from '@/components/quran/ListenPlayer.vue'
 import MemorizePlayer from '@/components/quran/MemorizePlayer.vue'
 import Badge from '@/components/ui/Badge.vue'
@@ -13,6 +16,7 @@ import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
+import { apiRequest } from '@/lib/api'
 import { ensureQuranFont } from '@/lib/fonts'
 import {
   getLastReadPosition,
@@ -48,6 +52,36 @@ const selectedWordIdx = ref<number | null>(null)
 const mode = ref<'read' | 'listen' | 'memorize'>('read')
 const playingAyah = ref<number | null>(null)
 const jumpAyah = ref<number | null>(null)
+const inHifzPlan = ref(false)
+const togglingPlan = ref(false)
+
+async function loadHifzMembership(): Promise<void> {
+  if (!session.isAuthenticated || !session.online) return
+  try {
+    const plan = await apiRequest<HifzPlanResponse>('/hifz')
+    inHifzPlan.value = plan.items.some((i) => i.surah === surahNum.value)
+  } catch {
+    inHifzPlan.value = false
+  }
+}
+
+async function toggleHifzPlan(): Promise<void> {
+  if (togglingPlan.value || !meta.value) return
+  togglingPlan.value = true
+  try {
+    if (inHifzPlan.value) {
+      await apiRequest(`/hifz/${meta.value.n}`, { method: 'DELETE' })
+      inHifzPlan.value = false
+    } else {
+      await apiRequest(`/hifz/${meta.value.n}`, { method: 'POST' })
+      inHifzPlan.value = true
+    }
+  } catch {
+    toast.error(t('quran.loadError'))
+  } finally {
+    togglingPlan.value = false
+  }
+}
 
 function onActiveAyahChange(ayah: number | null): void {
   playingAyah.value = ayah
@@ -128,6 +162,7 @@ async function loadAll(): Promise<void> {
       })
       bookmarkedAyah.value = targetAyah.value ?? 1
     }
+    void loadHifzMembership()
   } catch {
     error.value = true
   } finally {
@@ -181,6 +216,18 @@ const modalTokens = computed(() => {
         <p v-if="meta.basmala" lang="ar" dir="rtl" class="font-quran pt-2 text-xl text-emerald-100">
           {{ basmalaText }}
         </p>
+        <div v-if="session.isAuthenticated" class="pt-2">
+          <button
+            type="button"
+            :disabled="togglingPlan"
+            class="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 disabled:opacity-60"
+            @click="toggleHifzPlan"
+          >
+            <IconCheckCircle v-if="inHifzPlan" class="h-4 w-4" />
+            <IconPlus v-else class="h-4 w-4" />
+            <span>{{ inHifzPlan ? t('quran.inPlan') : t('quran.addToPlan') }}</span>
+          </button>
+        </div>
       </Card>
 
       <!-- Mode tabs: Read / Listen / Memorize -->

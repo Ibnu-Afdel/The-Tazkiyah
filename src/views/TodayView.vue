@@ -12,6 +12,7 @@ import IconMoon from '~icons/ph/moon'
 import IconPlay from '~icons/ph/play'
 import { levelFromXp } from '@shared/levels'
 import { getSeasonalNotice } from '@shared/specialDays'
+import type { HifzPlanResponse } from '@shared/types'
 import InstallCard from '@/components/InstallCard.vue'
 import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
 import QadaCard from '@/components/ramadan/QadaCard.vue'
@@ -23,6 +24,7 @@ import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
+import { apiRequest } from '@/lib/api'
 import { getLastReadPosition } from '@/lib/quranContent'
 import { useLearnStore } from '@/stores/learn'
 import { useSessionStore } from '@/stores/session'
@@ -34,12 +36,24 @@ const learn = useLearnStore()
 
 const checkinOpen = ref(false)
 const lastRead = ref(getLastReadPosition())
+const dueHifzCount = ref(0)
+
+async function loadDueHifz(): Promise<void> {
+  if (!session.isAuthenticated || !session.online) return
+  try {
+    const res = await apiRequest<HifzPlanResponse>('/hifz')
+    dueHifzCount.value = res.dueCount
+  } catch {
+    // Non-critical summary card
+  }
+}
 
 onMounted(() => {
   lastRead.value = getLastReadPosition()
   if (!learn.schedule) {
     void learn.loadLearnData()
   }
+  void loadDueHifz()
 })
 
 const hijriLine = computed(() => {
@@ -224,6 +238,31 @@ async function enableRamadanPreview(): Promise<void> {
                   ayah: lastRead.ayah,
                 })
               }}
+            </p>
+          </div>
+        </div>
+        <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+      </Card>
+    </button>
+
+    <!-- Hifz review due card -->
+    <button
+      v-if="dueHifzCount > 0"
+      type="button"
+      class="block w-full text-start"
+      @click="router.push('/quran?tab=plan')"
+    >
+      <Card
+        class="flex items-center justify-between gap-3 border-[var(--accent)]/35 bg-[var(--accent)]/6"
+      >
+        <div class="flex min-w-0 items-center gap-3">
+          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+              {{ t('quran.dueTodayTitle') }}
+            </p>
+            <p class="truncate text-sm font-bold text-[var(--text)]">
+              {{ t('quran.dueCount', dueHifzCount) }}
             </p>
           </div>
         </div>

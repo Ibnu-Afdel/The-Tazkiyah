@@ -281,3 +281,21 @@ export interface IftarUpdatesResponse {
     kind: 'new_request' | 'request_accepted' | 'request_declined' | 'iftar_cancelled'
   }>
 }
+
+export type HifzGrade = 'again' | 'hard' | 'good' | 'easy'
+
+export interface HifzPlanItem {
+  surah: number
+  intervalDays: number
+  ease: number
+  dueDate: string
+  reviews: number
+  lapses: number
+  due: boolean
+}
+
+export interface HifzPlanResponse {
+  today: string
+  items: HifzPlanItem[]
+  dueCount: number
+}
