@@ -1,21 +1,38 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import type { Appearance, AsrMethod, DailyGoal, Lang, PrayerMethod } from '@shared/types'
+import { MAX_REST_DAYS_PER_MONTH } from '@shared/constants'
+import type {
+  Appearance,
+  AsrMethod,
+  DailyGoal,
+  Lang,
+  NameMode,
+  PrayerMethod,
+  RestDayResponse,
+} from '@shared/types'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
 import Switch from '@/components/ui/Switch.vue'
 import { apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
+const router = useRouter()
 const session = useSessionStore()
 const locationOpen = ref(false)
 const quranBusy = ref(false)
 const pushBusy = ref(false)
 const pushSubscribed = ref(false)
+const savingName = ref(false)
+const takingRest = ref(false)
+const confirmDelete = ref(false)
+const deleting = ref(false)
+const nicknameInput = ref(session.user?.nickname ?? '')
 
 const isIosNeedsInstall = computed(() => {
   if (typeof navigator === 'undefined' || typeof window === 'undefined') return false
@@ -226,6 +243,77 @@ async function disconnectQuranCom(): Promise<void> {
     quranBusy.value = false
   }
 }
+
+const restRemaining = computed(() =>
+  Math.max(0, MAX_REST_DAYS_PER_MONTH - (session.stats?.restUsed ?? 0)),
+)
+const canTakeRest = computed(() => {
+  if (!session.online || !session.today) return false
+  if (session.today.status === 'met' || session.today.status === 'rest') return false
+  return restRemaining.value > 0
+})
+
+async function handleRestDay(): Promise<void> {
+  if (takingRest.value) return
+  takingRest.value = true
+  try {
+    const res = await apiRequest<RestDayResponse>('/streak/rest-day', { method: 'POST' })
+    session.stats = res.streak
+    if (session.today) {
+      session.today = { ...session.today, status: 'rest' }
+    }
+    toast.success(t('today.restTakenToday'))
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : t('settings.saveFailed'))
+  } finally {
+    takingRest.value = false
+  }
+}
+
+async function setNameMode(mode: NameMode): Promise<void> {
+  if (savingName.value) return
+  savingName.value = true
+  try {
+    await session.updateProfile({
+      name_mode: mode,
+      ...(mode === 'nickname' ? { nickname: nicknameInput.value.trim() } : {}),
+    })
+    toast.success(t('settings.saved'))
+  } catch {
+    // Error & rollback handled in updateProfile
+  } finally {
+    savingName.value = false
+  }
+}
+
+async function saveNickname(): Promise<void> {
+  if (savingName.value) return
+  savingName.value = true
+  try {
+    await session.updateProfile({ name_mode: 'nickname', nickname: nicknameInput.value.trim() })
+    toast.success(t('settings.saved'))
+  } catch {
+    // Error & rollback handled in updateProfile
+  } finally {
+    savingName.value = false
+  }
+}
+
+async function handleSignOut(): Promise<void> {
+  await session.logout()
+  await router.replace({ name: 'welcome' })
+}
+
+async function handleDeleteAccount(): Promise<void> {
+  deleting.value = true
+  try {
+    await session.deleteAccount()
+    confirmDelete.value = false
+    await router.replace({ name: 'welcome' })
+  } finally {
+    deleting.value = false
+  }
+}
 </script>
 
 <template>
@@ -282,7 +370,8 @@ async function disconnectQuranCom(): Promise<void> {
           v-for="goal in goals"
           :key="goal.value"
           type="button"
-          class="min-h-[44px] rounded-[14px] border px-2 py-2 text-sm font-semibold tabular-nums transition-colors"
+          :disabled="!session.online"
+          class="min-h-[44px] rounded-[14px] border px-2 py-2 text-sm font-semibold tabular-nums transition-colors disabled:opacity-60"
           :class="
             session.settings?.dailyGoal === goal.value
               ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
@@ -292,6 +381,21 @@ async function disconnectQuranCom(): Promise<void> {
         >
           {{ t(goal.labelKey) }} ({{ goal.value }})
         </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <div class="min-w-0">
+          <p class="text-sm font-medium">{{ t('today.restDayAction') }}</p>
+          <p class="text-xs text-[var(--muted)]">{{ t('today.restRemaining', restRemaining) }}</p>
+        </div>
+        <Button
+          size="sm"
+          variant="secondary"
+          :disabled="!canTakeRest || takingRest"
+          @click="handleRestDay"
+        >
+          {{ t('today.restDayAction') }}
+        </Button>
       </div>
     </Card>
 
@@ -475,9 +579,78 @@ async function disconnectQuranCom(): Promise<void> {
       </template>
     </Card>
 
+    <Card class="space-y-4">
+      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.boardNameTitle') }}</h2>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          :disabled="!session.online || savingName"
+          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          :class="
+            session.user?.nameMode === 'alias'
+              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+          "
+          @click="setNameMode('alias')"
+        >
+          {{ session.user?.alias }}
+        </button>
+        <button
+          type="button"
+          :disabled="!session.online || savingName"
+          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          :class="
+            session.user?.nameMode === 'nickname'
+              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+          "
+          @click="setNameMode('nickname')"
+        >
+          {{ t('settings.nicknameOption') }}
+        </button>
+        <button
+          v-if="session.user?.quranName"
+          type="button"
+          :disabled="!session.online || savingName"
+          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          :class="
+            session.user?.nameMode === 'quran'
+              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+          "
+          @click="setNameMode('quran')"
+        >
+          {{ session.user.quranName }}
+        </button>
+      </div>
+
+      <form class="flex items-center gap-2" @submit.prevent="saveNickname">
+        <input
+          v-model="nicknameInput"
+          type="text"
+          minlength="3"
+          maxlength="20"
+          :placeholder="t('settings.nicknamePlaceholder')"
+          :aria-label="t('settings.nicknameOption')"
+          class="min-h-[44px] flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+        />
+        <Button
+          type="submit"
+          size="sm"
+          variant="secondary"
+          :disabled="!session.online || savingName"
+        >
+          {{ t('ramadan.khatmSavePages') }}
+        </Button>
+      </form>
+    </Card>
+
     <Card class="space-y-3">
       <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.accountSection') }}</h2>
-      <p class="text-xs text-[var(--muted)]">{{ t('settings.guestHint') }}</p>
+      <p class="text-xs text-[var(--muted)]">
+        {{ t('settings.guestHint') }}
+        <template v-if="session.flags.quranId">{{ ` ${t('settings.connectSyncHint')}` }}</template>
+      </p>
 
       <div v-if="session.flags.quranId" class="pt-1">
         <div v-if="session.user?.quranName" class="flex items-center justify-between gap-2">
@@ -492,6 +665,35 @@ async function disconnectQuranCom(): Promise<void> {
           {{ t('settings.connectQuran') }}
         </Button>
       </div>
+
+      <div class="flex flex-col gap-2 pt-2 sm:flex-row">
+        <Button variant="secondary" size="sm" class="flex-1" @click="handleSignOut">
+          {{ t('me.signOut') }}
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          class="flex-1 text-[var(--danger)]"
+          @click="confirmDelete = true"
+        >
+          {{ t('me.deleteAccount') }}
+        </Button>
+      </div>
     </Card>
+
+    <Dialog
+      v-model:open="confirmDelete"
+      :title="t('me.deleteConfirmTitle')"
+      :description="t('me.deleteConfirmBody')"
+    >
+      <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <Button variant="secondary" @click="confirmDelete = false">
+          {{ t('app.cancel') }}
+        </Button>
+        <Button variant="danger" :disabled="deleting" @click="handleDeleteAccount">
+          {{ t('me.deleteConfirmAction') }}
+        </Button>
+      </div>
+    </Dialog>
   </div>
 </template>
