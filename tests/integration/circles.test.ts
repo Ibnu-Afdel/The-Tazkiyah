@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type {
   CircleDetailResponse,
   CircleInvitePreview,
+  CircleNearbyItem,
   CircleSummary,
   GuestAuthResponse,
 } from '@shared/types'
@@ -149,5 +150,88 @@ describe('Circles API', () => {
       body: JSON.stringify({ name: 'Circle 6', purpose: 'class' }),
     })
     expect(sixth.status).toBe(409)
+  })
+
+  it('supports nearby discovery for friends/class circles, blocks family discovery, and handles join requests', async () => {
+    await setupTestDb()
+    const owner = await createHeaders()
+    const seeker = await createHeaders()
+
+    const classRes = await exports.default.fetch('http://localhost/api/v1/circles', {
+      method: 'POST',
+      headers: owner.headers,
+      body: JSON.stringify({ name: 'Addis Quran Class', purpose: 'class' }),
+    })
+    const classCircle = ((await classRes.json()) as { circle: CircleDetailResponse }).circle
+
+    const familyRes = await exports.default.fetch('http://localhost/api/v1/circles', {
+      method: 'POST',
+      headers: owner.headers,
+      body: JSON.stringify({ name: 'Family Home', purpose: 'family' }),
+    })
+    const familyCircle = ((await familyRes.json()) as { circle: CircleDetailResponse }).circle
+
+    // Family cannot be made discoverable
+    const badFamily = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${familyCircle.id}/nearby`,
+      {
+        method: 'PUT',
+        headers: owner.headers,
+        body: JSON.stringify({ on: true, location: { lat: 9.01, lon: 38.75 } }),
+      },
+    )
+    expect(badFamily.status).toBe(400)
+
+    const goodNear = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${classCircle.id}/nearby`,
+      {
+        method: 'PUT',
+        headers: owner.headers,
+        body: JSON.stringify({ on: true, location: { lat: 9.0123, lon: 38.7567 } }),
+      },
+    )
+    expect(goodNear.status).toBe(200)
+
+    // Seeker finds nearby circles with no coordinates returned
+    const nearbyRes = await exports.default.fetch(
+      'http://localhost/api/v1/circles/nearby?lat=9.01&lon=38.75',
+      { headers: seeker.headers },
+    )
+    expect(nearbyRes.status).toBe(200)
+    const nearbyBody = (await nearbyRes.json()) as { circles: CircleNearbyItem[] }
+    expect(nearbyBody.circles).toHaveLength(1)
+    expect(nearbyBody.circles[0]?.name).toBe('Addis Quran Class')
+    expect('lat' in nearbyBody.circles[0]!).toBe(false)
+
+    // Ask to join + owner sees request & approves
+    const reqRes = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${classCircle.id}/request`,
+      { method: 'POST', headers: seeker.headers },
+    )
+    expect(reqRes.status).toBe(200)
+
+    const ownerBoard = (
+      (await (
+        await exports.default.fetch(`http://localhost/api/v1/circles/${classCircle.id}`, {
+          headers: owner.headers,
+        })
+      ).json()) as { circle: CircleDetailResponse }
+    ).circle
+    expect(ownerBoard.pendingRequests).toHaveLength(1)
+
+    const approveRes = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${classCircle.id}/requests/${seeker.userId}/approve`,
+      { method: 'POST', headers: owner.headers },
+    )
+    expect(approveRes.status).toBe(204)
+
+    const seekerBoard = (
+      (await (
+        await exports.default.fetch(`http://localhost/api/v1/circles/${classCircle.id}`, {
+          headers: seeker.headers,
+        })
+      ).json()) as { circle: CircleDetailResponse }
+    ).circle
+    expect(seekerBoard.memberCount).toBe(2)
   })
 })

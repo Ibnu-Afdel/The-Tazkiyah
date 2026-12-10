@@ -5,8 +5,10 @@ import {
   CIRCLE_MAX_PER_USER,
   CIRCLE_NAME_MAX,
   CIRCLE_NAME_MIN,
+  CIRCLE_NEARBY_RADIUS_KM,
 } from '@shared/circles'
-import type { CircleInvitePreview, CirclePurpose, Lang } from '@shared/types'
+import { approximateKm, haversineKm, roundAreaCoord } from '@shared/iftar'
+import type { CircleInvitePreview, CircleNearbyItem, CirclePurpose, Lang } from '@shared/types'
 import { requireAuth } from '../auth/middleware'
 import {
   addMemberAtomic,
@@ -36,6 +38,16 @@ const UpdateCircleSchema = v.object({
     v.pipe(v.string(), v.trim(), v.minLength(CIRCLE_NAME_MIN), v.maxLength(CIRCLE_NAME_MAX)),
   ),
   purpose: v.optional(v.picklist(['friends', 'family', 'class'])),
+})
+
+const NearbySettingSchema = v.object({
+  on: v.boolean(),
+  location: v.optional(
+    v.object({
+      lat: v.pipe(v.number(), v.minValue(-90), v.maxValue(90)),
+      lon: v.pipe(v.number(), v.minValue(-180), v.maxValue(180)),
+    }),
+  ),
 })
 
 export const circleRoutes = new Hono<WorkerEnv>()
@@ -199,6 +211,76 @@ circleRoutes.post('/circles/join', async (c) => {
   return c.json({ circle: board })
 })
 
+circleRoutes.get('/circles/nearby', async (c) => {
+  const authUser = c.get('user')!
+  const lat = Number(c.req.query('lat'))
+  const lon = Number(c.req.query('lon'))
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    lat < -90 ||
+    lat > 90 ||
+    lon < -180 ||
+    lon > 180
+  ) {
+    throw new AppError(400, 'validation_error', 'Valid lat and lon are required.')
+  }
+
+  const latDelta = CIRCLE_NEARBY_RADIUS_KM / 111
+  const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180))
+  const lonDelta = CIRCLE_NEARBY_RADIUS_KM / (111 * cosLat)
+
+  const [rowsRes, myMemberships, myRequests] = await Promise.all([
+    c.env.DB.prepare(
+      `SELECT id, name, purpose, member_count, lat, lon
+       FROM circles
+       WHERE discoverable = 1
+         AND purpose IN ('friends', 'class')
+         AND lat IS NOT NULL AND lon IS NOT NULL
+         AND lat BETWEEN ?1 AND ?2
+         AND lon BETWEEN ?3 AND ?4
+       LIMIT 60`,
+    )
+      .bind(lat - latDelta, lat + latDelta, lon - lonDelta, lon + lonDelta)
+      .all<{
+        id: number
+        name: string
+        purpose: 'friends' | 'class'
+        member_count: number
+        lat: number
+        lon: number
+      }>(),
+    c.env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?1')
+      .bind(authUser.id)
+      .all<{ circle_id: number }>(),
+    c.env.DB.prepare('SELECT circle_id FROM circle_requests WHERE user_id = ?1')
+      .bind(authUser.id)
+      .all<{ circle_id: number }>(),
+  ])
+
+  const memberSet = new Set(myMemberships.results.map((r) => r.circle_id))
+  const requestSet = new Set(myRequests.results.map((r) => r.circle_id))
+
+  const circles: CircleNearbyItem[] = []
+  for (const row of rowsRes.results) {
+    const dist = haversineKm(lat, lon, row.lat, row.lon)
+    if (dist <= CIRCLE_NEARBY_RADIUS_KM) {
+      circles.push({
+        id: row.id,
+        name: row.name,
+        purpose: row.purpose,
+        memberCount: row.member_count,
+        distanceKm: approximateKm(dist),
+        requested: requestSet.has(row.id),
+        alreadyMember: memberSet.has(row.id),
+      })
+    }
+  }
+
+  circles.sort((a, b) => a.distanceKm - b.distanceKm)
+  return c.json({ circles })
+})
+
 circleRoutes.get('/circles/:id', async (c) => {
   const authUser = c.get('user')!
   const circleId = parseCircleId(c.req.param('id'))
@@ -335,5 +417,128 @@ circleRoutes.post('/circles/:id/leave', async (c) => {
   )
 
   await c.env.DB.batch(stmts)
+  return c.body(null, 204)
+})
+
+circleRoutes.put('/circles/:id/nearby', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const body = await parseJsonBody(c, NearbySettingSchema)
+
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can change discovery settings.')
+  }
+  if (body.on && circle.purpose === 'family') {
+    throw new AppError(400, 'family_not_discoverable', 'Family circles cannot be listed publicly.')
+  }
+
+  if (!body.on) {
+    await c.env.DB.prepare(
+      'UPDATE circles SET discoverable = 0, lat = NULL, lon = NULL WHERE id = ?1',
+    )
+      .bind(circleId)
+      .run()
+    return c.json({ discoverable: false })
+  }
+
+  if (!body.location) {
+    throw new AppError(
+      400,
+      'validation_error',
+      'Location is required to make a circle discoverable.',
+    )
+  }
+
+  const areaLat = roundAreaCoord(body.location.lat)
+  const areaLon = roundAreaCoord(body.location.lon)
+  await c.env.DB.prepare('UPDATE circles SET discoverable = 1, lat = ?1, lon = ?2 WHERE id = ?3')
+    .bind(areaLat, areaLon, circleId)
+    .run()
+
+  return c.json({ discoverable: true })
+})
+
+circleRoutes.post('/circles/:id/request', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+
+  const circle = await c.env.DB.prepare('SELECT * FROM circles WHERE id = ?1')
+    .bind(circleId)
+    .first<CircleRow>()
+  if (!circle || circle.discoverable !== 1 || circle.purpose === 'family') {
+    throw new AppError(404, 'circle_not_found', 'Circle not found.')
+  }
+  if (circle.member_count >= CIRCLE_MAX_MEMBERS) {
+    throw new AppError(409, 'circle_full', 'This circle is full.')
+  }
+
+  const [existing, countRow] = await Promise.all([
+    c.env.DB.prepare('SELECT 1 AS ok FROM circle_members WHERE circle_id = ?1 AND user_id = ?2')
+      .bind(circleId, authUser.id)
+      .first<{ ok: number }>(),
+    c.env.DB.prepare('SELECT COUNT(*) AS cnt FROM circle_members WHERE user_id = ?1')
+      .bind(authUser.id)
+      .first<{ cnt: number }>(),
+  ])
+
+  if (existing) {
+    throw new AppError(409, 'already_member', 'You are already in this circle.')
+  }
+  if ((countRow?.cnt ?? 0) >= CIRCLE_MAX_PER_USER) {
+    throw new AppError(409, 'too_many_circles', 'You can be in at most 5 circles.')
+  }
+
+  await c.env.DB.prepare(
+    `INSERT OR IGNORE INTO circle_requests (circle_id, user_id, requested_at)
+     VALUES (?1, ?2, ?3)`,
+  )
+    .bind(circleId, authUser.id, new Date().toISOString())
+    .run()
+
+  return c.json({ ok: true })
+})
+
+circleRoutes.post('/circles/:id/requests/:uid/approve', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const targetUid = parseCircleId(c.req.param('uid'))
+
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can approve requests.')
+  }
+
+  const req = await c.env.DB.prepare(
+    'SELECT 1 AS ok FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2',
+  )
+    .bind(circleId, targetUid)
+    .first<{ ok: number }>()
+  if (!req) {
+    throw new AppError(404, 'request_not_found', 'Join request not found.')
+  }
+
+  await addMemberAtomic(c.env.DB, circleId, targetUid, new Date().toISOString())
+  await c.env.DB.prepare('DELETE FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2')
+    .bind(circleId, targetUid)
+    .run()
+
+  return c.body(null, 204)
+})
+
+circleRoutes.post('/circles/:id/requests/:uid/decline', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const targetUid = parseCircleId(c.req.param('uid'))
+
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can decline requests.')
+  }
+
+  await c.env.DB.prepare('DELETE FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2')
+    .bind(circleId, targetUid)
+    .run()
+
   return c.body(null, 204)
 })

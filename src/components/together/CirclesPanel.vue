@@ -7,18 +7,25 @@ import IconArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
 import IconCaretLeft from '~icons/ph/caret-left'
 import IconCaretRight from '~icons/ph/caret-right'
 import IconCheckCircle from '~icons/ph/check-circle'
+import IconCrosshair from '~icons/ph/crosshair'
 import IconPlus from '~icons/ph/plus'
 import IconShareNetwork from '~icons/ph/share-network'
 import IconTrash from '~icons/ph/trash'
 import IconUsersThree from '~icons/ph/users-three'
 import { CIRCLE_PURPOSES } from '@shared/circles'
-import type { CircleDetailResponse, CirclePurpose, CircleSummary } from '@shared/types'
+import type {
+  CircleDetailResponse,
+  CircleNearbyItem,
+  CirclePurpose,
+  CircleSummary,
+} from '@shared/types'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
 import Progress from '@/components/ui/Progress.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
+import Switch from '@/components/ui/Switch.vue'
 import { ApiClientError, apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 
@@ -40,6 +47,10 @@ const creating = ref(false)
 const editName = ref('')
 const savingEdit = ref(false)
 const busy = ref(false)
+
+const nearbyCircles = ref<CircleNearbyItem[] | null>(null)
+const loadingNearby = ref(false)
+const nearbyError = ref('')
 
 async function fetchCircles(): Promise<void> {
   if (!session.isAuthenticated) return
@@ -181,6 +192,97 @@ async function leaveCircle(): Promise<void> {
   }
 }
 
+async function resolveDeviceCoords(): Promise<{ lat: number; lon: number } | null> {
+  if (session.settings?.prayerLat != null && session.settings?.prayerLon != null) {
+    return { lat: session.settings.prayerLat, lon: session.settings.prayerLon }
+  }
+  if (!('geolocation' in navigator)) return null
+  return new Promise((resolve) => {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      () => resolve(null),
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
+    )
+  })
+}
+
+async function toggleDiscoverable(next: boolean): Promise<void> {
+  if (!activeCircle.value || busy.value) return
+  busy.value = true
+  try {
+    if (!next) {
+      await apiRequest(`/circles/${activeCircle.value.id}/nearby`, {
+        method: 'PUT',
+        body: JSON.stringify({ on: false }),
+      })
+      activeCircle.value.discoverable = false
+    } else {
+      const coords = await resolveDeviceCoords()
+      if (!coords) {
+        toast.error(t('prayer.locationError'))
+        return
+      }
+      await apiRequest(`/circles/${activeCircle.value.id}/nearby`, {
+        method: 'PUT',
+        body: JSON.stringify({ on: true, location: coords }),
+      })
+      activeCircle.value.discoverable = true
+    }
+    toast.success(t('circles.savedToast'))
+  } catch (err) {
+    toast.error(err instanceof ApiClientError ? err.message : t('circles.actionFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+async function handleJoinRequest(uid: number, action: 'approve' | 'decline'): Promise<void> {
+  if (!activeCircle.value || busy.value) return
+  busy.value = true
+  try {
+    await apiRequest(`/circles/${activeCircle.value.id}/requests/${uid}/${action}`, {
+      method: 'POST',
+    })
+    await openCircle(activeCircle.value.id)
+  } catch (err) {
+    toast.error(err instanceof ApiClientError ? err.message : t('circles.actionFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+async function searchNearbyCircles(): Promise<void> {
+  loadingNearby.value = true
+  nearbyError.value = ''
+  try {
+    const coords = await resolveDeviceCoords()
+    if (!coords) {
+      nearbyError.value = t('prayer.locationError')
+      return
+    }
+    const qs = new URLSearchParams({ lat: String(coords.lat), lon: String(coords.lon) })
+    const res = await apiRequest<{ circles: CircleNearbyItem[] }>(`/circles/nearby?${qs}`)
+    nearbyCircles.value = res.circles
+  } catch {
+    nearbyError.value = t('circles.actionFailed')
+  } finally {
+    loadingNearby.value = false
+  }
+}
+
+async function askToJoinNearby(circleId: number): Promise<void> {
+  try {
+    await apiRequest(`/circles/${circleId}/request`, { method: 'POST' })
+    if (nearbyCircles.value) {
+      nearbyCircles.value = nearbyCircles.value.map((c) =>
+        c.id === circleId ? { ...c, requested: true } : c,
+      )
+    }
+  } catch (err) {
+    toast.error(err instanceof ApiClientError ? err.message : t('circles.joinFailed'))
+  }
+}
+
 watch(
   () => route.query.circle,
   (val) => {
@@ -287,6 +389,54 @@ onMounted(() => {
             {{ t('ramadan.khatmSavePages') }}
           </Button>
         </form>
+
+        <div
+          v-if="activeCircle.purpose !== 'family'"
+          class="flex items-center justify-between gap-3 pt-1"
+        >
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-[var(--text)]">
+              {{ t('circles.discoverableLabel') }}
+            </p>
+            <p class="text-xs text-[var(--muted)]">{{ t('circles.discoverableHint') }}</p>
+          </div>
+          <Switch
+            :model-value="activeCircle.discoverable"
+            :label="t('circles.discoverableLabel')"
+            :disabled="busy"
+            @update:model-value="toggleDiscoverable"
+          />
+        </div>
+      </Card>
+
+      <!-- Pending join requests (owner only) -->
+      <Card
+        v-if="activeCircle.isOwner && activeCircle.pendingRequests.length > 0"
+        class="space-y-2.5"
+      >
+        <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          {{ t('circles.pendingRequestsTitle') }}
+        </p>
+        <div
+          v-for="req in activeCircle.pendingRequests"
+          :key="req.userId"
+          class="flex items-center justify-between gap-2 pt-1"
+        >
+          <span class="truncate text-sm font-semibold text-[var(--text)]">{{ req.name }}</span>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <Button size="sm" :disabled="busy" @click="handleJoinRequest(req.userId, 'approve')">
+              {{ t('circles.approveAction') }}
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              :disabled="busy"
+              @click="handleJoinRequest(req.userId, 'decline')"
+            >
+              {{ t('circles.declineAction') }}
+            </Button>
+          </div>
+        </div>
       </Card>
 
       <!-- Members board -->
@@ -395,6 +545,56 @@ onMounted(() => {
           </Card>
         </button>
       </div>
+
+      <!-- Find circles nearby -->
+      <Card class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
+          <Button
+            size="sm"
+            variant="secondary"
+            :disabled="loadingNearby"
+            @click="searchNearbyCircles"
+          >
+            <IconCrosshair class="h-4 w-4" />
+            <span>{{ t('circles.useLocationForNearby') }}</span>
+          </Button>
+        </div>
+
+        <p v-if="nearbyError" class="text-xs text-[var(--danger)]">{{ nearbyError }}</p>
+
+        <template v-else-if="nearbyCircles !== null">
+          <p v-if="nearbyCircles.length === 0" class="text-xs text-[var(--muted)]">
+            {{ t('circles.nearbyEmpty') }}
+          </p>
+          <div v-else class="divide-y divide-[var(--hairline)]">
+            <div
+              v-for="item in nearbyCircles"
+              :key="item.id"
+              class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <p class="truncate text-sm font-semibold text-[var(--text)]">{{ item.name }}</p>
+                  <Badge tone="neutral">{{ t(`circles.purposes.${item.purpose}`) }}</Badge>
+                </div>
+                <p class="text-xs text-[var(--muted)]">
+                  {{ t('circles.memberCount', item.memberCount) }} ·
+                  {{ t('circles.distanceKm', { km: item.distanceKm }) }}
+                </p>
+              </div>
+
+              <Badge v-if="item.alreadyMember" tone="accent">{{ t('circles.openBoard') }}</Badge>
+              <Badge v-else-if="item.requested" tone="neutral">{{
+                t('circles.requestedBadge')
+              }}</Badge>
+              <Button v-else size="sm" @click="askToJoinNearby(item.id)">
+                {{ t('circles.askToJoin') }}
+              </Button>
+            </div>
+          </div>
+        </template>
+      </Card>
     </template>
 
     <!-- Create circle dialog -->

@@ -328,7 +328,18 @@
     "removeMember": "አባልን አስወግድ",
     "createFailed": "ክቡን መፍጠር አልተቻለም።",
     "joinFailed": "ክቡን መቀላቀል አልተቻለም።",
-    "actionFailed": "ክቡን ማዘመን አልተቻለም።"
+    "actionFailed": "ክቡን ማዘመን አልተቻለም።",
+    "discoverableLabel": "በአቅራቢያ የሚገኝ አድርግ",
+    "discoverableHint": "ግምታዊ አካባቢ ብቻ (~1 ኪ.ሜ)። ሰዎች እንዲቀላቀሉ ይጠይቃሉ።",
+    "pendingRequestsTitle": "የመቀላቀል ጥያቄዎች",
+    "approveAction": "ፍቀድ",
+    "declineAction": "ከልክል",
+    "nearbyTitle": "በአቅራቢያ ክቦችን ያግኙ",
+    "useLocationForNearby": "ቦታዬን ተጠቀም",
+    "nearbyEmpty": "በ10 ኪ.ሜ ውስጥ የሚገኙ ክቦች አልተገኙም።",
+    "askToJoin": "ለመቀላቀል ጠይቅ",
+    "requestedBadge": "ተጠይቋል",
+    "distanceKm": "{km} ኪ.ሜ ርቀት"
   },
   "ramadan": {
     "title": "ረመዳን",

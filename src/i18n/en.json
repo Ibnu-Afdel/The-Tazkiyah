@@ -328,7 +328,18 @@
     "removeMember": "Remove member",
     "createFailed": "Could not create circle.",
     "joinFailed": "Could not join circle.",
-    "actionFailed": "Could not update circle."
+    "actionFailed": "Could not update circle.",
+    "discoverableLabel": "Findable nearby",
+    "discoverableHint": "Approximate area only (~1 km). People ask to join.",
+    "pendingRequestsTitle": "Join requests",
+    "approveAction": "Approve",
+    "declineAction": "Decline",
+    "nearbyTitle": "Find circles nearby",
+    "useLocationForNearby": "Use my location",
+    "nearbyEmpty": "No discoverable circles found within 10 km.",
+    "askToJoin": "Ask to join",
+    "requestedBadge": "Requested",
+    "distanceKm": "{km} km away"
   },
   "ramadan": {
     "title": "Ramadan",

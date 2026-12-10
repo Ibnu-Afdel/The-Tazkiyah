@@ -328,7 +328,18 @@
     "removeMember": "إزالة العضو",
     "createFailed": "تعذر إنشاء الحلقة.",
     "joinFailed": "تعذر الانضمام إلى الحلقة.",
-    "actionFailed": "تعذر تحديث الحلقة."
+    "actionFailed": "تعذر تحديث الحلقة.",
+    "discoverableLabel": "إظهار الحلقة بالقرب منك",
+    "discoverableHint": "منطقة تقريبية فقط (~1 كم). يطلب الآخرون الانضمام وتوافق أنت.",
+    "pendingRequestsTitle": "طلبات الانضمام",
+    "approveAction": "قبول",
+    "declineAction": "رفض",
+    "nearbyTitle": "اكتشف حلقات قريبة",
+    "useLocationForNearby": "استخدم موقعي",
+    "nearbyEmpty": "لم يتم العثور على حلقات قريبة ضمن 10 كم.",
+    "askToJoin": "طلب الانضمام",
+    "requestedBadge": "تم الطلب",
+    "distanceKm": "على بعد {km} كم"
   },
   "ramadan": {
     "title": "رمضان",
