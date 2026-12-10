@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import IconArrowSquareOut from '~icons/ph/arrow-square-out'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconClock from '~icons/ph/clock'
+import IconFlag from '~icons/ph/flag'
 import IconMapPin from '~icons/ph/map-pin'
 import IconMinus from '~icons/ph/minus'
 import IconPlus from '~icons/ph/plus'
-import { IFTAR_GUEST_NOTES, MAX_PEOPLE_PER_REQUEST } from '@shared/iftar'
-import type { IftarDetailResponse } from '@shared/types'
+import IconProhibit from '~icons/ph/prohibit'
+import { IFTAR_GUEST_NOTES, IFTAR_REPORT_REASONS, MAX_PEOPLE_PER_REQUEST } from '@shared/iftar'
+import type { IftarDetailResponse, IftarReportReason } from '@shared/types'
 import IftarCard from '@/components/iftar/IftarCard.vue'
 import SafetyTipsModal from '@/components/iftar/SafetyTipsModal.vue'
 import SeekerKindModal from '@/components/iftar/SeekerKindModal.vue'
@@ -25,6 +27,7 @@ import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const session = useSessionStore()
 
 const iftarId = computed(() => String(route.params.id ?? ''))
@@ -36,6 +39,10 @@ const askOpen = ref(false)
 const safetyOpen = ref(false)
 const seekerOpen = ref(false)
 const cancelOpen = ref(false)
+const reportOpen = ref(false)
+const reportGuestId = ref<number | null>(null)
+const reportReason = ref<IftarReportReason>('inappropriate')
+const blockOpen = ref(false)
 const people = ref(1)
 const guestNote = ref<string | null>(null)
 const submitting = ref(false)
@@ -168,6 +175,46 @@ async function cancelIftar(): Promise<void> {
     await apiRequest(`/iftars/${detail.value.id}/cancel`, { method: 'POST' })
     cancelOpen.value = false
     await fetchDetail()
+  } finally {
+    submitting.value = false
+  }
+}
+
+function openReportDialog(guestId: number | null = null): void {
+  reportGuestId.value = guestId
+  reportReason.value = 'inappropriate'
+  reportOpen.value = true
+}
+
+async function submitReport(): Promise<void> {
+  if (!detail.value || detail.value.demo || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/iftars/${detail.value.id}/report`, {
+      method: 'POST',
+      body: { reason: reportReason.value, guestId: reportGuestId.value },
+    })
+    reportOpen.value = false
+    toast.success(t('iftar.detail.reportSentToast'))
+  } catch (err) {
+    if (err instanceof ApiClientError) {
+      toast.error(t(`errors.${err.code}`, err.message))
+    } else {
+      toast.error(t('errors.generic'))
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function confirmBlockHost(): Promise<void> {
+  if (!detail.value || detail.value.demo || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/users/${detail.value.hostId}/block`, { method: 'POST' })
+    blockOpen.value = false
+    toast.success(t('iftar.detail.blockedToast'))
+    await router.replace('/together')
   } finally {
     submitting.value = false
   }
@@ -375,11 +422,43 @@ async function cancelIftar(): Promise<void> {
                 >
                   {{ t('iftar.detail.remove') }}
                 </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  :disabled="submitting || !session.online"
+                  @click="openReportDialog(req.guestId)"
+                >
+                  <IconFlag class="h-4 w-4" />
+                  <span>{{ t('iftar.detail.reportAction') }}</span>
+                </Button>
               </div>
             </div>
           </div>
         </Card>
       </template>
+
+      <!-- Report / Block footer for non-host real iftars -->
+      <div v-if="!detail.isHost && !detail.demo" class="flex justify-end gap-2 pt-1">
+        <Button
+          size="sm"
+          variant="ghost"
+          :disabled="!session.online"
+          @click="openReportDialog(null)"
+        >
+          <IconFlag class="h-4 w-4" />
+          <span>{{ t('iftar.detail.reportAction') }}</span>
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          class="text-[var(--danger)]"
+          :disabled="!session.online"
+          @click="blockOpen = true"
+        >
+          <IconProhibit class="h-4 w-4" />
+          <span>{{ t('iftar.detail.blockHostAction') }}</span>
+        </Button>
+      </div>
     </template>
 
     <!-- Ask to join dialog -->
@@ -462,6 +541,46 @@ async function cancelIftar(): Promise<void> {
         <Button variant="secondary" @click="cancelOpen = false">{{ t('app.cancel') }}</Button>
         <Button variant="danger" :disabled="submitting" @click="cancelIftar">
           {{ t('iftar.detail.cancelIftar') }}
+        </Button>
+      </div>
+    </Dialog>
+
+    <Dialog v-model:open="reportOpen" :title="t('iftar.detail.reportTitle')">
+      <div class="mt-3 space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="r in IFTAR_REPORT_REASONS"
+            :key="r"
+            type="button"
+            class="min-h-[44px] rounded-[12px] border px-3 text-sm font-semibold transition-colors"
+            :class="
+              reportReason === r
+                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+            "
+            @click="reportReason = r"
+          >
+            {{ t(`iftar.detail.reportReasons.${r}`) }}
+          </button>
+        </div>
+        <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+          <Button variant="secondary" @click="reportOpen = false">{{ t('app.cancel') }}</Button>
+          <Button variant="danger" :disabled="submitting" @click="submitReport">
+            {{ t('iftar.detail.reportSubmit') }}
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+
+    <Dialog
+      v-model:open="blockOpen"
+      :title="t('iftar.detail.blockConfirmTitle')"
+      :description="t('iftar.detail.blockConfirmBody')"
+    >
+      <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <Button variant="secondary" @click="blockOpen = false">{{ t('app.cancel') }}</Button>
+        <Button variant="danger" :disabled="submitting" @click="confirmBlockHost">
+          {{ t('iftar.detail.blockConfirmAction') }}
         </Button>
       </div>
     </Dialog>
