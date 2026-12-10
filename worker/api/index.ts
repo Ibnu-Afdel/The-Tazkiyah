@@ -5,6 +5,7 @@ import { securityHeadersMiddleware } from '../lib/security'
 import { authRoutes } from './auth'
 import { dailyRoutes } from './daily'
 import { healthRoutes } from './health'
+import { iftarRoutes } from './iftars'
 import { learnRoutes } from './learn'
 import { meRoutes } from './me'
 import { ramadanRoutes } from './ramadan'
@@ -21,6 +22,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', dailyRoutes)
   app.route('/', learnRoutes)
   app.route('/', ramadanRoutes)
+  app.route('/', iftarRoutes)
 
   return app
 }

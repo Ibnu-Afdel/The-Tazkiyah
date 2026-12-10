@@ -4,6 +4,7 @@ import { isValidNickname, normalizeNickname } from '@shared/alias'
 import type { SessionResponse } from '@shared/types'
 import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
+import { countUnseenIftarUpdates } from '../db/iftars'
 import {
   getUserBundle,
   mapSettingsRow,
@@ -95,6 +96,14 @@ meRoutes.post('/session', async (c) => {
   const stats = mapStatsRow(settled.statsRow)
   const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
 
+  const isDemoPreview = c.env.DEMO_MODE === '1' && settings.ramadanPreviewDay !== null
+  const unseenIftarUpdates = await countUnseenIftarUpdates(
+    c.env.DB,
+    c.env.KV,
+    authUser.id,
+    isDemoPreview,
+  )
+
   const response: SessionResponse = {
     user: mapUserRow(bundle.user),
     settings,
@@ -114,7 +123,7 @@ meRoutes.post('/session', async (c) => {
       push: Boolean(c.env.VAPID_PUBLIC_KEY && c.env.VAPID_PRIVATE_KEY),
       demo: c.env.DEMO_MODE === '1',
     },
-    unseenIftarUpdates: 0,
+    unseenIftarUpdates,
     streakEvent: settled.event,
   }
 
@@ -230,6 +239,33 @@ meRoutes.put('/settings', async (c) => {
 
 meRoutes.delete('/me', async (c) => {
   const authUser = c.get('user')!
-  await c.env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(authUser.id).run()
+  const nowIso = new Date().toISOString()
+
+  // Cancel open hosted iftars and notify guests; free seats from any accepted guest requests
+  const acceptedRows = await c.env.DB.prepare(
+    "SELECT iftar_id, people FROM iftar_requests WHERE guest_id = ?1 AND status = 'accepted'",
+  )
+    .bind(authUser.id)
+    .all<{ iftar_id: number; people: number }>()
+
+  const cleanupStmts = [
+    c.env.DB.prepare(
+      `UPDATE iftar_requests
+       SET status = 'cancelled', seen_by_guest = 0, updated_at = ?1
+       WHERE iftar_id IN (SELECT id FROM iftars WHERE host_id = ?2 AND status = 'open')
+         AND status IN ('pending', 'accepted')`,
+    ).bind(nowIso, authUser.id),
+    c.env.DB.prepare(
+      "UPDATE iftars SET status = 'cancelled' WHERE host_id = ?1 AND status = 'open'",
+    ).bind(authUser.id),
+    ...acceptedRows.results.map((r) =>
+      c.env.DB.prepare(
+        'UPDATE iftars SET seats_taken = MAX(0, seats_taken - ?1) WHERE id = ?2',
+      ).bind(r.people, r.iftar_id),
+    ),
+    c.env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(authUser.id),
+  ]
+
+  await c.env.DB.batch(cleanupStmts)
   return c.body(null, 204)
 })

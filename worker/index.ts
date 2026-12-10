@@ -1,4 +1,5 @@
 import { createApiApp } from './api/index'
+import { cleanupExpiredIftars } from './db/iftars'
 import type { WorkerBindings } from './env'
 
 const apiApp = createApiApp()
@@ -18,7 +19,7 @@ export default {
     return new Response(null, { status: 404 })
   },
 
-  async scheduled(_controller: ScheduledController, _env: WorkerBindings, _ctx: ExecutionContext) {
-    // Scheduled jobs (season rollover, leaderboard snapshot, reminders) are added in later phases.
+  async scheduled(_controller: ScheduledController, env: WorkerBindings, _ctx: ExecutionContext) {
+    await cleanupExpiredIftars(env.DB)
   },
 } satisfies ExportedHandler<WorkerBindings>
