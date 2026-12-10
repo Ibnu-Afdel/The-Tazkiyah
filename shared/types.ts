@@ -299,3 +299,65 @@ export interface HifzPlanResponse {
   items: HifzPlanItem[]
   dueCount: number
 }
+
+export type LeagueTierKey = 'seed' | 'sprout' | 'sapling' | 'olive' | 'palm' | 'cedar' | 'orchard'
+export type LeagueResult = 'promoted' | 'demoted' | 'stayed'
+export type LeagueZone = 'promote' | 'stay' | 'demote'
+
+export interface LeagueRow {
+  rank: number
+  userId: number
+  name: string
+  xp: number
+  isMe: boolean
+  zone: LeagueZone
+}
+
+export interface LeaguePendingReward {
+  seasonId: string
+  freezes: number
+  trophies: number
+  result: LeagueResult | null
+  rank: number | null
+  tier: number | null
+}
+
+export interface LeagueResponse {
+  season: {
+    id: string
+    hijriYear: number
+    hijriMonth: number
+    startsOn: string
+    endsOn: string | null
+    daysLeft: number | null
+  }
+  tier: number
+  tierKey: LeagueTierKey
+  cohortSize: number
+  myRank: number | null
+  myXp: number
+  rows: LeagueRow[]
+  pendingReward: LeaguePendingReward | null
+}
+
+export interface LeaderboardTotalEntry {
+  rank: number
+  userId: number
+  name: string
+  xpTotal: number
+  level: number
+  trophies: number
+}
+
+export interface LeaderboardTotalResponse {
+  updatedAt: string
+  entries: LeaderboardTotalEntry[]
+  myRank: number | '50+'
+  myXpTotal: number
+}
+
+export interface ClaimSeasonsResponse {
+  claimedCount: number
+  trophiesAdded: number
+  freezesAdded: number
+}

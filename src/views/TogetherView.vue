@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import IconCrosshair from '~icons/ph/crosshair'
 import IconList from '~icons/ph/list'
 import IconMapTrifold from '~icons/ph/map-trifold'
@@ -11,6 +11,7 @@ import { CITIES } from '@shared/cities'
 import { IFTAR_AUDIENCES } from '@shared/iftar'
 import type { IftarAudience, IftarDetailResponse, IftarPublicSummary } from '@shared/types'
 import IftarCard from '@/components/iftar/IftarCard.vue'
+import LeaguePanel from '@/components/together/LeaguePanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
@@ -24,10 +25,14 @@ const IftarNearbyMap = defineAsyncComponent({
 })
 
 const { t } = useI18n()
+const route = useRoute()
 const router = useRouter()
 const session = useSessionStore()
 
 const isRamadan = computed(() => session.dates?.hijri.month === 9)
+const section = ref<'iftar' | 'leagues'>(
+  route.query.section === 'leagues' ? 'leagues' : isRamadan.value ? 'iftar' : 'leagues',
+)
 const tab = ref<'nearby' | 'mine'>('nearby')
 const viewMode = ref<'list' | 'map'>('list')
 const hideUnavailable = ref(false)
@@ -188,8 +193,29 @@ function openDetail(iftar: IftarPublicSummary): void {
   void router.push(`/iftar/${iftar.id}`)
 }
 
+watch(isRamadan, (nowRamadan) => {
+  if (nowRamadan && !route.query.section) {
+    section.value = 'iftar'
+  }
+})
+
+watch(
+  () => route.query.section,
+  (val) => {
+    if (val === 'leagues' || val === 'iftar') {
+      section.value = val
+    }
+  },
+)
+
+function setSection(next: 'iftar' | 'leagues'): void {
+  section.value = next
+  void router.replace({ query: { ...route.query, section: next } })
+}
+
 async function enableDemoRamadan(): Promise<void> {
   await session.updateSettings({ ramadan_preview_day: 5 })
+  section.value = 'iftar'
 }
 
 onMounted(() => {
@@ -221,268 +247,306 @@ watch(tab, (next) => {
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-[22px] font-bold">{{ t('iftar.title') }}</h1>
-      <Button v-if="isRamadan" size="sm" @click="router.push('/iftar/host')">
+      <h1 class="text-[22px] font-bold">
+        {{ section === 'iftar' && isRamadan ? t('iftar.title') : t('together.title') }}
+      </h1>
+      <Button v-if="section === 'iftar' && isRamadan" size="sm" @click="router.push('/iftar/host')">
         <IconPlus class="h-4 w-4" />
         <span>{{ t('iftar.hostAction') }}</span>
       </Button>
     </div>
 
-    <Card v-if="!isRamadan" class="space-y-3">
-      <h2 class="text-base font-bold">{{ t('iftar.ramadanOnlyTitle') }}</h2>
-      <p class="text-sm text-[var(--muted)]">{{ t('iftar.ramadanOnlyBody') }}</p>
-      <Button v-if="session.flags.demo" size="sm" @click="enableDemoRamadan">
-        {{ t('today.demoPreviewButton') }}
-      </Button>
-    </Card>
+    <!-- Top Together section tabs -->
+    <div
+      class="grid grid-cols-2 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+    >
+      <button
+        type="button"
+        class="relative min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        :class="section === 'iftar' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+        @click="setSection('iftar')"
+      >
+        <span>{{ t('together.iftarTab') }}</span>
+        <span
+          v-if="session.unseenIftarUpdates > 0"
+          aria-hidden="true"
+          class="ms-1.5 inline-block h-2 w-2 rounded-full bg-[var(--gold)]"
+        />
+      </button>
+      <button
+        type="button"
+        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        :class="section === 'leagues' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+        @click="setSection('leagues')"
+      >
+        {{ t('together.leaguesTab') }}
+      </button>
+    </div>
+
+    <LeaguePanel v-if="section === 'leagues'" />
 
     <template v-else>
-      <!-- Sub-tabs: Nearby / My iftars -->
-      <div
-        class="grid grid-cols-2 gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-      >
-        <button
-          type="button"
-          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-          :class="tab === 'nearby' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-          @click="tab = 'nearby'"
-        >
-          {{ t('iftar.nearby.nearbyTab') }}
-        </button>
-        <button
-          type="button"
-          class="relative min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-          :class="tab === 'mine' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-          @click="tab = 'mine'"
-        >
-          <span>{{ t('iftar.nearby.mineTab') }}</span>
-          <span
-            v-if="session.unseenIftarUpdates > 0"
-            aria-hidden="true"
-            class="ms-1.5 inline-block h-2 w-2 rounded-full bg-[var(--gold)]"
-          />
-        </button>
-      </div>
+      <Card v-if="!isRamadan" class="space-y-3">
+        <h2 class="text-base font-bold">{{ t('iftar.ramadanOnlyTitle') }}</h2>
+        <p class="text-sm text-[var(--muted)]">{{ t('iftar.ramadanOnlyBody') }}</p>
+        <Button v-if="session.flags.demo" size="sm" @click="enableDemoRamadan">
+          {{ t('today.demoPreviewButton') }}
+        </Button>
+      </Card>
 
-      <!-- NEARBY -->
-      <template v-if="tab === 'nearby'">
-        <Card v-if="!searchCoords" class="space-y-3">
-          <p class="text-sm text-[var(--text)]">{{ t('iftar.nearby.findPrompt') }}</p>
-          <div class="flex flex-wrap gap-2">
-            <Button size="sm" :disabled="locating" @click="useDeviceLocation">
-              <IconCrosshair class="h-4 w-4" />
-              <span>{{ locating ? t('prayer.locating') : t('iftar.findAction') }}</span>
-            </Button>
-          </div>
-          <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
-          <p class="text-xs font-medium text-[var(--muted)]">
-            {{ t('iftar.nearby.pickCityInstead') }}
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <button
-              v-for="city in CITIES.slice(0, 8)"
-              :key="city.id"
-              type="button"
-              class="min-h-[38px] rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
-              @click="pickCity(city.lat, city.lon, city.name)"
-            >
-              {{ city.name }}
-            </button>
-          </div>
-        </Card>
+      <template v-else>
+        <!-- Sub-tabs: Nearby / My iftars -->
+        <div
+          class="grid grid-cols-2 gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+        >
+          <button
+            type="button"
+            class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+            :class="tab === 'nearby' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+            @click="tab = 'nearby'"
+          >
+            {{ t('iftar.nearby.nearbyTab') }}
+          </button>
+          <button
+            type="button"
+            class="relative min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+            :class="tab === 'mine' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+            @click="tab = 'mine'"
+          >
+            <span>{{ t('iftar.nearby.mineTab') }}</span>
+            <span
+              v-if="session.unseenIftarUpdates > 0"
+              aria-hidden="true"
+              class="ms-1.5 inline-block h-2 w-2 rounded-full bg-[var(--gold)]"
+            />
+          </button>
+        </div>
 
-        <template v-else>
-          <!-- Location bar & List/Map toggle -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <Button size="sm" variant="secondary" :disabled="locating" @click="useDeviceLocation">
+        <!-- NEARBY -->
+        <template v-if="tab === 'nearby'">
+          <Card v-if="!searchCoords" class="space-y-3">
+            <p class="text-sm text-[var(--text)]">{{ t('iftar.nearby.findPrompt') }}</p>
+            <div class="flex flex-wrap gap-2">
+              <Button size="sm" :disabled="locating" @click="useDeviceLocation">
                 <IconCrosshair class="h-4 w-4" />
-                <span>{{
-                  locating
-                    ? t('prayer.locating')
-                    : (searchCoords.label ?? t('prayer.useMyLocation'))
-                }}</span>
+                <span>{{ locating ? t('prayer.locating') : t('iftar.findAction') }}</span>
               </Button>
             </div>
-            <div
-              class="flex rounded-[12px] border border-[var(--hairline)] bg-[var(--surface)] p-0.5"
-            >
+            <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
+            <p class="text-xs font-medium text-[var(--muted)]">
+              {{ t('iftar.nearby.pickCityInstead') }}
+            </p>
+            <div class="flex flex-wrap gap-2">
               <button
+                v-for="city in CITIES.slice(0, 8)"
+                :key="city.id"
                 type="button"
-                class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
-                :class="
-                  viewMode === 'list' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
-                "
-                @click="viewMode = 'list'"
+                class="min-h-[38px] rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
+                @click="pickCity(city.lat, city.lon, city.name)"
               >
-                <IconList class="h-4 w-4" />
-                <span>{{ t('iftar.nearby.mapToggleList') }}</span>
-              </button>
-              <button
-                type="button"
-                class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
-                :class="
-                  viewMode === 'map' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
-                "
-                @click="viewMode = 'map'"
-              >
-                <IconMapTrifold class="h-4 w-4" />
-                <span>{{ t('iftar.nearby.mapToggleMap') }}</span>
+                {{ city.name }}
               </button>
             </div>
-          </div>
-
-          <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
-
-          <!-- Date chips -->
-          <div class="flex gap-2 overflow-x-auto pb-1">
-            <button
-              v-for="opt in dayOptions"
-              :key="opt.date"
-              type="button"
-              class="min-h-[38px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
-              :class="
-                selectedDate === opt.date
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
-              "
-              @click="selectedDate = opt.date"
-            >
-              {{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}
-            </button>
-          </div>
-
-          <!-- Audience filter + hide toggle -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex gap-1.5 overflow-x-auto pb-1">
-              <button
-                type="button"
-                class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
-                :class="
-                  audienceFilter === 'all'
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
-                "
-                @click="audienceFilter = 'all'"
-              >
-                {{ t('iftar.nearby.allAudiences') }}
-              </button>
-              <button
-                v-for="aud in IFTAR_AUDIENCES"
-                :key="aud"
-                type="button"
-                class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
-                :class="
-                  audienceFilter === aud
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
-                "
-                @click="audienceFilter = aud"
-              >
-                {{ t(`iftar.audiences.${aud}`) }}
-              </button>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-[var(--muted)]">{{
-                t('iftar.nearby.hideIneligible')
-              }}</span>
-              <Switch
-                :model-value="hideUnavailable"
-                :label="t('iftar.nearby.hideIneligible')"
-                @update:model-value="(val) => (hideUnavailable = val)"
-              />
-            </div>
-          </div>
-
-          <p
-            v-if="session.flags.demo && session.settings?.ramadanPreviewDay"
-            class="text-xs text-[var(--muted)]"
-          >
-            {{ t('iftar.nearby.demoExplain') }}
-          </p>
-
-          <div v-if="loadingNearby" class="space-y-3">
-            <Skeleton class="h-32 w-full rounded-[20px]" />
-            <Skeleton class="h-32 w-full rounded-[20px]" />
-          </div>
-
-          <Card v-else-if="filteredNearby.length === 0">
-            <p class="text-sm text-[var(--muted)]">{{ t('iftar.nearby.empty') }}</p>
           </Card>
 
-          <IftarNearbyMap
-            v-else-if="viewMode === 'map'"
-            :center-lat="searchCoords.lat"
-            :center-lon="searchCoords.lon"
-            :iftars="filteredNearby"
-            @select="openDetail"
-          />
+          <template v-else>
+            <!-- Location bar & List/Map toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  :disabled="locating"
+                  @click="useDeviceLocation"
+                >
+                  <IconCrosshair class="h-4 w-4" />
+                  <span>{{
+                    locating
+                      ? t('prayer.locating')
+                      : (searchCoords.label ?? t('prayer.useMyLocation'))
+                  }}</span>
+                </Button>
+              </div>
+              <div
+                class="flex rounded-[12px] border border-[var(--hairline)] bg-[var(--surface)] p-0.5"
+              >
+                <button
+                  type="button"
+                  class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  :class="
+                    viewMode === 'list' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
+                  "
+                  @click="viewMode = 'list'"
+                >
+                  <IconList class="h-4 w-4" />
+                  <span>{{ t('iftar.nearby.mapToggleList') }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  :class="
+                    viewMode === 'map' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
+                  "
+                  @click="viewMode = 'map'"
+                >
+                  <IconMapTrifold class="h-4 w-4" />
+                  <span>{{ t('iftar.nearby.mapToggleMap') }}</span>
+                </button>
+              </div>
+            </div>
 
-          <div v-else class="space-y-3">
-            <IftarCard
-              v-for="item in filteredNearby"
-              :key="item.id"
-              :iftar="item"
+            <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
+
+            <!-- Date chips -->
+            <div class="flex gap-2 overflow-x-auto pb-1">
+              <button
+                v-for="opt in dayOptions"
+                :key="opt.date"
+                type="button"
+                class="min-h-[38px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
+                :class="
+                  selectedDate === opt.date
+                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                    : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
+                "
+                @click="selectedDate = opt.date"
+              >
+                {{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}
+              </button>
+            </div>
+
+            <!-- Audience filter + hide toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-1.5 overflow-x-auto pb-1">
+                <button
+                  type="button"
+                  class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
+                  :class="
+                    audienceFilter === 'all'
+                      ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                      : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
+                  "
+                  @click="audienceFilter = 'all'"
+                >
+                  {{ t('iftar.nearby.allAudiences') }}
+                </button>
+                <button
+                  v-for="aud in IFTAR_AUDIENCES"
+                  :key="aud"
+                  type="button"
+                  class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
+                  :class="
+                    audienceFilter === aud
+                      ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                      : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
+                  "
+                  @click="audienceFilter = aud"
+                >
+                  {{ t(`iftar.audiences.${aud}`) }}
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-[var(--muted)]">{{
+                  t('iftar.nearby.hideIneligible')
+                }}</span>
+                <Switch
+                  :model-value="hideUnavailable"
+                  :label="t('iftar.nearby.hideIneligible')"
+                  @update:model-value="(val) => (hideUnavailable = val)"
+                />
+              </div>
+            </div>
+
+            <p
+              v-if="session.flags.demo && session.settings?.ramadanPreviewDay"
+              class="text-xs text-[var(--muted)]"
+            >
+              {{ t('iftar.nearby.demoExplain') }}
+            </p>
+
+            <div v-if="loadingNearby" class="space-y-3">
+              <Skeleton class="h-32 w-full rounded-[20px]" />
+              <Skeleton class="h-32 w-full rounded-[20px]" />
+            </div>
+
+            <Card v-else-if="filteredNearby.length === 0">
+              <p class="text-sm text-[var(--muted)]">{{ t('iftar.nearby.empty') }}</p>
+            </Card>
+
+            <IftarNearbyMap
+              v-else-if="viewMode === 'map'"
+              :center-lat="searchCoords.lat"
+              :center-lon="searchCoords.lon"
+              :iftars="filteredNearby"
               @select="openDetail"
             />
+
+            <div v-else class="space-y-3">
+              <IftarCard
+                v-for="item in filteredNearby"
+                :key="item.id"
+                :iftar="item"
+                @select="openDetail"
+              />
+            </div>
+          </template>
+        </template>
+
+        <!-- MY IFTARS -->
+        <template v-else>
+          <div v-if="loadingMine" class="space-y-3">
+            <Skeleton class="h-28 w-full rounded-[20px]" />
+          </div>
+          <div v-else class="space-y-5">
+            <section class="space-y-2.5">
+              <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+                {{ t('iftar.mine.hosting') }}
+              </h2>
+              <Card v-if="mineData.hosting.length === 0">
+                <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyHosting') }}</p>
+              </Card>
+              <div v-else class="space-y-3">
+                <IftarCard
+                  v-for="item in mineData.hosting"
+                  :key="item.id"
+                  :iftar="item"
+                  @select="openDetail"
+                />
+              </div>
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+                {{ t('iftar.mine.requested') }}
+              </h2>
+              <Card v-if="mineData.requested.length === 0">
+                <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyRequested') }}</p>
+              </Card>
+              <div v-else class="space-y-3">
+                <IftarCard
+                  v-for="item in mineData.requested"
+                  :key="item.id"
+                  :iftar="item"
+                  @select="openDetail"
+                />
+              </div>
+            </section>
+
+            <section v-if="mineData.past.length > 0" class="space-y-2.5">
+              <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+                {{ t('iftar.mine.past') }}
+              </h2>
+              <div class="space-y-3">
+                <IftarCard
+                  v-for="item in mineData.past"
+                  :key="item.id"
+                  :iftar="item"
+                  @select="openDetail"
+                />
+              </div>
+            </section>
           </div>
         </template>
-      </template>
-
-      <!-- MY IFTARS -->
-      <template v-else>
-        <div v-if="loadingMine" class="space-y-3">
-          <Skeleton class="h-28 w-full rounded-[20px]" />
-        </div>
-        <div v-else class="space-y-5">
-          <section class="space-y-2.5">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
-              {{ t('iftar.mine.hosting') }}
-            </h2>
-            <Card v-if="mineData.hosting.length === 0">
-              <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyHosting') }}</p>
-            </Card>
-            <div v-else class="space-y-3">
-              <IftarCard
-                v-for="item in mineData.hosting"
-                :key="item.id"
-                :iftar="item"
-                @select="openDetail"
-              />
-            </div>
-          </section>
-
-          <section class="space-y-2.5">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
-              {{ t('iftar.mine.requested') }}
-            </h2>
-            <Card v-if="mineData.requested.length === 0">
-              <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyRequested') }}</p>
-            </Card>
-            <div v-else class="space-y-3">
-              <IftarCard
-                v-for="item in mineData.requested"
-                :key="item.id"
-                :iftar="item"
-                @select="openDetail"
-              />
-            </div>
-          </section>
-
-          <section v-if="mineData.past.length > 0" class="space-y-2.5">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
-              {{ t('iftar.mine.past') }}
-            </h2>
-            <div class="space-y-3">
-              <IftarCard
-                v-for="item in mineData.past"
-                :key="item.id"
-                :iftar="item"
-                @select="openDetail"
-              />
-            </div>
-          </section>
-        </div>
       </template>
     </template>
   </div>

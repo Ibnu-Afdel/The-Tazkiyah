@@ -1,6 +1,13 @@
 import { createApiApp } from './api/index'
 import { cleanupExpiredIftars } from './db/iftars'
+import { parseServerHijriOffset } from './db/xp'
 import type { WorkerBindings } from './env'
+import {
+  computeCurrentSeasonSpec,
+  ensureActiveSeason,
+  refreshAllTimeLeaderboard,
+  rolloverClosingSeasons,
+} from './jobs/leagues'
 
 const apiApp = createApiApp()
 
@@ -20,6 +27,12 @@ export default {
   },
 
   async scheduled(_controller: ScheduledController, env: WorkerBindings, _ctx: ExecutionContext) {
-    await cleanupExpiredIftars(env.DB)
+    const spec = computeCurrentSeasonSpec(new Date(), parseServerHijriOffset(env.HIJRI_OFFSET_DAYS))
+    await ensureActiveSeason(env.DB, spec)
+    await Promise.all([
+      cleanupExpiredIftars(env.DB),
+      rolloverClosingSeasons(env.DB),
+      refreshAllTimeLeaderboard(env.DB, env.KV),
+    ])
   },
 } satisfies ExportedHandler<WorkerBindings>

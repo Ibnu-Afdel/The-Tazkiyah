@@ -12,6 +12,7 @@ import type {
 } from '@shared/types'
 import { applyLeagueDailyXpCap } from '@shared/xp'
 import type { WorkerBindings } from '../env'
+import { computeCurrentSeasonSpec, prepareLeagueXpStatements } from '../jobs/leagues'
 import {
   mapSettingsRow,
   mapStatsRow,
@@ -161,6 +162,7 @@ export async function grantXpBatch(
     breakdown: XpBreakdownItem[]
     flagsJson?: string | null
     extraStatements?: D1PreparedStatement[]
+    serverHijriOffsetDays?: number
   },
 ): Promise<XpResult> {
   const {
@@ -173,6 +175,7 @@ export async function grantXpBatch(
     breakdown,
     flagsJson = null,
     extraStatements = [],
+    serverHijriOffsetDays = 0,
   } = params
 
   const currentTodayXp = dayLog?.xp ?? 0
@@ -196,6 +199,19 @@ export async function grantXpBatch(
   )
 
   const stmts: D1PreparedStatement[] = [...extraStatements]
+  const nowIso = new Date().toISOString()
+
+  if (leagueXp > 0) {
+    const seasonSpec = computeCurrentSeasonSpec(new Date(), serverHijriOffsetDays)
+    const leagueStmts = await prepareLeagueXpStatements(db, {
+      userId,
+      leagueTier: statsRow.league_tier,
+      leagueXp,
+      seasonSpec,
+      nowIso,
+    })
+    stmts.push(...leagueStmts)
+  }
 
   stmts.push(
     db

@@ -260,7 +260,37 @@
   },
   "together": {
     "title": "Together",
+    "iftarTab": "Iftar",
+    "leaguesTab": "Leagues",
+    "circlesTab": "Circles",
+    "nearbyTab": "Nearby",
     "placeholder": "Iftar Together, circles, and leagues arrive in Phases 4 and 6."
+  },
+  "leagues": {
+    "myLeagueTab": "My league",
+    "allTimeTab": "All-time",
+    "tiers": {
+      "seed": "Seed",
+      "sprout": "Sprout",
+      "sapling": "Sapling",
+      "olive": "Olive",
+      "palm": "Palm",
+      "cedar": "Cedar",
+      "orchard": "Orchard"
+    },
+    "daysLeft": "{count} day left | {count} days left",
+    "yourXp": "Season XP",
+    "youTag": "(You)",
+    "promoteZone": "Promotion zone",
+    "demoteZone": "Demotion zone",
+    "joinPromptTitle": "Earn XP to join this month's cohort",
+    "joinPromptBody": "Complete a lesson or daily check-in to take your place on the board.",
+    "rewardBannerTitle": "Season {season} complete",
+    "rewardSummary": "+{trophies} trophies · +{freezes} streak freezes",
+    "claimAction": "Claim",
+    "claimedToast": "Claimed +{trophies} trophies and +{freezes} streak freezes.",
+    "myAllTimeRank": "Your all-time rank",
+    "loadError": "Could not load league standings."
   },
   "ramadan": {
     "title": "Ramadan",

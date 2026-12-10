@@ -83,11 +83,29 @@ export function normalizeTimeZone(tz: string | undefined): string {
 
 export function resolveDisplayName(
   row: Pick<UserRow, 'id' | 'lang' | 'name_mode' | 'nickname' | 'alias'>,
+  quranDisplayName?: string | null,
 ): string {
   if (row.name_mode === 'nickname' && row.nickname) {
     return row.nickname
   }
+  if (row.name_mode === 'quran' && quranDisplayName) {
+    return quranDisplayName
+  }
   return generateAlias(row.id, row.lang)
+}
+
+export function resolveBoardName(
+  row: Pick<UserRow, 'id' | 'name_mode' | 'nickname' | 'alias'>,
+  viewerLang: Lang,
+  quranDisplayName?: string | null,
+): string {
+  if (row.name_mode === 'nickname' && row.nickname) {
+    return row.nickname
+  }
+  if (row.name_mode === 'quran' && quranDisplayName) {
+    return quranDisplayName
+  }
+  return generateAlias(row.id, viewerLang)
 }
 
 export function mapUserRow(row: UserRow): UserProfile {

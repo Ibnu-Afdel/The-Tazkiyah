@@ -260,7 +260,37 @@
   },
   "together": {
     "title": "አብረን",
+    "iftarTab": "ኢፍጣር",
+    "leaguesTab": "ሊጎች",
+    "circlesTab": "ክቦች",
+    "nearbyTab": "በአቅራቢያ",
     "placeholder": "አብሮ ኢፍጣር፣ ክቦች እና ሊጎች በምዕራፍ 4 እና 6 ይመጣሉ።"
+  },
+  "leagues": {
+    "myLeagueTab": "የእኔ ሊግ",
+    "allTimeTab": "የሁሉም ጊዜ",
+    "tiers": {
+      "seed": "ዘር",
+      "sprout": "ቡቃያ",
+      "sapling": "ችግኝ",
+      "olive": "ወይራ",
+      "palm": "ዘንባባ",
+      "cedar": "ዝግባ",
+      "orchard": "አትክልት"
+    },
+    "daysLeft": "{count} ቀን ቀርቷል | {count} ቀናት ቀርተዋል",
+    "yourXp": "የወሩ XP",
+    "youTag": "(እርስዎ)",
+    "promoteZone": "የእድገት ቀጠና",
+    "demoteZone": "የመውረድ ቀጠና",
+    "joinPromptTitle": "በዚህ ወር ምድብ ለመቀላቀል XP ያግኙ",
+    "joinPromptBody": "ቦታዎን ለመያዝ አንድ ትምህርት ወይም የዕለት ፍተሻ ያጠናቅቁ።",
+    "rewardBannerTitle": "ምዕራፍ {season} ተጠናቋል",
+    "rewardSummary": "+{trophies} ዋንጫዎች · +{freezes} የማቀዝቀዣዎች",
+    "claimAction": "ውሰድ",
+    "claimedToast": "+{trophies} ዋንጫዎች እና +{freezes} የማቀዝቀዣዎች ተወስደዋል።",
+    "myAllTimeRank": "የሁሉም ጊዜ ደረጃዎ",
+    "loadError": "የሊግ ሰንጠረዥን መጫን አልተቻለም።"
   },
   "ramadan": {
     "title": "ረመዳን",

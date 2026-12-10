@@ -260,7 +260,37 @@
   },
   "together": {
     "title": "معاً",
+    "iftarTab": "الإفطار",
+    "leaguesTab": "الدوريات",
+    "circlesTab": "الحلقات",
+    "nearbyTab": "بالقرب منك",
     "placeholder": "إفطار معاً والحلقات والدوريات ستصل في المرحلتين 4 و6."
+  },
+  "leagues": {
+    "myLeagueTab": "دوريي",
+    "allTimeTab": "الأعلى على الإطلاق",
+    "tiers": {
+      "seed": "بذرة",
+      "sprout": "نبتة",
+      "sapling": "شتلة",
+      "olive": "زيتونة",
+      "palm": "نخلة",
+      "cedar": "أرزة",
+      "orchard": "بستان"
+    },
+    "daysLeft": "متبقي يوم واحد | متبقي {count} أيام",
+    "yourXp": "نقاط الموسم",
+    "youTag": "(أنت)",
+    "promoteZone": "نطاق الصعود",
+    "demoteZone": "نطاق الهبوط",
+    "joinPromptTitle": "اكسب نقاطاً للانضمام إلى مجموعة هذا الشهر",
+    "joinPromptBody": "أكمل درساً أو تسجيلاً يومياً لتظهر في الترتيب.",
+    "rewardBannerTitle": "اكتمل الموسم {season}",
+    "rewardSummary": "+{trophies} كؤوس · +{freezes} تجميدات",
+    "claimAction": "استلام",
+    "claimedToast": "تم استلام +{trophies} كؤوس و+{freezes} تجميدات.",
+    "myAllTimeRank": "ترتيبك العام",
+    "loadError": "تعذر تحميل جدول الدوري."
   },
   "ramadan": {
     "title": "رمضان",
