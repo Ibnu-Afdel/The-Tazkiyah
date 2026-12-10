@@ -12,6 +12,7 @@ import type {
   UserProfile,
   UserSettings,
   UserStats,
+  XpResult,
 } from '@shared/types'
 import { applyLanguage, detectInitialLang, i18n } from '@/i18n'
 import { ApiClientError, apiRequest, getStoredToken, setStoredToken } from '@/lib/api'
@@ -132,6 +133,9 @@ export const useSessionStore = defineStore('session', () => {
       localStorage.removeItem(CACHE_KEY)
     }
     applyTheme('auto')
+    void import('@/stores/learn').then(({ useLearnStore }) => {
+      useLearnStore().clearLearn()
+    })
   }
 
   function bumpVisitCount(): void {
@@ -300,6 +304,31 @@ export const useSessionStore = defineStore('session', () => {
     online.value = value
   }
 
+  function applyXpResult(result: XpResult): void {
+    if (stats.value) {
+      stats.value = {
+        ...stats.value,
+        xpTotal: result.xpTotal,
+        level: result.level,
+        streakCurrent: result.streak.current,
+        streakBest: result.streak.best,
+        freezes:
+          result.streak.freezeEarned && stats.value.freezes < 3
+            ? stats.value.freezes + 1
+            : stats.value.freezes,
+      }
+    }
+    if (today.value) {
+      today.value = {
+        ...today.value,
+        xp: result.today.xp,
+        goal: result.today.goal,
+        status: result.today.status,
+      }
+    }
+    persistCachedMeta()
+  }
+
   return {
     token,
     user,
@@ -325,5 +354,6 @@ export const useSessionStore = defineStore('session', () => {
     deleteAccount,
     clearLocalSession,
     setOnline,
+    applyXpResult,
   }
 })

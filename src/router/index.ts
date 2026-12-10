@@ -24,7 +24,19 @@ const router = createRouter({
       path: '/learn/lesson/:id',
       name: 'lesson',
       component: () => import('@/views/LessonPlayerView.vue'),
-      meta: { hideTabs: true, subScreen: true, titleKey: 'learn.title' },
+      meta: { hideTabs: true },
+    },
+    {
+      path: '/learn/review',
+      name: 'quick-review',
+      component: () => import('@/views/QuickReviewView.vue'),
+      meta: { hideTabs: true },
+    },
+    {
+      path: '/learn/chapter/:id/review',
+      name: 'chapter-review',
+      component: () => import('@/views/ChapterReviewView.vue'),
+      meta: { hideTabs: true },
     },
     {
       path: '/quran',
