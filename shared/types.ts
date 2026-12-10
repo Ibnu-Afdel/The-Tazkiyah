@@ -112,4 +112,39 @@ export interface SessionResponse {
   contentVersion: string
   flags: FeatureFlags
   unseenIftarUpdates: number
+  streakEvent?: 'freeze_used' | 'repair_opened' | 'streak_lost' | null
+}
+
+export interface XpBreakdownItem {
+  reason: string
+  xp: number
+}
+
+export interface XpResult {
+  xp: number
+  leagueXp: number
+  breakdown: XpBreakdownItem[]
+  xpTotal: number
+  level: number
+  levelUp: boolean
+  today: {
+    xp: number
+    goal: DailyGoal
+    status: DayStatus
+  }
+  streak: {
+    current: number
+    best: number
+    event?: 'streak_met' | 'repaired' | 'milestone' | null
+    milestone?: number | null
+    freezeEarned?: boolean
+  }
+  badges: string[]
+}
+
+export interface RestDayResponse {
+  status: 'rest'
+  restUsed: number
+  restRemaining: number
+  streak: UserStats
 }

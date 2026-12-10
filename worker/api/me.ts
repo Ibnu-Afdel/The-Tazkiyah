@@ -1,7 +1,6 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import { isValidNickname, normalizeNickname } from '@shared/alias'
-import { computeCalendarDates } from '@shared/calendar'
 import type { SessionResponse } from '@shared/types'
 import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
@@ -11,8 +10,8 @@ import {
   mapStatsRow,
   mapUserRow,
   normalizeTimeZone,
-  type DayLogRow,
 } from '../db/users'
+import { getDayLog, resolveUserDates, settleUserStreak } from '../db/xp'
 import type { WorkerEnv } from '../env'
 import { AppError } from '../lib/errors'
 import { rateLimitMiddleware } from '../lib/rateLimit'
@@ -50,14 +49,6 @@ const PutSettingsSchema = v.object({
   ),
 })
 
-function parseServerHijriOffset(raw: string | undefined): number {
-  const parsed = Number(raw ?? '0')
-  if (parsed === -1 || parsed === 0 || parsed === 1) {
-    return parsed
-  }
-  return 0
-}
-
 export const meRoutes = new Hono<WorkerEnv>()
 
 const authGuard = requireAuth()
@@ -92,21 +83,17 @@ meRoutes.post('/session', async (c) => {
     throw new AppError(401, 'unauthorized', 'Account not found')
   }
 
-  const settings = mapSettingsRow(bundle.settings)
-  const stats = mapStatsRow(bundle.stats)
-  const dates = computeCalendarDates({
-    tz: bundle.user.tz,
-    serverHijriOffsetDays: parseServerHijriOffset(c.env.HIJRI_OFFSET_DAYS),
-    userHijriAdjust: settings.hijriAdjust,
-    ramadanPreviewDay: settings.ramadanPreviewDay,
-    demoMode: c.env.DEMO_MODE === '1',
-  })
-
-  const dayLog = await c.env.DB.prepare(
-    'SELECT * FROM day_log WHERE user_id = ?1 AND local_date = ?2',
+  const { dates, hijriPeriod, settings } = resolveUserDates(c.env, bundle.user.tz, bundle.settings)
+  const settled = await settleUserStreak(
+    c.env.DB,
+    authUser.id,
+    bundle.stats,
+    settings.dailyGoal,
+    dates.localDate,
+    hijriPeriod,
   )
-    .bind(authUser.id, dates.localDate)
-    .first<DayLogRow>()
+  const stats = mapStatsRow(settled.statsRow)
+  const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
 
   const response: SessionResponse = {
     user: mapUserRow(bundle.user),
@@ -128,6 +115,7 @@ meRoutes.post('/session', async (c) => {
       demo: c.env.DEMO_MODE === '1',
     },
     unseenIftarUpdates: 0,
+    streakEvent: settled.event,
   }
 
   return c.json(response)

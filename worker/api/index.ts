@@ -3,6 +3,7 @@ import type { WorkerEnv } from '../env'
 import { registerErrorHandlers } from '../lib/errors'
 import { securityHeadersMiddleware } from '../lib/security'
 import { authRoutes } from './auth'
+import { dailyRoutes } from './daily'
 import { healthRoutes } from './health'
 import { meRoutes } from './me'
 
@@ -15,6 +16,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', healthRoutes)
   app.route('/', authRoutes)
   app.route('/', meRoutes)
+  app.route('/', dailyRoutes)
 
   return app
 }
