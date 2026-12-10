@@ -13,7 +13,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 5 Quran | Track C | done | Surah list & reader with `@fontsource/amiri-quran` and word-by-word modal, Listen player with reciter picker & word/ayah timing, Memorize A-B loop & preloading player, Hifz spaced-review plan (`0004_quran.sql`, SM-2, Today due card), Khatm reading link via 30-Juz Mushaf map |
 | 6 Leagues, circles, nearby | Track D | done | `0005_leagues.sql` monthly Hijri seasons & scaled rollover + KV top-50 leaderboard + 7 plant emblems, `0006_circles.sql` invite circles & nearby discovery/requests + ownership handoff on leave/delete, Overpass nearby mosques with 24h KV cache, Qibla bearing & live compass |
 | 7 Learn more, Quran ID, reminders | Track D | done | Qaf classical passages + Workers AI Gemma summary + 30d KV cache in VerdictSheet, Quran ID OAuth2 PKCE + HKDF AES-GCM sealed tokens + Welcome/Settings UI, Payload-less VAPID Web Push + SW receiver + 2/day & quiet-hour scheduler, 13-week activity heatmap + badges + Web Share on Me |
-| 8 Polish and judge-ready | | not started | |
+| 8 Polish and judge-ready | All | done | Full Settings (board display name, rest day, sign out, delete account), `10-EASY-TO-MISS.md` audit, initial JS bundle 105.57 kB gzip (≤ 250 KB), Playwright E2E suite (onboarding+XP, 2-context iftar host/join, 320px dark Arabic RTL) passing |
 
 ## Human steps (cannot be done by an agent)
 - [x] Cloudflare: D1 `the-tazkiyah` and KV `the-tazkiyah-kv` created, ids in `wrangler.jsonc`, `ADMIN_TOKEN` set.
@@ -47,9 +47,23 @@ Set so far: `ADMIN_TOKEN`. Still to set when their phase needs them: `QF_CLIENT_
 
 Vars: `wrangler.jsonc` holds the production values (`APP_URL` is the live URL, `ENV=production`). `.dev.vars` overrides `APP_URL` and `ENV` for local dev.
 
-## Known issues
-- The account is at the Workers Free limit of 5 cron triggers. This app has one (`*/10 * * * *`); do not add a second schedule, put new timed work into that one handler.
+## How to add content
+1. Lesson, chapter, and question files live in `content/learn/<lang>/` (`chapters.json`, `lessons/<id>.json`, `questions/<chapterId>.json`), with source passage IDs in `content/learn/sources/learn_more.json`.
+2. Add or edit entries in `en`, `am`, and `ar`, setting `"status": "reviewed"` once verified by a scholar/translator.
+3. Bump `"version"` in `content/version.json` so browsers bust cached static content (`?v=<contentVersion>`).
+4. Run `npm run verify` (`content:build` + `content:check` validate schema parity, answer keys, and `learn_more` IDs before regenerating `public/content/` and `worker/generated/answers.ts`).
+
+## Known issues & limits
+- The account is at the Workers Free limit of 5 cron triggers. This app has one (`*/10 * * * *`); all scheduled cleanup, league rollover, leaderboard caching, and push reminders share that single handler.
 - UI strings for Learn (`src/i18n/am.json`, `src/i18n/ar.json`) are drafted and marked for human review.
+- Quran fallback font uses `@fontsource/amiri-quran` (`D-014`) until human-verified `UthmanicHafs1Ver18.woff2` is added.
+- Learn More, Quran ID, and Web Push gracefully hide behind feature flags (`learnMore`, `quranId`, `push`) until production secrets (`QAF_API_KEY`, `QF_CLIENT_ID`/`QF_CLIENT_SECRET`, `VAPID_PRIVATE_KEY`) are configured.
+- All automated unit, integration, and Playwright E2E checks pass locally; manual testing on physical iPhone/Android hardware and Lighthouse production run remain recommended post-secret setup.
+
+## Phase 8 checklist (`docs/10-EASY-TO-MISS.md` audit)
+- [x] Install & SW: iOS standalone check & prompt, `registerType: 'prompt'` update toast, `/api/*` `NetworkOnly` & excluded from navigateFallback, `?v=<contentVersion>` busting, 192/512/maskable/Apple-180 icons, SPA deep links (`/iftar/:id`, `/join/:code`) preserving `?redirect`, offline banner & disabled write controls.
+- [x] Mobile layout: `100dvh`, `viewport-fit=cover` + `env(safe-area-inset-*)`, 16 px inputs (zoom allowed), `touch-action: manipulation`, `overscroll-contain` on sheets, verified 0 horizontal overflow at 320 px & 375 px in English, Amharic, and Arabic dark/light.
+- [x] Privacy, dates & security: location only requested on tap with city/pin fallbacks; server computes user-local dates; exact iftar place revealed only to host & accepted guests; server grades answers & awards XP atomically inside `db.batch()`; zero secrets in git.
 
 ## User conversations
 (One line per person, no names.)

@@ -2,4 +2,4 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; media-src 'self' https://cdn.mp3quran.net https://cdn.islamic.network; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; media-src 'self' https://cdn.mp3quran.net https://cdn.islamic.network; connect-src 'self' https://cdn.islamic.network https://cdn.mp3quran.net; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
