@@ -95,6 +95,11 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
 
   const questionToChapter: Record<string, string> = {}
   const lessonQuestions: Record<string, string[]> = {}
+  const lessonTitlesByLang: Record<string, Record<string, string>> = {
+    en: {},
+    am: {},
+    ar: {},
+  }
   const allQuestionIds = new Set<string>()
   let lessonCount = 0
 
@@ -186,6 +191,7 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
           join(contentDir, 'learn', lang, 'lessons', `${lessonId}.json`),
           LessonFileSchema,
         )
+        lessonTitlesByLang[lang]![lessonId] = lesson.title
         if (lesson.id !== lessonId || lesson.chapter !== chapter.id) {
           throw new Error(`Lesson metadata mismatch in ${lang}/lessons/${lessonId}.json`)
         }
@@ -267,6 +273,11 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
         cpSync(join(contentDir, 'learn', lang), join(options.publicOutDir, 'learn', lang), {
           recursive: true,
         })
+        writeFileSync(
+          join(options.publicOutDir, 'learn', lang, 'lesson-titles.json'),
+          JSON.stringify(lessonTitlesByLang[lang] ?? {}),
+          'utf8',
+        )
       }
       if (options.validateQuran !== false) {
         cpSync(join(contentDir, 'quran'), join(options.publicOutDir, 'quran'), {

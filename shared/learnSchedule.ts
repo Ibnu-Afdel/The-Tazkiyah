@@ -10,8 +10,8 @@ export interface LessonProgressEntry {
   completedAt: string
 }
 
-export interface ChapterScheduleView {
-  chapter: ChapterScheduleMeta
+export interface ChapterScheduleView<T extends ChapterScheduleMeta = ChapterScheduleMeta> {
+  chapter: T
   locked: boolean
   opensInMonth: number | null
   doneCount: number
@@ -42,16 +42,16 @@ export type EventCard =
       done: boolean
     }
 
-export interface LearnScheduleResult {
+export interface LearnScheduleResult<T extends ChapterScheduleMeta = ChapterScheduleMeta> {
   eventCard: EventCard | null
-  thisMonth: ChapterScheduleView[]
+  thisMonth: ChapterScheduleView<T>[]
   showQuickReview: boolean
-  nextMonth: ChapterScheduleView[]
-  otherMonths: ChapterScheduleView[]
+  nextMonth: ChapterScheduleView<T>[]
+  otherMonths: ChapterScheduleView<T>[]
 }
 
-export interface LearnScheduleInput {
-  chapters: readonly ChapterScheduleMeta[]
+export interface LearnScheduleInput<T extends ChapterScheduleMeta = ChapterScheduleMeta> {
+  chapters: readonly T[]
   userId: number
   hijriYear: number
   hijriMonth: number
@@ -92,13 +92,13 @@ export function isLessonOpenInChapter(
   return hijriDay >= openDay
 }
 
-export function buildChapterView(
-  chapter: ChapterScheduleMeta,
+export function buildChapterView<T extends ChapterScheduleMeta>(
+  chapter: T,
   hijriMonth: number,
   hijriDay: number,
   doneSet: ReadonlySet<string>,
   passedChapterSet: ReadonlySet<string>,
-): ChapterScheduleView {
+): ChapterScheduleView<T> {
   const locked = !isChapterOpen(chapter, hijriMonth)
   const lessonStates: Record<string, LessonSlotState> = {}
   let foundNext = false
@@ -287,7 +287,9 @@ export function getEventCard(
   return null
 }
 
-export function buildLearnSchedule(input: LearnScheduleInput): LearnScheduleResult {
+export function buildLearnSchedule<T extends ChapterScheduleMeta>(
+  input: LearnScheduleInput<T>,
+): LearnScheduleResult<T> {
   const {
     chapters,
     userId,
@@ -317,13 +319,13 @@ export function buildLearnSchedule(input: LearnScheduleInput): LearnScheduleResu
   const foundations = views.find((v) => v.chapter.month === null)
   const foundationsDone = foundations ? foundations.doneCount === foundations.totalCount : true
 
-  const thisMonth: ChapterScheduleView[] = views.filter((v) => v.chapter.month === hijriMonth)
+  const thisMonth: ChapterScheduleView<T>[] = views.filter((v) => v.chapter.month === hijriMonth)
   if (foundations && !foundationsDone) {
     thisMonth.push(foundations)
   }
 
   const nextMonthNum = (hijriMonth % 12) + 1
-  const nextMonth: ChapterScheduleView[] = views
+  const nextMonth: ChapterScheduleView<T>[] = views
     .filter((v) => v.chapter.month === nextMonthNum)
     .map((v) => {
       // In month 12, month 1 belongs to the upcoming Hijri year and is shown as locked.
@@ -350,7 +352,7 @@ export function buildLearnSchedule(input: LearnScheduleInput): LearnScheduleResu
     otherMonthOrder.push(m)
   }
 
-  const otherMonths: ChapterScheduleView[] = []
+  const otherMonths: ChapterScheduleView<T>[] = []
   for (const m of otherMonthOrder) {
     for (const v of views) {
       if (v.chapter.month === m) {
