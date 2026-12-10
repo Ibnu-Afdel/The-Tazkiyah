@@ -89,15 +89,19 @@ const statusBadge = computed<{
           >
             <component :is="placeIcon" class="h-5 w-5" />
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <h3 class="truncate text-base font-bold text-[var(--text)]">
+              <h3
+                dir="auto"
+                :title="props.iftar.areaName"
+                class="line-clamp-2 text-base font-bold text-[var(--text)] [overflow-wrap:anywhere]"
+              >
                 {{ props.iftar.areaName }}
               </h3>
               <Badge v-if="props.iftar.demo" tone="gold">{{ t('iftar.demo') }}</Badge>
             </div>
-            <p class="mt-0.5 text-xs text-[var(--muted)]">
-              {{ t('iftar.hostLabel', { name: props.iftar.hostName }) }} ·
+            <p class="mt-0.5 truncate text-xs text-[var(--muted)]">
+              <span dir="auto">{{ t('iftar.hostLabel', { name: props.iftar.hostName }) }}</span> ·
               {{ t(`iftar.placeKinds.${props.iftar.placeKind}`) }}
             </p>
           </div>

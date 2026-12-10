@@ -300,7 +300,11 @@ async function confirmBlockHost(): Promise<void> {
           <h2 class="text-base font-bold">{{ t('iftar.detail.exactPlaceTitle') }}</h2>
         </div>
 
-        <p v-if="detail.addressDetails" class="text-sm text-[var(--text)]">
+        <p
+          v-if="detail.addressDetails"
+          dir="auto"
+          class="text-sm text-[var(--text)] [overflow-wrap:anywhere]"
+        >
           {{ detail.addressDetails }}
         </p>
         <p dir="ltr" class="text-xs font-mono text-[var(--muted)]">
@@ -373,7 +377,11 @@ async function confirmBlockHost(): Promise<void> {
             :max="detail.seats"
             :label="t('iftar.seatsMeter', { taken: detail.seatsTaken, total: detail.seats })"
           />
-          <p v-if="detail.addressDetails" class="text-sm text-[var(--text)]">
+          <p
+            v-if="detail.addressDetails"
+            dir="auto"
+            class="text-sm text-[var(--text)] [overflow-wrap:anywhere]"
+          >
             {{ detail.addressDetails }}
           </p>
           <p
@@ -412,7 +420,12 @@ async function confirmBlockHost(): Promise<void> {
             >
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <p class="text-sm font-bold text-[var(--text)]">{{ req.guestName }}</p>
+                  <p
+                    dir="auto"
+                    class="text-sm font-bold text-[var(--text)] [overflow-wrap:anywhere]"
+                  >
+                    {{ req.guestName }}
+                  </p>
                   <p class="text-xs text-[var(--muted)]">
                     {{ req.people }} ·
                     {{ t('iftar.detail.attendedCount', { count: req.attendedCount }) }}

@@ -113,9 +113,13 @@ async function enableRamadanPreview(): Promise<void> {
   <div class="space-y-4">
     <!-- 1. Header -->
     <header class="flex items-center justify-between gap-3">
-      <div class="min-w-0">
-        <h1 class="text-[22px] leading-tight font-bold tracking-tight">
-          {{ t('today.greeting', { name: session.user?.displayName ?? '' }) }}
+      <div class="min-w-0 flex-1">
+        <h1 class="text-[22px] leading-tight font-bold tracking-tight [overflow-wrap:anywhere]">
+          <i18n-t keypath="today.greeting" tag="span">
+            <template #name>
+              <span dir="auto">{{ session.user?.displayName ?? '' }}</span>
+            </template>
+          </i18n-t>
         </h1>
         <p class="mt-0.5 text-xs font-medium text-[var(--muted)] tabular-nums">
           <span>{{ hijriLine }}</span>

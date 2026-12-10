@@ -62,7 +62,7 @@ async function handleRestDay(): Promise<void> {
 
     <div class="flex flex-wrap items-center gap-2">
       <Badge tone="flame">
-        {{ t('today.streak', { count: session.stats?.streakCurrent ?? 0 }) }}
+        {{ t('today.streak', session.stats?.streakCurrent ?? 0) }}
       </Badge>
       <Badge tone="neutral">
         <IconSnowflake class="h-3.5 w-3.5" />

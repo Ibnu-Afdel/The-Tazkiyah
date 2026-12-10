@@ -70,3 +70,24 @@ Baseline survey captured in `docs/ui-audit/before/` across 292 screenshots (`375
 5. **Settings & Sub-Screen Navigation Polish (Low–Medium Impact)**
    - **Gaps:** `AppShell` back header sits flush without crisp vertical alignment and shares layout awkwardly with preview banner on Lesson Player; `SettingsView` grouped toggle lists and `Rest today` row suffer spacing/collision issues at `320px`.
    - **Target:** Clean grouped rows inside bordered surface cards with hairline dividers, crisp `min-h-[44px]` switch rows with `label` tap targets, and consistent `Delete account` confirmation bottom sheet.
+
+---
+
+## Pass 1 — `/break-ui` (Worst-Case Data & Boundary Stress Test)
+
+Audited across all routes and sheets in `docs/ui-audit/after-break-ui/` at `375px` and `320px`, light & dark, English & Arabic, plus empty states (`0` items), single items (`1` item), long unbreakable strings, and mixed RTL/LTR names.
+
+- **Found:**
+  - `StreakCard.vue` and `MeView.vue` passed named `{ count }` without vue-i18n's choice count parameter to `today.streak`, causing Arabic streak counts (`0`, `5`, `30`) to always render the `1`-day singular form.
+  - Long unbroken display names (`TodayView`, `MeView`, `SettingsView` board name buttons) and long unbreakable `addressDetails` URLs or `guestName`s (`IftarDetailView`) lacked `min-w-0` + `[overflow-wrap:anywhere]` and pushed badges or overflowed narrow containers.
+  - `LeaguePanel.vue` placed `(You)` inside the same truncated `<p>` as `row.name`, hiding `(You)` whenever a member name truncated.
+  - `CirclesPanel.vue` had `h-8 w-8` (`32px`) remove-member buttons, a `40px` rename input, missing `min-w-0` around circle names + badges, and un-isolated RTL/LTR member/circle names.
+  - `IftarCard.vue` clipped 40-char area names on a single line without wrapping or tooltip (`title`) and lacked `dir="auto"` on host/area strings.
+- **Fixed:**
+  - Fixed plural choice arguments on `t('today.streak', count)` in `StreakCard.vue` and `MeView.vue`.
+  - Added `dir="auto"`, `min-w-0`, and `[overflow-wrap:anywhere]` (or 2-line clamp with `title` on cards) across `TodayView`, `MeView`, `IftarCard`, `IftarDetailView`, `CirclesPanel`, `LeaguePanel`, and `SettingsView`.
+  - Split `row.name` and `leagues.youTag` into separate `min-w-0 truncate` + `shrink-0` spans so `(You)` never disappears on long names.
+  - Upgraded `CirclesPanel` remove-member button (`44x44px`), rename input (`min-h-[44px]`, `text-base`), and `SettingsView` board-name pills (`min-h-[44px]`, `truncate`).
+- **Deferred (left for subsequent dedicated passes):**
+  - `ListenPlayer` speed chips (`32px`), `MemorizePlayer` short pause pills (`39-43px`), `IftarHostView` note pills (`36px`), `SettingsView` prayer method chips (`40px`), and `TodayView` empty-before-hydration flash -> addressed in `/fix-layout-shift` and `/mobile-native`.
+  - Dev-only worst-case UI toggle avoided in production bundle (`dist/client`) to preserve the strict zero-bloat bundle budget (`~106 KB` gzip).

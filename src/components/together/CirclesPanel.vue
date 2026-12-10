@@ -383,7 +383,7 @@ onMounted(() => {
             minlength="2"
             maxlength="32"
             :aria-label="t('circles.nameLabel')"
-            class="min-h-[40px] flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-sm text-[var(--text)]"
+            class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
           />
           <Button type="submit" size="sm" variant="secondary" :disabled="savingEdit">
             {{ t('ramadan.khatmSavePages') }}
@@ -422,7 +422,11 @@ onMounted(() => {
           :key="req.userId"
           class="flex items-center justify-between gap-2 pt-1"
         >
-          <span class="truncate text-sm font-semibold text-[var(--text)]">{{ req.name }}</span>
+          <span
+            dir="auto"
+            class="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--text)]"
+            >{{ req.name }}</span
+          >
           <div class="flex shrink-0 items-center gap-1.5">
             <Button size="sm" :disabled="busy" @click="handleJoinRequest(req.userId, 'approve')">
               {{ t('circles.approveAction') }}
@@ -455,7 +459,9 @@ onMounted(() => {
             </span>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <p class="truncate text-sm font-semibold text-[var(--text)]">{{ m.name }}</p>
+                <p dir="auto" class="truncate text-sm font-semibold text-[var(--text)]">
+                  {{ m.name }}
+                </p>
                 <IconCheckCircle
                   v-if="m.doneToday"
                   class="h-4 w-4 shrink-0 text-[var(--accent)]"
@@ -477,7 +483,7 @@ onMounted(() => {
               type="button"
               :aria-label="t('circles.removeMember')"
               :disabled="busy"
-              class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--danger)] hover:bg-[var(--danger)]/10"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--danger)] hover:bg-[var(--danger)]/10"
               @click="removeMember(m.userId)"
             >
               <IconTrash class="h-4 w-4" />
@@ -518,8 +524,10 @@ onMounted(() => {
           <Card class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <p class="truncate text-base font-bold text-[var(--text)]">{{ circle.name }}</p>
+                <div class="flex min-w-0 items-center gap-2">
+                  <p dir="auto" class="min-w-0 truncate text-base font-bold text-[var(--text)]">
+                    {{ circle.name }}
+                  </p>
                   <Badge tone="neutral">{{ t(`circles.purposes.${circle.purpose}`) }}</Badge>
                 </div>
                 <p class="mt-0.5 text-xs text-[var(--muted)]">
@@ -534,7 +542,7 @@ onMounted(() => {
                 class="flex items-center justify-between text-xs tabular-nums text-[var(--muted)]"
               >
                 <span>{{ t('circles.weeklyGoalLabel') }}</span>
-                <span>{{ circle.weeklyXp }} / {{ circle.goal }}</span>
+                <span dir="ltr">{{ circle.weeklyXp }} / {{ circle.goal }}</span>
               </div>
               <Progress
                 :value="circle.weeklyXp"
@@ -573,9 +581,11 @@ onMounted(() => {
               :key="item.id"
               class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
             >
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <p class="truncate text-sm font-semibold text-[var(--text)]">{{ item.name }}</p>
+              <div class="min-w-0 flex-1">
+                <div class="flex min-w-0 items-center gap-1.5">
+                  <p dir="auto" class="min-w-0 truncate text-sm font-semibold text-[var(--text)]">
+                    {{ item.name }}
+                  </p>
                   <Badge tone="neutral">{{ t(`circles.purposes.${item.purpose}`) }}</Badge>
                 </div>
                 <p class="text-xs text-[var(--muted)]">
@@ -588,7 +598,7 @@ onMounted(() => {
               <Badge v-else-if="item.requested" tone="neutral">{{
                 t('circles.requestedBadge')
               }}</Badge>
-              <Button v-else size="sm" @click="askToJoinNearby(item.id)">
+              <Button v-else size="sm" class="shrink-0" @click="askToJoinNearby(item.id)">
                 {{ t('circles.askToJoin') }}
               </Button>
             </div>

@@ -117,9 +117,13 @@ onMounted(() => {
     </div>
 
     <Card class="space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <p class="text-lg font-bold">{{ session.user?.displayName }}</p>
-        <Badge tone="gold">{{ t('me.level', { level: session.stats?.level ?? 1 }) }}</Badge>
+      <div class="flex items-start justify-between gap-2">
+        <p dir="auto" class="min-w-0 flex-1 text-lg font-bold [overflow-wrap:anywhere]">
+          {{ session.user?.displayName }}
+        </p>
+        <Badge tone="gold" class="shrink-0">{{
+          t('me.level', { level: session.stats?.level ?? 1 })
+        }}</Badge>
       </div>
       <p class="text-sm text-[var(--muted)] tabular-nums">
         {{ t('me.xpTotal', { xp: session.stats?.xpTotal ?? 0 }) }}
@@ -127,7 +131,7 @@ onMounted(() => {
       <div class="flex flex-wrap gap-2 pt-1">
         <Badge tone="flame">
           <IconFlameFill class="h-3.5 w-3.5" />
-          <span>{{ t('today.streak', { count: session.stats?.streakCurrent ?? 0 }) }}</span>
+          <span>{{ t('today.streak', session.stats?.streakCurrent ?? 0) }}</span>
         </Badge>
         <Badge>{{ t('me.freezes', session.stats?.freezes ?? 0) }}</Badge>
         <Badge v-if="(session.stats?.trophies ?? 0) > 0" tone="gold">
@@ -169,7 +173,7 @@ onMounted(() => {
     <Card v-if="statsData" class="space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-[var(--text)]">{{ t('me.badgesTitle') }}</h2>
-        <span class="text-xs text-[var(--muted)] tabular-nums">
+        <span dir="ltr" class="shrink-0 text-xs text-[var(--muted)] tabular-nums">
           {{ earnedCount }} / {{ statsData.badges.length }}
         </span>
       </div>

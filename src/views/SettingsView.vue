@@ -586,10 +586,10 @@ async function handleDeleteAccount(): Promise<void> {
         <button
           type="button"
           :disabled="!session.online || savingName"
-          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
           :class="
             session.user?.nameMode === 'alias'
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
           "
           @click="setNameMode('alias')"
@@ -599,10 +599,10 @@ async function handleDeleteAccount(): Promise<void> {
         <button
           type="button"
           :disabled="!session.online || savingName"
-          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
           :class="
             session.user?.nameMode === 'nickname'
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
           "
           @click="setNameMode('nickname')"
@@ -613,10 +613,10 @@ async function handleDeleteAccount(): Promise<void> {
           v-if="session.user?.quranName"
           type="button"
           :disabled="!session.online || savingName"
-          class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
           :class="
             session.user?.nameMode === 'quran'
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
           "
           @click="setNameMode('quran')"
@@ -633,7 +633,7 @@ async function handleDeleteAccount(): Promise<void> {
           maxlength="20"
           :placeholder="t('settings.nicknamePlaceholder')"
           :aria-label="t('settings.nicknameOption')"
-          class="min-h-[44px] flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+          class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
         />
         <Button
           type="submit"

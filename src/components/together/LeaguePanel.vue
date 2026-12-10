@@ -187,10 +187,10 @@ onMounted(() => {
               >
                 {{ row.rank }}
               </span>
-              <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-[var(--text)]">
-                  {{ row.name }}
-                  <span v-if="row.isMe" class="ms-1 text-xs font-bold text-[var(--accent)]">
+              <div class="min-w-0 flex-1">
+                <p class="flex min-w-0 items-center gap-1 text-sm font-semibold text-[var(--text)]">
+                  <span dir="auto" class="min-w-0 truncate">{{ row.name }}</span>
+                  <span v-if="row.isMe" class="shrink-0 text-xs font-bold text-[var(--accent)]">
                     {{ t('leagues.youTag') }}
                   </span>
                 </p>
@@ -253,7 +253,9 @@ onMounted(() => {
                 {{ entry.rank }}
               </span>
               <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-[var(--text)]">{{ entry.name }}</p>
+                <p dir="auto" class="truncate text-sm font-semibold text-[var(--text)]">
+                  {{ entry.name }}
+                </p>
                 <p class="text-xs text-[var(--muted)]">
                   {{ t('today.levelLabel', { level: entry.level }) }}
                 </p>
