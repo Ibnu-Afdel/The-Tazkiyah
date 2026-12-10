@@ -5,6 +5,8 @@ import { fnv1a32, isChapterOpen, isLessonUnlocked } from '@shared/learnSchedule'
 import type {
   ChapterReviewCompleteResponse,
   GradeAnswerResponse,
+  Lang,
+  LearnMoreResponse,
   LearnProgressResponse,
   QuickReviewStartResponse,
   XpResult,
@@ -17,6 +19,8 @@ import type { WorkerEnv } from '../env'
 import {
   ANSWERS_BY_QUESTION_ID,
   CHAPTERS_META,
+  CONTENT_VERSION,
+  LEARN_MORE_IDS,
   LESSON_QUESTIONS,
   QUESTION_TO_CHAPTER,
   REVIEW_PASS_RATIO,
@@ -24,6 +28,8 @@ import {
 import { AppError } from '../lib/errors'
 import { rateLimitMiddleware } from '../lib/rateLimit'
 import { parseJsonBody } from '../lib/validate'
+import { summarizePassagesWithAi } from '../services/ai'
+import { fetchLearnMorePassages } from '../services/qaf'
 
 const AnswerSchema = v.object({
   questionId: v.pipe(v.string(), v.minLength(1)),
@@ -568,4 +574,56 @@ learnRoutes.post('/learn/chapters/:id/review/complete', async (c) => {
     xpResult,
   }
   return c.json(response)
+})
+
+const LEARN_MORE_CACHE_TTL_SECONDS = 2_592_000 // 30 days
+
+learnRoutes.get('/learn/more/:questionId', async (c) => {
+  if (!c.env.QAF_API_KEY) {
+    throw new AppError(503, 'learn_more_off', 'Learn more is not configured.')
+  }
+
+  const questionId = c.req.param('questionId')
+  const passageIds = LEARN_MORE_IDS[questionId]
+  if (!passageIds || passageIds.length === 0) {
+    throw new AppError(404, 'question_not_found', 'No source passages for this question.')
+  }
+
+  const authUser = c.get('user')!
+  const rawLang = c.req.query('lang')
+  const lang: Lang =
+    rawLang === 'en' || rawLang === 'am' || rawLang === 'ar' ? rawLang : authUser.lang
+
+  const cacheKey = `lm:${questionId}:${lang}:${CONTENT_VERSION}`
+  const cached = await c.env.KV.get<Omit<LearnMoreResponse, 'cached'>>(cacheKey, 'json')
+  if (cached) {
+    const res: LearnMoreResponse = {
+      summary: cached.summary,
+      passages: cached.passages,
+      cached: true,
+    }
+    return c.json(res)
+  }
+
+  const passages = await fetchLearnMorePassages(
+    c.env.QAF_API_KEY,
+    passageIds,
+    lang,
+    c.req.query('q'),
+  )
+  if (passages.length === 0) {
+    throw new AppError(503, 'learn_more_unavailable', 'Could not load source passages.')
+  }
+
+  const summary = await summarizePassagesWithAi(c.env.AI, passages, lang)
+  await c.env.KV.put(cacheKey, JSON.stringify({ summary, passages }), {
+    expirationTtl: LEARN_MORE_CACHE_TTL_SECONDS,
+  })
+
+  const res: LearnMoreResponse = {
+    summary,
+    passages,
+    cached: false,
+  }
+  return c.json(res)
 })

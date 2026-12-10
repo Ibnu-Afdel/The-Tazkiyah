@@ -434,3 +434,19 @@ export interface NearbyMosqueItem {
   distanceKm: number
   address: string | null
 }
+
+export interface LearnMorePassage {
+  id: string
+  text: string
+  book: string
+  author: string
+  volume?: string | null
+  page?: string | null
+  url: string
+}
+
+export interface LearnMoreResponse {
+  summary: string | null
+  passages: LearnMorePassage[]
+  cached: boolean
+}

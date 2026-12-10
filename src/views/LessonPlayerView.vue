@@ -313,6 +313,7 @@ onBeforeRouteLeave(() => {
         :can-retry="verdictCanRetry"
         :explanation="currentQuestion.explanation"
         :source="currentQuestion.source"
+        :question-id="currentQuestion.id"
         :is-last="stepIndex + 1 === totalSteps"
         @retry="handleRetry"
         @next="advanceStep"

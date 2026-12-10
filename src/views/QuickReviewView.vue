@@ -232,6 +232,7 @@ async function advanceStep(): Promise<void> {
         :can-retry="verdictCanRetry"
         :explanation="currentQuestion.explanation"
         :source="currentQuestion.source"
+        :question-id="currentQuestion.id"
         :is-last="stepIndex + 1 === questions.length"
         @retry="verdictOpen = false"
         @next="advanceStep"
