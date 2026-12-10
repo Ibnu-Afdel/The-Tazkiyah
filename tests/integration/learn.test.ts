@@ -144,6 +144,52 @@ describe('Learn API', () => {
     expect(progress.doneLessons.map((d) => d.lessonId)).toEqual(['f00_l1'])
   })
 
+  it('prevents duplicate XP on concurrent double submit and accumulates incremental xp_total', async () => {
+    const db = await setupTestDb()
+    const headers = await createAuthedHeaders()
+
+    // Grant check-in XP first (10 XP)
+    const checkinRes = await exports.default.fetch('http://localhost/api/v1/checkin', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ habits: ['prayers_5'] }),
+    })
+    expect(checkinRes.status).toBe(200)
+
+    const f00Questions = LESSON_QUESTIONS['f00_l1']!
+    const payload = JSON.stringify({
+      answers: f00Questions.map((qId) => ({
+        questionId: qId,
+        choiceId: ANSWERS_BY_QUESTION_ID[qId]!,
+        attempts: 1,
+      })),
+    })
+
+    // Fire two concurrent complete calls
+    const [resA, resB] = await Promise.all([
+      exports.default.fetch('http://localhost/api/v1/learn/lessons/f00_l1/complete', {
+        method: 'POST',
+        headers,
+        body: payload,
+      }),
+      exports.default.fetch('http://localhost/api/v1/learn/lessons/f00_l1/complete', {
+        method: 'POST',
+        headers,
+        body: payload,
+      }),
+    ])
+    expect(resA.status).toBe(200)
+    expect(resB.status).toBe(200)
+    const bodyA = (await resA.json()) as XpResult
+    const bodyB = (await resB.json()) as XpResult
+    expect(bodyA.xp + bodyB.xp).toBe(19)
+
+    const statsRow = await db.prepare('SELECT xp_total FROM user_stats LIMIT 1').first<{
+      xp_total: number
+    }>()
+    expect(statsRow?.xp_total).toBe(29)
+  })
+
   it('supports Quick Review and Chapter Review after required lessons are done', async () => {
     await setupTestDb()
     const headers = await createAuthedHeaders()

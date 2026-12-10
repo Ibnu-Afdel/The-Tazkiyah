@@ -94,6 +94,40 @@ function buildQuickReviewQuestionIds(
   return sorted.slice(0, QUICK_REVIEW_QUESTION_COUNT)
 }
 
+function isUniqueConstraintError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err)
+  return msg.includes('UNIQUE constraint') || msg.includes('SQLITE_CONSTRAINT')
+}
+
+function buildReplayResult(
+  statsRow: Parameters<typeof mapStatsRow>[0],
+  dayLog: Awaited<ReturnType<typeof getDayLog>>,
+  dailyGoal: ReturnType<typeof resolveUserDates>['settings']['dailyGoal'],
+): XpResult {
+  const stats = mapStatsRow(statsRow)
+  return {
+    xp: 0,
+    leagueXp: 0,
+    breakdown: [],
+    xpTotal: stats.xpTotal,
+    level: stats.level,
+    levelUp: false,
+    today: {
+      xp: dayLog?.xp ?? 0,
+      goal: dailyGoal,
+      status: dayLog?.status ?? 'open',
+    },
+    streak: {
+      current: stats.streakCurrent,
+      best: stats.streakBest,
+      event: null,
+      milestone: null,
+      freezeEarned: false,
+    },
+    badges: [],
+  }
+}
+
 export const learnRoutes = new Hono<WorkerEnv>()
 
 const authGuard = requireAuth()
@@ -217,6 +251,13 @@ learnRoutes.post('/learn/lessons/:id/complete', async (c) => {
     throw new AppError(403, 'lesson_locked', 'This lesson is not open yet')
   }
 
+  const alreadyCompleted = doneLessons.some((d) => d.lessonId === lessonId)
+  const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
+
+  if (alreadyCompleted) {
+    return c.json(buildReplayResult(settled.statsRow, dayLog, settings.dailyGoal))
+  }
+
   const answerMap = new Map(body.answers.map((a) => [a.questionId, a]))
   let firstTryCorrect = 0
   for (const qId of expectedQuestions) {
@@ -233,53 +274,39 @@ learnRoutes.post('/learn/lessons/:id/complete', async (c) => {
   const xpCalc = computeLessonXp(firstTryCorrect, expectedQuestions.length, false)
   const nowIso = new Date().toISOString()
 
-  // Atomic first-time insert prevents duplicate XP under double submit
-  const inserted = await c.env.DB.prepare(
-    `INSERT OR IGNORE INTO lesson_progress (user_id, lesson_id, completed_at, xp, perfect)
+  const insertLessonStmt = c.env.DB.prepare(
+    `INSERT INTO lesson_progress (user_id, lesson_id, completed_at, xp, perfect)
      VALUES (?1, ?2, ?3, ?4, ?5)`,
-  )
-    .bind(authUser.id, lessonId, nowIso, xpCalc.xp, xpCalc.perfect ? 1 : 0)
-    .run()
+  ).bind(authUser.id, lessonId, nowIso, xpCalc.xp, xpCalc.perfect ? 1 : 0)
 
-  const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
-
-  if ((inserted.meta?.changes ?? 0) === 0) {
-    const stats = mapStatsRow(settled.statsRow)
-    const replayResult: XpResult = {
-      xp: 0,
-      leagueXp: 0,
-      breakdown: [],
-      xpTotal: stats.xpTotal,
-      level: stats.level,
-      levelUp: false,
-      today: {
-        xp: dayLog?.xp ?? 0,
-        goal: settings.dailyGoal,
-        status: dayLog?.status ?? 'open',
-      },
-      streak: {
-        current: stats.streakCurrent,
-        best: stats.streakBest,
-        event: null,
-        milestone: null,
-        freezeEarned: false,
-      },
-      badges: [],
+  try {
+    const result = await grantXpBatch(c.env.DB, {
+      userId: authUser.id,
+      statsRow: settled.statsRow,
+      dailyGoal: settings.dailyGoal,
+      todayLocalDate: dates.localDate,
+      dayLog,
+      earnedXp: xpCalc.xp,
+      breakdown: xpCalc.breakdown,
+      extraStatements: [insertLessonStmt],
+    })
+    return c.json(result)
+  } catch (err) {
+    if (isUniqueConstraintError(err)) {
+      const [latestBundle, latestDayLog] = await Promise.all([
+        getUserBundle(c.env.DB, authUser.id),
+        getDayLog(c.env.DB, authUser.id, dates.localDate),
+      ])
+      return c.json(
+        buildReplayResult(
+          latestBundle?.stats ?? settled.statsRow,
+          latestDayLog ?? dayLog,
+          settings.dailyGoal,
+        ),
+      )
     }
-    return c.json(replayResult)
+    throw err
   }
-
-  const result = await grantXpBatch(c.env.DB, {
-    userId: authUser.id,
-    statsRow: settled.statsRow,
-    dailyGoal: settings.dailyGoal,
-    todayLocalDate: dates.localDate,
-    dayLog,
-    earnedXp: xpCalc.xp,
-    breakdown: xpCalc.breakdown,
-  })
-
-  return c.json(result)
 })
 
 learnRoutes.post('/learn/review/start', async (c) => {

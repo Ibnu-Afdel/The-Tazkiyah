@@ -224,13 +224,19 @@ export async function grantXpBatch(
     db
       .prepare(
         `UPDATE user_stats
-         SET xp_total = ?1, level = ?2, streak_current = ?3, streak_best = ?4,
-             streak_last_met = ?5, freezes = ?6, repair_open = ?7,
-             repair_date = ?8, repair_target = ?9
+         SET xp_total = xp_total + ?1,
+             level = MAX(level, ?2),
+             streak_current = ?3,
+             streak_best = ?4,
+             streak_last_met = ?5,
+             freezes = ?6,
+             repair_open = ?7,
+             repair_date = ?8,
+             repair_target = ?9
          WHERE user_id = ?10`,
       )
       .bind(
-        newXpTotal,
+        earnedXp,
         newLevelInfo.level,
         streakOutcome.next.streakCurrent,
         streakOutcome.next.streakBest,
