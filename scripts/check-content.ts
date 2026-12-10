@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { validateAndBuildContent } from './build-content.ts'
 
 const ROOT = process.cwd()
 
@@ -17,17 +18,6 @@ function collectLeafKeys(obj: unknown, prefix = ''): string[] {
     }
   }
   return keys
-}
-
-function checkVersionJson(): void {
-  const versionPath = join(ROOT, 'content', 'version.json')
-  if (!existsSync(versionPath)) {
-    throw new Error('Missing content/version.json')
-  }
-  const raw = JSON.parse(readFileSync(versionPath, 'utf8')) as { version?: unknown }
-  if (typeof raw.version !== 'string' || raw.version.length === 0) {
-    throw new Error('content/version.json must have a non-empty string "version"')
-  }
 }
 
 function checkI18nParity(): void {
@@ -61,6 +51,12 @@ function checkI18nParity(): void {
   }
 }
 
-checkVersionJson()
+const result = validateAndBuildContent({
+  contentDir: join(ROOT, 'content'),
+  checkOnly: true,
+  validateQuran: true,
+})
 checkI18nParity()
-console.log('content:check passed')
+console.log(
+  `content:check passed (v${result.version}, ${result.chapterCount} chapters, ${result.lessonCount} lessons, ${result.questionCount} questions)`,
+)

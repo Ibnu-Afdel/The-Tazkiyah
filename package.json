@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "run-p typecheck \"build-only {@}\" --",
+    "dev": "npm run content:build && vite",
+    "build": "npm run content:build && run-p typecheck \"build-only {@}\" --",
     "preview": "npm run build && wrangler dev",
     "build-only": "vite build",
     "typecheck": "vue-tsc --build",
@@ -16,8 +16,9 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "content:build": "node scripts/build-content.ts",
     "content:check": "node scripts/check-content.ts",
-    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run content:check",
+    "verify": "npm run content:build && npm run typecheck && npm run lint && npm run format:check && npm run test && npm run content:check",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
   },
