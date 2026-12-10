@@ -361,3 +361,67 @@ export interface ClaimSeasonsResponse {
   trophiesAdded: number
   freezesAdded: number
 }
+
+export type CirclePurpose = 'friends' | 'family' | 'class'
+
+export interface CircleSummary {
+  id: number
+  name: string
+  purpose: CirclePurpose
+  memberCount: number
+  isOwner: boolean
+  myRank: number
+  goal: number
+  weeklyXp: number
+  discoverable: boolean
+}
+
+export interface CircleInvitePreview {
+  id: number
+  name: string
+  purpose: CirclePurpose
+  memberCount: number
+  full: boolean
+  alreadyMember: boolean
+}
+
+export interface CircleMemberItem {
+  userId: number
+  name: string
+  rank: number
+  weeklyXp: number
+  doneToday: boolean
+  dailyGoal: number
+  isMe: boolean
+  isOwner: boolean
+}
+
+export interface CirclePendingRequestItem {
+  userId: number
+  name: string
+  requestedAt: string
+}
+
+export interface CircleDetailResponse {
+  id: number
+  name: string
+  purpose: CirclePurpose
+  memberCount: number
+  isOwner: boolean
+  inviteCode: string | null
+  discoverable: boolean
+  weeklyGoal: number
+  weeklyXp: number
+  members: CircleMemberItem[]
+  pendingRequests: CirclePendingRequestItem[]
+}
+
+export interface CircleNearbyItem {
+  id: number
+  name: string
+  purpose: Exclude<CirclePurpose, 'family'>
+  memberCount: number
+  distanceKm: number
+  requested: boolean
+  alreadyMember: boolean
+}

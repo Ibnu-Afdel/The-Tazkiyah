@@ -11,6 +11,7 @@ import { CITIES } from '@shared/cities'
 import { IFTAR_AUDIENCES } from '@shared/iftar'
 import type { IftarAudience, IftarDetailResponse, IftarPublicSummary } from '@shared/types'
 import IftarCard from '@/components/iftar/IftarCard.vue'
+import CirclesPanel from '@/components/together/CirclesPanel.vue'
 import LeaguePanel from '@/components/together/LeaguePanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -30,8 +31,14 @@ const router = useRouter()
 const session = useSessionStore()
 
 const isRamadan = computed(() => session.dates?.hijri.month === 9)
-const section = ref<'iftar' | 'leagues'>(
-  route.query.section === 'leagues' ? 'leagues' : isRamadan.value ? 'iftar' : 'leagues',
+const section = ref<'iftar' | 'circles' | 'leagues'>(
+  route.query.section === 'circles'
+    ? 'circles'
+    : route.query.section === 'leagues'
+      ? 'leagues'
+      : isRamadan.value
+        ? 'iftar'
+        : 'leagues',
 )
 const tab = ref<'nearby' | 'mine'>('nearby')
 const viewMode = ref<'list' | 'map'>('list')
@@ -202,15 +209,21 @@ watch(isRamadan, (nowRamadan) => {
 watch(
   () => route.query.section,
   (val) => {
-    if (val === 'leagues' || val === 'iftar') {
+    if (val === 'leagues' || val === 'iftar' || val === 'circles') {
       section.value = val
     }
   },
 )
 
-function setSection(next: 'iftar' | 'leagues'): void {
+function setSection(next: 'iftar' | 'circles' | 'leagues'): void {
   section.value = next
-  void router.replace({ query: { ...route.query, section: next } })
+  const nextQuery = { ...route.query, section: next }
+  if (next !== 'circles') {
+    const rest = Object.fromEntries(Object.entries(nextQuery).filter(([k]) => k !== 'circle'))
+    void router.replace({ query: rest })
+    return
+  }
+  void router.replace({ query: nextQuery })
 }
 
 async function enableDemoRamadan(): Promise<void> {
@@ -258,7 +271,7 @@ watch(tab, (next) => {
 
     <!-- Top Together section tabs -->
     <div
-      class="grid grid-cols-2 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+      class="grid grid-cols-3 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
     >
       <button
         type="button"
@@ -276,6 +289,14 @@ watch(tab, (next) => {
       <button
         type="button"
         class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        :class="section === 'circles' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+        @click="setSection('circles')"
+      >
+        {{ t('together.circlesTab') }}
+      </button>
+      <button
+        type="button"
+        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
         :class="section === 'leagues' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
         @click="setSection('leagues')"
       >
@@ -283,7 +304,8 @@ watch(tab, (next) => {
       </button>
     </div>
 
-    <LeaguePanel v-if="section === 'leagues'" />
+    <CirclesPanel v-if="section === 'circles'" />
+    <LeaguePanel v-else-if="section === 'leagues'" />
 
     <template v-else>
       <Card v-if="!isRamadan" class="space-y-3">

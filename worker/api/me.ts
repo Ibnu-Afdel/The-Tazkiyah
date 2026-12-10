@@ -4,6 +4,7 @@ import { isValidNickname, normalizeNickname } from '@shared/alias'
 import type { SessionResponse } from '@shared/types'
 import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
+import { prepareCircleDeleteCleanup } from '../db/circles'
 import { countUnseenIftarUpdates } from '../db/iftars'
 import {
   getUserBundle,
@@ -242,13 +243,17 @@ meRoutes.delete('/me', async (c) => {
   const nowIso = new Date().toISOString()
 
   // Cancel open hosted iftars and notify guests; free seats from any accepted guest requests
-  const acceptedRows = await c.env.DB.prepare(
-    "SELECT iftar_id, people FROM iftar_requests WHERE guest_id = ?1 AND status = 'accepted'",
-  )
-    .bind(authUser.id)
-    .all<{ iftar_id: number; people: number }>()
+  const [acceptedRows, circleCleanup] = await Promise.all([
+    c.env.DB.prepare(
+      "SELECT iftar_id, people FROM iftar_requests WHERE guest_id = ?1 AND status = 'accepted'",
+    )
+      .bind(authUser.id)
+      .all<{ iftar_id: number; people: number }>(),
+    prepareCircleDeleteCleanup(c.env.DB, authUser.id),
+  ])
 
   const cleanupStmts = [
+    ...circleCleanup,
     c.env.DB.prepare(
       `UPDATE iftar_requests
        SET status = 'cancelled', seen_by_guest = 0, updated_at = ?1

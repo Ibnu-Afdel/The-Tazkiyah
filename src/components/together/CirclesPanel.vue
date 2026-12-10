@@ -1,0 +1,444 @@
+<script setup lang="ts">
+import { onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
+import IconArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
+import IconCaretLeft from '~icons/ph/caret-left'
+import IconCaretRight from '~icons/ph/caret-right'
+import IconCheckCircle from '~icons/ph/check-circle'
+import IconPlus from '~icons/ph/plus'
+import IconShareNetwork from '~icons/ph/share-network'
+import IconTrash from '~icons/ph/trash'
+import IconUsersThree from '~icons/ph/users-three'
+import { CIRCLE_PURPOSES } from '@shared/circles'
+import type { CircleDetailResponse, CirclePurpose, CircleSummary } from '@shared/types'
+import Badge from '@/components/ui/Badge.vue'
+import Button from '@/components/ui/Button.vue'
+import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
+import Progress from '@/components/ui/Progress.vue'
+import Skeleton from '@/components/ui/Skeleton.vue'
+import { ApiClientError, apiRequest } from '@/lib/api'
+import { useSessionStore } from '@/stores/session'
+
+const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const session = useSessionStore()
+
+const loadingList = ref(true)
+const circles = ref<CircleSummary[]>([])
+const activeCircle = ref<CircleDetailResponse | null>(null)
+const loadingDetail = ref(false)
+
+const createOpen = ref(false)
+const createName = ref('')
+const createPurpose = ref<CirclePurpose>('friends')
+const creating = ref(false)
+
+const editName = ref('')
+const savingEdit = ref(false)
+const busy = ref(false)
+
+async function fetchCircles(): Promise<void> {
+  if (!session.isAuthenticated) return
+  loadingList.value = true
+  try {
+    const res = await apiRequest<{ circles: CircleSummary[] }>('/circles')
+    circles.value = res.circles
+  } catch {
+    circles.value = []
+  } finally {
+    loadingList.value = false
+  }
+}
+
+async function openCircle(id: number): Promise<void> {
+  loadingDetail.value = true
+  void router.replace({ query: { ...route.query, section: 'circles', circle: String(id) } })
+  try {
+    const res = await apiRequest<{ circle: CircleDetailResponse }>(`/circles/${id}`)
+    activeCircle.value = res.circle
+    editName.value = res.circle.name
+  } catch {
+    activeCircle.value = null
+  } finally {
+    loadingDetail.value = false
+  }
+}
+
+function closeDetail(): void {
+  activeCircle.value = null
+  const nextQuery = { ...route.query }
+  delete nextQuery.circle
+  void router.replace({ query: nextQuery })
+  void fetchCircles()
+}
+
+async function createCircle(): Promise<void> {
+  if (creating.value) return
+  creating.value = true
+  try {
+    const res = await apiRequest<{ circle: CircleDetailResponse }>('/circles', {
+      method: 'POST',
+      body: JSON.stringify({ name: createName.value.trim(), purpose: createPurpose.value }),
+    })
+    createOpen.value = false
+    createName.value = ''
+    activeCircle.value = res.circle
+    editName.value = res.circle.name
+    void fetchCircles()
+  } catch (err) {
+    toast.error(err instanceof ApiClientError ? err.message : t('circles.createFailed'))
+  } finally {
+    creating.value = false
+  }
+}
+
+async function shareInvite(): Promise<void> {
+  if (!activeCircle.value?.inviteCode) return
+  const url = `${window.location.origin}/join/${activeCircle.value.inviteCode}`
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: activeCircle.value.name,
+        text: t('circles.shareText', { name: activeCircle.value.name }),
+        url,
+      })
+      return
+    } catch {
+      // User cancelled or share unsupported; fall back to clipboard
+    }
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(url)
+    toast.success(t('circles.linkCopied'))
+  }
+}
+
+async function rotateInvite(): Promise<void> {
+  if (!activeCircle.value || busy.value) return
+  busy.value = true
+  try {
+    const res = await apiRequest<{ inviteCode: string }>(
+      `/circles/${activeCircle.value.id}/invite`,
+      { method: 'POST' },
+    )
+    activeCircle.value.inviteCode = res.inviteCode
+    toast.success(t('circles.inviteResetToast'))
+  } catch {
+    toast.error(t('circles.actionFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+async function saveRename(): Promise<void> {
+  if (!activeCircle.value || savingEdit.value) return
+  savingEdit.value = true
+  try {
+    const res = await apiRequest<{ circle: CircleDetailResponse }>(
+      `/circles/${activeCircle.value.id}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ name: editName.value.trim() }),
+      },
+    )
+    activeCircle.value = res.circle
+    toast.success(t('circles.savedToast'))
+  } catch (err) {
+    toast.error(err instanceof ApiClientError ? err.message : t('circles.actionFailed'))
+  } finally {
+    savingEdit.value = false
+  }
+}
+
+async function removeMember(uid: number): Promise<void> {
+  if (!activeCircle.value || busy.value) return
+  busy.value = true
+  try {
+    await apiRequest(`/circles/${activeCircle.value.id}/members/${uid}`, { method: 'DELETE' })
+    await openCircle(activeCircle.value.id)
+  } catch {
+    toast.error(t('circles.actionFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+async function leaveCircle(): Promise<void> {
+  if (!activeCircle.value || busy.value) return
+  busy.value = true
+  try {
+    await apiRequest(`/circles/${activeCircle.value.id}/leave`, { method: 'POST' })
+    toast.success(t('circles.leftToast'))
+    closeDetail()
+  } catch {
+    toast.error(t('circles.actionFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+watch(
+  () => route.query.circle,
+  (val) => {
+    const id = Number(val)
+    if (Number.isInteger(id) && id > 0) {
+      if (activeCircle.value?.id !== id) {
+        void openCircle(id)
+      }
+    } else {
+      activeCircle.value = null
+    }
+  },
+)
+
+onMounted(() => {
+  void fetchCircles()
+  const initialId = Number(route.query.circle)
+  if (Number.isInteger(initialId) && initialId > 0) {
+    void openCircle(initialId)
+  }
+})
+</script>
+
+<template>
+  <div class="space-y-4">
+    <!-- Detail view -->
+    <template v-if="loadingDetail">
+      <Skeleton class="h-32 w-full rounded-[20px]" />
+      <Skeleton class="h-52 w-full rounded-[20px]" />
+    </template>
+
+    <div v-else-if="activeCircle" class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)]"
+          @click="closeDetail"
+        >
+          <IconCaretLeft class="h-4 w-4 rtl:rotate-180" />
+          <span>{{ t('circles.backToList') }}</span>
+        </button>
+        <Button size="sm" variant="secondary" :disabled="busy" @click="leaveCircle">
+          {{ t('circles.leaveAction') }}
+        </Button>
+      </div>
+
+      <!-- Cooperative goal card -->
+      <Card class="space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <Badge tone="accent">{{ t(`circles.purposes.${activeCircle.purpose}`) }}</Badge>
+            <h2 class="mt-1.5 text-lg font-bold text-[var(--text)]">{{ activeCircle.name }}</h2>
+          </div>
+          <span class="text-xs font-medium text-[var(--muted)]">
+            {{ t('circles.memberCount', activeCircle.memberCount) }}
+          </span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold tabular-nums">
+            <span class="text-[var(--muted)]">{{ t('circles.weeklyGoalLabel') }}</span>
+            <span>{{ activeCircle.weeklyXp }} / {{ activeCircle.weeklyGoal }}</span>
+          </div>
+          <Progress
+            :value="activeCircle.weeklyXp"
+            :max="Math.max(1, activeCircle.weeklyGoal)"
+            :label="t('circles.weeklyGoalLabel')"
+          />
+        </div>
+      </Card>
+
+      <!-- Owner invite & rename controls -->
+      <Card v-if="activeCircle.isOwner" class="space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          {{ t('circles.ownerTools') }}
+        </p>
+
+        <div class="flex items-center gap-2">
+          <Button size="sm" class="flex-1" @click="shareInvite">
+            <IconShareNetwork class="h-4 w-4" />
+            <span>{{ t('circles.shareInvite') }}</span>
+          </Button>
+          <Button
+            size="sm"
+            variant="secondary"
+            :aria-label="t('circles.resetInvite')"
+            :disabled="busy"
+            @click="rotateInvite"
+          >
+            <IconArrowCounterClockwise class="h-4 w-4" />
+          </Button>
+        </div>
+
+        <form class="flex items-center gap-2" @submit.prevent="saveRename">
+          <input
+            v-model="editName"
+            type="text"
+            minlength="2"
+            maxlength="32"
+            :aria-label="t('circles.nameLabel')"
+            class="min-h-[40px] flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-sm text-[var(--text)]"
+          />
+          <Button type="submit" size="sm" variant="secondary" :disabled="savingEdit">
+            {{ t('ramadan.khatmSavePages') }}
+          </Button>
+        </form>
+      </Card>
+
+      <!-- Members board -->
+      <Card class="divide-y divide-[var(--hairline)] p-0 overflow-hidden">
+        <div
+          v-for="m in activeCircle.members"
+          :key="m.userId"
+          class="flex items-center justify-between gap-3 px-4 py-3"
+          :class="m.isMe ? 'bg-[var(--accent)]/10' : ''"
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <span
+              class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--bg)] text-xs font-bold tabular-nums text-[var(--muted)]"
+            >
+              {{ m.rank }}
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="truncate text-sm font-semibold text-[var(--text)]">{{ m.name }}</p>
+                <IconCheckCircle
+                  v-if="m.doneToday"
+                  class="h-4 w-4 shrink-0 text-[var(--accent)]"
+                  :aria-label="t('circles.doneToday')"
+                />
+              </div>
+              <p v-if="m.isOwner" class="text-[11px] font-medium text-[var(--accent)]">
+                {{ t('circles.ownerTag') }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <span class="text-sm font-bold tabular-nums text-[var(--text)]">
+              {{ t('learn.xpValue', { n: m.weeklyXp }) }}
+            </span>
+            <button
+              v-if="activeCircle.isOwner && !m.isMe"
+              type="button"
+              :aria-label="t('circles.removeMember')"
+              :disabled="busy"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--danger)] hover:bg-[var(--danger)]/10"
+              @click="removeMember(m.userId)"
+            >
+              <IconTrash class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </Card>
+    </div>
+
+    <!-- List view -->
+    <template v-else>
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-xs text-[var(--muted)]">{{ t('circles.listSubtitle') }}</p>
+        <Button size="sm" @click="createOpen = true">
+          <IconPlus class="h-4 w-4" />
+          <span>{{ t('circles.createAction') }}</span>
+        </Button>
+      </div>
+
+      <div v-if="loadingList" class="space-y-3">
+        <Skeleton v-for="i in 2" :key="i" class="h-24 w-full rounded-[20px]" />
+      </div>
+
+      <Card v-else-if="circles.length === 0" class="py-8 text-center space-y-2">
+        <IconUsersThree class="mx-auto h-8 w-8 text-[var(--accent)]" />
+        <p class="text-sm font-bold text-[var(--text)]">{{ t('circles.emptyTitle') }}</p>
+        <p class="text-xs text-[var(--muted)]">{{ t('circles.emptyBody') }}</p>
+      </Card>
+
+      <div v-else class="space-y-3">
+        <button
+          v-for="circle in circles"
+          :key="circle.id"
+          type="button"
+          class="block w-full text-start"
+          @click="openCircle(circle.id)"
+        >
+          <Card class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="truncate text-base font-bold text-[var(--text)]">{{ circle.name }}</p>
+                  <Badge tone="neutral">{{ t(`circles.purposes.${circle.purpose}`) }}</Badge>
+                </div>
+                <p class="mt-0.5 text-xs text-[var(--muted)]">
+                  {{ t('circles.memberCount', circle.memberCount) }}
+                </p>
+              </div>
+              <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+            </div>
+
+            <div class="space-y-1">
+              <div
+                class="flex items-center justify-between text-xs tabular-nums text-[var(--muted)]"
+              >
+                <span>{{ t('circles.weeklyGoalLabel') }}</span>
+                <span>{{ circle.weeklyXp }} / {{ circle.goal }}</span>
+              </div>
+              <Progress
+                :value="circle.weeklyXp"
+                :max="Math.max(1, circle.goal)"
+                :label="circle.name"
+              />
+            </div>
+          </Card>
+        </button>
+      </div>
+    </template>
+
+    <!-- Create circle dialog -->
+    <Dialog v-model:open="createOpen" :title="t('circles.createTitle')">
+      <form class="space-y-4" @submit.prevent="createCircle">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-[var(--muted)]">{{
+            t('circles.nameLabel')
+          }}</label>
+          <input
+            v-model="createName"
+            type="text"
+            required
+            minlength="2"
+            maxlength="32"
+            :placeholder="t('circles.namePlaceholder')"
+            class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold text-[var(--muted)]">{{ t('circles.purposeLabel') }}</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              v-for="p in CIRCLE_PURPOSES"
+              :key="p"
+              type="button"
+              class="min-h-[40px] rounded-[12px] border text-xs font-semibold transition-colors"
+              :class="
+                createPurpose === p
+                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+              "
+              @click="createPurpose = p"
+            >
+              {{ t(`circles.purposes.${p}`) }}
+            </button>
+          </div>
+        </div>
+
+        <Button type="submit" class="w-full" :disabled="creating || createName.trim().length < 2">
+          {{ t('circles.createAction') }}
+        </Button>
+      </form>
+    </Dialog>
+  </div>
+</template>

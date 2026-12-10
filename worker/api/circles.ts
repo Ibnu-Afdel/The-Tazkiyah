@@ -1,0 +1,339 @@
+import { Hono } from 'hono'
+import * as v from 'valibot'
+import {
+  CIRCLE_MAX_MEMBERS,
+  CIRCLE_MAX_PER_USER,
+  CIRCLE_NAME_MAX,
+  CIRCLE_NAME_MIN,
+} from '@shared/circles'
+import type { CircleInvitePreview, CirclePurpose, Lang } from '@shared/types'
+import { requireAuth } from '../auth/middleware'
+import {
+  addMemberAtomic,
+  type CircleRow,
+  generateInviteCode,
+  listMyCircles,
+  loadCircleBoard,
+} from '../db/circles'
+import { getUserBundle } from '../db/users'
+import { resolveUserDates } from '../db/xp'
+import type { WorkerEnv } from '../env'
+import { AppError } from '../lib/errors'
+import { rateLimitMiddleware } from '../lib/rateLimit'
+import { parseJsonBody } from '../lib/validate'
+
+const CreateCircleSchema = v.object({
+  name: v.pipe(v.string(), v.trim(), v.minLength(CIRCLE_NAME_MIN), v.maxLength(CIRCLE_NAME_MAX)),
+  purpose: v.picklist(['friends', 'family', 'class']),
+})
+
+const JoinCircleSchema = v.object({
+  code: v.pipe(v.string(), v.trim(), v.minLength(4), v.maxLength(24)),
+})
+
+const UpdateCircleSchema = v.object({
+  name: v.optional(
+    v.pipe(v.string(), v.trim(), v.minLength(CIRCLE_NAME_MIN), v.maxLength(CIRCLE_NAME_MAX)),
+  ),
+  purpose: v.optional(v.picklist(['friends', 'family', 'class'])),
+})
+
+export const circleRoutes = new Hono<WorkerEnv>()
+
+const authGuard = requireAuth()
+const defaultRateLimit = rateLimitMiddleware({
+  bucket: 'api_default',
+  limit: 60,
+  windowSeconds: 60,
+})
+
+circleRoutes.use('/circles', authGuard, defaultRateLimit)
+circleRoutes.use('/circles/*', authGuard, defaultRateLimit)
+
+function parseCircleId(raw: string): number {
+  const n = Number(raw)
+  if (!Number.isInteger(n) || n < 1) {
+    throw new AppError(400, 'validation_error', 'Invalid circle id')
+  }
+  return n
+}
+
+async function requireMember(db: D1Database, circleId: number, userId: number): Promise<CircleRow> {
+  const [circle, member] = await Promise.all([
+    db.prepare('SELECT * FROM circles WHERE id = ?1').bind(circleId).first<CircleRow>(),
+    db
+      .prepare('SELECT 1 AS ok FROM circle_members WHERE circle_id = ?1 AND user_id = ?2')
+      .bind(circleId, userId)
+      .first<{ ok: number }>(),
+  ])
+  if (!circle || !member) {
+    throw new AppError(404, 'circle_not_found', 'Circle not found.')
+  }
+  return circle
+}
+
+circleRoutes.get('/circles', async (c) => {
+  const authUser = c.get('user')!
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  if (!bundle) {
+    throw new AppError(404, 'user_not_found', 'Account not found.')
+  }
+  const { dates } = resolveUserDates(c.env, bundle.user.tz, bundle.settings)
+  const circles = await listMyCircles(c.env.DB, authUser.id, dates.localDate)
+  return c.json({ circles })
+})
+
+circleRoutes.post('/circles', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, CreateCircleSchema)
+
+  const countRow = await c.env.DB.prepare(
+    'SELECT COUNT(*) AS cnt FROM circle_members WHERE user_id = ?1',
+  )
+    .bind(authUser.id)
+    .first<{ cnt: number }>()
+  if ((countRow?.cnt ?? 0) >= CIRCLE_MAX_PER_USER) {
+    throw new AppError(409, 'too_many_circles', 'You can be in at most 5 circles.')
+  }
+
+  const nowIso = new Date().toISOString()
+  let createdId: number | null = null
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const inviteCode = generateInviteCode()
+    try {
+      const inserted = await c.env.DB.prepare(
+        `INSERT INTO circles (name, purpose, owner_id, invite_code, member_count, discoverable, created_at)
+         SELECT ?1, ?2, ?3, ?4, 1, 0, ?5
+         WHERE (SELECT COUNT(*) FROM circle_members WHERE user_id = ?3) < ?6`,
+      )
+        .bind(body.name, body.purpose, authUser.id, inviteCode, nowIso, CIRCLE_MAX_PER_USER)
+        .run()
+
+      if ((inserted.meta.changes ?? 0) === 0) {
+        throw new AppError(409, 'too_many_circles', 'You can be in at most 5 circles.')
+      }
+
+      createdId = Number(inserted.meta.last_row_id)
+      await c.env.DB.prepare(
+        'INSERT INTO circle_members (circle_id, user_id, joined_at) VALUES (?1, ?2, ?3)',
+      )
+        .bind(createdId, authUser.id, nowIso)
+        .run()
+      break
+    } catch (err) {
+      if (err instanceof AppError) throw err
+      if (attempt === 2) throw err
+    }
+  }
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  const circle = await c.env.DB.prepare('SELECT * FROM circles WHERE id = ?1')
+    .bind(createdId!)
+    .first<CircleRow>()
+  const { dates } = resolveUserDates(c.env, bundle!.user.tz, bundle!.settings)
+  const board = await loadCircleBoard(
+    c.env.DB,
+    circle!,
+    authUser.id,
+    bundle!.user.lang as Lang,
+    dates.localDate,
+  )
+  return c.json({ circle: board }, 201)
+})
+
+circleRoutes.get('/circles/invite/:code', async (c) => {
+  const authUser = c.get('user')!
+  const code = c.req.param('code').trim().toUpperCase()
+  const circle = await c.env.DB.prepare(
+    'SELECT id, name, purpose, member_count FROM circles WHERE UPPER(invite_code) = ?1',
+  )
+    .bind(code)
+    .first<{ id: number; name: string; purpose: CirclePurpose; member_count: number }>()
+
+  if (!circle) {
+    throw new AppError(404, 'circle_not_found', 'Invite link is invalid or expired.')
+  }
+
+  const member = await c.env.DB.prepare(
+    'SELECT 1 AS ok FROM circle_members WHERE circle_id = ?1 AND user_id = ?2',
+  )
+    .bind(circle.id, authUser.id)
+    .first<{ ok: number }>()
+
+  const preview: CircleInvitePreview = {
+    id: circle.id,
+    name: circle.name,
+    purpose: circle.purpose,
+    memberCount: circle.member_count,
+    full: circle.member_count >= CIRCLE_MAX_MEMBERS,
+    alreadyMember: Boolean(member),
+  }
+  return c.json(preview)
+})
+
+circleRoutes.post('/circles/join', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, JoinCircleSchema)
+  const code = body.code.toUpperCase()
+
+  const circle = await c.env.DB.prepare('SELECT * FROM circles WHERE UPPER(invite_code) = ?1')
+    .bind(code)
+    .first<CircleRow>()
+  if (!circle) {
+    throw new AppError(404, 'circle_not_found', 'Invite link is invalid or expired.')
+  }
+
+  const nowIso = new Date().toISOString()
+  await addMemberAtomic(c.env.DB, circle.id, authUser.id, nowIso)
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  const { dates } = resolveUserDates(c.env, bundle!.user.tz, bundle!.settings)
+  const board = await loadCircleBoard(
+    c.env.DB,
+    circle,
+    authUser.id,
+    bundle!.user.lang as Lang,
+    dates.localDate,
+  )
+  return c.json({ circle: board })
+})
+
+circleRoutes.get('/circles/:id', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  const { dates } = resolveUserDates(c.env, bundle!.user.tz, bundle!.settings)
+  const board = await loadCircleBoard(
+    c.env.DB,
+    circle,
+    authUser.id,
+    bundle!.user.lang as Lang,
+    dates.localDate,
+  )
+  return c.json({ circle: board })
+})
+
+circleRoutes.patch('/circles/:id', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const body = await parseJsonBody(c, UpdateCircleSchema)
+
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can edit this circle.')
+  }
+
+  const nextName = body.name ?? circle.name
+  const nextPurpose = body.purpose ?? circle.purpose
+  const clearDiscoverable = nextPurpose === 'family' ? 0 : circle.discoverable
+  const nextLat = nextPurpose === 'family' ? null : circle.lat
+  const nextLon = nextPurpose === 'family' ? null : circle.lon
+
+  await c.env.DB.prepare(
+    `UPDATE circles
+     SET name = ?1, purpose = ?2, discoverable = ?3, lat = ?4, lon = ?5
+     WHERE id = ?6`,
+  )
+    .bind(nextName, nextPurpose, clearDiscoverable, nextLat, nextLon, circleId)
+    .run()
+
+  const updated = await c.env.DB.prepare('SELECT * FROM circles WHERE id = ?1')
+    .bind(circleId)
+    .first<CircleRow>()
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  const { dates } = resolveUserDates(c.env, bundle!.user.tz, bundle!.settings)
+  const board = await loadCircleBoard(
+    c.env.DB,
+    updated!,
+    authUser.id,
+    bundle!.user.lang as Lang,
+    dates.localDate,
+  )
+  return c.json({ circle: board })
+})
+
+circleRoutes.post('/circles/:id/invite', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can reset the invite link.')
+  }
+
+  const inviteCode = generateInviteCode()
+  await c.env.DB.prepare('UPDATE circles SET invite_code = ?1 WHERE id = ?2')
+    .bind(inviteCode, circleId)
+    .run()
+
+  return c.json({ inviteCode })
+})
+
+circleRoutes.delete('/circles/:id/members/:uid', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const targetUid = parseCircleId(c.req.param('uid'))
+
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+  if (circle.owner_id !== authUser.id) {
+    throw new AppError(403, 'forbidden', 'Only the owner can remove members.')
+  }
+  if (targetUid === authUser.id) {
+    throw new AppError(400, 'validation_error', 'Use leave to exit the circle.')
+  }
+
+  await c.env.DB.batch([
+    c.env.DB.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND user_id = ?2').bind(
+      circleId,
+      targetUid,
+    ),
+    c.env.DB.prepare(
+      'UPDATE circles SET member_count = (SELECT COUNT(*) FROM circle_members WHERE circle_id = ?1) WHERE id = ?1',
+    ).bind(circleId),
+  ])
+
+  return c.body(null, 204)
+})
+
+circleRoutes.post('/circles/:id/leave', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const circle = await requireMember(c.env.DB, circleId, authUser.id)
+
+  const nextOwner = await c.env.DB.prepare(
+    `SELECT user_id FROM circle_members
+     WHERE circle_id = ?1 AND user_id != ?2
+     ORDER BY joined_at ASC, user_id ASC
+     LIMIT 1`,
+  )
+    .bind(circleId, authUser.id)
+    .first<{ user_id: number }>()
+
+  if (!nextOwner) {
+    await c.env.DB.prepare('DELETE FROM circles WHERE id = ?1').bind(circleId).run()
+    return c.body(null, 204)
+  }
+
+  const stmts: D1PreparedStatement[] = []
+  if (circle.owner_id === authUser.id) {
+    stmts.push(
+      c.env.DB.prepare('UPDATE circles SET owner_id = ?1 WHERE id = ?2').bind(
+        nextOwner.user_id,
+        circleId,
+      ),
+    )
+  }
+  stmts.push(
+    c.env.DB.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND user_id = ?2').bind(
+      circleId,
+      authUser.id,
+    ),
+    c.env.DB.prepare(
+      'UPDATE circles SET member_count = (SELECT COUNT(*) FROM circle_members WHERE circle_id = ?1) WHERE id = ?1',
+    ).bind(circleId),
+  )
+
+  await c.env.DB.batch(stmts)
+  return c.body(null, 204)
+})

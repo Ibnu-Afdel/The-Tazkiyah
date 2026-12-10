@@ -1,0 +1,153 @@
+import { exports } from 'cloudflare:workers'
+import { describe, expect, it } from 'vitest'
+import type {
+  CircleDetailResponse,
+  CircleInvitePreview,
+  CircleSummary,
+  GuestAuthResponse,
+} from '@shared/types'
+import { setupTestDb } from './setup'
+
+async function createHeaders(): Promise<{ userId: number; headers: Record<string, string> }> {
+  const res = await exports.default.fetch('http://localhost/api/v1/auth/guest', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lang: 'en', tz: 'UTC' }),
+  })
+  const guest = (await res.json()) as GuestAuthResponse
+  return {
+    userId: guest.user.id,
+    headers: {
+      Authorization: `Bearer ${guest.token}`,
+      'Content-Type': 'application/json',
+    },
+  }
+}
+
+describe('Circles API', () => {
+  it('supports create, invite preview, join, board privacy, owner tools, and ownership handoff', async () => {
+    await setupTestDb()
+    const owner = await createHeaders()
+    const member1 = await createHeaders()
+    const member2 = await createHeaders()
+
+    const createRes = await exports.default.fetch('http://localhost/api/v1/circles', {
+      method: 'POST',
+      headers: owner.headers,
+      body: JSON.stringify({ name: 'Fajr Companions', purpose: 'friends' }),
+    })
+    expect(createRes.status).toBe(201)
+    const created = ((await createRes.json()) as { circle: CircleDetailResponse }).circle
+    expect(created.isOwner).toBe(true)
+    expect(created.inviteCode).toBeTruthy()
+    const firstCode = created.inviteCode!
+
+    // Member previews invite & joins
+    const prevRes = await exports.default.fetch(
+      `http://localhost/api/v1/circles/invite/${firstCode}`,
+      { headers: member1.headers },
+    )
+    expect(prevRes.status).toBe(200)
+    const preview = (await prevRes.json()) as CircleInvitePreview
+    expect(preview.name).toBe('Fajr Companions')
+    expect(preview.alreadyMember).toBe(false)
+
+    const joinRes = await exports.default.fetch('http://localhost/api/v1/circles/join', {
+      method: 'POST',
+      headers: member1.headers,
+      body: JSON.stringify({ code: firstCode }),
+    })
+    expect(joinRes.status).toBe(200)
+    const memberBoard = ((await joinRes.json()) as { circle: CircleDetailResponse }).circle
+    expect(memberBoard.isOwner).toBe(false)
+    expect(memberBoard.inviteCode).toBeNull()
+    expect(memberBoard.memberCount).toBe(2)
+
+    // Rotate invite invalidates old code
+    const rotRes = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${created.id}/invite`,
+      { method: 'POST', headers: owner.headers },
+    )
+    const { inviteCode: rotatedCode } = (await rotRes.json()) as { inviteCode: string }
+    expect(rotatedCode).not.toBe(firstCode)
+
+    const staleJoin = await exports.default.fetch('http://localhost/api/v1/circles/join', {
+      method: 'POST',
+      headers: member2.headers,
+      body: JSON.stringify({ code: firstCode }),
+    })
+    expect(staleJoin.status).toBe(404)
+
+    await exports.default.fetch('http://localhost/api/v1/circles/join', {
+      method: 'POST',
+      headers: member2.headers,
+      body: JSON.stringify({ code: rotatedCode }),
+    })
+
+    // Non-owner cannot rename
+    const forbidRename = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${created.id}`,
+      {
+        method: 'PATCH',
+        headers: member1.headers,
+        body: JSON.stringify({ name: 'Hijacked' }),
+      },
+    )
+    expect(forbidRename.status).toBe(403)
+
+    // Owner deletes account -> ownership transfers to earliest member (member1)
+    const delMe = await exports.default.fetch('http://localhost/api/v1/me', {
+      method: 'DELETE',
+      headers: owner.headers,
+    })
+    expect(delMe.status).toBe(204)
+
+    const listMember1 = (await (
+      await exports.default.fetch('http://localhost/api/v1/circles', { headers: member1.headers })
+    ).json()) as { circles: CircleSummary[] }
+    expect(listMember1.circles).toHaveLength(1)
+    expect(listMember1.circles[0]?.isOwner).toBe(true)
+    expect(listMember1.circles[0]?.memberCount).toBe(2)
+
+    // Both remaining members leave -> circle deleted when last leaves
+    await exports.default.fetch(`http://localhost/api/v1/circles/${created.id}/leave`, {
+      method: 'POST',
+      headers: member1.headers,
+    })
+    const m2Leave = await exports.default.fetch(
+      `http://localhost/api/v1/circles/${created.id}/leave`,
+      {
+        method: 'POST',
+        headers: member2.headers,
+      },
+    )
+    expect(m2Leave.status).toBe(204)
+
+    const gone = await exports.default.fetch(
+      `http://localhost/api/v1/circles/invite/${rotatedCode}`,
+      { headers: member1.headers },
+    )
+    expect(gone.status).toBe(404)
+  })
+
+  it('enforces 5-circle per user cap', async () => {
+    await setupTestDb()
+    const u = await createHeaders()
+
+    for (let i = 1; i <= 5; i++) {
+      const r = await exports.default.fetch('http://localhost/api/v1/circles', {
+        method: 'POST',
+        headers: u.headers,
+        body: JSON.stringify({ name: `Circle ${i}`, purpose: 'friends' }),
+      })
+      expect(r.status).toBe(201)
+    }
+
+    const sixth = await exports.default.fetch('http://localhost/api/v1/circles', {
+      method: 'POST',
+      headers: u.headers,
+      body: JSON.stringify({ name: 'Circle 6', purpose: 'class' }),
+    })
+    expect(sixth.status).toBe(409)
+  })
+})
