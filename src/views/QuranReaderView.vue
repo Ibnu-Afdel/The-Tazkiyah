@@ -15,6 +15,7 @@ import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
+import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
 import { ensureQuranFont } from '@/lib/fonts'
@@ -219,8 +220,9 @@ const modalTokens = computed(() => {
         <div v-if="session.isAuthenticated" class="pt-2">
           <button
             type="button"
+            :aria-pressed="inHifzPlan"
             :disabled="togglingPlan"
-            class="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 disabled:opacity-60"
+            class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 disabled:opacity-60"
             @click="toggleHifzPlan"
           >
             <IconCheckCircle v-if="inHifzPlan" class="h-4 w-4" />
@@ -231,34 +233,15 @@ const modalTokens = computed(() => {
       </Card>
 
       <!-- Mode tabs: Read / Listen / Memorize -->
-      <div
-        class="grid grid-cols-3 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-      >
-        <button
-          type="button"
-          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-          :class="mode === 'read' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-          @click="mode = 'read'"
-        >
-          {{ t('quran.readMode') }}
-        </button>
-        <button
-          type="button"
-          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-          :class="mode === 'listen' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-          @click="mode = 'listen'"
-        >
-          {{ t('quran.listenMode') }}
-        </button>
-        <button
-          type="button"
-          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-          :class="mode === 'memorize' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-          @click="mode = 'memorize'"
-        >
-          {{ t('quran.memorizeMode') }}
-        </button>
-      </div>
+      <SegmentedTabs
+        :model-value="mode"
+        :options="[
+          { value: 'read', label: t('quran.readMode') },
+          { value: 'listen', label: t('quran.listenMode') },
+          { value: 'memorize', label: t('quran.memorizeMode') },
+        ]"
+        @update:model-value="(val) => (mode = val as 'read' | 'listen' | 'memorize')"
+      />
 
       <ListenPlayer
         v-if="mode === 'listen'"
@@ -295,19 +278,19 @@ const modalTokens = computed(() => {
               <button
                 type="button"
                 :aria-label="t('quran.play')"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--accent)]/10 hover:text-[var(--accent)]"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                 @click="playFromAyah(ayah.n)"
               >
-                <IconPlay class="h-4 w-4" />
+                <IconPlay class="h-4.5 w-4.5" />
               </button>
               <button
                 type="button"
                 :aria-label="t('quran.savePosition')"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--accent)] hover:bg-[var(--accent)]/10"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--accent)] hover:bg-[var(--accent-soft)]"
                 @click="saveBookmark(ayah.n)"
               >
-                <IconBookmarkSimpleFill v-if="bookmarkedAyah === ayah.n" class="h-4 w-4" />
-                <IconBookmarkSimple v-else class="h-4 w-4" />
+                <IconBookmarkSimpleFill v-if="bookmarkedAyah === ayah.n" class="h-4.5 w-4.5" />
+                <IconBookmarkSimple v-else class="h-4.5 w-4.5" />
               </button>
             </div>
           </div>
@@ -338,6 +321,7 @@ const modalTokens = computed(() => {
     <!-- Word by word modal -->
     <Dialog
       :open="wordModalAyah !== null"
+      sheet
       :title="wordModalAyah ? t('quran.wordByWordTitle', { n: wordModalAyah }) : ''"
       @update:open="(val) => !val && (wordModalAyah = null)"
     >

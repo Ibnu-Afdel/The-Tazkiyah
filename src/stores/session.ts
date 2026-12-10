@@ -194,7 +194,10 @@ export const useSessionStore = defineStore('session', () => {
         toast.info(i18n.global.t('iftar.updatesToast', { count: res.unseenIftarUpdates }))
       }
     } catch (err) {
-      if (err instanceof ApiClientError && err.status === 0) {
+      if (
+        err instanceof ApiClientError &&
+        (err.status === 0 || err.status === 429 || err.status >= 500)
+      ) {
         restoreCachedMeta()
       }
     } finally {

@@ -75,7 +75,10 @@ const goalMet = computed(() => props.xp >= props.goal)
       <span class="text-sm font-bold leading-none tabular-nums text-[var(--text)]">
         {{ props.xp }}
       </span>
-      <span class="mt-0.5 text-[10px] font-medium leading-none tabular-nums text-[var(--muted)]">
+      <span
+        dir="ltr"
+        class="mt-0.5 text-[10px] font-medium leading-none tabular-nums text-[var(--muted)]"
+      >
         /{{ props.goal }}
       </span>
     </div>

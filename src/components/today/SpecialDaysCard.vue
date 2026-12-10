@@ -30,7 +30,7 @@ const hiddenCount = computed(() => Math.max(0, allDays.value.length - 2))
       <button
         v-if="hiddenCount > 0"
         type="button"
-        class="min-h-[36px] text-xs font-semibold text-[var(--accent)]"
+        class="inline-flex min-h-[44px] items-center px-1 text-xs font-semibold text-[var(--accent)]"
         @click="expanded = !expanded"
       >
         {{ expanded ? t('today.showFewerDays') : t('today.showMoreDays', { count: hiddenCount }) }}

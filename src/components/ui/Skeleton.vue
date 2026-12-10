@@ -11,5 +11,5 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <div :class="cn('animate-pulse rounded-[12px] bg-[var(--hairline)]/80', props.class)" />
+  <div :class="cn('animate-pulse rounded-[12px] bg-[var(--surface-2)]', props.class)" />
 </template>

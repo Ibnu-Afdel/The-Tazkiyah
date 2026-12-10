@@ -11,6 +11,7 @@ import type { HifzGrade, HifzPlanResponse } from '@shared/types'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
 import {
@@ -156,26 +157,14 @@ function openSurah(n: number, ayah?: number): void {
     </div>
 
     <!-- Segmented tabs: Surahs | Plan -->
-    <div
-      class="grid grid-cols-2 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-    >
-      <button
-        type="button"
-        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-        :class="activeTab === 'surahs' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setTab('surahs')"
-      >
-        {{ t('quran.surahsTab') }}
-      </button>
-      <button
-        type="button"
-        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-        :class="activeTab === 'plan' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setTab('plan')"
-      >
-        {{ t('quran.planTab') }}
-      </button>
-    </div>
+    <SegmentedTabs
+      :model-value="activeTab"
+      :options="[
+        { value: 'surahs', label: t('quran.surahsTab') },
+        { value: 'plan', label: t('quran.planTab') },
+      ]"
+      @update:model-value="(val) => setTab(val as 'surahs' | 'plan')"
+    />
 
     <template v-if="activeTab === 'surahs'">
       <!-- Continue reading -->
@@ -229,10 +218,10 @@ function openSurah(n: number, ayah?: number): void {
         <div class="flex gap-2">
           <button
             type="button"
-            class="min-h-[36px] rounded-full border px-3 text-xs font-semibold transition-colors"
+            class="min-h-[44px] rounded-full border px-3.5 text-xs font-semibold transition-colors"
             :class="
               order === 'juz_amma'
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
             "
             @click="order = 'juz_amma'"
@@ -241,10 +230,10 @@ function openSurah(n: number, ayah?: number): void {
           </button>
           <button
             type="button"
-            class="min-h-[36px] rounded-full border px-3 text-xs font-semibold transition-colors"
+            class="min-h-[44px] rounded-full border px-3.5 text-xs font-semibold transition-colors"
             :class="
               order === 'canonical'
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
             "
             @click="order = 'canonical'"
@@ -336,7 +325,7 @@ function openSurah(n: number, ayah?: number): void {
             type="button"
             :aria-label="t('quran.removeFromPlan')"
             :disabled="reviewingSurah === item.surah"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--bg)]"
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--surface-2)]"
             @click="removeFromPlan(item.surah)"
           >
             <IconTrash class="h-4 w-4" />

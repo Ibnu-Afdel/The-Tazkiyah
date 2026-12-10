@@ -98,7 +98,7 @@ const eventLabel = computed(() => {
         >
           <button
             type="button"
-            class="flex min-h-[40px] w-full items-center justify-between text-sm font-semibold text-[var(--accent)]"
+            class="press-row flex min-h-[44px] w-full items-center justify-between text-sm font-semibold text-[var(--accent)]"
             @click="showCatchUp = !showCatchUp"
           >
             <span>

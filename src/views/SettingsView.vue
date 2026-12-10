@@ -383,14 +383,15 @@ async function handleDeleteAccount(): Promise<void> {
         </button>
       </div>
 
-      <div class="flex items-center justify-between gap-3 pt-1">
-        <div class="min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="min-w-0 flex-1">
           <p class="text-sm font-medium">{{ t('today.restDayAction') }}</p>
           <p class="text-xs text-[var(--muted)]">{{ t('today.restRemaining', restRemaining) }}</p>
         </div>
         <Button
           size="sm"
           variant="secondary"
+          class="shrink-0"
           :disabled="!canTakeRest || takingRest"
           @click="handleRestDay"
         >
@@ -408,7 +409,7 @@ async function handleDeleteAccount(): Promise<void> {
             v-for="opt in hijriOffsets"
             :key="opt.value"
             type="button"
-            class="min-h-[40px] rounded-[12px] border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+            class="min-h-[44px] rounded-[12px] border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors"
             :class="
               session.settings?.hijriAdjust === opt.value
                 ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
@@ -455,10 +456,10 @@ async function handleDeleteAccount(): Promise<void> {
             v-for="day in previewDays"
             :key="day"
             type="button"
-            class="min-h-[36px] rounded-[10px] border px-3 py-1 text-xs font-semibold tabular-nums transition-colors"
+            class="min-h-[44px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
             :class="
               session.settings?.ramadanPreviewDay === day
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
             "
             @click="setPreviewDay(day)"
@@ -683,6 +684,7 @@ async function handleDeleteAccount(): Promise<void> {
 
     <Dialog
       v-model:open="confirmDelete"
+      sheet
       :title="t('me.deleteConfirmTitle')"
       :description="t('me.deleteConfirmBody')"
     >

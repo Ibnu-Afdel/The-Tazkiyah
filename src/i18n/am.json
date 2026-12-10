@@ -75,6 +75,8 @@
     "streakFreezes": "{count} ማቀዝቀዣ | {count} ማቀዝቀዣዎች",
     "restRemaining": "በዚህ ወር {count} የእረፍት ቀን ቀርቷል | በዚህ ወር {count} የእረፍት ቀናት ቀርተዋል",
     "takeRestDay": "ዛሬ እረፍት ውሰድ",
+    "restDayAction": "ዛሬ እረፍት ውሰድ",
+    "levelLabel": "ደረጃ {level}",
     "restTakenToday": "ዛሬ የእረፍት ቀን ነው — ተከታታይነትዎ ደህና ነው",
     "repairOpen": "ጥገና ክፍት ነው፡ ዛሬ {xp} / {target} XP ይድረሱ",
     "ramadanHubTitle": "የረመዳን ቀን {day} ከ 30",
@@ -145,7 +147,8 @@
       "hanafi": "ሐነፊ"
     },
     "methodLabel": "የስሌት ዘዴ",
-    "locationLabel": "አካባቢ"
+    "locationLabel": "አካባቢ",
+    "locationError": "ቦታዎን ማግኘት አልተቻለም።"
   },
   "learn": {
     "title": "ትምህርት",
@@ -194,6 +197,9 @@
     "chapterReviewPassHint": "ከ {total} ውስጥ {correct} ትክክል መልሰዋል ({required} ያስፈልጋል)።",
     "accuracy": "በመጀመሪያ ሙከራ ከ {total} ውስጥ {correct} ትክክል",
     "xpEarned": "+{xp} XP",
+    "xpValue": "{n} XP",
+    "reviewNotReadyTitle": "ፈጣን ክለሳ በቅርቡ ይከፈታል",
+    "reviewNotReadyBody": "የተቀላቀሉ የክለሳ ጥያቄዎችን ለመለማመድ ቢያንስ 3 ትምህርቶችን ይጨርሱ።",
     "xpReplay": "ድጋሚ ልምምድ ተጠናቋል (+0 XP)",
     "xpBreakdown": {
       "lesson_base": "ትምህርት ተጠናቋል",

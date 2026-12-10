@@ -244,26 +244,26 @@ onUnmounted(() => {
       @error="audioError = true"
     />
 
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <button
         type="button"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
+        class="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
         @click="pickerOpen = true"
       >
-        <span>{{
+        <span class="truncate">{{
           chosenReciter ? reciterDisplayName(chosenReciter) : t('quran.reciterLabel')
         }}</span>
-        <IconCaretDown class="h-3.5 w-3.5 text-[var(--muted)]" />
+        <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
       </button>
 
       <div class="flex items-center gap-1.5">
         <button
           type="button"
           :aria-label="t('quran.loopLabel')"
-          class="inline-flex min-h-[38px] items-center gap-1 rounded-[10px] border px-2.5 text-xs font-semibold transition-colors"
+          class="inline-flex min-h-[44px] items-center gap-1 rounded-[12px] border px-3 text-xs font-semibold transition-colors"
           :class="
             loop
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--muted)]'
           "
           @click="toggleLoop"

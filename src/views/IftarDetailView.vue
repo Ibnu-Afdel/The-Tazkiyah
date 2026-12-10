@@ -386,8 +386,7 @@ async function confirmBlockHost(): Promise<void> {
           <div v-if="detail.status === 'open'" class="pt-1">
             <Button
               size="sm"
-              variant="ghost"
-              class="text-[var(--danger)]"
+              variant="soft-danger"
               :disabled="submitting || !session.online"
               @click="cancelOpen = true"
             >

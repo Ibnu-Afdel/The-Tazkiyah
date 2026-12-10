@@ -268,15 +268,15 @@ async function enableDemoRamadan(): Promise<void> {
       <!-- Date -->
       <Card class="space-y-2.5">
         <p class="text-sm font-semibold">{{ t('iftar.form.dateLabel') }}</p>
-        <div class="flex gap-2 overflow-x-auto pb-1">
+        <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           <button
             v-for="opt in dayOptions.slice(0, 10)"
             :key="opt.hijriDay"
             type="button"
-            class="min-h-[40px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
+            class="min-h-[44px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
             :class="
               selectedDay === opt.hijriDay
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
             "
             @click="selectedDay = opt.hijriDay"
@@ -298,12 +298,12 @@ async function enableDemoRamadan(): Promise<void> {
 
         <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
 
-        <div class="flex gap-1.5 overflow-x-auto pb-1">
+        <div class="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
           <button
             v-for="city in CITIES.slice(0, 6)"
             :key="city.id"
             type="button"
-            class="min-h-[36px] shrink-0 rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)]"
+            class="min-h-[44px] shrink-0 rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)]"
             @click="pickCity(city.lat, city.lon, city.name)"
           >
             {{ city.name }}

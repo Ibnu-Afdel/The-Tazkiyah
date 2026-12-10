@@ -28,7 +28,11 @@ async function loadPreview(): Promise<void> {
       `/circles/invite/${encodeURIComponent(code.value)}`,
     )
   } catch (err) {
-    errorMsg.value = err instanceof ApiClientError ? err.message : t('circles.inviteInvalid')
+    if (err instanceof ApiClientError && err.status !== 404) {
+      errorMsg.value = err.message
+    } else {
+      errorMsg.value = t('circles.inviteInvalid')
+    }
   } finally {
     loading.value = false
   }

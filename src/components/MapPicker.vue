@@ -74,7 +74,7 @@ onUnmounted(() => {
   <div
     ref="container"
     :class="[
-      'w-full overflow-hidden rounded-[14px] border border-[var(--hairline)]',
+      'relative isolate z-0 w-full overflow-hidden rounded-[14px] border border-[var(--hairline)]',
       props.heightClass,
     ]"
   />

@@ -87,7 +87,7 @@ function openReview(): void {
       <button
         v-if="props.view.chapter.id === 'e09'"
         type="button"
-        class="inline-flex min-h-[36px] items-center rounded-[10px] border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+        class="inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]"
         @click="router.push('/ramadan')"
       >
         {{ t('today.openRamadanHub') }}
@@ -100,7 +100,7 @@ function openReview(): void {
         :key="lessonId"
         type="button"
         :disabled="props.view.lessonStates[lessonId] === 'locked'"
-        class="group relative flex min-h-[46px] w-full items-center gap-3 rounded-[12px] px-2 py-2 text-start transition-colors hover:bg-[var(--bg)] disabled:cursor-not-allowed disabled:opacity-65"
+        class="press-row group relative flex min-h-[46px] w-full items-center gap-3 rounded-[12px] px-2 py-2 text-start transition-colors hover:bg-[var(--bg)] disabled:cursor-not-allowed disabled:opacity-65"
         @click="openLesson(lessonId)"
       >
         <span

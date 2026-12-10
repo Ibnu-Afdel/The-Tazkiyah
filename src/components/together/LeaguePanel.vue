@@ -10,6 +10,7 @@ import LeagueEmblem from '@/components/together/LeagueEmblem.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
@@ -85,26 +86,14 @@ onMounted(() => {
 <template>
   <div class="space-y-4">
     <!-- Sub-tabs: My league | All-time -->
-    <div
-      class="grid grid-cols-2 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-    >
-      <button
-        type="button"
-        class="min-h-[38px] rounded-[10px] text-xs font-semibold transition-colors"
-        :class="boardTab === 'league' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="switchBoard('league')"
-      >
-        {{ t('leagues.myLeagueTab') }}
-      </button>
-      <button
-        type="button"
-        class="min-h-[38px] rounded-[10px] text-xs font-semibold transition-colors"
-        :class="boardTab === 'total' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="switchBoard('total')"
-      >
-        {{ t('leagues.allTimeTab') }}
-      </button>
-    </div>
+    <SegmentedTabs
+      :model-value="boardTab"
+      :options="[
+        { value: 'league', label: t('leagues.myLeagueTab') },
+        { value: 'total', label: t('leagues.allTimeTab') },
+      ]"
+      @update:model-value="(val) => switchBoard(val as 'league' | 'total')"
+    />
 
     <!-- MY LEAGUE -->
     <template v-if="boardTab === 'league'">

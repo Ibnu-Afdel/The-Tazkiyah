@@ -1,0 +1,72 @@
+# Tazkiyah PWA — UI Audit & Polish Findings
+
+Baseline survey captured in `docs/ui-audit/before/` across 292 screenshots (`375px` and `320px`, `light` and `dark`, `en` and `ar`, `fresh` and `seeded` states) covering all 16 routes and interactive sheets/modals:
+- `/welcome` (landing, language picker, daily goal, account creation/naming)
+- `/auth/done` (OAuth result/error screen)
+- `/` (`TodayView`: Prayer strip + `LocationPickerModal`, `GrowthRing`, `CheckinSheet`, `SpecialDaysCard`, `StreakCard`, `InstallCard`, due Hifz & Ramadan cards)
+- `/learn` (`LearnView`: season lesson + catch-up, chapter list, `ChapterCard`, Quick Review banner)
+- `/learn/lesson/:id`, `/learn/review`, `/learn/chapter/:id/review` (`LessonPlayerView`, `QuickReviewView`, `ChapterReviewView`, `VerdictSheet`, `LessonSummary`)
+- `/quran` (`QuranView`: Surah list + Memorisation plan tabs)
+- `/quran/:surah` (`QuranReaderView`: Read / Listen / Memorize modes, word-by-word modal, `ListenPlayer`, `MemorizePlayer`)
+- `/together` (`TogetherView`: Iftar Nearby list/map + My Iftars + `SafetyTipsModal` + `SeekerKindModal`, `CirclesPanel` + create/manage/nearby requests, `LeaguePanel` + All-time leaderboard, `NearbyMosquesPanel` + `QiblaCard`)
+- `/iftar/host` (`IftarHostView` + `MapPicker`)
+- `/iftar/:id` (`IftarDetailView`: host requests/edit vs guest view)
+- `/join/:code` (`CircleJoinView`)
+- `/ramadan` (`RamadanView`: Ramadan banner/countdown, 30-day grid, Khatm tracker, `QadaCard`, daily deeds)
+- `/me` (`MeView`: stats card, 13-week heatmap grid, badges grid, Qada summary, Share action)
+- `/settings` (`SettingsView`: appearance/language, daily goal/rest day, dates/Ramadan preview, prayer/reminders, board display name, Quran ID link, delete account confirmation `Dialog`)
+
+---
+
+## 1. Broken Pages, Console Errors & Critical UI Bugs
+
+1. **League Tier Header Crashes in Arabic & Missing `learn.xpValue` Key (`TogetherView` -> `LeaguePanel`, `CirclesPanel`)**
+   - **Impact:** Literal key string `learn.xpValue` renders across every leaderboard row, all-time rank row, and circle member row in all languages. Worse, in Arabic (`ar`), `t('leagues.daysLeft', 30)` triggers `@intlify` `SyntaxError: 24` at runtime because `ar.json` defines only 2 plural forms for `leagues.daysLeft` (and `circles.memberCount`) instead of the 6 forms required by `src/i18n/index.ts`. This crashes the entire league tier header card out of the DOM in Arabic.
+   - **Fix:** Add `learn.xpValue`, `today.levelLabel`, `prayer.locationError`, and `today.restDayAction` to `en.json`, `ar.json`, and `am.json`; complete 6-form Arabic plurals for `leagues.daysLeft` and `circles.memberCount`.
+
+2. **Literal Missing i18n Key & Overlapping Layout on Settings (`SettingsView`)**
+   - **Impact:** `today.restDayAction` renders literally both as a row heading and button label in English, Amharic, and Arabic. At `320px` dark Arabic (`settings__seeded__ar__dark__320.png`), the long untranslated key text collides with and overlaps the action button.
+   - **Fix:** Add proper `today.restDayAction` translations (`en`/`am`/`ar`) and ensure flex row wrapping/spacing prevents label-button collision at `320px`.
+
+3. **Leaflet Map Bleeding Above Fixed Bottom Navigation (`TogetherView` Map View & `MapPicker`)**
+   - **Impact:** In `together-iftar-map__seeded__en__light__375.png`, Leaflet map markers (`z-index: 600`) and attribution controls (`z-index: 1000`) render on top of `TabBar` (`z-40`), covering navigation tabs.
+   - **Fix:** Wrap Leaflet map containers in `isolate z-0 overflow-hidden` so Leaflet's internal z-index stacking context stays beneath navigation (`z-40`) and overlays/sheets (`z-50`).
+
+4. **Welcome Header Language Pills Overflowing 320px Viewport (`WelcomeView`)**
+   - **Impact:** At `320px` (`welcome-1__fresh__en__light__320.png`), the three language pills in the header overflow past the right edge (`right: 329px` on `320px`), clipping `العربية`. Also touch height is `36px` (`< 44px`).
+   - **Fix:** Allow compact wrap/spacing or a clean single-toggle / responsive pill row on `< 360px` so every pill stays inside bounds and meets `44px` touch targets.
+
+5. **Empty/Ineligible States Showing Generic Errors Instead of Helpful Empty Cards (`QuickReviewView`, `CircleJoinView`)**
+   - **Impact:** Opening `/learn/review` before completing 3 lessons (`409 not_enough_lessons`) renders `"Something went wrong. Please try again."` (`learn-review__fresh__en__light__375.png`) and logs a console `409` error UX dead-end. Invalid/expired `/join/:code` renders generic `"Something went wrong"` instead of `circles.inviteInvalid`.
+   - **Fix:** Show dedicated empty/explanatory UI for `not_enough_lessons` / `inviteInvalid` with primary CTA back to Learn / Circles.
+
+6. **Transient Session Errors (`/session` 429/503) Bouncing Authenticated Users to `/welcome` (`src/stores/session.ts`)**
+   - **Impact:** In `initSession()`, only `status === 0` restores cached metadata; transient `429`/`5xx` leaves `user` null so the router treats the user as unauthenticated and redirects to `/welcome`.
+   - **Fix:** Fall back to `restoreCachedMeta()` whenever `status === 0 || status >= 500 || status === 429` if a stored token exists.
+
+7. **Touch Targets Under 44px Across Core Controls & Clipped Audio Controls at 320px (`QuranReaderView`, `AppShell`, `TabBar`, `TodayView`, `TogetherView`, `RamadanView`, `SettingsView`)**
+   - **Impact:** Interactive buttons `h-9 w-9` (36px), `h-10` (40px), `Switch` (`h-8`), preview banner `"Turn off"` (`32px`), day/city filter pills (`34–36px`), Memorize loop pill wrapping (`1 · 1/3`), and horizontal filter strips clipped past right edge. Also `TodayView` / `GrowthRing` in Arabic flips `19 /30` to `30/` without `dir="ltr"` and wraps `Level 1` / `المستوى 1` badges onto 2 lines.
+
+---
+
+## 2. Design Gaps Ranked by Impact
+
+1. **Inconsistent Surface Palette, Typography Hierarchy, and Sheet Anatomy (High Impact)**
+   - **Gaps:** `--bg` (`#f6f8f7`) vs `--surface` (`#ffffff`) lack a dedicated `--surface-2` (`#eef2f0` / `#0d100f`) and `--accent-soft` token across components, leading to ad-hoc opacity tints (`bg-[var(--accent)]/10`, `bg-[var(--gold)]/20`) with inconsistent contrast (notably `gold` badge text on dark vs light, and `danger` buttons using stark white on orange `#c2410c` instead of cohesive red `#c93b3b` / `#f07171` or soft destructive tint). Bottom sheets lack a drag/affordance handle, uniform `.sheet-bottom` safe-area breathing room, and tactile row press feedback (`.press-row`).
+   - **Target:** Unify tokens (`--accent-soft`, `--surface-2`, `--gold-fg`, `--danger`, `--danger-fg`, `--dur-*`, `--ease-spring`), standardize header heights (`text-[22px] font-bold leading-tight` with circular 44px action buttons), unify bottom sheet handles & padding in `Dialog.vue`, and add a shared `SegmentedTabs` component so tab strips stop drifting across pages.
+
+2. **Dashboard / Today Screen Polish & Header Alignment (High Impact)**
+   - **Gaps:** `TodayView` header wraps long greeting + alias onto 2–3 lines against the streak pill and omits a quick top-right Settings circular shortcut button; `GrowthRing` `/30` label flips in RTL and uses basic styling; level pill (`Badge`) lacks `whitespace-nowrap`; check-in and next-lesson list rows shrink on tap instead of tinting cleanly; `RamadanView` 30-day grid tiles jump in height when locked vs unlocked (`aspect-square` / fixed min-height missing).
+   - **Target:** Make greeting header compact and crisp with `Streak` pill + `Settings` circular icon button (`44px`), fix RTL `tabular-nums` / `dir="ltr"` on fractional counters (`0 / 30`), apply `.press-row` for list rows, and stabilize 30-day fasting tiles to uniform grid height.
+
+3. **Quran Reader & Audio/Memorize Controls Density (`320px` Cramping) (Medium–High Impact)**
+   - **Gaps:** Ayah play/bookmark buttons (`36px`) sit below 44px; `MemorizePlayer` & `ListenPlayer` reciter dropdown wraps onto two cramped lines inside its box, the `1 · 1/3` indicator wraps inside a small pill, and `"From ayah"` / `"To ayah"` labels break awkwardly at `320px`. Word-by-word modal aligns left-to-right content awkwardly in Arabic RTL and renders as a floating dialog instead of a comfortable bottom sheet.
+   - **Target:** Upgrade ayah actions to `44px`, use `sheet` presentation for the Word-by-word modal with clear Arabic-first right-aligned layout in RTL, give Memorize range/reciter controls clean spacing and `whitespace-nowrap` badges, and unify segmented controls.
+
+4. **Together, Iftar, and Ramadan Empty/Loading/Filter Polish (Medium Impact)**
+   - **Gaps:** `TogetherView` filter rows (Ramadan days & audience pills) sit directly flush/clipped at horizontal edges without subtle edge breathing room; `H:40px` segmented tabs miss 44px minimum height; `QiblaCard` in Nearby could guide city selection cleanly; `IftarDetailView` danger action (`Cancel iftar`) looks plain text-like rather than an intentional destructive control.
+   - **Target:** Standardize `44px` minimum height on segmented tabs and filter chips, isolate Leaflet stacking contexts, improve Qibla & empty-state cards (consistent icon + title + hint + CTA framing), and align skeleton heights with final card heights.
+
+5. **Settings & Sub-Screen Navigation Polish (Low–Medium Impact)**
+   - **Gaps:** `AppShell` back header sits flush without crisp vertical alignment and shares layout awkwardly with preview banner on Lesson Player; `SettingsView` grouped toggle lists and `Rest today` row suffer spacing/collision issues at `320px`.
+   - **Target:** Clean grouped rows inside bordered surface cards with hairline dividers, crisp `min-h-[44px]` switch rows with `label` tap targets, and consistent `Delete account` confirmation bottom sheet.

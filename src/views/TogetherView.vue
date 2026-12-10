@@ -16,6 +16,7 @@ import LeaguePanel from '@/components/together/LeaguePanel.vue'
 import NearbyMosquesPanel from '@/components/together/NearbyMosquesPanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import Switch from '@/components/ui/Switch.vue'
 import { apiRequest } from '@/lib/api'
@@ -273,47 +274,20 @@ watch(tab, (next) => {
     </div>
 
     <!-- Top Together section tabs -->
-    <div
-      class="grid grid-cols-4 gap-1 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-    >
-      <button
-        type="button"
-        class="relative min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
-        :class="section === 'iftar' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setSection('iftar')"
-      >
-        <span>{{ t('together.iftarTab') }}</span>
-        <span
-          v-if="session.unseenIftarUpdates > 0"
-          aria-hidden="true"
-          class="ms-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--gold)]"
-        />
-      </button>
-      <button
-        type="button"
-        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
-        :class="section === 'circles' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setSection('circles')"
-      >
-        {{ t('together.circlesTab') }}
-      </button>
-      <button
-        type="button"
-        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
-        :class="section === 'leagues' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setSection('leagues')"
-      >
-        {{ t('together.leaguesTab') }}
-      </button>
-      <button
-        type="button"
-        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
-        :class="section === 'nearby' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-        @click="setSection('nearby')"
-      >
-        {{ t('together.nearbyTab') }}
-      </button>
-    </div>
+    <SegmentedTabs
+      :model-value="section"
+      :options="[
+        {
+          value: 'iftar',
+          label: t('together.iftarTab'),
+          dot: session.unseenIftarUpdates > 0,
+        },
+        { value: 'circles', label: t('together.circlesTab') },
+        { value: 'leagues', label: t('together.leaguesTab') },
+        { value: 'nearby', label: t('together.nearbyTab') },
+      ]"
+      @update:model-value="(val) => setSection(val as 'iftar' | 'circles' | 'leagues' | 'nearby')"
+    />
 
     <CirclesPanel v-if="section === 'circles'" />
     <LeaguePanel v-else-if="section === 'leagues'" />
@@ -330,31 +304,18 @@ watch(tab, (next) => {
 
       <template v-else>
         <!-- Sub-tabs: Nearby / My iftars -->
-        <div
-          class="grid grid-cols-2 gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-        >
-          <button
-            type="button"
-            class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-            :class="tab === 'nearby' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-            @click="tab = 'nearby'"
-          >
-            {{ t('iftar.nearby.nearbyTab') }}
-          </button>
-          <button
-            type="button"
-            class="relative min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
-            :class="tab === 'mine' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
-            @click="tab = 'mine'"
-          >
-            <span>{{ t('iftar.nearby.mineTab') }}</span>
-            <span
-              v-if="session.unseenIftarUpdates > 0"
-              aria-hidden="true"
-              class="ms-1.5 inline-block h-2 w-2 rounded-full bg-[var(--gold)]"
-            />
-          </button>
-        </div>
+        <SegmentedTabs
+          :model-value="tab"
+          :options="[
+            { value: 'nearby', label: t('iftar.nearby.nearbyTab') },
+            {
+              value: 'mine',
+              label: t('iftar.nearby.mineTab'),
+              dot: session.unseenIftarUpdates > 0,
+            },
+          ]"
+          @update:model-value="(val) => (tab = val as 'nearby' | 'mine')"
+        />
 
         <!-- NEARBY -->
         <template v-if="tab === 'nearby'">
@@ -375,7 +336,7 @@ watch(tab, (next) => {
                 v-for="city in CITIES.slice(0, 8)"
                 :key="city.id"
                 type="button"
-                class="min-h-[38px] rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
+                class="min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-semibold text-[var(--text)]"
                 @click="pickCity(city.lat, city.lon, city.name)"
               >
                 {{ city.name }}
@@ -402,13 +363,15 @@ watch(tab, (next) => {
                 </Button>
               </div>
               <div
-                class="flex rounded-[12px] border border-[var(--hairline)] bg-[var(--surface)] p-0.5"
+                class="flex rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
               >
                 <button
                   type="button"
-                  class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
                   :class="
-                    viewMode === 'list' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
+                    viewMode === 'list'
+                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'text-[var(--muted)]'
                   "
                   @click="viewMode = 'list'"
                 >
@@ -417,9 +380,11 @@ watch(tab, (next) => {
                 </button>
                 <button
                   type="button"
-                  class="inline-flex min-h-[36px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
                   :class="
-                    viewMode === 'map' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'
+                    viewMode === 'map'
+                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'text-[var(--muted)]'
                   "
                   @click="viewMode = 'map'"
                 >
@@ -432,15 +397,15 @@ watch(tab, (next) => {
             <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
 
             <!-- Date chips -->
-            <div class="flex gap-2 overflow-x-auto pb-1">
+            <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
               <button
                 v-for="opt in dayOptions"
                 :key="opt.date"
                 type="button"
-                class="min-h-[38px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
+                class="min-h-[44px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
                 :class="
                   selectedDate === opt.date
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
                 "
                 @click="selectedDate = opt.date"
@@ -450,14 +415,14 @@ watch(tab, (next) => {
             </div>
 
             <!-- Audience filter + hide toggle -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <div class="space-y-2">
+              <div class="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
                 <button
                   type="button"
-                  class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
+                  class="min-h-[44px] shrink-0 rounded-full border px-3.5 text-xs font-medium"
                   :class="
                     audienceFilter === 'all'
-                      ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
                   "
                   @click="audienceFilter = 'all'"
@@ -468,10 +433,10 @@ watch(tab, (next) => {
                   v-for="aud in IFTAR_AUDIENCES"
                   :key="aud"
                   type="button"
-                  class="min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium"
+                  class="min-h-[44px] shrink-0 rounded-full border px-3.5 text-xs font-medium"
                   :class="
                     audienceFilter === aud
-                      ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
                   "
                   @click="audienceFilter = aud"

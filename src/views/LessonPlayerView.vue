@@ -203,7 +203,7 @@ onBeforeRouteLeave(() => {
 </script>
 
 <template>
-  <div class="flex min-h-[calc(100dvh-2rem)] flex-col justify-between gap-4">
+  <div class="flex min-h-[calc(100dvh-5.5rem)] flex-col justify-between gap-4">
     <div v-if="loading" class="space-y-4 pt-4">
       <Skeleton class="h-6 w-full" />
       <Skeleton class="h-56 w-full rounded-[20px]" />

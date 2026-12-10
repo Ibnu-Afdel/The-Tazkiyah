@@ -75,6 +75,8 @@
     "streakFreezes": "لا تجميدات | تجميد واحد | تجميدان | {count} تجميدات | {count} تجميداً | {count} تجميد",
     "restRemaining": "لا أيام راحة متبقية | يوم راحة واحد متبقٍ | يومان متبقيان | {count} أيام راحة متبقية | {count} يوماً متبقياً | {count} يوم متبقٍ",
     "takeRestDay": "راحة اليوم",
+    "restDayAction": "راحة اليوم",
+    "levelLabel": "المستوى {level}",
     "restTakenToday": "اليوم يوم راحة — تتابعك محفوظ",
     "repairOpen": "الإصلاح مفتوح: اجمع {xp} / {target} XP اليوم",
     "ramadanHubTitle": "رمضان يوم {day} من 30",
@@ -145,7 +147,8 @@
       "hanafi": "الحنفي"
     },
     "methodLabel": "طريقة الحساب",
-    "locationLabel": "الموقع"
+    "locationLabel": "الموقع",
+    "locationError": "تعذر تحديد موقعك."
   },
   "learn": {
     "title": "تعلّم",
@@ -194,6 +197,9 @@
     "chapterReviewPassHint": "أصبت {correct} من {total} (تحتاج {required}).",
     "accuracy": "{correct} من {total} من المحاولة الأولى",
     "xpEarned": "+{xp} XP",
+    "xpValue": "{n} XP",
+    "reviewNotReadyTitle": "المراجعة السريعة تُفتح قريباً",
+    "reviewNotReadyBody": "أكمل 3 دروس على الأقل للتدرّب على أسئلة مراجعة متنوعة.",
     "xpReplay": "اكتملت الإعادة (+0 XP)",
     "xpBreakdown": {
       "lesson_base": "إتمام الدرس",
@@ -283,7 +289,7 @@
       "cedar": "أرزة",
       "orchard": "بستان"
     },
-    "daysLeft": "متبقي يوم واحد | متبقي {count} أيام",
+    "daysLeft": "انتهى اليوم | متبقٍ يوم واحد | متبقٍ يومان | متبقٍ {count} أيام | متبقٍ {count} يوماً | متبقٍ {count} يوم",
     "yourXp": "نقاط الموسم",
     "youTag": "(أنت)",
     "promoteZone": "نطاق الصعود",
@@ -309,7 +315,7 @@
       "family": "عائلة",
       "class": "درس"
     },
-    "memberCount": "عضو واحد | {count} أعضاء",
+    "memberCount": "لا يوجد أعضاء | عضو واحد | عضوان | {count} أعضاء | {count} عضواً | {count} عضو",
     "weeklyGoalLabel": "الهدف الأسبوعي",
     "emptyTitle": "لا توجد حلقات بعد",
     "emptyBody": "أنشئ حلقة للعائلة أو الأصدقاء أو الفصل وادعهم عبر رابط.",

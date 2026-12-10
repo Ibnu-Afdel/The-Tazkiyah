@@ -37,10 +37,15 @@ const { t } = useI18n()
       <DialogContent
         :class="
           props.sheet
-            ? 'fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-[var(--hairline)] bg-[var(--surface)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]'
-            : 'fixed top-1/2 left-1/2 z-50 max-h-[85dvh] w-[calc(100%-2rem)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--hairline)] bg-[var(--surface)] p-5 shadow-[var(--shadow-float)]'
+            ? 'sheet-bottom fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border-t border-[var(--hairline)] bg-[var(--surface)] px-5 pt-3 shadow-[var(--shadow-float)] outline-none'
+            : 'fixed top-1/2 left-1/2 z-50 max-h-[85dvh] w-[calc(100%-2rem)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--hairline)] bg-[var(--surface)] p-5 shadow-[var(--shadow-float)] outline-none'
         "
       >
+        <div
+          v-if="props.sheet"
+          aria-hidden="true"
+          class="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--hairline)]"
+        />
         <div class="mb-3 flex items-start justify-between gap-3">
           <div>
             <DialogTitle class="text-lg font-bold text-[var(--text)]">

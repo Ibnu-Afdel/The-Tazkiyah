@@ -12,7 +12,7 @@ import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
-import { apiRequest } from '@/lib/api'
+import { ApiClientError, apiRequest } from '@/lib/api'
 import { loadChapterQuestions } from '@/lib/learnContent'
 import { useLearnStore } from '@/stores/learn'
 import { useSessionStore } from '@/stores/session'
@@ -31,6 +31,7 @@ const learn = useLearnStore()
 const questions = ref<QuestionItem[]>([])
 const loading = ref(true)
 const loadError = ref<string | null>(null)
+const notEnoughLessons = ref(false)
 
 const stepIndex = ref(0)
 const selectedChoiceId = ref<string | null>(null)
@@ -59,6 +60,7 @@ async function loadReview(): Promise<void> {
   if (!session.user) return
   loading.value = true
   loadError.value = null
+  notEnoughLessons.value = false
   try {
     const start = await apiRequest<QuickReviewStartResponse>('/learn/review/start', {
       method: 'POST',
@@ -77,7 +79,11 @@ async function loadReview(): Promise<void> {
       .map((id) => combined.get(id))
       .filter((q): q is QuestionItem => Boolean(q))
   } catch (err) {
-    loadError.value = err instanceof Error ? err.message : t('learn.loadError')
+    if (err instanceof ApiClientError && err.code === 'not_enough_lessons') {
+      notEnoughLessons.value = true
+    } else {
+      loadError.value = err instanceof Error ? err.message : t('learn.loadError')
+    }
   } finally {
     loading.value = false
   }
@@ -158,17 +164,33 @@ async function advanceStep(): Promise<void> {
 </script>
 
 <template>
-  <div class="flex min-h-[calc(100dvh-2rem)] flex-col justify-between gap-4">
+  <div class="flex min-h-[calc(100dvh-5.5rem)] flex-col justify-between gap-4">
     <div v-if="loading" class="space-y-4 pt-4">
       <Skeleton class="h-6 w-full" />
       <Skeleton class="h-56 w-full rounded-[20px]" />
     </div>
 
-    <Card v-else-if="loadError || questions.length === 0" class="mt-6 space-y-3">
-      <p class="text-sm text-[var(--muted)]">{{ loadError ?? t('learn.loadError') }}</p>
-      <Button variant="secondary" size="sm" @click="router.push('/learn')">
-        {{ t('app.back') }}
-      </Button>
+    <Card
+      v-else-if="notEnoughLessons || (!loadError && questions.length === 0)"
+      class="mt-6 space-y-3 py-6 text-center"
+    >
+      <h1 class="text-lg font-bold text-[var(--text)]">{{ t('learn.reviewNotReadyTitle') }}</h1>
+      <p class="text-sm text-[var(--muted)]">{{ t('learn.reviewNotReadyBody') }}</p>
+      <div class="pt-1">
+        <Button size="sm" @click="router.push('/learn')">
+          {{ t('today.openLearn') }}
+        </Button>
+      </div>
+    </Card>
+
+    <Card v-else-if="loadError" class="mt-6 space-y-3">
+      <p class="text-sm text-[var(--muted)]">{{ loadError }}</p>
+      <div class="flex gap-2">
+        <Button size="sm" @click="loadReview">{{ t('app.retry') }}</Button>
+        <Button variant="secondary" size="sm" @click="router.push('/learn')">
+          {{ t('app.back') }}
+        </Button>
+      </div>
     </Card>
 
     <LessonSummary

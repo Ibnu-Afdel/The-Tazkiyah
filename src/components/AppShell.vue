@@ -58,7 +58,7 @@ async function turnOffPreview(): Promise<void> {
 
     <div
       v-if="previewDay && session.isAuthenticated"
-      class="bg-[var(--night)] px-4 py-2 text-white"
+      class="bg-[var(--night)] px-4 py-1 text-white"
     >
       <div
         class="mx-auto flex max-w-[560px] items-center justify-between gap-2 text-xs font-medium"
@@ -66,10 +66,12 @@ async function turnOffPreview(): Promise<void> {
         <span>{{ t('ramadan.previewBanner', { day: previewDay }) }}</span>
         <button
           type="button"
-          class="min-h-[32px] rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white hover:bg-white/25"
+          class="inline-flex min-h-[44px] shrink-0 items-center px-1 text-xs font-semibold text-white"
           @click="turnOffPreview"
         >
-          {{ t('ramadan.turnOffPreview') }}
+          <span class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25">
+            {{ t('ramadan.turnOffPreview') }}
+          </span>
         </button>
       </div>
     </div>
@@ -78,12 +80,12 @@ async function turnOffPreview(): Promise<void> {
       <button
         type="button"
         :aria-label="t('app.back')"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text)] hover:bg-[var(--hairline)]/60"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text)] hover:bg-[var(--hairline)]/60"
         @click="goBack"
       >
         <IconArrowLeft class="h-5 w-5 rtl:rotate-180" />
       </button>
-      <h1 class="text-lg font-bold">{{ pageTitle }}</h1>
+      <h1 class="truncate text-lg font-bold">{{ pageTitle }}</h1>
     </header>
 
     <main class="mx-auto w-full max-w-[560px] px-4 py-4">

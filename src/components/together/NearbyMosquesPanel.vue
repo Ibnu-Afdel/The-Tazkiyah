@@ -102,7 +102,7 @@ onMounted(() => {
           v-for="city in CITIES.slice(0, 6)"
           :key="city.id"
           type="button"
-          class="min-h-[34px] rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)]"
+          class="min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)]"
           @click="fetchMosques(city.lat, city.lon, city.name)"
         >
           {{ city.name }}

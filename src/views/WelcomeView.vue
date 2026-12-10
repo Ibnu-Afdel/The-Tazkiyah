@@ -92,12 +92,12 @@ async function startQuranAuth(): Promise<void> {
 <template>
   <div class="flex min-h-[calc(100dvh-2rem)] flex-col justify-center py-6">
     <div v-if="step === 'welcome'" class="space-y-6">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <svg
             aria-hidden="true"
             viewBox="0 0 40 40"
-            class="h-10 w-10 text-[var(--accent)]"
+            class="h-9 w-9 shrink-0 text-[var(--accent)]"
             fill="none"
           >
             <circle
@@ -124,15 +124,15 @@ async function startQuranAuth(): Promise<void> {
           <span class="text-xl font-bold tracking-tight">{{ t('welcome.title') }}</span>
         </div>
 
-        <div class="flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-1">
           <button
             v-for="lang in languages"
             :key="lang.id"
             type="button"
-            class="min-h-[36px] rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors"
+            class="inline-flex min-h-[44px] items-center rounded-full border px-2.5 text-xs font-semibold transition-colors"
             :class="
               selectedLang === lang.id
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)]'
             "
             @click="selectLanguage(lang.id)"

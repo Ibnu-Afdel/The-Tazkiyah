@@ -199,13 +199,14 @@ onMounted(() => {
       <Button variant="secondary" block @click="handleSignOut">
         {{ t('me.signOut') }}
       </Button>
-      <Button variant="ghost" block class="text-[var(--danger)]" @click="confirmDelete">
+      <Button variant="soft-danger" block @click="confirmDelete = true">
         {{ t('me.deleteAccount') }}
       </Button>
     </div>
 
     <Dialog
       v-model:open="confirmDelete"
+      sheet
       :title="t('me.deleteConfirmTitle')"
       :description="t('me.deleteConfirmBody')"
     >

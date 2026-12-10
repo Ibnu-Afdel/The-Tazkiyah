@@ -75,6 +75,8 @@
     "streakFreezes": "{count} freeze | {count} freezes",
     "restRemaining": "{count} rest day left this month | {count} rest days left this month",
     "takeRestDay": "Rest today",
+    "restDayAction": "Rest today",
+    "levelLabel": "Level {level}",
     "restTakenToday": "Rest day today — streak is safe",
     "repairOpen": "Repair open: reach {xp} / {target} XP today",
     "ramadanHubTitle": "Ramadan day {day} of 30",
@@ -145,7 +147,8 @@
       "hanafi": "Hanafi"
     },
     "methodLabel": "Calculation method",
-    "locationLabel": "Location"
+    "locationLabel": "Location",
+    "locationError": "Could not get your location."
   },
   "learn": {
     "title": "Learn",
@@ -194,6 +197,9 @@
     "chapterReviewPassHint": "You got {correct} of {total} right (need {required}).",
     "accuracy": "{correct} of {total} right on the first try",
     "xpEarned": "+{xp} XP",
+    "xpValue": "{n} XP",
+    "reviewNotReadyTitle": "Quick Review unlocks soon",
+    "reviewNotReadyBody": "Complete at least 3 lessons to practice mixed review questions.",
     "xpReplay": "Replay completed (+0 XP)",
     "xpBreakdown": {
       "lesson_base": "Lesson completed",

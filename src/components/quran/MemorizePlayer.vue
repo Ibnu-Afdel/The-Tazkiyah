@@ -282,19 +282,19 @@ onUnmounted(() => {
       @error="activeSlot === 'b' && (audioError = true)"
     />
 
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <button
         type="button"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
+        class="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
         @click="pickerOpen = true"
       >
-        <span>{{
+        <span class="truncate">{{
           chosenReciter ? reciterDisplayName(chosenReciter) : t('quran.reciterLabel')
         }}</span>
-        <IconCaretDown class="h-3.5 w-3.5 text-[var(--muted)]" />
+        <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex shrink-0 items-center gap-2">
         <Badge tone="neutral">
           <span dir="ltr">
             {{ `${props.ayahs[currentIndex]?.n ?? 1} · ${currentRep}/${repeatCount}` }}
@@ -303,10 +303,10 @@ onUnmounted(() => {
         <button
           type="button"
           :aria-label="t('quran.loopLabel')"
-          class="inline-flex min-h-[38px] items-center gap-1 rounded-[10px] border px-2.5 text-xs font-semibold transition-colors"
+          class="inline-flex min-h-[44px] items-center gap-1 rounded-[12px] border px-3 text-xs font-semibold transition-colors"
           :class="
             loopRange
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--muted)]'
           "
           @click="loopRange = !loopRange"
@@ -319,27 +319,27 @@ onUnmounted(() => {
 
     <div class="grid grid-cols-2 gap-2">
       <label
-        class="flex items-center justify-between rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
+        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
       >
-        <span class="text-[var(--muted)]">{{ t('quran.fromAyah') }}</span>
+        <span class="shrink-0 text-[var(--muted)]">{{ t('quran.fromAyah') }}</span>
         <input
           v-model.number="fromAyah"
           type="number"
           min="1"
           :max="toAyah"
-          class="w-14 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
+          class="w-12 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
         />
       </label>
       <label
-        class="flex items-center justify-between rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
+        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
       >
-        <span class="text-[var(--muted)]">{{ t('quran.toAyah') }}</span>
+        <span class="shrink-0 text-[var(--muted)]">{{ t('quran.toAyah') }}</span>
         <input
           v-model.number="toAyah"
           type="number"
           :min="fromAyah"
           :max="props.ayahs.length"
-          class="w-14 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
+          class="w-12 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
         />
       </label>
     </div>
@@ -351,10 +351,10 @@ onUnmounted(() => {
           v-for="rep in repeatOptions"
           :key="rep"
           type="button"
-          class="min-h-[34px] rounded-full border px-3 text-xs font-semibold tabular-nums"
+          class="min-h-[44px] min-w-[44px] rounded-full border px-3 text-xs font-semibold tabular-nums"
           :class="
             repeatCount === rep
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
           "
           @click="repeatCount = rep"
@@ -371,10 +371,10 @@ onUnmounted(() => {
           v-for="opt in pauseOptions"
           :key="opt.id"
           type="button"
-          class="min-h-[34px] rounded-full border px-3 text-xs font-semibold"
+          class="min-h-[44px] rounded-full border px-3 text-xs font-semibold"
           :class="
             pauseMode === opt.id
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
           "
           @click="pauseMode = opt.id"

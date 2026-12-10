@@ -8,6 +8,7 @@ import IconCheckCircle from '~icons/ph/check-circle'
 import IconCircle from '~icons/ph/circle'
 import IconFlame from '~icons/ph/flame'
 import IconFlameFill from '~icons/ph/flame-fill'
+import IconGear from '~icons/ph/gear'
 import IconMoon from '~icons/ph/moon'
 import IconPlay from '~icons/ph/play'
 import { levelFromXp } from '@shared/levels'
@@ -111,22 +112,32 @@ async function enableRamadanPreview(): Promise<void> {
 <template>
   <div class="space-y-4">
     <!-- 1. Header -->
-    <header class="flex items-start justify-between gap-3">
+    <header class="flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <h1 class="text-[22px] font-bold tracking-tight">
+        <h1 class="text-[22px] leading-tight font-bold tracking-tight">
           {{ t('today.greeting', { name: session.user?.displayName ?? '' }) }}
         </h1>
-        <p class="mt-0.5 text-sm text-[var(--muted)] tabular-nums">
+        <p class="mt-0.5 text-xs font-medium text-[var(--muted)] tabular-nums">
           <span>{{ hijriLine }}</span>
           <span v-if="gregorianLine"> · {{ gregorianLine }}</span>
           <span v-if="ethiopianLine"> · {{ ethiopianLine }}</span>
         </p>
       </div>
-      <Badge tone="flame" class="shrink-0">
-        <IconFlameFill v-if="todayMet" class="h-4 w-4" />
-        <IconFlame v-else class="h-4 w-4" />
-        <span>{{ session.stats?.streakCurrent ?? 0 }}</span>
-      </Badge>
+      <div class="flex shrink-0 items-center gap-2">
+        <Badge tone="flame" class="h-11 px-3 text-sm">
+          <IconFlameFill v-if="todayMet" class="h-4.5 w-4.5" />
+          <IconFlame v-else class="h-4.5 w-4.5" />
+          <span class="font-bold">{{ session.stats?.streakCurrent ?? 0 }}</span>
+        </Badge>
+        <button
+          type="button"
+          :aria-label="t('nav.settings')"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)]"
+          @click="router.push('/settings')"
+        >
+          <IconGear class="h-5 w-5" />
+        </button>
+      </div>
     </header>
 
     <!-- 2. Today card: growth ring, level bar, Check-in row, Next lesson row -->
@@ -168,7 +179,7 @@ async function enableRamadanPreview(): Promise<void> {
         <button
           type="button"
           :disabled="session.today?.checkinDone || !session.online"
-          class="flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start disabled:opacity-80"
+          class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start disabled:opacity-80"
           @click="checkinOpen = true"
         >
           <div class="flex min-w-0 items-center gap-3">
@@ -195,7 +206,7 @@ async function enableRamadanPreview(): Promise<void> {
         <!-- Next lesson row -->
         <button
           type="button"
-          class="flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start"
+          class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start"
           @click="
             nextLesson ? router.push(`/learn/lesson/${nextLesson.id}`) : router.push('/learn')
           "

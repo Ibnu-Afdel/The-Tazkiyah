@@ -334,13 +334,13 @@ function dayTileClasses(entry: RamadanDayEntry): string {
           </span>
         </div>
 
-        <div class="grid grid-cols-6 gap-2">
+        <div class="grid grid-cols-5 gap-2 min-[370px]:grid-cols-6">
           <button
             v-for="entry in data.days"
             :key="entry.day"
             type="button"
             :disabled="!canLogDay(entry.day)"
-            class="relative flex min-h-[44px] flex-col items-center justify-center rounded-[12px] border text-xs font-bold tabular-nums transition-colors"
+            class="relative flex min-h-[54px] flex-col items-center justify-center rounded-[12px] border py-1.5 text-xs font-bold tabular-nums transition-colors"
             :class="dayTileClasses(entry)"
             @click="openDayModal(entry)"
           >
@@ -428,7 +428,7 @@ function dayTileClasses(entry: RamadanDayEntry): string {
               :key="target"
               type="button"
               :disabled="!session.online || savingKhatm"
-              class="min-h-[40px] rounded-[12px] border text-xs font-semibold tabular-nums transition-colors"
+              class="min-h-[44px] rounded-[12px] border text-xs font-semibold tabular-nums transition-colors"
               :class="
                 data.khatm.targetDay === target
                   ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
@@ -447,7 +447,7 @@ function dayTileClasses(entry: RamadanDayEntry): string {
             :key="inc"
             type="button"
             :disabled="!session.online || savingKhatm"
-            class="min-h-[40px] rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-bold tabular-nums text-[var(--text)] hover:bg-[var(--surface)]"
+            class="min-h-[44px] min-w-[44px] rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-bold tabular-nums text-[var(--text)] hover:bg-[var(--surface)]"
             @click="bumpPages(inc)"
           >
             <span dir="ltr">+{{ inc }}</span>

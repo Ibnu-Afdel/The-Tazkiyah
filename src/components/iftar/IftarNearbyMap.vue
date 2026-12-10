@@ -78,6 +78,6 @@ onUnmounted(() => {
 <template>
   <div
     ref="container"
-    class="h-72 w-full overflow-hidden rounded-[16px] border border-[var(--hairline)]"
+    class="relative isolate z-0 h-72 w-full overflow-hidden rounded-[16px] border border-[var(--hairline)]"
   />
 </template>
