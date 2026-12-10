@@ -341,6 +341,16 @@
     "requestedBadge": "Requested",
     "distanceKm": "{km} km away"
   },
+  "places": {
+    "mosquesTitle": "Mosques nearby",
+    "useLocation": "Use my location",
+    "currentLocation": "Current location",
+    "emptyMosques": "No mosques found within 10 km.",
+    "distanceKm": "{km} km",
+    "openMaps": "Open in maps",
+    "busyError": "Maps are busy, try again.",
+    "osmAttribution": "Map data © OpenStreetMap contributors"
+  },
   "ramadan": {
     "title": "Ramadan",
     "previewBanner": "Preview: Ramadan day {day}",

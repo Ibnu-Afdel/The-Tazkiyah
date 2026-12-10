@@ -341,6 +341,16 @@
     "requestedBadge": "ተጠይቋል",
     "distanceKm": "{km} ኪ.ሜ ርቀት"
   },
+  "places": {
+    "mosquesTitle": "በአቅራቢያ ያሉ መስጂዶች",
+    "useLocation": "ቦታዬን ተጠቀም",
+    "currentLocation": "የአሁኑ ቦታ",
+    "emptyMosques": "በ10 ኪ.ሜ ውስጥ መስጂዶች አልተገኙም።",
+    "distanceKm": "{km} ኪ.ሜ",
+    "openMaps": "በካርታ ክፈት",
+    "busyError": "ካርታዎች ተጨናንቀዋል፣ እንደገና ይሞክሩ።",
+    "osmAttribution": "የካርታ ውሂብ © OpenStreetMap አስተዋጽዖ አበርካቾች"
+  },
   "ramadan": {
     "title": "ረመዳን",
     "previewBanner": "ቅድመ እይታ፡ የረመዳን ቀን {day}",

@@ -341,6 +341,16 @@
     "requestedBadge": "تم الطلب",
     "distanceKm": "على بعد {km} كم"
   },
+  "places": {
+    "mosquesTitle": "المساجد القريبة",
+    "useLocation": "استخدم موقعي",
+    "currentLocation": "الموقع الحالي",
+    "emptyMosques": "لم يتم العثور على مساجد ضمن 10 كم.",
+    "distanceKm": "{km} كم",
+    "openMaps": "فتح في الخرائط",
+    "busyError": "الخرائط مشغولة، حاول مرة أخرى.",
+    "osmAttribution": "بيانات الخريطة © مساهمو OpenStreetMap"
+  },
   "ramadan": {
     "title": "رمضان",
     "previewBanner": "معاينة: رمضان يوم {day}",

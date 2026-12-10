@@ -11,6 +11,7 @@ import { iftarRoutes } from './iftars'
 import { leagueRoutes } from './leagues'
 import { learnRoutes } from './learn'
 import { meRoutes } from './me'
+import { placesRoutes } from './places'
 import { ramadanRoutes } from './ramadan'
 
 export function createApiApp(): Hono<WorkerEnv> {
@@ -29,6 +30,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', hifzRoutes)
   app.route('/', leagueRoutes)
   app.route('/', circleRoutes)
+  app.route('/', placesRoutes)
 
   return app
 }

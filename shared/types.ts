@@ -425,3 +425,12 @@ export interface CircleNearbyItem {
   requested: boolean
   alreadyMember: boolean
 }
+
+export interface NearbyMosqueItem {
+  id: string
+  name: string
+  lat: number
+  lon: number
+  distanceKm: number
+  address: string | null
+}

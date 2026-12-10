@@ -13,6 +13,7 @@ import type { IftarAudience, IftarDetailResponse, IftarPublicSummary } from '@sh
 import IftarCard from '@/components/iftar/IftarCard.vue'
 import CirclesPanel from '@/components/together/CirclesPanel.vue'
 import LeaguePanel from '@/components/together/LeaguePanel.vue'
+import NearbyMosquesPanel from '@/components/together/NearbyMosquesPanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
@@ -31,14 +32,16 @@ const router = useRouter()
 const session = useSessionStore()
 
 const isRamadan = computed(() => session.dates?.hijri.month === 9)
-const section = ref<'iftar' | 'circles' | 'leagues'>(
+const section = ref<'iftar' | 'circles' | 'leagues' | 'nearby'>(
   route.query.section === 'circles'
     ? 'circles'
     : route.query.section === 'leagues'
       ? 'leagues'
-      : isRamadan.value
-        ? 'iftar'
-        : 'leagues',
+      : route.query.section === 'nearby'
+        ? 'nearby'
+        : isRamadan.value
+          ? 'iftar'
+          : 'leagues',
 )
 const tab = ref<'nearby' | 'mine'>('nearby')
 const viewMode = ref<'list' | 'map'>('list')
@@ -209,13 +212,13 @@ watch(isRamadan, (nowRamadan) => {
 watch(
   () => route.query.section,
   (val) => {
-    if (val === 'leagues' || val === 'iftar' || val === 'circles') {
+    if (val === 'leagues' || val === 'iftar' || val === 'circles' || val === 'nearby') {
       section.value = val
     }
   },
 )
 
-function setSection(next: 'iftar' | 'circles' | 'leagues'): void {
+function setSection(next: 'iftar' | 'circles' | 'leagues' | 'nearby'): void {
   section.value = next
   const nextQuery = { ...route.query, section: next }
   if (next !== 'circles') {
@@ -271,11 +274,11 @@ watch(tab, (next) => {
 
     <!-- Top Together section tabs -->
     <div
-      class="grid grid-cols-3 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+      class="grid grid-cols-4 gap-1 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
     >
       <button
         type="button"
-        class="relative min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        class="relative min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
         :class="section === 'iftar' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
         @click="setSection('iftar')"
       >
@@ -283,12 +286,12 @@ watch(tab, (next) => {
         <span
           v-if="session.unseenIftarUpdates > 0"
           aria-hidden="true"
-          class="ms-1.5 inline-block h-2 w-2 rounded-full bg-[var(--gold)]"
+          class="ms-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--gold)]"
         />
       </button>
       <button
         type="button"
-        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
         :class="section === 'circles' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
         @click="setSection('circles')"
       >
@@ -296,16 +299,25 @@ watch(tab, (next) => {
       </button>
       <button
         type="button"
-        class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
         :class="section === 'leagues' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
         @click="setSection('leagues')"
       >
         {{ t('together.leaguesTab') }}
       </button>
+      <button
+        type="button"
+        class="min-h-[40px] truncate rounded-[10px] px-1 text-xs font-semibold transition-colors sm:text-sm"
+        :class="section === 'nearby' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+        @click="setSection('nearby')"
+      >
+        {{ t('together.nearbyTab') }}
+      </button>
     </div>
 
     <CirclesPanel v-if="section === 'circles'" />
     <LeaguePanel v-else-if="section === 'leagues'" />
+    <NearbyMosquesPanel v-else-if="section === 'nearby'" />
 
     <template v-else>
       <Card v-if="!isRamadan" class="space-y-3">

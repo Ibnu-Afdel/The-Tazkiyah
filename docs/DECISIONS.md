@@ -19,3 +19,4 @@ Format: `D-NNN | decision | reason`. Agents and humans append here when they mak
 | D-013 | One cron only (`*/10 * * * *`) | The account is at the free limit of 5 cron triggers; all timed work shares this one handler |
 | D-014 | Use `@fontsource/amiri-quran` loaded lazily on Quran screens | Human-supplied `UthmanicHafs1Ver18.woff2` is not yet added; `08-SERVICES.md` specifies Amiri Quran (Fontsource) as the fallback |
 | D-015 | Map Khatm page-read targets via a 30-Juz `(startPage, surah, ayah)` table (`shared/mushafJuz.ts`) | `content/quran/` ships surah and word data without a 604-page index; Juz starts from QPC Hafs API v4 provide reliable reading links without adding large static assets |
+| D-016 | Use `overpass.private.coffee` (with `maps.vk.com` fallback) for Overpass mosque lookups (`worker/api/places.ts`) | Per `08-SERVICES.md`, avoids `overpass-api.de` for app traffic using mirrors listed on the OpenStreetMap Overpass API wiki page |
