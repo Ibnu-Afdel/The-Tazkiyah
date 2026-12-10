@@ -1,16 +1,41 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import IconCaretRight from '~icons/ph/caret-right'
+import IconCheckCircle from '~icons/ph/check-circle'
+import IconCircle from '~icons/ph/circle'
+import IconFlame from '~icons/ph/flame'
 import IconFlameFill from '~icons/ph/flame-fill'
+import IconMoon from '~icons/ph/moon'
+import IconPlay from '~icons/ph/play'
+import { levelFromXp } from '@shared/levels'
+import { getSeasonalNotice } from '@shared/specialDays'
 import InstallCard from '@/components/InstallCard.vue'
 import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
+import CheckinSheet from '@/components/today/CheckinSheet.vue'
+import GrowthRing from '@/components/today/GrowthRing.vue'
+import SpecialDaysCard from '@/components/today/SpecialDaysCard.vue'
+import StreakCard from '@/components/today/StreakCard.vue'
 import Badge from '@/components/ui/Badge.vue'
+import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
+import { useLearnStore } from '@/stores/learn'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
+const router = useRouter()
 const session = useSessionStore()
+const learn = useLearnStore()
+
+const checkinOpen = ref(false)
+
+onMounted(() => {
+  if (!learn.schedule) {
+    void learn.loadLearnData()
+  }
+})
 
 const hijriLine = computed(() => {
   const h = session.dates?.hijri
@@ -25,10 +50,37 @@ const ethiopianLine = computed(() => {
 })
 
 const gregorianLine = computed(() => session.dates?.localDate ?? '')
+
+const levelInfo = computed(() => levelFromXp(session.stats?.xpTotal ?? 0))
+const todayMet = computed(() => session.today?.status === 'met')
+
+const nextLesson = computed(() => {
+  const sched = learn.schedule
+  if (!sched) return null
+  if (sched.eventCard && !sched.eventCard.done) {
+    const id = sched.eventCard.lessonId
+    return { id, title: learn.lessonTitles[id] ?? id }
+  }
+  for (const ch of sched.thisMonth) {
+    for (const id of ch.chapter.lessonIds) {
+      if (ch.lessonStates[id] === 'next') {
+        return { id, title: learn.lessonTitles[id] ?? id }
+      }
+    }
+  }
+  return null
+})
+
+const seasonalNotice = computed(() => {
+  const h = session.dates?.hijri
+  if (!h) return null
+  return getSeasonalNotice(h.month, h.day)
+})
 </script>
 
 <template>
   <div class="space-y-4">
+    <!-- 1. Header -->
     <header class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <h1 class="text-[22px] font-bold tracking-tight">
@@ -41,46 +93,146 @@ const gregorianLine = computed(() => session.dates?.localDate ?? '')
         </p>
       </div>
       <Badge tone="flame" class="shrink-0">
-        <IconFlameFill class="h-3.5 w-3.5" />
+        <IconFlameFill v-if="todayMet" class="h-4 w-4" />
+        <IconFlame v-else class="h-4 w-4" />
         <span>{{ session.stats?.streakCurrent ?? 0 }}</span>
       </Badge>
     </header>
 
-    <Card class="lattice-bg space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-sm font-semibold">
-          {{
+    <!-- 2. Today card: growth ring, level bar, Check-in row, Next lesson row -->
+    <Card class="lattice-bg space-y-4">
+      <div class="flex items-center gap-4">
+        <GrowthRing
+          :xp="session.today?.xp ?? 0"
+          :goal="session.today?.goal ?? 30"
+          :label="
             t('today.dailyGoal', {
               xp: session.today?.xp ?? 0,
               goal: session.today?.goal ?? 30,
             })
-          }}
-        </span>
-        <Badge tone="gold">
-          {{ t('me.level', { level: session.stats?.level ?? 1 }) }}
-        </Badge>
+          "
+        />
+        <div class="min-w-0 flex-1 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold">
+              {{
+                t('today.dailyGoal', {
+                  xp: session.today?.xp ?? 0,
+                  goal: session.today?.goal ?? 30,
+                })
+              }}
+            </span>
+            <Badge tone="gold">{{ t('me.level', { level: levelInfo.level }) }}</Badge>
+          </div>
+          <Progress
+            :value="levelInfo.xpIntoLevel"
+            :max="Math.max(1, levelInfo.xpForNextLevel)"
+            :label="t('me.level', { level: levelInfo.level })"
+          />
+          <p class="text-[11px] text-[var(--muted)]">{{ t('today.hijriNote') }}</p>
+        </div>
       </div>
-      <Progress
-        :value="session.today?.xp ?? 0"
-        :max="session.today?.goal ?? 30"
-        :label="
-          t('today.dailyGoal', {
-            xp: session.today?.xp ?? 0,
-            goal: session.today?.goal ?? 30,
-          })
-        "
-      />
-      <p class="text-xs text-[var(--muted)]">
-        {{ t('today.hijriNote') }}
-      </p>
+
+      <div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)] pt-1">
+        <!-- Check-in row -->
+        <button
+          type="button"
+          :disabled="session.today?.checkinDone || !session.online"
+          class="flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start disabled:opacity-80"
+          @click="checkinOpen = true"
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <IconCheckCircle
+              v-if="session.today?.checkinDone"
+              class="h-5 w-5 shrink-0 text-[var(--accent)]"
+            />
+            <IconCircle v-else class="h-5 w-5 shrink-0 text-[var(--muted)]" />
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[var(--text)]">{{ t('today.checkinTitle') }}</p>
+              <p class="truncate text-xs text-[var(--muted)]">
+                {{ session.today?.checkinDone ? t('today.checkinDone') : t('today.checkinTodo') }}
+              </p>
+            </div>
+          </div>
+          <Badge v-if="session.today?.checkinDone" tone="accent">
+            {{ t('today.checkinDoneBadge') }}
+          </Badge>
+          <span v-else class="shrink-0 text-xs font-semibold text-[var(--accent)]">
+            {{ t('today.checkinAction') }}
+          </span>
+        </button>
+
+        <!-- Next lesson row -->
+        <button
+          type="button"
+          class="flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start"
+          @click="
+            nextLesson ? router.push(`/learn/lesson/${nextLesson.id}`) : router.push('/learn')
+          "
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <IconPlay v-if="nextLesson" class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+            <IconCheckCircle v-else class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[var(--text)]">
+                {{ t('today.nextLessonTitle') }}
+              </p>
+              <p class="truncate text-xs text-[var(--muted)]">
+                {{ nextLesson ? nextLesson.title : t('today.nextLessonDone') }}
+              </p>
+            </div>
+          </div>
+          <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+        </button>
+      </div>
     </Card>
 
+    <!-- 3. Seasonal card -->
+    <Card v-if="seasonalNotice" class="lattice-bg border-none bg-[var(--night)] text-white">
+      <div v-if="seasonalNotice.kind === 'ramadan_hub'" class="space-y-3">
+        <div class="flex items-center gap-2 text-emerald-200">
+          <IconMoon class="h-4 w-4" />
+          <span class="text-xs font-semibold uppercase tracking-wide">{{
+            t('ramadan.title')
+          }}</span>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold">
+            {{ t('today.ramadanHubTitle', { day: seasonalNotice.ramadanDay }) }}
+          </h2>
+          <p class="mt-0.5 text-sm text-emerald-100/80">{{ t('today.ramadanHubSubtitle') }}</p>
+        </div>
+        <Button size="sm" class="bg-white text-[var(--night)]" @click="router.push('/ramadan')">
+          {{ t('today.openRamadanHub') }}
+        </Button>
+      </div>
+
+      <div v-else class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <IconMoon class="h-5 w-5 shrink-0 text-emerald-200" />
+          <p class="text-base font-bold">
+            {{
+              seasonalNotice.kind === 'ramadan_countdown'
+                ? t('today.ramadanCountdown', { count: seasonalNotice.daysRemaining })
+                : t('today.eidAdhaCountdown', { count: seasonalNotice.daysRemaining })
+            }}
+          </p>
+        </div>
+      </div>
+    </Card>
+
+    <!-- 4. Streak card -->
+    <StreakCard />
+
+    <!-- 5. Prayer times row -->
     <PrayerStrip />
 
+    <!-- 6. Upcoming special days -->
+    <SpecialDaysCard />
+
+    <!-- 7. Install prompt (after 2nd visit) -->
     <InstallCard />
 
-    <Card>
-      <p class="text-sm text-[var(--muted)]">{{ t('today.placeholder') }}</p>
-    </Card>
+    <CheckinSheet v-model:open="checkinOpen" />
   </div>
 </template>
