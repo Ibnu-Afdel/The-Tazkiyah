@@ -934,24 +934,27 @@ iftarRoutes.post('/iftars/:id/requests/:rid/accept', async (c) => {
   }
 
   const nowIso = new Date().toISOString()
-  // Conditional batch update: if either fails condition (e.g., not enough seats), verify and throw 409
+  // Update request first only if enough seats remain; then increment seats_taken only if that request is now accepted with this updated_at.
   const results = await c.env.DB.batch([
-    c.env.DB.prepare(
-      `UPDATE iftars
-       SET seats_taken = seats_taken + ?1
-       WHERE id = ?2 AND status = 'open' AND seats_taken + ?1 <= seats
-         AND EXISTS (SELECT 1 FROM iftar_requests WHERE id = ?3 AND iftar_id = ?2 AND status = 'pending')`,
-    ).bind(req.people, iftarId, reqId),
     c.env.DB.prepare(
       `UPDATE iftar_requests
        SET status = 'accepted', seen_by_host = 1, seen_by_guest = 0, updated_at = ?1
        WHERE id = ?2 AND iftar_id = ?3 AND status = 'pending'
-         AND EXISTS (SELECT 1 FROM iftars WHERE id = ?3 AND status = 'open' AND seats_taken <= seats)`,
+         AND (SELECT seats - seats_taken FROM iftars WHERE id = ?3 AND status = 'open') >= people`,
     ).bind(nowIso, reqId, iftarId),
+    c.env.DB.prepare(
+      `UPDATE iftars
+       SET seats_taken = seats_taken + ?1
+       WHERE id = ?2 AND status = 'open'
+         AND EXISTS (
+           SELECT 1 FROM iftar_requests
+           WHERE id = ?3 AND iftar_id = ?2 AND status = 'accepted' AND updated_at = ?4
+         )`,
+    ).bind(req.people, iftarId, reqId, nowIso),
   ])
 
-  const seatChanges = results[0]?.meta?.changes ?? 0
-  if (seatChanges === 0) {
+  const reqChanges = results[0]?.meta?.changes ?? 0
+  if (reqChanges === 0) {
     throw new AppError(409, 'iftar_full', 'Not enough seats left to accept this request')
   }
 

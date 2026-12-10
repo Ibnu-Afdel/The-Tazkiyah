@@ -505,4 +505,86 @@ describe('Iftar Together API', () => {
     const s = (await sessionRes.json()) as SessionResponse
     expect(s.unseenIftarUpdates).toBe(0)
   })
+
+  it('returns 409 and leaves request pending when accepting with too few seats', async () => {
+    await setupTestDb()
+    const host = await createUser('brother', 5)
+    const guest1 = await createUser('brother', 5)
+    const guest2 = await createUser('brother', 5)
+
+    const createRes = await exports.default.fetch('http://localhost/api/v1/iftars', {
+      method: 'POST',
+      headers: host.headers,
+      body: JSON.stringify({
+        hijriDay: 5,
+        lat: 9.02,
+        lon: 38.75,
+        areaName: 'Bole Medhanialem',
+        addressDetails: 'Gate B',
+        placeKind: 'home',
+        audience: 'anyone',
+        seats: 2,
+      }),
+    })
+    expect(createRes.status).toBe(201)
+    const { iftar } = (await createRes.json()) as { iftar: IftarDetailResponse }
+
+    // Guest 1 requests 1 seat, Guest 2 requests 2 seats while both seats are open
+    const req1Res = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}/requests`,
+      {
+        method: 'POST',
+        headers: guest1.headers,
+        body: JSON.stringify({ people: 1 }),
+      },
+    )
+    expect(req1Res.status).toBe(201)
+    const req1 = (await req1Res.json()) as { request: { id: string } }
+
+    const req2Res = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}/requests`,
+      {
+        method: 'POST',
+        headers: guest2.headers,
+        body: JSON.stringify({ people: 2 }),
+      },
+    )
+    expect(req2Res.status).toBe(201)
+    const req2 = (await req2Res.json()) as { request: { id: string } }
+
+    // Accepting guest 1 takes 1 seat, leaving only 1 seat
+    const accept1Res = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}/requests/${req1.request.id}/accept`,
+      { method: 'POST', headers: host.headers },
+    )
+    expect(accept1Res.status).toBe(200)
+
+    // Accepting guest 2 (2 people) with only 1 seat left -> 409 iftar_full
+    const accept2Res = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}/requests/${req2.request.id}/accept`,
+      { method: 'POST', headers: host.headers },
+    )
+    expect(accept2Res.status).toBe(409)
+    expect(((await accept2Res.json()) as ApiErrorBody).error.code).toBe('iftar_full')
+
+    // Guest 2's request stays pending and exact details remain hidden; seatsTaken stays 1
+    const guest2DetailRes = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}`,
+      { headers: guest2.headers },
+    )
+    const guest2Detail = (await guest2DetailRes.json()) as { iftar: IftarDetailResponse }
+    expect(guest2Detail.iftar.myRequest?.status).toBe('pending')
+    expect(guest2Detail.iftar.seatsTaken).toBe(1)
+    expect(guest2Detail.iftar.seatsLeft).toBe(1)
+    expect(guest2Detail.iftar.lat).toBeUndefined()
+    expect(guest2Detail.iftar.addressDetails).toBeUndefined()
+
+    const hostDetailRes = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/${iftar.id}`,
+      { headers: host.headers },
+    )
+    const hostDetail = (await hostDetailRes.json()) as { iftar: IftarDetailResponse }
+    const req2HostView = hostDetail.iftar.requests?.find((r) => r.id === req2.request.id)
+    expect(req2HostView?.status).toBe('pending')
+  })
 })
