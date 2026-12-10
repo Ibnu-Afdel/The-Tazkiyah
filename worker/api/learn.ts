@@ -31,6 +31,53 @@ const AnswerSchema = v.object({
   attempt: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(10)), 1),
 })
 
+const ANSWER_RECORD_TTL_SECONDS = 86_400
+
+interface AnswerRecord {
+  firstCorrect: boolean
+}
+
+function answerKvKey(userId: number, questionId: string): string {
+  return `ans:${userId}:${questionId}`
+}
+
+async function countServerFirstTryCorrect(
+  kv: KVNamespace,
+  userId: number,
+  questionIds: readonly string[],
+  submittedAnswers: Array<{ questionId: string; choiceId: string }>,
+): Promise<number> {
+  const answerMap = new Map(submittedAnswers.map((a) => [a.questionId, a]))
+  for (const qId of questionIds) {
+    if (!answerMap.has(qId)) {
+      throw new AppError(400, 'validation_error', `Missing answer for question ${qId}`)
+    }
+  }
+
+  const records = await Promise.all(
+    questionIds.map((qId) => kv.get<AnswerRecord>(answerKvKey(userId, qId), 'json')),
+  )
+
+  let firstTryCorrect = 0
+  for (let i = 0; i < questionIds.length; i++) {
+    const qId = questionIds[i]!
+    const submitted = answerMap.get(qId)!
+    const record = records[i]
+    if (submitted.choiceId === ANSWERS_BY_QUESTION_ID[qId] && record?.firstCorrect === true) {
+      firstTryCorrect++
+    }
+  }
+  return firstTryCorrect
+}
+
+async function clearAnswerRecords(
+  kv: KVNamespace,
+  userId: number,
+  questionIds: readonly string[],
+): Promise<void> {
+  await Promise.all(questionIds.map((qId) => kv.delete(answerKvKey(userId, qId))))
+}
+
 const SubmittedAnswerSchema = v.object({
   questionId: v.pipe(v.string(), v.minLength(1)),
   choiceId: v.pipe(v.string(), v.minLength(1)),
@@ -143,7 +190,7 @@ const gradeRateLimit = rateLimitMiddleware({
 })
 
 learnRoutes.use('/learn/progress', authGuard, defaultRateLimit)
-learnRoutes.use('/learn/answer', authGuard, gradeRateLimit)
+learnRoutes.use('/learn/answer', authGuard, defaultRateLimit)
 learnRoutes.use('/learn/lessons/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/review/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/chapters/*', authGuard, gradeRateLimit)
@@ -188,6 +235,7 @@ learnRoutes.get('/learn/progress', async (c) => {
 })
 
 learnRoutes.post('/learn/answer', async (c) => {
+  const authUser = c.get('user')!
   const body = await parseJsonBody(c, AnswerSchema)
   const correctId = ANSWERS_BY_QUESTION_ID[body.questionId]
   if (!correctId) {
@@ -195,6 +243,14 @@ learnRoutes.post('/learn/answer', async (c) => {
   }
 
   const correct = body.choiceId === correctId
+  const kvKey = answerKvKey(authUser.id, body.questionId)
+  const existing = await c.env.KV.get<AnswerRecord>(kvKey, 'json')
+  if (!existing) {
+    await c.env.KV.put(kvKey, JSON.stringify({ firstCorrect: correct } satisfies AnswerRecord), {
+      expirationTtl: ANSWER_RECORD_TTL_SECONDS,
+    })
+  }
+
   const response: GradeAnswerResponse =
     correct || body.attempt >= 2 ? { correct, correctId } : { correct }
 
@@ -258,18 +314,12 @@ learnRoutes.post('/learn/lessons/:id/complete', async (c) => {
     return c.json(buildReplayResult(settled.statsRow, dayLog, settings.dailyGoal))
   }
 
-  const answerMap = new Map(body.answers.map((a) => [a.questionId, a]))
-  let firstTryCorrect = 0
-  for (const qId of expectedQuestions) {
-    const submitted = answerMap.get(qId)
-    if (!submitted) {
-      throw new AppError(400, 'validation_error', `Missing answer for question ${qId}`)
-    }
-    const correctId = ANSWERS_BY_QUESTION_ID[qId]
-    if (submitted.choiceId === correctId && submitted.attempts === 1) {
-      firstTryCorrect++
-    }
-  }
+  const firstTryCorrect = await countServerFirstTryCorrect(
+    c.env.KV,
+    authUser.id,
+    expectedQuestions,
+    body.answers,
+  )
 
   const xpCalc = computeLessonXp(firstTryCorrect, expectedQuestions.length, false)
   const nowIso = new Date().toISOString()
@@ -290,6 +340,7 @@ learnRoutes.post('/learn/lessons/:id/complete', async (c) => {
       breakdown: xpCalc.breakdown,
       extraStatements: [insertLessonStmt],
     })
+    await clearAnswerRecords(c.env.KV, authUser.id, expectedQuestions)
     return c.json(result)
   } catch (err) {
     if (isUniqueConstraintError(err)) {
@@ -386,17 +437,12 @@ learnRoutes.post('/learn/review/complete', async (c) => {
     dates.localDate,
   )
 
-  const answerMap = new Map(body.answers.map((a) => [a.questionId, a]))
-  let correctCount = 0
-  for (const qId of expectedIds) {
-    const submitted = answerMap.get(qId)
-    if (!submitted) {
-      throw new AppError(400, 'validation_error', `Missing answer for question ${qId}`)
-    }
-    if (submitted.choiceId === ANSWERS_BY_QUESTION_ID[qId] && submitted.attempts === 1) {
-      correctCount++
-    }
-  }
+  const correctCount = await countServerFirstTryCorrect(
+    c.env.KV,
+    authUser.id,
+    expectedIds,
+    body.answers,
+  )
 
   // Atomic claim so double-tap cannot grant Quick Review XP twice today
   const claim = await c.env.DB.prepare(
@@ -425,6 +471,7 @@ learnRoutes.post('/learn/review/complete', async (c) => {
     earnedXp: xpCalc.xp,
     breakdown: xpCalc.breakdown,
   })
+  await clearAnswerRecords(c.env.KV, authUser.id, expectedIds)
 
   return c.json(result)
 })
@@ -470,17 +517,12 @@ learnRoutes.post('/learn/chapters/:id/review/complete', async (c) => {
     throw new AppError(403, 'chapter_locked', 'Complete all lessons in this chapter first')
   }
 
-  const answerMap = new Map(body.answers.map((a) => [a.questionId, a]))
-  let correctCount = 0
-  for (const qId of chapter.reviewQuestionIds) {
-    const submitted = answerMap.get(qId)
-    if (!submitted) {
-      throw new AppError(400, 'validation_error', `Missing answer for question ${qId}`)
-    }
-    if (submitted.choiceId === ANSWERS_BY_QUESTION_ID[qId] && submitted.attempts === 1) {
-      correctCount++
-    }
-  }
+  const correctCount = await countServerFirstTryCorrect(
+    c.env.KV,
+    authUser.id,
+    chapter.reviewQuestionIds,
+    body.answers,
+  )
 
   const calc = computeChapterReviewXp(
     correctCount,
@@ -515,6 +557,7 @@ learnRoutes.post('/learn/chapters/:id/review/complete', async (c) => {
       })
     }
   }
+  await clearAnswerRecords(c.env.KV, authUser.id, chapter.reviewQuestionIds)
 
   const response: ChapterReviewCompleteResponse = {
     passed: calc.passed,

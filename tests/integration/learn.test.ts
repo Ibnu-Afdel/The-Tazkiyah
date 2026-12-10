@@ -25,6 +25,39 @@ async function createAuthedHeaders(): Promise<Record<string, string>> {
   }
 }
 
+async function answerAllCorrect(
+  headers: Record<string, string>,
+  questionIds: readonly string[],
+  wrongFirstIds: Set<string> = new Set(),
+): Promise<Array<{ questionId: string; choiceId: string; attempts: number }>> {
+  const answers: Array<{ questionId: string; choiceId: string; attempts: number }> = []
+  for (const qId of questionIds) {
+    const correctId = ANSWERS_BY_QUESTION_ID[qId]!
+    if (wrongFirstIds.has(qId)) {
+      const wrongId = correctId === 'a' ? 'b' : 'a'
+      await exports.default.fetch('http://localhost/api/v1/learn/answer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ questionId: qId, choiceId: wrongId, attempt: 1 }),
+      })
+      await exports.default.fetch('http://localhost/api/v1/learn/answer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ questionId: qId, choiceId: correctId, attempt: 2 }),
+      })
+    } else {
+      await exports.default.fetch('http://localhost/api/v1/learn/answer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ questionId: qId, choiceId: correctId, attempt: 1 }),
+      })
+    }
+    // Always pass attempts: 1 to prove server ignores spoofed attempts when wrongFirstIds is set
+    answers.push({ questionId: qId, choiceId: correctId, attempts: 1 })
+  }
+  return answers
+}
+
 describe('Learn API', () => {
   it('grades answers without leaking correctId on first wrong try', async () => {
     await setupTestDb()
@@ -96,18 +129,13 @@ describe('Learn API', () => {
 
     // Complete f00_l1 with all right on first try (2 questions -> 10 + 4 + 5 = 19 XP)
     const f00Questions = LESSON_QUESTIONS['f00_l1']!
+    const f00Answers = await answerAllCorrect(headers, f00Questions)
     const complete1 = await exports.default.fetch(
       'http://localhost/api/v1/learn/lessons/f00_l1/complete',
       {
         method: 'POST',
         headers,
-        body: JSON.stringify({
-          answers: f00Questions.map((qId) => ({
-            questionId: qId,
-            choiceId: ANSWERS_BY_QUESTION_ID[qId]!,
-            attempts: 1,
-          })),
-        }),
+        body: JSON.stringify({ answers: f00Answers }),
       },
     )
     expect(complete1.status).toBe(200)
@@ -157,13 +185,8 @@ describe('Learn API', () => {
     expect(checkinRes.status).toBe(200)
 
     const f00Questions = LESSON_QUESTIONS['f00_l1']!
-    const payload = JSON.stringify({
-      answers: f00Questions.map((qId) => ({
-        questionId: qId,
-        choiceId: ANSWERS_BY_QUESTION_ID[qId]!,
-        attempts: 1,
-      })),
-    })
+    const f00Answers = await answerAllCorrect(headers, f00Questions)
+    const payload = JSON.stringify({ answers: f00Answers })
 
     // Fire two concurrent complete calls
     const [resA, resB] = await Promise.all([
@@ -204,18 +227,13 @@ describe('Learn API', () => {
     // Complete all 3 lessons in f00
     for (const lessonId of ['f00_l1', 'f00_l2', 'f00_l3']) {
       const qIds = LESSON_QUESTIONS[lessonId]!
+      const answers = await answerAllCorrect(headers, qIds)
       const res = await exports.default.fetch(
         `http://localhost/api/v1/learn/lessons/${lessonId}/complete`,
         {
           method: 'POST',
           headers,
-          body: JSON.stringify({
-            answers: qIds.map((qId) => ({
-              questionId: qId,
-              choiceId: ANSWERS_BY_QUESTION_ID[qId]!,
-              attempts: 1,
-            })),
-          }),
+          body: JSON.stringify({ answers }),
         },
       )
       expect(res.status).toBe(200)
@@ -231,7 +249,14 @@ describe('Learn API', () => {
     expect(qr.questionIds.length).toBe(5)
     expect(JSON.stringify(qr)).not.toContain('correctId')
 
-    // Complete Quick Review (4 right -> 20 XP)
+    // Complete Quick Review (4 right on first try -> 20 XP; 5th fails first try)
+    const fifthId = qr.questionIds[4]!
+    await answerAllCorrect(headers, qr.questionIds.slice(0, 4))
+    await exports.default.fetch('http://localhost/api/v1/learn/answer', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ questionId: fifthId, choiceId: 'wrong', attempt: 1 }),
+    })
     const qrDone = await exports.default.fetch('http://localhost/api/v1/learn/review/complete', {
       method: 'POST',
       headers,
@@ -266,6 +291,14 @@ describe('Learn API', () => {
       'q_f00_duha_tf',
     ]
 
+    await answerAllCorrect(headers, f00ReviewIds.slice(0, 5))
+    for (const wrongId of f00ReviewIds.slice(5)) {
+      await exports.default.fetch('http://localhost/api/v1/learn/answer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ questionId: wrongId, choiceId: 'wrong', attempt: 2 }),
+      })
+    }
     const failReview = await exports.default.fetch(
       'http://localhost/api/v1/learn/chapters/f00/review/complete',
       {
@@ -285,13 +318,53 @@ describe('Learn API', () => {
     expect(failBody.passed).toBe(false)
     expect(failBody.xp).toBe(0)
 
+    const passAnswers = await answerAllCorrect(headers, f00ReviewIds)
     const passReview = await exports.default.fetch(
       'http://localhost/api/v1/learn/chapters/f00/review/complete',
       {
         method: 'POST',
         headers,
+        body: JSON.stringify({ answers: passAnswers }),
+      },
+    )
+    expect(passReview.status).toBe(200)
+    const passBody = (await passReview.json()) as ChapterReviewCompleteResponse
+    expect(passBody.passed).toBe(true)
+    expect(passBody.xp).toBe(40)
+  })
+
+  it('ignores client-spoofed attempts: 1 when /learn/answer failed first or was skipped', async () => {
+    await setupTestDb()
+
+    // Case A: First try on question 0 is wrong, second is right; client spoofs attempts: 1 -> only 1 first-try credit (10 + 2 = 12 XP, no perfect bonus)
+    const headersA = await createAuthedHeaders()
+    const f00Questions = LESSON_QUESTIONS['f00_l1']!
+    const spoofedAfterRetry = await answerAllCorrect(
+      headersA,
+      f00Questions,
+      new Set([f00Questions[0]!]),
+    )
+    const resA = await exports.default.fetch(
+      'http://localhost/api/v1/learn/lessons/f00_l1/complete',
+      {
+        method: 'POST',
+        headers: headersA,
+        body: JSON.stringify({ answers: spoofedAfterRetry }),
+      },
+    )
+    expect(resA.status).toBe(200)
+    const xpA = (await resA.json()) as XpResult
+    expect(xpA.xp).toBe(12)
+
+    // Case B: Skipping /learn/answer altogether with spoofed attempts: 1 -> 0 first-try XP (base 10 XP only)
+    const headersB = await createAuthedHeaders()
+    const resB = await exports.default.fetch(
+      'http://localhost/api/v1/learn/lessons/f00_l1/complete',
+      {
+        method: 'POST',
+        headers: headersB,
         body: JSON.stringify({
-          answers: f00ReviewIds.map((qId) => ({
+          answers: f00Questions.map((qId) => ({
             questionId: qId,
             choiceId: ANSWERS_BY_QUESTION_ID[qId]!,
             attempts: 1,
@@ -299,9 +372,8 @@ describe('Learn API', () => {
         }),
       },
     )
-    expect(passReview.status).toBe(200)
-    const passBody = (await passReview.json()) as ChapterReviewCompleteResponse
-    expect(passBody.passed).toBe(true)
-    expect(passBody.xp).toBe(40)
+    expect(resB.status).toBe(200)
+    const xpB = (await resB.json()) as XpResult
+    expect(xpB.xp).toBe(10)
   })
 })
