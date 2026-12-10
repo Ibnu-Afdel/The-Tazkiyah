@@ -1,12 +1,306 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { toast } from 'vue-sonner'
+import IconArrowSquareOut from '~icons/ph/arrow-square-out'
+import IconCheckCircle from '~icons/ph/check-circle'
+import IconClock from '~icons/ph/clock'
+import IconMapPin from '~icons/ph/map-pin'
+import IconMinus from '~icons/ph/minus'
+import IconPlus from '~icons/ph/plus'
+import { IFTAR_GUEST_NOTES, MAX_PEOPLE_PER_REQUEST } from '@shared/iftar'
+import type { IftarDetailResponse } from '@shared/types'
+import IftarCard from '@/components/iftar/IftarCard.vue'
+import SafetyTipsModal from '@/components/iftar/SafetyTipsModal.vue'
+import SeekerKindModal from '@/components/iftar/SeekerKindModal.vue'
+import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
+import Skeleton from '@/components/ui/Skeleton.vue'
+import { ApiClientError, apiRequest } from '@/lib/api'
+import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
+const route = useRoute()
+const session = useSessionStore()
+
+const iftarId = computed(() => String(route.params.id ?? ''))
+const loading = ref(true)
+const error = ref(false)
+const detail = ref<IftarDetailResponse | null>(null)
+
+const askOpen = ref(false)
+const safetyOpen = ref(false)
+const seekerOpen = ref(false)
+const people = ref(1)
+const guestNote = ref<string | null>(null)
+const submitting = ref(false)
+
+async function fetchDetail(): Promise<void> {
+  loading.value = true
+  error.value = false
+  try {
+    const res = await apiRequest<{ iftar: IftarDetailResponse }>(`/iftars/${iftarId.value}`)
+    detail.value = res.iftar
+  } catch {
+    error.value = true
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  void fetchDetail()
+})
+
+const maxPeople = computed(() =>
+  Math.max(1, Math.min(MAX_PEOPLE_PER_REQUEST, detail.value?.seatsLeft ?? 1)),
+)
+
+const mapsUrl = computed(() => {
+  if (!detail.value || detail.value.lat === undefined || detail.value.lon === undefined) {
+    return '#'
+  }
+  const lat = detail.value.lat.toFixed(5)
+  const lon = detail.value.lon.toFixed(5)
+  const label = encodeURIComponent(detail.value.areaName)
+  if (typeof navigator !== 'undefined') {
+    const ua = navigator.userAgent
+    if (/iPad|iPhone|iPod/i.test(ua)) {
+      return `https://maps.apple.com/?ll=${lat},${lon}&q=${label}`
+    }
+    if (/Android/i.test(ua)) {
+      return `geo:${lat},${lon}?q=${lat},${lon}(${label})`
+    }
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
+})
+
+function openAskSheet(): void {
+  const seenSafety =
+    typeof localStorage !== 'undefined' &&
+    localStorage.getItem('tazkiyah_safety_tips_seen_v1') === '1'
+  if (!seenSafety) {
+    safetyOpen.value = true
+    return
+  }
+  if (!session.user?.seekerKind) {
+    seekerOpen.value = true
+    return
+  }
+  people.value = 1
+  guestNote.value = null
+  askOpen.value = true
+}
+
+function onSafetyDone(): void {
+  if (!session.user?.seekerKind) {
+    seekerOpen.value = true
+    return
+  }
+  askOpen.value = true
+}
+
+function onSeekerDone(): void {
+  askOpen.value = true
+}
+
+async function submitRequest(): Promise<void> {
+  if (!detail.value || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/iftars/${detail.value.id}/requests`, {
+      method: 'POST',
+      body: { people: people.value, note: guestNote.value },
+    })
+    askOpen.value = false
+    toast.success(t('iftar.detail.requestSentToast'))
+    await fetchDetail()
+  } catch (err) {
+    if (err instanceof ApiClientError) {
+      toast.error(t(`errors.${err.code}`, err.message))
+    } else {
+      toast.error(t('errors.generic'))
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function withdrawRequest(): Promise<void> {
+  const reqId = detail.value?.myRequest?.id
+  if (!reqId || submitting.value || !session.online) return
+  submitting.value = true
+  try {
+    await apiRequest(`/iftar-requests/${reqId}/withdraw`, { method: 'POST' })
+    toast.success(t('iftar.detail.withdrawnToast'))
+    await fetchDetail()
+  } finally {
+    submitting.value = false
+  }
+}
 </script>
 
 <template>
-  <Card>
-    <p class="text-sm text-[var(--muted)]">{{ t('iftar.placeholder') }}</p>
-  </Card>
+  <div class="space-y-4">
+    <div v-if="loading" class="space-y-3">
+      <Skeleton class="h-44 w-full rounded-[20px]" />
+      <Skeleton class="h-28 w-full rounded-[20px]" />
+    </div>
+
+    <Card v-else-if="error || !detail" class="space-y-3">
+      <p class="text-sm text-[var(--muted)]">{{ t('errors.not_found') }}</p>
+      <Button size="sm" @click="fetchDetail">{{ t('ramadan.retry') }}</Button>
+    </Card>
+
+    <template v-else>
+      <IftarCard :iftar="detail" :clickable="false" />
+
+      <!-- Guest: Ask to join -->
+      <Card
+        v-if="!detail.isHost && !detail.myRequest && detail.status === 'open' && detail.joinAllowed"
+        class="space-y-3"
+      >
+        <Button block :disabled="!session.online" @click="openAskSheet">
+          {{ t('iftar.detail.askToJoin') }}
+        </Button>
+      </Card>
+
+      <!-- Guest: Accepted (place revealed!) -->
+      <Card
+        v-else-if="detail.myRequest?.status === 'accepted' && detail.lat !== undefined"
+        class="space-y-3 border-[var(--accent)]/40 bg-[var(--accent)]/8"
+      >
+        <div class="flex items-center gap-2 text-[var(--accent)]">
+          <IconCheckCircle class="h-5 w-5" />
+          <h2 class="text-base font-bold">{{ t('iftar.detail.exactPlaceTitle') }}</h2>
+        </div>
+
+        <p v-if="detail.addressDetails" class="text-sm text-[var(--text)]">
+          {{ detail.addressDetails }}
+        </p>
+        <p dir="ltr" class="text-xs font-mono text-[var(--muted)]">
+          {{ detail.lat.toFixed(5) }}, {{ detail.lon?.toFixed(5) }}
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <a
+            :href="mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[14px] bg-[var(--accent)] px-4 text-sm font-semibold text-white"
+          >
+            <IconMapPin class="h-4 w-4" />
+            <span>{{ t('iftar.detail.openInMaps') }}</span>
+            <IconArrowSquareOut class="h-4 w-4" />
+          </a>
+
+          <Button
+            variant="secondary"
+            :disabled="submitting || !session.online"
+            @click="withdrawRequest"
+          >
+            {{ t('iftar.detail.cantCome') }}
+          </Button>
+        </div>
+      </Card>
+
+      <!-- Guest: Pending -->
+      <Card v-else-if="detail.myRequest?.status === 'pending'" class="space-y-3">
+        <div class="flex items-center gap-2 text-[var(--gold)]">
+          <IconClock class="h-5 w-5" />
+          <p class="text-sm font-semibold text-[var(--text)]">{{ t('iftar.pending') }}</p>
+        </div>
+        <p v-if="detail.demo" class="text-xs text-[var(--muted)]">
+          {{ t('iftar.detail.demoAutoAcceptNote') }}
+        </p>
+        <Button
+          variant="secondary"
+          :disabled="submitting || !session.online"
+          @click="withdrawRequest"
+        >
+          {{ t('iftar.detail.cantCome') }}
+        </Button>
+      </Card>
+
+      <!-- Guest: Declined / Removed / Cancelled -->
+      <Card v-else-if="detail.myRequest && detail.myRequest.status !== 'withdrawn'">
+        <p class="text-sm text-[var(--muted)]">
+          {{ t(`iftar.${detail.myRequest.status}`) }}
+        </p>
+      </Card>
+    </template>
+
+    <!-- Ask to join dialog -->
+    <Dialog v-model:open="askOpen" :title="t('iftar.detail.askToJoin')">
+      <div class="mt-3 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm font-semibold">
+            {{ t('iftar.detail.peopleLabel', { max: maxPeople }) }}
+          </span>
+          <div class="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              :aria-label="t('iftar.detail.peopleLabel', { max: maxPeople })"
+              :disabled="people <= 1"
+              @click="people = Math.max(1, people - 1)"
+            >
+              <IconMinus class="h-4 w-4" />
+            </Button>
+            <span class="w-8 text-center text-base font-bold tabular-nums">{{ people }}</span>
+            <Button
+              size="sm"
+              variant="secondary"
+              :aria-label="t('iftar.detail.peopleLabel', { max: maxPeople })"
+              :disabled="people >= maxPeople"
+              @click="people = Math.min(maxPeople, people + 1)"
+            >
+              <IconPlus class="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-sm font-semibold">{{ t('iftar.detail.noteLabel') }}</p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium"
+              :class="
+                guestNote === null
+                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+              "
+              @click="guestNote = null"
+            >
+              {{ t('iftar.detail.noNote') }}
+            </button>
+            <button
+              v-for="nid in IFTAR_GUEST_NOTES"
+              :key="nid"
+              type="button"
+              class="min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium"
+              :class="
+                guestNote === nid
+                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+              "
+              @click="guestNote = nid"
+            >
+              {{ t(`iftar.guestNotes.${nid}`) }}
+            </button>
+          </div>
+        </div>
+
+        <Button block :disabled="submitting || !session.online" @click="submitRequest">
+          {{ t('iftar.detail.sendRequest') }}
+        </Button>
+      </div>
+    </Dialog>
+
+    <SafetyTipsModal v-model:open="safetyOpen" @acknowledged="onSafetyDone" />
+    <SeekerKindModal v-model:open="seekerOpen" @selected="onSeekerDone" />
+  </div>
 </template>
