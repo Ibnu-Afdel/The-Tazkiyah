@@ -7,6 +7,7 @@ import { dailyRoutes } from './daily'
 import { healthRoutes } from './health'
 import { learnRoutes } from './learn'
 import { meRoutes } from './me'
+import { ramadanRoutes } from './ramadan'
 
 export function createApiApp(): Hono<WorkerEnv> {
   const app = new Hono<WorkerEnv>().basePath('/api/v1')
@@ -19,6 +20,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', meRoutes)
   app.route('/', dailyRoutes)
   app.route('/', learnRoutes)
+  app.route('/', ramadanRoutes)
 
   return app
 }

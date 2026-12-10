@@ -181,3 +181,34 @@ export interface ChapterReviewCompleteResponse {
   xp: number
   xpResult: XpResult | null
 }
+
+export type FastingStatus = 'fasted' | 'excused' | 'missed'
+
+export interface RamadanDayEntry {
+  day: number
+  status: FastingStatus | null
+  qiyam: boolean
+}
+
+export interface KhatmSummary {
+  targetDay: number
+  pagesRead: number
+  pagesPerDay: number
+  pagesToday: number
+  behindBy: number
+}
+
+export interface QadaSummary {
+  owed: number
+  done: number
+}
+
+export interface RamadanHubResponse {
+  hijriYear: number
+  day: number
+  maxLogDay: number
+  isRamadan: boolean
+  days: RamadanDayEntry[]
+  khatm: KhatmSummary
+  qada: QadaSummary
+}

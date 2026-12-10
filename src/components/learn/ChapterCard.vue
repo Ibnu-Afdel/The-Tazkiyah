@@ -83,6 +83,15 @@ function openReview(): void {
         :max="props.view.totalCount"
         :label="props.view.chapter.title"
       />
+
+      <button
+        v-if="props.view.chapter.id === 'e09'"
+        type="button"
+        class="inline-flex min-h-[36px] items-center rounded-[10px] border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+        @click="router.push('/ramadan')"
+      >
+        {{ t('today.openRamadanHub') }}
+      </button>
     </div>
 
     <div class="relative space-y-1">
