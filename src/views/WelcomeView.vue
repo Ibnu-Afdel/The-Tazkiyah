@@ -8,6 +8,7 @@ import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import { applyLanguage, detectInitialLang } from '@/i18n'
+import { apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 import type { DailyGoal, Lang } from '@shared/types'
 
@@ -71,6 +72,18 @@ async function handleEnterApp(goToSettings = false): Promise<void> {
   } catch (err) {
     errorMsg.value = err instanceof Error ? err.message : t('errors.generic')
   } finally {
+    submitting.value = false
+  }
+}
+
+async function startQuranAuth(): Promise<void> {
+  submitting.value = true
+  errorMsg.value = null
+  try {
+    const res = await apiRequest<{ url: string }>('/auth/quran/start?json=1')
+    window.location.href = res.url
+  } catch (err) {
+    errorMsg.value = err instanceof Error ? err.message : t('errors.generic')
     submitting.value = false
   }
 }
@@ -143,7 +156,14 @@ async function handleEnterApp(goToSettings = false): Promise<void> {
           <Button block size="lg" @click="step = 'language'">
             {{ t('welcome.tryNow') }}
           </Button>
-          <Button v-if="session.flags.quranId" variant="secondary" block size="lg">
+          <Button
+            v-if="session.flags.quranId"
+            variant="secondary"
+            block
+            size="lg"
+            :disabled="submitting"
+            @click="startQuranAuth"
+          >
             {{ t('welcome.continueQuran') }}
           </Button>
         </div>

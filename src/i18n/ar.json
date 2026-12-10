@@ -605,6 +605,11 @@
     "ramadanPreviewDayPill": "اليوم {day}",
     "accountSection": "الحساب",
     "guestHint": "أنت تستخدم حساب ضيف. مسح بيانات المتصفح يفقدك الوصول من هذا الجهاز.",
+    "connectQuran": "ربط حساب Quran.com",
+    "disconnectQuran": "فصل حساب Quran.com",
+    "quranConnectedAs": "مربوط باسم {name}",
+    "quranDisconnected": "تم فصل حساب Quran.com",
+    "quranAuthFailed": "تعذّر إتمام تسجيل الدخول عبر Quran.com.",
     "saved": "تم الحفظ",
     "saveFailed": "تعذّر حفظ التغيير"
   },

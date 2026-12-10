@@ -108,7 +108,7 @@ export function resolveBoardName(
   return generateAlias(row.id, viewerLang)
 }
 
-export function mapUserRow(row: UserRow): UserProfile {
+export function mapUserRow(row: UserRow, quranDisplayName?: string | null): UserProfile {
   const alias = generateAlias(row.id, row.lang)
   return {
     id: row.id,
@@ -117,7 +117,8 @@ export function mapUserRow(row: UserRow): UserProfile {
     nameMode: row.name_mode,
     nickname: row.nickname,
     alias,
-    displayName: resolveDisplayName({ ...row, alias }),
+    displayName: resolveDisplayName({ ...row, alias }, quranDisplayName),
+    quranName: quranDisplayName ?? null,
     seekerKind: row.seeker_kind,
     onboarded: row.onboarded === 1,
   }
@@ -163,14 +164,25 @@ export function mapStatsRow(row: StatsRow): UserStats {
 export async function getUserBundle(
   db: D1Database,
   userId: number,
-): Promise<{ user: UserRow; settings: SettingsRow; stats: StatsRow } | null> {
-  const [user, settings, stats] = await Promise.all([
+): Promise<{
+  user: UserRow
+  settings: SettingsRow
+  stats: StatsRow
+  quranName: string | null
+} | null> {
+  const [user, settings, stats, quranIdentity] = await Promise.all([
     db.prepare('SELECT * FROM users WHERE id = ?1').bind(userId).first<UserRow>(),
     db.prepare('SELECT * FROM settings WHERE user_id = ?1').bind(userId).first<SettingsRow>(),
     db.prepare('SELECT * FROM user_stats WHERE user_id = ?1').bind(userId).first<StatsRow>(),
+    db
+      .prepare(
+        "SELECT display_name FROM identities WHERE user_id = ?1 AND provider = 'quran' LIMIT 1",
+      )
+      .bind(userId)
+      .first<{ display_name: string | null }>(),
   ])
   if (!user || !settings || !stats) {
     return null
   }
-  return { user, settings, stats }
+  return { user, settings, stats, quranName: quranIdentity?.display_name ?? null }
 }

@@ -605,6 +605,11 @@
     "ramadanPreviewDayPill": "ቀን {day}",
     "accountSection": "መለያ",
     "guestHint": "የእንግዳ መለያ እየተጠቀሙ ነው። የአሳሽ መረጃን ማጽዳት በዚህ መሳሪያ ላይ ያለውን መዳረሻ ያጠፋል።",
+    "connectQuran": "Quran.com ያገናኙ",
+    "disconnectQuran": "Quran.com ያላቅቁ",
+    "quranConnectedAs": "እንደ {name} ተገናኝቷል",
+    "quranDisconnected": "Quran.com ተላቋል",
+    "quranAuthFailed": "በQuran.com መግባት አልተቻለም።",
     "saved": "ተቀምጧል",
     "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም"
   },

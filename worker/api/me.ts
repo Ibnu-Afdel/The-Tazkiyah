@@ -106,7 +106,7 @@ meRoutes.post('/session', async (c) => {
   )
 
   const response: SessionResponse = {
-    user: mapUserRow(bundle.user),
+    user: mapUserRow(bundle.user, bundle.quranName),
     settings,
     stats,
     today: {
@@ -163,6 +163,9 @@ meRoutes.patch('/me', async (c) => {
   if (nextNameMode === 'nickname' && !nextNickname) {
     throw new AppError(400, 'nickname_required', 'A valid nickname is required for nickname mode')
   }
+  if (nextNameMode === 'quran' && !current.quranName) {
+    throw new AppError(400, 'quran_not_linked', 'Connect Quran.com before selecting this mode')
+  }
 
   await c.env.DB.prepare(
     `UPDATE users
@@ -173,7 +176,7 @@ meRoutes.patch('/me', async (c) => {
     .run()
 
   const updated = await getUserBundle(c.env.DB, authUser.id)
-  return c.json({ user: mapUserRow(updated!.user) })
+  return c.json({ user: mapUserRow(updated!.user, updated!.quranName) })
 })
 
 meRoutes.put('/settings', async (c) => {

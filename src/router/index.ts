@@ -16,6 +16,12 @@ const router = createRouter({
       meta: { hideTabs: true, public: true },
     },
     {
+      path: '/auth/done',
+      name: 'auth-done',
+      component: () => import('@/views/AuthDoneView.vue'),
+      meta: { hideTabs: true, public: true },
+    },
+    {
       path: '/learn',
       name: 'learn',
       component: () => import('@/views/LearnView.vue'),

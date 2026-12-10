@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { toast } from 'vue-sonner'
 import type { Appearance, AsrMethod, DailyGoal, Lang, PrayerMethod } from '@shared/types'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Switch from '@/components/ui/Switch.vue'
+import { apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
 const session = useSessionStore()
 const locationOpen = ref(false)
+const quranBusy = ref(false)
 
 const languages: { id: Lang; labelKey: string }[] = [
   { id: 'en', labelKey: 'langs.en' },
@@ -84,6 +87,32 @@ async function toggleRamadanPreview(enabled: boolean): Promise<void> {
 async function setPreviewDay(day: number): Promise<void> {
   if (session.settings?.ramadanPreviewDay === day) return
   await session.updateSettings({ ramadan_preview_day: day })
+}
+
+async function connectQuranCom(): Promise<void> {
+  if (quranBusy.value) return
+  quranBusy.value = true
+  try {
+    const res = await apiRequest<{ url: string }>('/auth/quran/start?json=1')
+    window.location.href = res.url
+  } catch {
+    toast.error(t('settings.quranAuthFailed'))
+    quranBusy.value = false
+  }
+}
+
+async function disconnectQuranCom(): Promise<void> {
+  if (quranBusy.value) return
+  quranBusy.value = true
+  try {
+    await apiRequest('/auth/quran', { method: 'DELETE' })
+    await session.refreshSession()
+    toast.success(t('settings.quranDisconnected'))
+  } catch {
+    toast.error(t('settings.saveFailed'))
+  } finally {
+    quranBusy.value = false
+  }
 }
 </script>
 
@@ -280,9 +309,23 @@ async function setPreviewDay(day: number): Promise<void> {
 
     <LocationPickerModal v-model:open="locationOpen" />
 
-    <Card class="space-y-2">
+    <Card class="space-y-3">
       <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.accountSection') }}</h2>
       <p class="text-xs text-[var(--muted)]">{{ t('settings.guestHint') }}</p>
+
+      <div v-if="session.flags.quranId" class="pt-1">
+        <div v-if="session.user?.quranName" class="flex items-center justify-between gap-2">
+          <p class="truncate text-xs font-medium text-[var(--text)]">
+            {{ t('settings.quranConnectedAs', { name: session.user.quranName }) }}
+          </p>
+          <Button size="sm" variant="secondary" :disabled="quranBusy" @click="disconnectQuranCom">
+            {{ t('settings.disconnectQuran') }}
+          </Button>
+        </div>
+        <Button v-else size="sm" variant="secondary" :disabled="quranBusy" @click="connectQuranCom">
+          {{ t('settings.connectQuran') }}
+        </Button>
+      </div>
     </Card>
   </div>
 </template>

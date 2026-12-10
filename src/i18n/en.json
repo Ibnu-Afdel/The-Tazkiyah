@@ -605,6 +605,11 @@
     "ramadanPreviewDayPill": "Day {day}",
     "accountSection": "Account",
     "guestHint": "You are using a guest account. Clearing browser data loses access on this device.",
+    "connectQuran": "Connect Quran.com",
+    "disconnectQuran": "Disconnect Quran.com",
+    "quranConnectedAs": "Connected as {name}",
+    "quranDisconnected": "Quran.com disconnected",
+    "quranAuthFailed": "Could not complete Quran.com sign-in.",
     "saved": "Saved",
     "saveFailed": "Could not save change"
   },

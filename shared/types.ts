@@ -28,6 +28,7 @@ export interface UserProfile {
   nickname: string | null
   alias: string
   displayName: string
+  quranName?: string | null
   seekerKind: SeekerKind | null
   onboarded: boolean
 }
