@@ -316,7 +316,7 @@ iftarRoutes.get('/iftars/nearby', async (c) => {
     .all<IftarRow>()
 
   const withinRange = rows.results.filter(
-    (r) => haversineKm(latRaw, lonRaw, r.lat, r.lon) <= NEARBY_RADIUS_KM,
+    (r) => haversineKm(latRaw, lonRaw, r.area_lat, r.area_lon) <= NEARBY_RADIUS_KM,
   )
 
   const myReqs =

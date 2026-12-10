@@ -587,4 +587,145 @@ describe('Iftar Together API', () => {
     const req2HostView = hostDetail.iftar.requests?.find((r) => r.id === req2.request.id)
     expect(req2HostView?.status).toBe('pending')
   })
+
+  it('keeps nearby response identical when exact spot moves inside the same area cell', async () => {
+    await setupTestDb()
+    const hostDistance = await createUser('brother', 5)
+    const hostIncludedEdge = await createUser('brother', 5)
+    const hostExcludedEdge = await createUser('brother', 5)
+    const viewer = await createUser('brother', 5)
+
+    // 1. Inside 10 km: exact spot moves within cell (9.04, 38.75) across the 2.5 km rounding threshold
+    const c1 = await exports.default.fetch('http://localhost/api/v1/iftars', {
+      method: 'POST',
+      headers: hostDistance.headers,
+      body: JSON.stringify({
+        hijriDay: 5,
+        lat: 9.0352,
+        lon: 38.7501,
+        areaName: 'Cell Distance Test',
+        placeKind: 'home',
+        audience: 'anyone',
+        seats: 2,
+      }),
+    })
+    expect(c1.status).toBe(201)
+    const iftar1 = ((await c1.json()) as { iftar: IftarDetailResponse }).iftar
+    expect(iftar1.areaLat).toBe(9.04)
+    expect(iftar1.areaLon).toBe(38.75)
+
+    // 2. Radius boundary (viewer at 8.994, 38.75): area 9.08 is ~9.56 km (included),
+    // even if exact lat moves from 9.0752 (~9.03 km) to 9.0848 (~10.10 km)
+    const c2 = await exports.default.fetch('http://localhost/api/v1/iftars', {
+      method: 'POST',
+      headers: hostIncludedEdge.headers,
+      body: JSON.stringify({
+        hijriDay: 6,
+        lat: 9.0752,
+        lon: 38.7501,
+        areaName: 'Boundary Included',
+        placeKind: 'mosque',
+        audience: 'anyone',
+        seats: 3,
+      }),
+    })
+    expect(c2.status).toBe(201)
+    const iftar2 = ((await c2.json()) as { iftar: IftarDetailResponse }).iftar
+    expect(iftar2.areaLat).toBe(9.08)
+
+    // 3. Radius boundary (viewer at 9.00, 38.75): area 9.09 is ~10.01 km (excluded),
+    // even when exact lat is 9.0852 (~9.47 km <= 10 km) inside the same cell (9.09, 38.75)
+    const c3 = await exports.default.fetch('http://localhost/api/v1/iftars', {
+      method: 'POST',
+      headers: hostExcludedEdge.headers,
+      body: JSON.stringify({
+        hijriDay: 6,
+        lat: 9.0852,
+        lon: 38.7501,
+        areaName: 'Boundary Excluded',
+        placeKind: 'mosque',
+        audience: 'anyone',
+        seats: 3,
+      }),
+    })
+    expect(c3.status).toBe(201)
+    const iftar3 = ((await c3.json()) as { iftar: IftarDetailResponse }).iftar
+    expect(iftar3.areaLat).toBe(9.09)
+
+    const beforeDistRes = await exports.default.fetch(
+      'http://localhost/api/v1/iftars/nearby?lat=9.02&lon=38.75',
+      { headers: viewer.headers },
+    )
+    expect(beforeDistRes.status).toBe(200)
+    const beforeDistBody = (await beforeDistRes.json()) as {
+      date: string
+      iftars: IftarPublicSummary[]
+    }
+    expect(beforeDistBody.iftars.find((i) => i.id === iftar1.id)?.distanceKm).toBe(2)
+
+    const beforeEdgeIncRes = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/nearby?lat=8.994&lon=38.75&date=${iftar2.date}`,
+      { headers: viewer.headers },
+    )
+    const beforeEdgeInc = (await beforeEdgeIncRes.json()) as {
+      date: string
+      iftars: IftarPublicSummary[]
+    }
+    expect(beforeEdgeInc.iftars.some((i) => i.id === iftar2.id)).toBe(true)
+
+    const beforeEdgeExcRes = await exports.default.fetch(
+      `http://localhost/api/v1/iftars/nearby?lat=9.00&lon=38.75&date=${iftar3.date}`,
+      { headers: viewer.headers },
+    )
+    const beforeEdgeExc = (await beforeEdgeExcRes.json()) as {
+      date: string
+      iftars: IftarPublicSummary[]
+    }
+    expect(beforeEdgeExc.iftars.some((i) => i.id === iftar3.id)).toBe(false)
+
+    // Move exact spots inside their respective same area cells
+    const p1 = await exports.default.fetch(`http://localhost/api/v1/iftars/${iftar1.id}`, {
+      method: 'PATCH',
+      headers: hostDistance.headers,
+      body: JSON.stringify({ lat: 9.0448, lon: 38.7548 }),
+    })
+    expect(p1.status).toBe(200)
+
+    const p2 = await exports.default.fetch(`http://localhost/api/v1/iftars/${iftar2.id}`, {
+      method: 'PATCH',
+      headers: hostIncludedEdge.headers,
+      body: JSON.stringify({ lat: 9.0848, lon: 38.7548 }),
+    })
+    expect(p2.status).toBe(200)
+
+    const p3 = await exports.default.fetch(`http://localhost/api/v1/iftars/${iftar3.id}`, {
+      method: 'PATCH',
+      headers: hostExcludedEdge.headers,
+      body: JSON.stringify({ lat: 9.0948, lon: 38.7548 }),
+    })
+    expect(p3.status).toBe(200)
+
+    const afterDistBody = (await (
+      await exports.default.fetch('http://localhost/api/v1/iftars/nearby?lat=9.02&lon=38.75', {
+        headers: viewer.headers,
+      })
+    ).json()) as { date: string; iftars: IftarPublicSummary[] }
+    expect(afterDistBody).toEqual(beforeDistBody)
+
+    const afterEdgeInc = (await (
+      await exports.default.fetch(
+        `http://localhost/api/v1/iftars/nearby?lat=8.994&lon=38.75&date=${iftar2.date}`,
+        { headers: viewer.headers },
+      )
+    ).json()) as { date: string; iftars: IftarPublicSummary[] }
+    expect(afterEdgeInc).toEqual(beforeEdgeInc)
+
+    const afterEdgeExc = (await (
+      await exports.default.fetch(
+        `http://localhost/api/v1/iftars/nearby?lat=9.00&lon=38.75&date=${iftar3.date}`,
+        { headers: viewer.headers },
+      )
+    ).json()) as { date: string; iftars: IftarPublicSummary[] }
+    expect(afterEdgeExc).toEqual(beforeEdgeExc)
+  })
 })

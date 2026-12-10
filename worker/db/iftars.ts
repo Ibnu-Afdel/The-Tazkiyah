@@ -125,7 +125,7 @@ export function buildPublicSummary(
 
   const distanceKm =
     options.viewerLat !== undefined && options.viewerLon !== undefined
-      ? approximateKm(haversineKm(options.viewerLat, options.viewerLon, row.lat, row.lon))
+      ? approximateKm(haversineKm(options.viewerLat, options.viewerLon, row.area_lat, row.area_lon))
       : undefined
 
   return {
@@ -286,7 +286,7 @@ export function toDemoSummary(
 
   const distanceKm =
     options.viewerLat !== undefined && options.viewerLon !== undefined
-      ? approximateKm(haversineKm(options.viewerLat, options.viewerLon, demo.lat, demo.lon))
+      ? approximateKm(haversineKm(options.viewerLat, options.viewerLon, demo.areaLat, demo.areaLon))
       : demo.distanceKm
 
   return {

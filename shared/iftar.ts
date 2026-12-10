@@ -286,7 +286,7 @@ export function generateDemoIftars(params: {
       seatsLeft: Math.max(0, seats - seatsTaken),
       notes,
       status: 'open',
-      distanceKm: approximateKm(haversineKm(params.lat, params.lon, exactLat, exactLon)),
+      distanceKm: approximateKm(haversineKm(params.lat, params.lon, areaLat, areaLon)),
       lat: exactLat,
       lon: exactLon,
       addressDetails: 'Demo courtyard entrance near the main fountain (Demo)',
