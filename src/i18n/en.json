@@ -61,6 +61,45 @@
     "streak": "{count} day streak",
     "hijriNote": "Hijri dates are calculated; your local announcement decides."
   },
+  "prayer": {
+    "title": "Prayer times",
+    "setLocation": "Set location for prayer times",
+    "setLocationHint": "Choose a city, pick on the map, or share your location once (rounded to 2 decimals).",
+    "changeLocation": "Change",
+    "useMyLocation": "Use my location",
+    "locating": "Finding location…",
+    "locationDenied": "Location permission was denied. Pick a city, drop a map pin, or enter coordinates below.",
+    "locationUnsupported": "Location is not available on this device. Pick a city or drop a pin.",
+    "searchCity": "Search city",
+    "mapPin": "Pick on map",
+    "coordinates": "Coordinates",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "saveCoordinates": "Use these coordinates",
+    "nextIn": "{prayer} in {time}",
+    "disclaimer": "Times are calculated. Follow your local mosque if different.",
+    "names": {
+      "fajr": "Fajr",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "methods": {
+      "MWL": "Muslim World League",
+      "UQ": "Umm al-Qura",
+      "EGY": "Egyptian",
+      "KHI": "Karachi",
+      "ISNA": "ISNA"
+    },
+    "asrLabel": "Asr method",
+    "asr": {
+      "standard": "Standard",
+      "hanafi": "Hanafi"
+    },
+    "methodLabel": "Calculation method",
+    "locationLabel": "Location"
+  },
   "learn": {
     "title": "Learn",
     "placeholder": "Daily Hijri calendar chapters and lessons arrive in Phase 2.",

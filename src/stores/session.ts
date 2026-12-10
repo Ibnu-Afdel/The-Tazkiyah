@@ -3,11 +3,13 @@ import { defineStore } from 'pinia'
 import { toast } from 'vue-sonner'
 import type {
   Appearance,
+  AsrMethod,
   CalendarDates,
   DailyGoal,
   FeatureFlags,
   GuestAuthResponse,
   Lang,
+  PrayerMethod,
   SessionResponse,
   UserProfile,
   UserSettings,
@@ -244,6 +246,11 @@ export const useSessionStore = defineStore('session', () => {
     daily_goal?: DailyGoal
     appearance?: Appearance
     hijri_adjust?: -1 | 0 | 1
+    prayer_lat?: number | null
+    prayer_lon?: number | null
+    prayer_city?: string | null
+    prayer_method?: PrayerMethod
+    asr_method?: AsrMethod
     show_ethiopian?: boolean
     ramadan_preview_day?: number | null
   }): Promise<void> {
@@ -254,6 +261,11 @@ export const useSessionStore = defineStore('session', () => {
         dailyGoal: patch.daily_goal ?? settings.value.dailyGoal,
         appearance: patch.appearance ?? settings.value.appearance,
         hijriAdjust: patch.hijri_adjust ?? settings.value.hijriAdjust,
+        prayerLat: patch.prayer_lat !== undefined ? patch.prayer_lat : settings.value.prayerLat,
+        prayerLon: patch.prayer_lon !== undefined ? patch.prayer_lon : settings.value.prayerLon,
+        prayerCity: patch.prayer_city !== undefined ? patch.prayer_city : settings.value.prayerCity,
+        prayerMethod: patch.prayer_method ?? settings.value.prayerMethod,
+        asrMethod: patch.asr_method ?? settings.value.asrMethod,
         showEthiopian: patch.show_ethiopian ?? settings.value.showEthiopian,
         ramadanPreviewDay:
           patch.ramadan_preview_day !== undefined

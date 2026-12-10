@@ -61,6 +61,45 @@
     "streak": "የ{count} ቀን ተከታታይነት",
     "hijriNote": "የሂጅራ ቀናት በስሌት የቀረቡ ናቸው፤ የአካባቢዎ ማስታወቂያ ይወስናል።"
   },
+  "prayer": {
+    "title": "የሶላት ጊዜያት",
+    "setLocation": "ለሶላት ጊዜያት አካባቢ ይምረጡ",
+    "setLocationHint": "ከተማ ይምረጡ፣ በካርታ ላይ ይጠቁሙ ወይም አካባቢዎን አንዴ ያጋሩ (ወደ 2 አስርዮሽ ይጠጋጋል)።",
+    "changeLocation": "ቀይር",
+    "useMyLocation": "የእኔን አካባቢ ተጠቀም",
+    "locating": "አካባቢ በመፈለግ ላይ…",
+    "locationDenied": "የአካባቢ ፈቃድ ተከልክሏል። ከተማ ይምረጡ፣ በካርታ ላይ ይጠቁሙ ወይም ኮኦርዲኔቶችን ያስገቡ።",
+    "locationUnsupported": "አካባቢ በዚህ መሳሪያ ላይ አይገኝም። ከተማ ይምረጡ ወይም ካርታ ላይ ይጠቁሙ።",
+    "searchCity": "ከተማ ፈልግ",
+    "mapPin": "በካርታ ላይ ምረጥ",
+    "coordinates": "ኮኦርዲኔቶች",
+    "latitude": "ላቲቲውድ",
+    "longitude": "ሎንጊቲውድ",
+    "saveCoordinates": "እነዚህን ኮኦርዲኔቶች ተጠቀም",
+    "nextIn": "{prayer} በ{time} ውስጥ",
+    "disclaimer": "ጊዜያቱ በስሌት የቀረቡ ናቸው። የአካባቢዎ መስጂድ የሚለይ ከሆነ እሱን ይከተሉ።",
+    "names": {
+      "fajr": "ፈጅር",
+      "dhuhr": "ዙህር",
+      "asr": "ዐስር",
+      "maghrib": "መግሪብ",
+      "isha": "ዒሻእ"
+    },
+    "methods": {
+      "MWL": "የሙስሊም ዓለም ሊግ (MWL)",
+      "UQ": "ኡሙል ቁራ",
+      "EGY": "ግብጽ",
+      "KHI": "ካራቺ",
+      "ISNA": "ISNA"
+    },
+    "asrLabel": "የዐስር ስሌት",
+    "asr": {
+      "standard": "መደበኛ",
+      "hanafi": "ሐነፊ"
+    },
+    "methodLabel": "የስሌት ዘዴ",
+    "locationLabel": "አካባቢ"
+  },
   "learn": {
     "title": "ትምህርት",
     "placeholder": "የሂጅራ ቀን መቁጠሪያ ምዕራፎች እና ትምህርቶች በምዕራፍ 2 ይመጣሉ።",

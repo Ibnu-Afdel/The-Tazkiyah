@@ -1,12 +1,16 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { Appearance, DailyGoal, Lang } from '@shared/types'
+import type { Appearance, AsrMethod, DailyGoal, Lang, PrayerMethod } from '@shared/types'
+import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
+import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Switch from '@/components/ui/Switch.vue'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
 const session = useSessionStore()
+const locationOpen = ref(false)
 
 const languages: { id: Lang; labelKey: string }[] = [
   { id: 'en', labelKey: 'langs.en' },
@@ -20,6 +24,18 @@ const goals: { value: DailyGoal; labelKey: string }[] = [
   { value: 30, labelKey: 'goals.steady.label' },
   { value: 50, labelKey: 'goals.serious.label' },
 ]
+const prayerMethods: PrayerMethod[] = ['MWL', 'UQ', 'EGY', 'KHI', 'ISNA']
+const asrMethods: AsrMethod[] = ['standard', 'hanafi']
+
+const locationLabel = computed(() => {
+  const s = session.settings
+  if (!s) return ''
+  if (s.prayerCity) return s.prayerCity
+  if (s.prayerLat !== null && s.prayerLon !== null) {
+    return `${s.prayerLat.toFixed(2)}, ${s.prayerLon.toFixed(2)}`
+  }
+  return t('prayer.setLocation')
+})
 
 async function setLanguage(lang: Lang): Promise<void> {
   if (session.user?.lang === lang) return
@@ -38,6 +54,16 @@ async function setGoal(dailyGoal: DailyGoal): Promise<void> {
 
 async function setEthiopian(show: boolean): Promise<void> {
   await session.updateSettings({ show_ethiopian: show })
+}
+
+async function setPrayerMethod(method: PrayerMethod): Promise<void> {
+  if (session.settings?.prayerMethod === method) return
+  await session.updateSettings({ prayer_method: method })
+}
+
+async function setAsrMethod(asr: AsrMethod): Promise<void> {
+  if (session.settings?.asrMethod === asr) return
+  await session.updateSettings({ asr_method: asr })
 }
 </script>
 
@@ -119,6 +145,62 @@ async function setEthiopian(show: boolean): Promise<void> {
         />
       </div>
     </Card>
+
+    <Card class="space-y-4">
+      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('prayer.title') }}</h2>
+
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-sm font-medium">{{ t('prayer.locationLabel') }}</p>
+          <p class="truncate text-xs text-[var(--muted)]">{{ locationLabel }}</p>
+        </div>
+        <Button size="sm" variant="secondary" @click="locationOpen = true">
+          {{ t('prayer.changeLocation') }}
+        </Button>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sm font-medium">{{ t('prayer.methodLabel') }}</p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            v-for="m in prayerMethods"
+            :key="m"
+            type="button"
+            class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+            :class="
+              session.settings?.prayerMethod === m
+                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+            "
+            @click="setPrayerMethod(m)"
+          >
+            {{ t(`prayer.methods.${m}`) }}
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sm font-medium">{{ t('prayer.asrLabel') }}</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="a in asrMethods"
+            :key="a"
+            type="button"
+            class="min-h-[44px] rounded-[14px] border px-3 py-2 text-sm font-semibold transition-colors"
+            :class="
+              session.settings?.asrMethod === a
+                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+            "
+            @click="setAsrMethod(a)"
+          >
+            {{ t(`prayer.asr.${a}`) }}
+          </button>
+        </div>
+      </div>
+    </Card>
+
+    <LocationPickerModal v-model:open="locationOpen" />
 
     <Card class="space-y-2">
       <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.accountSection') }}</h2>

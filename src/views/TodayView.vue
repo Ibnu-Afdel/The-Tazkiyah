@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconFlameFill from '~icons/ph/flame-fill'
 import InstallCard from '@/components/InstallCard.vue'
+import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
@@ -73,6 +74,8 @@ const gregorianLine = computed(() => session.dates?.localDate ?? '')
         {{ t('today.hijriNote') }}
       </p>
     </Card>
+
+    <PrayerStrip />
 
     <InstallCard />
 
