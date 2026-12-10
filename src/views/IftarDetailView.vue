@@ -139,11 +139,20 @@ function onSafetyDone(): void {
     seekerOpen.value = true
     return
   }
-  askOpen.value = true
+  if (detail.value?.joinAllowed) {
+    askOpen.value = true
+  }
 }
 
-function onSeekerDone(): void {
-  askOpen.value = true
+async function onSeekerDone(): Promise<void> {
+  await fetchDetail()
+  if (detail.value?.joinAllowed) {
+    people.value = 1
+    guestNote.value = null
+    askOpen.value = true
+  } else if (detail.value?.joinDisabledReason) {
+    toast.error(t(`iftar.reasons.${detail.value.joinDisabledReason}`))
+  }
 }
 
 async function submitRequest(): Promise<void> {
@@ -268,7 +277,12 @@ async function confirmBlockHost(): Promise<void> {
 
       <!-- Guest: Ask to join -->
       <Card
-        v-if="!detail.isHost && !detail.myRequest && detail.status === 'open' && detail.joinAllowed"
+        v-if="
+          !detail.isHost &&
+          !detail.myRequest &&
+          detail.status === 'open' &&
+          (detail.joinAllowed || detail.joinDisabledReason === 'needs_seeker_kind')
+        "
         class="space-y-3"
       >
         <Button block :disabled="!session.online" @click="openAskSheet">
