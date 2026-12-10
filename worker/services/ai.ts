@@ -40,9 +40,14 @@ export async function summarizePassagesWithAi(
       temperature: 0.2,
       max_tokens: 400,
       chat_template_kwargs: { enable_thinking: false },
-    } as Record<string, unknown>)) as { response?: string }
+    } as Record<string, unknown>)) as {
+      response?: string
+      choices?: Array<{ message?: { content?: string | null } }>
+    }
 
-    const text = typeof result?.response === 'string' ? result.response.trim() : ''
+    // This model answers in the chat-completions shape; older models use `response`.
+    const raw = result?.choices?.[0]?.message?.content ?? result?.response
+    const text = typeof raw === 'string' ? raw.trim() : ''
     return text.length > 0 ? text : null
   } catch {
     return null

@@ -85,7 +85,13 @@ describe('Learn more API', () => {
     })
 
     const aiRunMock = vi.fn().mockResolvedValue({
-      response: 'Ibn Hajar notes that the lunar year consists of twelve months.',
+      choices: [
+        {
+          message: {
+            content: 'Ibn Hajar notes that the lunar year consists of twelve months.',
+          },
+        },
+      ],
     })
     const testEnv = {
       ...env,

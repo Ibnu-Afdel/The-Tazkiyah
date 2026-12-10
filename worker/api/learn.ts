@@ -617,9 +617,11 @@ learnRoutes.get('/learn/more/:questionId', async (c) => {
   }
 
   const summary = await summarizePassagesWithAi(c.env.AI, passages, lang)
-  await c.env.KV.put(cacheKey, JSON.stringify({ summary, passages }), {
-    expirationTtl: LEARN_MORE_CACHE_TTL_SECONDS,
-  })
+  if (summary !== null) {
+    await c.env.KV.put(cacheKey, JSON.stringify({ summary, passages }), {
+      expirationTtl: LEARN_MORE_CACHE_TTL_SECONDS,
+    })
+  }
 
   const res: LearnMoreResponse = {
     summary,
