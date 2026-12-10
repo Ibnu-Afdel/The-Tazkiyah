@@ -49,6 +49,7 @@ export const useSessionStore = defineStore('session', () => {
     demo: true,
   })
   const unseenIftarUpdates = ref<number>(0)
+  const vapidPublicKey = ref<string | null>(null)
   const ready = ref<boolean>(false)
   const loading = ref<boolean>(false)
   const online = ref<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true)
@@ -117,6 +118,7 @@ export const useSessionStore = defineStore('session', () => {
     dates.value = res.dates
     contentVersion.value = res.contentVersion
     flags.value = res.flags
+    vapidPublicKey.value = res.vapidPublicKey ?? null
     unseenIftarUpdates.value = res.unseenIftarUpdates
     applyTheme(res.settings.appearance)
     void applyLanguage(res.user.lang)
@@ -131,6 +133,7 @@ export const useSessionStore = defineStore('session', () => {
     today.value = null
     dates.value = null
     unseenIftarUpdates.value = 0
+    vapidPublicKey.value = null
     setStoredToken(null)
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(CACHE_KEY)
@@ -272,6 +275,8 @@ export const useSessionStore = defineStore('session', () => {
     prayer_method?: PrayerMethod
     asr_method?: AsrMethod
     show_ethiopian?: boolean
+    reminder_hour?: number | null
+    streak_nudge?: boolean
     ramadan_preview_day?: number | null
   }): Promise<void> {
     const prevSettings = settings.value ? { ...settings.value } : null
@@ -287,6 +292,9 @@ export const useSessionStore = defineStore('session', () => {
         prayerMethod: patch.prayer_method ?? settings.value.prayerMethod,
         asrMethod: patch.asr_method ?? settings.value.asrMethod,
         showEthiopian: patch.show_ethiopian ?? settings.value.showEthiopian,
+        reminderHour:
+          patch.reminder_hour !== undefined ? patch.reminder_hour : settings.value.reminderHour,
+        streakNudge: patch.streak_nudge ?? settings.value.streakNudge,
         ramadanPreviewDay:
           patch.ramadan_preview_day !== undefined
             ? patch.ramadan_preview_day
@@ -389,6 +397,7 @@ export const useSessionStore = defineStore('session', () => {
     dates,
     contentVersion,
     flags,
+    vapidPublicKey,
     unseenIftarUpdates,
     ready,
     loading,

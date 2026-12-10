@@ -8,6 +8,7 @@ import {
   refreshAllTimeLeaderboard,
   rolloverClosingSeasons,
 } from './jobs/leagues'
+import { runScheduledPushReminders } from './jobs/push'
 
 const apiApp = createApiApp()
 
@@ -33,6 +34,7 @@ export default {
       cleanupExpiredIftars(env.DB),
       rolloverClosingSeasons(env.DB),
       refreshAllTimeLeaderboard(env.DB, env.KV),
+      runScheduledPushReminders(env),
     ])
   },
 } satisfies ExportedHandler<WorkerBindings>

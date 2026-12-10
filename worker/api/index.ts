@@ -12,6 +12,7 @@ import { leagueRoutes } from './leagues'
 import { learnRoutes } from './learn'
 import { meRoutes } from './me'
 import { placesRoutes } from './places'
+import { pushRoutes } from './push'
 import { ramadanRoutes } from './ramadan'
 
 export function createApiApp(): Hono<WorkerEnv> {
@@ -31,6 +32,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', leagueRoutes)
   app.route('/', circleRoutes)
   app.route('/', placesRoutes)
+  app.route('/', pushRoutes)
 
   return app
 }

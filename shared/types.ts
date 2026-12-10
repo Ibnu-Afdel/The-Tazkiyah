@@ -112,6 +112,7 @@ export interface SessionResponse {
   dates: CalendarDates
   contentVersion: string
   flags: FeatureFlags
+  vapidPublicKey?: string | null
   unseenIftarUpdates: number
   streakEvent?: 'freeze_used' | 'repair_opened' | 'streak_lost' | null
 }

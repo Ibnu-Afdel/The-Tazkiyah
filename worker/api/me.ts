@@ -6,6 +6,7 @@ import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
 import { prepareCircleDeleteCleanup } from '../db/circles'
 import { countUnseenIftarUpdates } from '../db/iftars'
+import { computeUtcMinuteForLocalHour } from '../jobs/push'
 import {
   getUserBundle,
   mapSettingsRow,
@@ -124,6 +125,7 @@ meRoutes.post('/session', async (c) => {
       push: Boolean(c.env.VAPID_PUBLIC_KEY && c.env.VAPID_PRIVATE_KEY),
       demo: c.env.DEMO_MODE === '1',
     },
+    vapidPublicKey: c.env.VAPID_PUBLIC_KEY || null,
     unseenIftarUpdates,
     streakEvent: settled.event,
   }
@@ -236,6 +238,15 @@ meRoutes.put('/settings', async (c) => {
       authUser.id,
     )
     .run()
+
+  if (body.reminder_hour !== undefined) {
+    const notifyMinuteUtc = computeUtcMinuteForLocalHour(current.user.tz, nextReminderHour)
+    await c.env.DB.prepare(
+      'UPDATE push_subscriptions SET notify_minute_utc = ?1 WHERE user_id = ?2',
+    )
+      .bind(notifyMinuteUtc, authUser.id)
+      .run()
+  }
 
   const updated = await getUserBundle(c.env.DB, authUser.id)
   return c.json({ settings: mapSettingsRow(updated!.settings) })

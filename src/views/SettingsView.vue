@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import type { Appearance, AsrMethod, DailyGoal, Lang, PrayerMethod } from '@shared/types'
@@ -14,6 +14,118 @@ const { t } = useI18n()
 const session = useSessionStore()
 const locationOpen = ref(false)
 const quranBusy = ref(false)
+const pushBusy = ref(false)
+const pushSubscribed = ref(false)
+
+const isIosNeedsInstall = computed(() => {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') return false
+  const ua = navigator.userAgent
+  const ios = /iPhone|iPad|iPod/i.test(ua)
+  const standalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  return ios && !standalone
+})
+
+const reminderHours = [7, 9, 12, 17, 19, 20, 21]
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4)
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/')
+  const rawData = atob(base64)
+  const buffer = new ArrayBuffer(rawData.length)
+  const outputArray = new Uint8Array(buffer)
+  for (let i = 0; i < rawData.length; i++) {
+    outputArray[i] = rawData.charCodeAt(i)
+  }
+  return outputArray
+}
+
+async function checkPushStatus(): Promise<void> {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  try {
+    const reg = await navigator.serviceWorker.ready
+    const sub = await reg.pushManager?.getSubscription()
+    pushSubscribed.value = Boolean(sub)
+  } catch {
+    pushSubscribed.value = false
+  }
+}
+
+async function togglePush(enable: boolean): Promise<void> {
+  if (pushBusy.value) return
+  pushBusy.value = true
+  try {
+    if (!enable) {
+      const reg = await navigator.serviceWorker?.ready
+      const sub = await reg?.pushManager?.getSubscription()
+      if (sub) {
+        await apiRequest('/push/subscribe', {
+          method: 'DELETE',
+          body: JSON.stringify({ endpoint: sub.endpoint }),
+        })
+        await sub.unsubscribe()
+      }
+      await session.updateSettings({ reminder_hour: null })
+      pushSubscribed.value = false
+      toast.success(t('settings.saved'))
+      return
+    }
+
+    if (!('Notification' in window) || !('serviceWorker' in navigator) || !session.vapidPublicKey) {
+      toast.error(t('settings.remindersUnsupported'))
+      return
+    }
+    const permission = await Notification.requestPermission()
+    if (permission !== 'granted') {
+      toast.error(t('settings.remindersDenied'))
+      return
+    }
+    const reg = await navigator.serviceWorker.ready
+    let sub = await reg.pushManager.getSubscription()
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(session.vapidPublicKey),
+      })
+    }
+    const json = sub.toJSON()
+    if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) {
+      toast.error(t('settings.remindersUnsupported'))
+      return
+    }
+    await apiRequest('/push/subscribe', {
+      method: 'POST',
+      body: JSON.stringify({
+        endpoint: json.endpoint,
+        keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+      }),
+    })
+    if (session.settings?.reminderHour === null) {
+      await session.updateSettings({ reminder_hour: 19 })
+    }
+    pushSubscribed.value = true
+    toast.success(t('settings.saved'))
+  } catch {
+    toast.error(t('settings.saveFailed'))
+  } finally {
+    pushBusy.value = false
+  }
+}
+
+async function setReminderHour(hour: number): Promise<void> {
+  await session.updateSettings({ reminder_hour: hour })
+}
+
+async function setStreakNudge(on: boolean): Promise<void> {
+  await session.updateSettings({ streak_nudge: on })
+}
+
+onMounted(() => {
+  if (session.flags.push) {
+    void checkPushStatus()
+  }
+})
 
 const languages: { id: Lang; labelKey: string }[] = [
   { id: 'en', labelKey: 'langs.en' },
@@ -308,6 +420,60 @@ async function disconnectQuranCom(): Promise<void> {
     </Card>
 
     <LocationPickerModal v-model:open="locationOpen" />
+
+    <Card v-if="session.flags.push" class="space-y-4">
+      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.remindersTitle') }}</h2>
+
+      <p v-if="isIosNeedsInstall" class="text-xs text-[var(--muted)]">
+        {{ t('settings.remindersIosHint') }}
+      </p>
+
+      <template v-else>
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-medium">{{ t('settings.remindersEnable') }}</p>
+            <p class="text-xs text-[var(--muted)]">{{ t('settings.remindersSubtitle') }}</p>
+          </div>
+          <Switch
+            :model-value="pushSubscribed"
+            :label="t('settings.remindersEnable')"
+            :disabled="pushBusy"
+            @update:model-value="togglePush"
+          />
+        </div>
+
+        <template v-if="pushSubscribed">
+          <div class="space-y-2">
+            <p class="text-xs font-medium text-[var(--muted)]">{{ t('settings.reminderHour') }}</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                v-for="h in reminderHours"
+                :key="h"
+                type="button"
+                class="min-h-[36px] rounded-[10px] border px-2.5 text-xs font-semibold tabular-nums transition-colors"
+                :class="
+                  session.settings?.reminderHour === h
+                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                    : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+                "
+                @click="setReminderHour(h)"
+              >
+                <span dir="ltr">{{ `${String(h).padStart(2, '0')}:00` }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-sm font-medium">{{ t('settings.streakNudge') }}</span>
+            <Switch
+              :model-value="Boolean(session.settings?.streakNudge)"
+              :label="t('settings.streakNudge')"
+              @update:model-value="setStreakNudge"
+            />
+          </div>
+        </template>
+      </template>
+    </Card>
 
     <Card class="space-y-3">
       <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.accountSection') }}</h2>
