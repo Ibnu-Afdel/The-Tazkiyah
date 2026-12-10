@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import IconCrosshair from '~icons/ph/crosshair'
@@ -76,6 +76,37 @@ const mineData = ref<{
   requested: IftarDetailResponse[]
   past: IftarDetailResponse[]
 }>({ hosting: [], requested: [], past: [] })
+let demoRefreshTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearDemoTimer(): void {
+  if (demoRefreshTimer) {
+    clearTimeout(demoRefreshTimer)
+    demoRefreshTimer = null
+  }
+}
+
+function scheduleDemoRefreshIfPending(
+  list: Array<{ demo: boolean; myRequest?: { status: string; demoAutoAcceptMs?: number } | null }>,
+): void {
+  clearDemoTimer()
+  const pending = list.find(
+    (item) =>
+      item.demo &&
+      item.myRequest?.status === 'pending' &&
+      item.myRequest.demoAutoAcceptMs !== undefined,
+  )
+  if (!pending?.myRequest?.demoAutoAcceptMs) return
+  demoRefreshTimer = setTimeout(
+    async () => {
+      await Promise.all([
+        fetchNearby(),
+        fetchMine(),
+        session.checkIftarUpdates({ showToast: true }),
+      ])
+    },
+    Math.max(300, Math.min(10_000, pending.myRequest.demoAutoAcceptMs + 250)),
+  )
+}
 
 const filteredNearby = computed(() => {
   let list = nearbyItems.value
@@ -101,6 +132,7 @@ async function fetchNearby(): Promise<void> {
       `/iftars/nearby?${params.toString()}`,
     )
     nearbyItems.value = res.iftars
+    scheduleDemoRefreshIfPending(res.iftars)
   } finally {
     loadingNearby.value = false
   }
@@ -110,11 +142,13 @@ async function fetchMine(): Promise<void> {
   if (!isRamadan.value) return
   loadingMine.value = true
   try {
-    mineData.value = await apiRequest<{
+    const res = await apiRequest<{
       hosting: IftarDetailResponse[]
       requested: IftarDetailResponse[]
       past: IftarDetailResponse[]
     }>('/iftars/mine')
+    mineData.value = res
+    scheduleDemoRefreshIfPending(res.requested)
   } finally {
     loadingMine.value = false
   }
@@ -164,6 +198,10 @@ onMounted(() => {
     void fetchMine()
     void session.checkIftarUpdates({ ack: false, showToast: true })
   }
+})
+
+onUnmounted(() => {
+  clearDemoTimer()
 })
 
 watch([selectedDate, isRamadan], () => {

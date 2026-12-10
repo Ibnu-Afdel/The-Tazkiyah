@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
@@ -46,6 +46,27 @@ const blockOpen = ref(false)
 const people = ref(1)
 const guestNote = ref<string | null>(null)
 const submitting = ref(false)
+let demoPollTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearDemoPoll(): void {
+  if (demoPollTimer) {
+    clearTimeout(demoPollTimer)
+    demoPollTimer = null
+  }
+}
+
+function scheduleDemoPoll(ms: number | undefined): void {
+  clearDemoPoll()
+  if (ms === undefined) return
+  const waitMs = Math.max(300, Math.min(10_000, ms + 250))
+  demoPollTimer = setTimeout(async () => {
+    await fetchDetail()
+    if (detail.value?.myRequest?.status === 'accepted') {
+      toast.success(t('iftar.accepted'))
+      await session.checkIftarUpdates({ ack: false, showToast: false })
+    }
+  }, waitMs)
+}
 
 async function fetchDetail(): Promise<void> {
   loading.value = true
@@ -53,6 +74,11 @@ async function fetchDetail(): Promise<void> {
   try {
     const res = await apiRequest<{ iftar: IftarDetailResponse }>(`/iftars/${iftarId.value}`)
     detail.value = res.iftar
+    if (res.iftar.demo && res.iftar.myRequest?.status === 'pending') {
+      scheduleDemoPoll(res.iftar.myRequest.demoAutoAcceptMs)
+    } else {
+      clearDemoPoll()
+    }
   } catch {
     error.value = true
   } finally {
@@ -62,6 +88,10 @@ async function fetchDetail(): Promise<void> {
 
 onMounted(() => {
   void fetchDetail()
+})
+
+onUnmounted(() => {
+  clearDemoPoll()
 })
 
 const maxPeople = computed(() =>
