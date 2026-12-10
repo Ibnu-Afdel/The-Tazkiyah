@@ -76,6 +76,17 @@ const seasonalNotice = computed(() => {
   if (!h) return null
   return getSeasonalNotice(h.month, h.day)
 })
+
+const showDemoPreviewCard = computed(
+  () =>
+    session.flags.demo &&
+    session.settings?.ramadanPreviewDay == null &&
+    session.dates?.hijri.month !== 9,
+)
+
+async function enableRamadanPreview(): Promise<void> {
+  await session.updateSettings({ ramadan_preview_day: 5 })
+}
 </script>
 
 <template>
@@ -219,6 +230,29 @@ const seasonalNotice = computed(() => {
           </p>
         </div>
       </div>
+    </Card>
+
+    <!-- Demo mode prompt for Ramadan preview (only outside Ramadan when preview is off) -->
+    <Card
+      v-if="showDemoPreviewCard"
+      class="border-[var(--accent)]/35 bg-[var(--accent)]/8 space-y-2.5"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+            {{ t('today.demoPreviewTitle') }}
+          </p>
+          <p class="mt-1 text-xs text-[var(--muted)]">{{ t('today.demoPreviewBody') }}</p>
+        </div>
+      </div>
+      <Button
+        size="sm"
+        variant="secondary"
+        :disabled="!session.online"
+        @click="enableRamadanPreview"
+      >
+        {{ t('today.demoPreviewButton') }}
+      </Button>
     </Card>
 
     <!-- 4. Streak card -->

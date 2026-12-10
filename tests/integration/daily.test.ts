@@ -135,4 +135,46 @@ describe('Daily check-in, rest day, and XP write path', () => {
     expect(s2.stats.streakCurrent).toBe(4)
     expect(s2.stats.freezes).toBe(0)
   })
+
+  it('overrides session Hijri date when ramadan_preview_day is set in demo mode', async () => {
+    await setupTestDb()
+    const guest = await createGuest()
+    const headers = {
+      Authorization: `Bearer ${guest.token}`,
+      'Content-Type': 'application/json',
+    }
+
+    const putRes = await exports.default.fetch('http://localhost/api/v1/settings', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ ramadan_preview_day: 5 }),
+    })
+    expect(putRes.status).toBe(200)
+
+    const s1Res = await exports.default.fetch('http://localhost/api/v1/session', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ tz: 'UTC' }),
+    })
+    const s1 = (await s1Res.json()) as SessionResponse
+    expect(s1.settings.ramadanPreviewDay).toBe(5)
+    expect(s1.dates.hijri.month).toBe(9)
+    expect(s1.dates.hijri.day).toBe(5)
+    expect(s1.dates.hijri.isPreview).toBe(true)
+
+    const clearRes = await exports.default.fetch('http://localhost/api/v1/settings', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ ramadan_preview_day: null }),
+    })
+    expect(clearRes.status).toBe(200)
+
+    const s2Res = await exports.default.fetch('http://localhost/api/v1/session', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ tz: 'UTC' }),
+    })
+    const s2 = (await s2Res.json()) as SessionResponse
+    expect(s2.settings.ramadanPreviewDay).toBeNull()
+  })
 })

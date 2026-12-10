@@ -26,6 +26,12 @@ const goals: { value: DailyGoal; labelKey: string }[] = [
 ]
 const prayerMethods: PrayerMethod[] = ['MWL', 'UQ', 'EGY', 'KHI', 'ISNA']
 const asrMethods: AsrMethod[] = ['standard', 'hanafi']
+const hijriOffsets: { value: -1 | 0 | 1; labelKey: string }[] = [
+  { value: -1, labelKey: 'settings.hijriAdjustOptions.minus1' },
+  { value: 0, labelKey: 'settings.hijriAdjustOptions.zero' },
+  { value: 1, labelKey: 'settings.hijriAdjustOptions.plus1' },
+]
+const previewDays = [1, 5, 15, 21, 27, 29, 30]
 
 const locationLabel = computed(() => {
   const s = session.settings
@@ -64,6 +70,20 @@ async function setPrayerMethod(method: PrayerMethod): Promise<void> {
 async function setAsrMethod(asr: AsrMethod): Promise<void> {
   if (session.settings?.asrMethod === asr) return
   await session.updateSettings({ asr_method: asr })
+}
+
+async function setHijriAdjust(adjust: -1 | 0 | 1): Promise<void> {
+  if (session.settings?.hijriAdjust === adjust) return
+  await session.updateSettings({ hijri_adjust: adjust })
+}
+
+async function toggleRamadanPreview(enabled: boolean): Promise<void> {
+  await session.updateSettings({ ramadan_preview_day: enabled ? 5 : null })
+}
+
+async function setPreviewDay(day: number): Promise<void> {
+  if (session.settings?.ramadanPreviewDay === day) return
+  await session.updateSettings({ ramadan_preview_day: day })
 }
 </script>
 
@@ -134,8 +154,27 @@ async function setAsrMethod(asr: AsrMethod): Promise<void> {
       </div>
     </Card>
 
-    <Card class="space-y-3">
+    <Card class="space-y-4">
       <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.datesSection') }}</h2>
+      <div class="space-y-2">
+        <p class="text-sm font-medium">{{ t('settings.hijriAdjust') }}</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            v-for="opt in hijriOffsets"
+            :key="opt.value"
+            type="button"
+            class="min-h-[40px] rounded-[12px] border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+            :class="
+              session.settings?.hijriAdjust === opt.value
+                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+            "
+            @click="setHijriAdjust(opt.value)"
+          >
+            {{ t(opt.labelKey) }}
+          </button>
+        </div>
+      </div>
       <div class="flex items-center justify-between gap-3">
         <span class="text-sm font-medium">{{ t('settings.showEthiopian') }}</span>
         <Switch
@@ -143,6 +182,45 @@ async function setAsrMethod(asr: AsrMethod): Promise<void> {
           :label="t('settings.showEthiopian')"
           @update:model-value="setEthiopian"
         />
+      </div>
+    </Card>
+
+    <Card v-if="session.flags.demo" class="space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-semibold text-[var(--text)]">
+            {{ t('settings.ramadanPreviewTitle') }}
+          </h2>
+          <p class="mt-0.5 text-xs text-[var(--muted)]">
+            {{ t('settings.ramadanPreviewDesc') }}
+          </p>
+        </div>
+        <Switch
+          :model-value="session.settings?.ramadanPreviewDay != null"
+          :label="t('settings.ramadanPreviewToggle')"
+          @update:model-value="toggleRamadanPreview"
+        />
+      </div>
+      <div v-if="session.settings?.ramadanPreviewDay != null" class="space-y-2 pt-1">
+        <p class="text-xs font-medium text-[var(--muted)]">
+          {{ t('settings.ramadanPreviewDayLabel') }}
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            v-for="day in previewDays"
+            :key="day"
+            type="button"
+            class="min-h-[36px] rounded-[10px] border px-3 py-1 text-xs font-semibold tabular-nums transition-colors"
+            :class="
+              session.settings?.ramadanPreviewDay === day
+                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+            "
+            @click="setPreviewDay(day)"
+          >
+            {{ t('settings.ramadanPreviewDayPill', { day }) }}
+          </button>
+        </div>
       </div>
     </Card>
 

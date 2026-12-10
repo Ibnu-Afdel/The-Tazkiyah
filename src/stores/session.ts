@@ -148,6 +148,21 @@ export const useSessionStore = defineStore('session', () => {
     localStorage.setItem(VISIT_COUNT_KEY, String(next))
   }
 
+  async function refreshSession(): Promise<void> {
+    if (!token.value) return
+    const res = await apiRequest<SessionResponse>('/session', {
+      method: 'POST',
+      body: { tz: getBrowserTimeZone() },
+    })
+    applySessionPayload(res)
+    void import('@/stores/learn').then(({ useLearnStore }) => {
+      const learnStore = useLearnStore()
+      if (learnStore.progress) {
+        void learnStore.loadLearnData()
+      }
+    })
+  }
+
   async function initSession(): Promise<void> {
     if (ready.value) return
     bumpVisitCount()
@@ -283,6 +298,9 @@ export const useSessionStore = defineStore('session', () => {
       settings.value = res.settings
       applyTheme(res.settings.appearance)
       persistCachedMeta()
+      if (patch.ramadan_preview_day !== undefined || patch.hijri_adjust !== undefined) {
+        await refreshSession()
+      }
     } catch (err) {
       if (prevSettings) {
         settings.value = prevSettings
@@ -358,6 +376,7 @@ export const useSessionStore = defineStore('session', () => {
     isAuthenticated,
     isOnboarded,
     initSession,
+    refreshSession,
     startGuest,
     finishOnboarding,
     updateProfile,
