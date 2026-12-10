@@ -148,3 +148,36 @@ export interface RestDayResponse {
   restRemaining: number
   streak: UserStats
 }
+
+export interface LearnProgressResponse {
+  doneLessons: Array<{
+    lessonId: string
+    completedAt: string
+    xp: number
+    perfect: boolean
+  }>
+  passedChapters: Array<{
+    chapterId: string
+    reviewPassedAt: string
+  }>
+  quickReviewDoneToday: boolean
+}
+
+export interface GradeAnswerResponse {
+  correct: boolean
+  correctId?: string
+}
+
+export interface QuickReviewStartResponse {
+  questionIds: string[]
+  chapterByQuestion: Record<string, string>
+}
+
+export interface ChapterReviewCompleteResponse {
+  passed: boolean
+  correct: number
+  total: number
+  required: number
+  xp: number
+  xpResult: XpResult | null
+}
