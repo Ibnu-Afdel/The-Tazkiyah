@@ -17,8 +17,8 @@ Agents update this at the end of every phase. Keep it short and current.
 
 ## Human steps (cannot be done by an agent)
 - [x] Cloudflare: D1 `the-tazkiyah` and KV `the-tazkiyah-kv` created, ids in `wrangler.jsonc`, `ADMIN_TOKEN` set.
-- [ ] Secrets: `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QAF_API_KEY`, `ADMIN_TOKEN` (and VAPID keys if push is built) in `.dev.vars` and with `npx wrangler secret put`.
-- [ ] Quran Foundation portal: add the redirect URIs (`08-SERVICES.md`).
+- [x] Secrets set in Cloudflare: `ADMIN_TOKEN`, `QF_CLIENT_ID` and `QF_CLIENT_SECRET` (production client, `QF_ENV=production`), `QAF_API_KEY`, `VAPID_PRIVATE_KEY` (public key in `wrangler.jsonc`). Local dev uses the prelive client from `.dev.vars`.
+- [x] Quran Foundation portal: redirect URIs for localhost and the live URL added.
 - [ ] Quran font: download, check licence, add (`08-SERVICES.md`).
 - [ ] App icons (192, 512, maskable 512, Apple 180) from the brand mark.
 - [ ] Talk to real users (`11-SUBMISSION.md`).
@@ -43,7 +43,7 @@ curl https://the-tazkiyah.weamv3.workers.dev/api/v1/health
 ```
 
 Secrets (production): `npx wrangler secret put <NAME>` and paste the value at the prompt. Never put a value in a command, a commit or a chat.
-Set so far: `ADMIN_TOKEN`. Still to set when their phase needs them: `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QAF_API_KEY`, `VAPID_PRIVATE_KEY`.
+Set: `ADMIN_TOKEN`, `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QAF_API_KEY`, `VAPID_PRIVATE_KEY`. Changing the VAPID key pair breaks existing push subscriptions; keep it.
 
 Vars: `wrangler.jsonc` holds the production values (`APP_URL` is the live URL, `ENV=production`). `.dev.vars` overrides `APP_URL` and `ENV` for local dev.
 

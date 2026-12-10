@@ -1,7 +1,8 @@
 # Local secrets for `wrangler dev` (copy to .dev.vars; never commit .dev.vars)
-# Non-secret vars live in wrangler.jsonc with production values; these two override them locally
+# Non-secret vars live in wrangler.jsonc with production values; these override them locally (prelive Quran Foundation client here, production client in Cloudflare secrets)
 APP_URL=http://localhost:5173
 ENV=development
+QF_ENV=prelive
 
 QF_CLIENT_ID=
 QF_CLIENT_SECRET=
