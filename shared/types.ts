@@ -452,3 +452,23 @@ export interface LearnMoreResponse {
   passages: LearnMorePassage[]
   cached: boolean
 }
+
+export type BadgeId = 'first_lesson' | 'lessons_10' | 'streak_7' | 'streak_30' | 'xp_500' | 'hifz_1'
+
+export interface UserBadgeItem {
+  id: BadgeId
+  earned: boolean
+}
+
+export interface HeatmapDayItem {
+  localDate: string
+  xp: number
+  status: DayStatus
+}
+
+export interface StatsHeatmapResponse {
+  startDate: string
+  endDate: string
+  days: HeatmapDayItem[]
+  badges: UserBadgeItem[]
+}

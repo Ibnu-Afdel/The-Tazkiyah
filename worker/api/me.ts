@@ -1,7 +1,14 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import { isValidNickname, normalizeNickname } from '@shared/alias'
-import type { SessionResponse } from '@shared/types'
+import { evaluateUserBadges } from '@shared/badges'
+import { addDaysToGregorian, formatLocalDate, parseLocalDate } from '@shared/calendar'
+import type {
+  DayStatus,
+  HeatmapDayItem,
+  SessionResponse,
+  StatsHeatmapResponse,
+} from '@shared/types'
 import versionJson from '../../content/version.json'
 import { requireAuth } from '../auth/middleware'
 import { prepareCircleDeleteCleanup } from '../db/circles'
@@ -64,6 +71,7 @@ const defaultRateLimit = rateLimitMiddleware({
 meRoutes.use('/session', authGuard, defaultRateLimit)
 meRoutes.use('/me', authGuard, defaultRateLimit)
 meRoutes.use('/settings', authGuard, defaultRateLimit)
+meRoutes.use('/stats/*', authGuard, defaultRateLimit)
 
 meRoutes.post('/session', async (c) => {
   const authUser = c.get('user')!
@@ -287,4 +295,81 @@ meRoutes.delete('/me', async (c) => {
 
   await c.env.DB.batch(cleanupStmts)
   return c.body(null, 204)
+})
+
+meRoutes.get('/stats/heatmap', async (c) => {
+  const authUser = c.get('user')!
+  const rawWeeks = Number(c.req.query('weeks') ?? '13')
+  const weeks = Number.isInteger(rawWeeks) ? Math.max(1, Math.min(26, rawWeeks)) : 13
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  if (!bundle) {
+    throw new AppError(404, 'user_not_found', 'Account not found')
+  }
+
+  const { dates } = resolveUserDates(c.env, bundle.user.tz, bundle.settings)
+  const endDate = dates.localDate
+  const totalDays = weeks * 7
+  const startDate = formatLocalDate(addDaysToGregorian(parseLocalDate(endDate), -(totalDays - 1)))
+
+  const [logsRes, lessonCountRow, hifzCountRow] = await Promise.all([
+    c.env.DB.prepare(
+      `SELECT local_date, xp, status
+       FROM day_log
+       WHERE user_id = ?1 AND local_date BETWEEN ?2 AND ?3`,
+    )
+      .bind(authUser.id, startDate, endDate)
+      .all<{ local_date: string; xp: number; status: DayStatus }>(),
+    c.env.DB.prepare('SELECT COUNT(*) AS cnt FROM lesson_progress WHERE user_id = ?1')
+      .bind(authUser.id)
+      .first<{ cnt: number }>(),
+    c.env.DB.prepare('SELECT COUNT(*) AS cnt FROM hifz_progress WHERE user_id = ?1')
+      .bind(authUser.id)
+      .first<{ cnt: number }>(),
+  ])
+
+  const logByDate = new Map<string, { xp: number; status: DayStatus }>()
+  for (const r of logsRes.results) {
+    logByDate.set(r.local_date, { xp: r.xp, status: r.status })
+  }
+
+  const startParsed = parseLocalDate(startDate)
+  const days: HeatmapDayItem[] = []
+  for (let i = 0; i < totalDays; i++) {
+    const d = formatLocalDate(addDaysToGregorian(startParsed, i))
+    const hit = logByDate.get(d)
+    days.push({
+      localDate: d,
+      xp: hit?.xp ?? 0,
+      status: hit?.status ?? 'open',
+    })
+  }
+
+  const badges = evaluateUserBadges({
+    lessonsCompleted: lessonCountRow?.cnt ?? 0,
+    streakBest: bundle.stats.streak_best,
+    xpTotal: bundle.stats.xp_total,
+    hifzCount: hifzCountRow?.cnt ?? 0,
+  })
+
+  const earnedBadges = badges.filter((b) => b.earned)
+  if (earnedBadges.length > 0) {
+    const nowIso = new Date().toISOString()
+    await c.env.DB.batch(
+      earnedBadges.map((b) =>
+        c.env.DB.prepare(
+          `INSERT OR IGNORE INTO badges (user_id, badge_id, season_id, earned_at)
+           VALUES (?1, ?2, '', ?3)`,
+        ).bind(authUser.id, b.id, nowIso),
+      ),
+    )
+  }
+
+  const response: StatsHeatmapResponse = {
+    startDate,
+    endDate,
+    days,
+    badges,
+  }
+  return c.json(response)
 })

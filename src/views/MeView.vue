@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 import IconFlameFill from '~icons/ph/flame-fill'
 import IconGear from '~icons/ph/gear'
+import IconMedal from '~icons/ph/medal'
+import IconShareNetwork from '~icons/ph/share-network'
+import IconTrophy from '~icons/ph/trophy'
+import type { HeatmapDayItem, StatsHeatmapResponse } from '@shared/types'
 import QadaCard from '@/components/ramadan/QadaCard.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
+import Skeleton from '@/components/ui/Skeleton.vue'
+import { apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
@@ -16,6 +23,54 @@ const router = useRouter()
 const session = useSessionStore()
 const confirmDelete = ref(false)
 const deleting = ref(false)
+const loadingStats = ref(true)
+const statsData = ref<StatsHeatmapResponse | null>(null)
+
+async function loadStats(): Promise<void> {
+  if (!session.isAuthenticated || !session.online) {
+    loadingStats.value = false
+    return
+  }
+  loadingStats.value = true
+  try {
+    statsData.value = await apiRequest<StatsHeatmapResponse>('/stats/heatmap?weeks=13')
+  } catch {
+    statsData.value = null
+  } finally {
+    loadingStats.value = false
+  }
+}
+
+function squareClass(day: HeatmapDayItem): string {
+  if (day.status === 'met') return 'bg-[var(--accent)]'
+  if (day.xp >= 15) return 'bg-[var(--accent)]/60'
+  if (day.xp > 0) return 'bg-[var(--accent)]/30'
+  if (day.status === 'rest' || day.status === 'frozen') return 'bg-[var(--gold)]/45'
+  return 'bg-[var(--hairline)]/80'
+}
+
+const earnedCount = computed(() => statsData.value?.badges.filter((b) => b.earned).length ?? 0)
+
+async function shareProgress(): Promise<void> {
+  const url = window.location.origin
+  const text = t('me.shareText', {
+    level: session.stats?.level ?? 1,
+    streak: session.stats?.streakCurrent ?? 0,
+    xp: session.stats?.xpTotal ?? 0,
+  })
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: t('welcome.title'), text, url })
+      return
+    } catch {
+      // Cancelled or unsupported; fall back to clipboard
+    }
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(`${text} — ${url}`)
+    toast.success(t('me.shareCopied'))
+  }
+}
 
 async function handleSignOut(): Promise<void> {
   await session.logout()
@@ -32,19 +87,33 @@ async function handleDelete(): Promise<void> {
     deleting.value = false
   }
 }
+
+onMounted(() => {
+  void loadStats()
+})
 </script>
 
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-3">
       <h1 class="text-[22px] font-bold">{{ t('me.title') }}</h1>
-      <RouterLink
-        to="/settings"
-        :aria-label="t('me.settings')"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]"
-      >
-        <IconGear class="h-5 w-5" />
-      </RouterLink>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          :aria-label="t('me.shareAction')"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]"
+          @click="shareProgress"
+        >
+          <IconShareNetwork class="h-5 w-5" />
+        </button>
+        <RouterLink
+          to="/settings"
+          :aria-label="t('me.settings')"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]"
+        >
+          <IconGear class="h-5 w-5" />
+        </RouterLink>
+      </div>
     </div>
 
     <Card class="space-y-2">
@@ -61,6 +130,66 @@ async function handleDelete(): Promise<void> {
           <span>{{ t('today.streak', { count: session.stats?.streakCurrent ?? 0 }) }}</span>
         </Badge>
         <Badge>{{ t('me.freezes', session.stats?.freezes ?? 0) }}</Badge>
+        <Badge v-if="(session.stats?.trophies ?? 0) > 0" tone="gold">
+          <IconTrophy class="h-3.5 w-3.5" />
+          <span>{{ t('me.trophies', { count: session.stats?.trophies ?? 0 }) }}</span>
+        </Badge>
+      </div>
+    </Card>
+
+    <!-- 13-week activity calendar -->
+    <Card class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-[var(--text)]">{{ t('me.activityTitle') }}</h2>
+        <span class="text-xs text-[var(--muted)]">{{ t('me.activityWeeks') }}</span>
+      </div>
+
+      <Skeleton v-if="loadingStats" class="h-24 w-full rounded-[12px]" />
+
+      <div v-else-if="statsData" class="space-y-2">
+        <div
+          class="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto py-0.5"
+          dir="ltr"
+          role="img"
+          :aria-label="t('me.activityTitle')"
+        >
+          <div
+            v-for="day in statsData.days"
+            :key="day.localDate"
+            :title="`${day.localDate}: ${day.xp} XP`"
+            class="h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5"
+            :class="squareClass(day)"
+          />
+        </div>
+        <p class="text-[11px] text-[var(--muted)]">{{ t('me.activityLegend') }}</p>
+      </div>
+    </Card>
+
+    <!-- Badges -->
+    <Card v-if="statsData" class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-[var(--text)]">{{ t('me.badgesTitle') }}</h2>
+        <span class="text-xs text-[var(--muted)] tabular-nums">
+          {{ earnedCount }} / {{ statsData.badges.length }}
+        </span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div
+          v-for="badge in statsData.badges"
+          :key="badge.id"
+          class="flex items-center gap-2 rounded-[12px] border px-2.5 py-2"
+          :class="
+            badge.earned
+              ? 'border-[var(--accent)]/40 bg-[var(--accent)]/8 text-[var(--text)]'
+              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--muted)] opacity-60'
+          "
+        >
+          <IconMedal
+            class="h-4 w-4 shrink-0"
+            :class="badge.earned ? 'text-[var(--gold)]' : 'text-[var(--muted)]'"
+          />
+          <span class="truncate text-xs font-semibold">{{ t(`me.badges.${badge.id}`) }}</span>
+        </div>
       </div>
     </Card>
 
@@ -70,7 +199,7 @@ async function handleDelete(): Promise<void> {
       <Button variant="secondary" block @click="handleSignOut">
         {{ t('me.signOut') }}
       </Button>
-      <Button variant="ghost" block class="text-[var(--danger)]" @click="confirmDelete = true">
+      <Button variant="ghost" block class="text-[var(--danger)]" @click="confirmDelete">
         {{ t('me.deleteAccount') }}
       </Button>
     </div>

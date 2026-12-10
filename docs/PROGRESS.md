@@ -12,7 +12,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 4 Iftar Together | Track B | done | `shared/iftar.ts` rules, `0003_iftar.sql` & full Iftar API (privacy, conditional seats, reports, blocks, admin), Host form with Leaflet picker & safety tips, Nearby list/map & ask-to-join, Host management + updates dot, Report & block sheets, Demo 5s auto-accept |
 | 5 Quran | Track C | done | Surah list & reader with `@fontsource/amiri-quran` and word-by-word modal, Listen player with reciter picker & word/ayah timing, Memorize A-B loop & preloading player, Hifz spaced-review plan (`0004_quran.sql`, SM-2, Today due card), Khatm reading link via 30-Juz Mushaf map |
 | 6 Leagues, circles, nearby | Track D | done | `0005_leagues.sql` monthly Hijri seasons & scaled rollover + KV top-50 leaderboard + 7 plant emblems, `0006_circles.sql` invite circles & nearby discovery/requests + ownership handoff on leave/delete, Overpass nearby mosques with 24h KV cache, Qibla bearing & live compass |
-| 7 Learn more, Quran ID, reminders | | not started | |
+| 7 Learn more, Quran ID, reminders | Track D | done | Qaf classical passages + Workers AI Gemma summary + 30d KV cache in VerdictSheet, Quran ID OAuth2 PKCE + HKDF AES-GCM sealed tokens + Welcome/Settings UI, Payload-less VAPID Web Push + SW receiver + 2/day & quiet-hour scheduler, 13-week activity heatmap + badges + Web Share on Me |
 | 8 Polish and judge-ready | | not started | |
 
 ## Human steps (cannot be done by an agent)
