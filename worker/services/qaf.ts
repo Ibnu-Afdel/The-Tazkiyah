@@ -22,7 +22,8 @@ interface QafPassageRaw {
   text?: string
   url?: string
   turathUrl?: string
-  pages?: string | number | null
+  pages?:
+    string | number | Array<{ vol?: string | number | null; page?: string | number | null }> | null
   volume?: string | number | null
   book?: QafBookObj | string
   author?: QafAuthorObj | string
@@ -60,14 +61,24 @@ function mapRawPassage(raw: QafPassageRaw, locale: 'ar' | 'en'): LearnMorePassag
         : (raw.author?.name ?? raw.author?.nameArabic ?? '')
 
   const url = raw.url ?? raw.turathUrl ?? 'https://qaf.ai'
+  // Qaf returns pages as [{ vol, page }, ...]; older shapes used plain values.
+  const pageList = Array.isArray(raw.pages) ? raw.pages : []
+  const firstVol = pageList[0]?.vol ?? raw.volume
   const volume =
-    raw.volume !== undefined && raw.volume !== null && String(raw.volume).length > 0
-      ? String(raw.volume)
+    firstVol !== undefined && firstVol !== null && String(firstVol).length > 0
+      ? String(firstVol)
       : null
-  const page =
-    raw.pages !== undefined && raw.pages !== null && String(raw.pages).length > 0
-      ? String(raw.pages)
-      : null
+  let page: string | null = null
+  if (pageList.length > 0) {
+    const nums = pageList.map((p) => p.page).filter((n) => n !== undefined && n !== null)
+    if (nums.length > 0) {
+      const first = String(nums[0])
+      const last = String(nums[nums.length - 1])
+      page = first === last ? first : `${first}–${last}`
+    }
+  } else if (raw.pages !== undefined && raw.pages !== null && String(raw.pages).length > 0) {
+    page = String(raw.pages)
+  }
 
   return {
     id: raw.id,

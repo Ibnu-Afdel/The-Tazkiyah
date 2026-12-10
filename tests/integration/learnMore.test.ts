@@ -75,7 +75,10 @@ describe('Learn more API', () => {
             text: 'The Hijri year follows twelve lunar months.',
             book: { title: 'Fath al-Bari' },
             author: { name: 'Ibn Hajar al-Asqalani' },
-            pages: '112',
+            pages: [
+              { vol: '5', page: 352 },
+              { vol: '5', page: 353 },
+            ],
             url: 'https://qaf.ai/p/sample',
           }),
           { status: 200 },
@@ -109,6 +112,8 @@ describe('Learn more API', () => {
     expect(body1.cached).toBe(false)
     expect(body1.passages.length).toBeGreaterThan(0)
     expect(body1.summary).toContain('Ibn Hajar')
+    expect(body1.passages[0]?.volume).toBe('5')
+    expect(body1.passages[0]?.page).toBe('352–353')
     expect(aiRunMock).toHaveBeenCalledTimes(1)
     const qafCallsFirst = fetchMock.mock.calls.length
 
