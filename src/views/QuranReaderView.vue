@@ -1,12 +1,239 @@
 <script setup lang="ts">
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { toast } from 'vue-sonner'
+import IconBookmarkSimple from '~icons/ph/bookmark-simple'
+import IconBookmarkSimpleFill from '~icons/ph/bookmark-simple-fill'
+import Badge from '@/components/ui/Badge.vue'
+import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
+import Skeleton from '@/components/ui/Skeleton.vue'
+import { ensureQuranFont } from '@/lib/fonts'
+import {
+  getLastReadPosition,
+  loadQuranIndex,
+  loadSurahText,
+  loadSurahWords,
+  setLastReadPosition,
+  type QuranAyahItem,
+  type QuranSurahMeta,
+} from '@/lib/quranContent'
+import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
+const route = useRoute()
+const session = useSessionStore()
+
+const surahNum = computed(() => Math.max(1, Math.min(114, Number(route.params.surah) || 1)))
+const targetAyah = computed(() => {
+  const n = Number(route.query.ayah)
+  return Number.isInteger(n) && n >= 1 ? n : null
+})
+
+const loading = ref(true)
+const error = ref(false)
+const basmalaText = ref('')
+const meta = ref<QuranSurahMeta | null>(null)
+const ayahs = ref<QuranAyahItem[]>([])
+const wordsByAyah = ref<Array<Array<[string, string]>>>([])
+const bookmarkedAyah = ref<number | null>(null)
+
+const wordModalAyah = ref<number | null>(null)
+const selectedWordIdx = ref<number | null>(null)
+
+const showTranslation = computed(() => session.user?.lang !== 'ar')
+
+function translationFor(ayah: QuranAyahItem): string {
+  return session.user?.lang === 'am' ? ayah.am : ayah.en
+}
+
+function splitArabicTokens(text: string): string[] {
+  return text.split(' ').filter((w) => w.length > 0)
+}
+
+function openWordModal(ayahNum: number, wordIdx: number): void {
+  const ayahWords = wordsByAyah.value[ayahNum - 1]
+  if (!ayahWords || ayahWords.length === 0) return
+  wordModalAyah.value = ayahNum
+  selectedWordIdx.value = Math.min(wordIdx, ayahWords.length - 1)
+}
+
+function saveBookmark(ayahNum: number): void {
+  if (!meta.value) return
+  bookmarkedAyah.value = ayahNum
+  setLastReadPosition({
+    surah: meta.value.n,
+    ayah: ayahNum,
+    name: meta.value.name,
+    nameAr: meta.value.nameAr,
+  })
+  toast.success(t('quran.bookmarkSaved'))
+}
+
+async function scrollToAyah(ayahNum: number): Promise<void> {
+  await nextTick()
+  const el = document.getElementById(`ayah-${ayahNum}`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+async function loadAll(): Promise<void> {
+  loading.value = true
+  error.value = false
+  try {
+    const version = session.contentVersion
+    const [, idx, surahData, wordsData] = await Promise.all([
+      ensureQuranFont(),
+      loadQuranIndex(version),
+      loadSurahText(surahNum.value, version),
+      loadSurahWords(surahNum.value, version),
+    ])
+    basmalaText.value = idx.basmala
+    meta.value = idx.surahs.find((s) => s.n === surahNum.value) ?? null
+    ayahs.value = surahData.ayahs
+    wordsByAyah.value = wordsData.ayahs
+
+    const last = getLastReadPosition()
+    bookmarkedAyah.value = last?.surah === surahNum.value ? last.ayah : null
+
+    // Persist visiting this surah if user hasn't bookmarked yet
+    if (meta.value && !last) {
+      setLastReadPosition({
+        surah: meta.value.n,
+        ayah: targetAyah.value ?? 1,
+        name: meta.value.name,
+        nameAr: meta.value.nameAr,
+      })
+      bookmarkedAyah.value = targetAyah.value ?? 1
+    }
+  } catch {
+    error.value = true
+  } finally {
+    loading.value = false
+    if (targetAyah.value) {
+      void scrollToAyah(targetAyah.value)
+    }
+  }
+}
+
+onMounted(() => {
+  void loadAll()
+})
+
+watch(surahNum, () => {
+  void loadAll()
+})
+
+const modalWords = computed(() => {
+  if (!wordModalAyah.value) return []
+  return wordsByAyah.value[wordModalAyah.value - 1] ?? []
+})
+
+const modalTokens = computed(() => {
+  if (!wordModalAyah.value) return []
+  const ayah = ayahs.value.find((a) => a.n === wordModalAyah.value)
+  return ayah ? splitArabicTokens(ayah.ar) : []
+})
 </script>
 
 <template>
-  <Card>
-    <p class="text-sm text-[var(--muted)]">{{ t('quran.placeholder') }}</p>
-  </Card>
+  <div class="space-y-4">
+    <div v-if="loading" class="space-y-3">
+      <Skeleton class="h-24 w-full rounded-[20px]" />
+      <Skeleton v-for="i in 4" :key="i" class="h-32 w-full rounded-[20px]" />
+    </div>
+
+    <Card v-else-if="error" class="space-y-3">
+      <p class="text-sm text-[var(--muted)]">{{ t('quran.loadError') }}</p>
+      <Button size="sm" @click="loadAll">{{ t('app.retry') }}</Button>
+    </Card>
+
+    <template v-else-if="meta">
+      <!-- Surah header -->
+      <Card class="lattice-bg border-none bg-[var(--night)] text-white text-center space-y-2 py-5">
+        <p lang="ar" dir="rtl" class="font-quran text-2xl">{{ meta.nameAr }}</p>
+        <p class="text-base font-bold">{{ meta.n }}. {{ meta.name }}</p>
+        <p class="text-xs text-emerald-100/80">
+          {{ meta.meaning }} · {{ t('quran.ayahCount', meta.ayahs) }}
+        </p>
+        <p v-if="meta.basmala" lang="ar" dir="rtl" class="font-quran pt-2 text-xl text-emerald-100">
+          {{ basmalaText }}
+        </p>
+      </Card>
+
+      <!-- Ayahs -->
+      <div class="space-y-3">
+        <Card v-for="ayah in ayahs" :id="`ayah-${ayah.n}`" :key="ayah.n" class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <Badge tone="neutral">
+              <span dir="ltr">{{ ayah.n }}</span>
+            </Badge>
+            <button
+              type="button"
+              :aria-label="t('quran.savePosition')"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--accent)] hover:bg-[var(--accent)]/10"
+              @click="saveBookmark(ayah.n)"
+            >
+              <IconBookmarkSimpleFill v-if="bookmarkedAyah === ayah.n" class="h-4 w-4" />
+              <IconBookmarkSimple v-else class="h-4 w-4" />
+            </button>
+          </div>
+
+          <p
+            lang="ar"
+            dir="rtl"
+            class="font-quran text-[26px] leading-[2.25] text-[var(--text)] select-text"
+          >
+            <button
+              v-for="(token, wi) in splitArabicTokens(ayah.ar)"
+              :key="wi"
+              type="button"
+              class="inline rounded px-0.5 transition-colors hover:bg-[var(--accent)]/12"
+              @click="openWordModal(ayah.n, wi)"
+            >
+              {{ token }}{{ ' ' }}
+            </button>
+          </p>
+
+          <p v-if="showTranslation" class="text-sm leading-relaxed text-[var(--muted)]">
+            {{ translationFor(ayah) }}
+          </p>
+        </Card>
+      </div>
+    </template>
+
+    <!-- Word by word modal -->
+    <Dialog
+      :open="wordModalAyah !== null"
+      :title="wordModalAyah ? t('quran.wordByWordTitle', { n: wordModalAyah }) : ''"
+      @update:open="(val) => !val && (wordModalAyah = null)"
+    >
+      <div v-if="wordModalAyah !== null" class="mt-3 max-h-[60dvh] space-y-2 overflow-y-auto">
+        <div
+          v-for="([translit, gloss], idx) in modalWords"
+          :key="idx"
+          class="flex items-center justify-between gap-3 rounded-[12px] border px-3 py-2"
+          :class="
+            selectedWordIdx === idx
+              ? 'border-[var(--accent)] bg-[var(--accent)]/10'
+              : 'border-[var(--hairline)] bg-[var(--bg)]'
+          "
+        >
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-[var(--muted)]">{{ translit }}</p>
+            <p class="text-sm font-medium text-[var(--text)]">{{ gloss }}</p>
+          </div>
+          <span
+            v-if="modalTokens[idx]"
+            lang="ar"
+            dir="rtl"
+            class="font-quran text-xl text-[var(--text)]"
+          >
+            {{ modalTokens[idx] }}
+          </span>
+        </div>
+      </div>
+    </Dialog>
+  </div>
 </template>

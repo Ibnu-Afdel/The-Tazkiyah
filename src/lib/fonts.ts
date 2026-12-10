@@ -2,6 +2,7 @@ import type { Lang } from '@shared/types'
 
 let amLoaded = false
 let arLoaded = false
+let quranLoaded = false
 
 export async function ensureLanguageFont(lang: Lang): Promise<void> {
   if (lang === 'am' && !amLoaded) {
@@ -19,4 +20,10 @@ export async function ensureLanguageFont(lang: Lang): Promise<void> {
       import('@fontsource/noto-naskh-arabic/arabic-700.css'),
     ])
   }
+}
+
+export async function ensureQuranFont(): Promise<void> {
+  if (quranLoaded) return
+  quranLoaded = true
+  await import('@fontsource/amiri-quran/arabic-400.css')
 }

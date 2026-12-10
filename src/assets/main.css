@@ -55,6 +55,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.font-quran {
+  font-family: var(--font-quran);
+}
+
 .lattice-bg {
   background-image: radial-gradient(
     circle at 1px 1px,

@@ -17,3 +17,4 @@ Format: `D-NNN | decision | reason`. Agents and humans append here when they mak
 | D-011 | Verified `vite-plugin-pwa@2.0.0` works with `@cloudflare/vite-plugin` | Emits `sw.js`, `workbox-*.js`, and `manifest.webmanifest` into `dist/client/` with `/api/` excluded from navigation fallback and cached with `NetworkOnly` |
 | D-012 | Worker, D1 and KV are named `the-tazkiyah` / `the-tazkiyah-kv` | The name `tazkiyah` is already used by another Worker on the account; deploying under it would replace that Worker |
 | D-013 | One cron only (`*/10 * * * *`) | The account is at the free limit of 5 cron triggers; all timed work shares this one handler |
+| D-014 | Use `@fontsource/amiri-quran` loaded lazily on Quran screens | Human-supplied `UthmanicHafs1Ver18.woff2` is not yet added; `08-SERVICES.md` specifies Amiri Quran (Fontsource) as the fallback |

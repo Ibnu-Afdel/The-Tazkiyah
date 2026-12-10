@@ -18,6 +18,7 @@ import type {
 } from '@shared/types'
 import { applyLanguage, detectInitialLang, i18n } from '@/i18n'
 import { ApiClientError, apiRequest, getStoredToken, setStoredToken } from '@/lib/api'
+import { clearLastReadPosition } from '@/lib/quranContent'
 import { applyTheme } from '@/lib/theme'
 
 const CACHE_KEY = 'tazkiyah_session_meta'
@@ -134,6 +135,7 @@ export const useSessionStore = defineStore('session', () => {
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(CACHE_KEY)
     }
+    clearLastReadPosition()
     applyTheme('auto')
     void import('@/stores/learn').then(({ useLearnStore }) => {
       useLearnStore().clearLearn()

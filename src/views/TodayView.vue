@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import IconBookBookmark from '~icons/ph/book-bookmark'
 import IconCaretRight from '~icons/ph/caret-right'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconCircle from '~icons/ph/circle'
@@ -22,6 +23,7 @@ import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
+import { getLastReadPosition } from '@/lib/quranContent'
 import { useLearnStore } from '@/stores/learn'
 import { useSessionStore } from '@/stores/session'
 
@@ -31,8 +33,10 @@ const session = useSessionStore()
 const learn = useLearnStore()
 
 const checkinOpen = ref(false)
+const lastRead = ref(getLastReadPosition())
 
 onMounted(() => {
+  lastRead.value = getLastReadPosition()
   if (!learn.schedule) {
     void learn.loadLearnData()
   }
@@ -198,6 +202,34 @@ async function enableRamadanPreview(): Promise<void> {
         </button>
       </div>
     </Card>
+
+    <!-- Continue reading Quran card -->
+    <button
+      v-if="lastRead"
+      type="button"
+      class="block w-full text-start"
+      @click="router.push(`/quran/${lastRead.surah}?ayah=${lastRead.ayah}`)"
+    >
+      <Card class="flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+              {{ t('quran.continueReading') }}
+            </p>
+            <p class="truncate text-sm font-bold text-[var(--text)]">
+              {{
+                t('quran.continueSubtitle', {
+                  surah: session.user?.lang === 'ar' ? lastRead.nameAr : lastRead.name,
+                  ayah: lastRead.ayah,
+                })
+              }}
+            </p>
+          </div>
+        </div>
+        <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+      </Card>
+    </button>
 
     <!-- 3. Seasonal card -->
     <Card v-if="seasonalNotice" class="lattice-bg border-none bg-[var(--night)] text-white">
