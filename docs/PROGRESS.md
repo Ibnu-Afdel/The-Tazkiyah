@@ -17,8 +17,9 @@ Agents update this at the end of every phase. Keep it short and current.
 
 ## Human steps (cannot be done by an agent)
 - [x] Cloudflare: D1 `the-tazkiyah` and KV `the-tazkiyah-kv` created, ids in `wrangler.jsonc`, `ADMIN_TOKEN` set.
-- [x] Secrets set in Cloudflare: `ADMIN_TOKEN`, `QF_CLIENT_ID` and `QF_CLIENT_SECRET` (production client, `QF_ENV=production`), `QAF_API_KEY`, `VAPID_PRIVATE_KEY` (public key in `wrangler.jsonc`). Local dev uses the prelive client from `.dev.vars`.
-- [x] Quran Foundation portal: redirect URIs for localhost and the live URL added.
+- [x] Secrets set in Cloudflare: `ADMIN_TOKEN`, `QF_CLIENT_ID` and `QF_CLIENT_SECRET` (prelive client for now, `QF_ENV=prelive`), `QAF_API_KEY`, `VAPID_PRIVATE_KEY` (public key in `wrangler.jsonc`). Local dev uses the prelive client from `.dev.vars`.
+- [x] Quran Foundation portal (prelive client): redirect URIs for localhost and the live URL added.
+- [ ] Quran Foundation portal (production client): add `https://the-tazkiyah.weamv3.workers.dev/api/v1/auth/quran/callback`, then set the production client id/secret as Cloudflare secrets and `QF_ENV` to `production` in `wrangler.jsonc`, and redeploy.
 - [ ] Quran font: download, check licence, add (`08-SERVICES.md`).
 - [ ] App icons (192, 512, maskable 512, Apple 180) from the brand mark.
 - [ ] Talk to real users (`11-SUBMISSION.md`).

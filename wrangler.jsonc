@@ -37,7 +37,7 @@
     "ENV": "production",
     "DEMO_MODE": "1",
     "HIJRI_OFFSET_DAYS": "0",
-    "QF_ENV": "production",
+    "QF_ENV": "prelive",
     "ALLOW_UNREVIEWED": "1",
     "VAPID_PUBLIC_KEY": "BL2DyBKRANE0-EYanFUeVsrLv9smpt8NNbhg7QvI83D9z8DiP1ZvkD9aFadF-k6WBmn4CksUgP9-h_kwnYeF2ik",
   },
