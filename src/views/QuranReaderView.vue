@@ -5,6 +5,8 @@ import { useRoute } from 'vue-router'
 import { toast } from 'vue-sonner'
 import IconBookmarkSimple from '~icons/ph/bookmark-simple'
 import IconBookmarkSimpleFill from '~icons/ph/bookmark-simple-fill'
+import IconPlay from '~icons/ph/play'
+import ListenPlayer from '@/components/quran/ListenPlayer.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -42,6 +44,24 @@ const bookmarkedAyah = ref<number | null>(null)
 
 const wordModalAyah = ref<number | null>(null)
 const selectedWordIdx = ref<number | null>(null)
+const mode = ref<'read' | 'listen'>('read')
+const playingAyah = ref<number | null>(null)
+const jumpAyah = ref<number | null>(null)
+
+function onActiveAyahChange(ayah: number | null): void {
+  playingAyah.value = ayah
+  if (ayah) {
+    void scrollToAyah(ayah)
+  }
+}
+
+function playFromAyah(ayahNum: number): void {
+  mode.value = 'listen'
+  jumpAyah.value = null
+  void nextTick(() => {
+    jumpAyah.value = ayahNum
+  })
+}
 
 const showTranslation = computed(() => session.user?.lang !== 'ar')
 
@@ -162,22 +182,71 @@ const modalTokens = computed(() => {
         </p>
       </Card>
 
+      <!-- Mode tabs: Read / Listen -->
+      <div
+        class="grid grid-cols-2 gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+      >
+        <button
+          type="button"
+          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+          :class="mode === 'read' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+          @click="mode = 'read'"
+        >
+          {{ t('quran.readMode') }}
+        </button>
+        <button
+          type="button"
+          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+          :class="mode === 'listen' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+          @click="mode = 'listen'"
+        >
+          {{ t('quran.listenMode') }}
+        </button>
+      </div>
+
+      <ListenPlayer
+        v-if="mode === 'listen'"
+        :surah="meta.n"
+        :surah-name="session.user?.lang === 'ar' ? meta.nameAr : meta.name"
+        :jump-to-ayah="jumpAyah"
+        @active-ayah="onActiveAyahChange"
+      />
+
       <!-- Ayahs -->
       <div class="space-y-3">
-        <Card v-for="ayah in ayahs" :id="`ayah-${ayah.n}`" :key="ayah.n" class="space-y-3">
+        <Card
+          v-for="ayah in ayahs"
+          :id="`ayah-${ayah.n}`"
+          :key="ayah.n"
+          :class="
+            playingAyah === ayah.n
+              ? 'space-y-3 border-[var(--accent)] bg-[var(--accent)]/8'
+              : 'space-y-3'
+          "
+        >
           <div class="flex items-center justify-between gap-2">
-            <Badge tone="neutral">
+            <Badge :tone="playingAyah === ayah.n ? 'accent' : 'neutral'">
               <span dir="ltr">{{ ayah.n }}</span>
             </Badge>
-            <button
-              type="button"
-              :aria-label="t('quran.savePosition')"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--accent)] hover:bg-[var(--accent)]/10"
-              @click="saveBookmark(ayah.n)"
-            >
-              <IconBookmarkSimpleFill v-if="bookmarkedAyah === ayah.n" class="h-4 w-4" />
-              <IconBookmarkSimple v-else class="h-4 w-4" />
-            </button>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                :aria-label="t('quran.play')"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--accent)]/10 hover:text-[var(--accent)]"
+                @click="playFromAyah(ayah.n)"
+              >
+                <IconPlay class="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                :aria-label="t('quran.savePosition')"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--accent)] hover:bg-[var(--accent)]/10"
+                @click="saveBookmark(ayah.n)"
+              >
+                <IconBookmarkSimpleFill v-if="bookmarkedAyah === ayah.n" class="h-4 w-4" />
+                <IconBookmarkSimple v-else class="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <p
