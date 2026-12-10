@@ -259,7 +259,16 @@
     "iftarTogetherBody": "Find or host an iftar near you tonight.",
     "iftarTogetherAction": "Iftars near you",
     "loadError": "Could not load Ramadan hub.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "qadaTitle": "Make-up fasts (Qada)",
+    "qadaRemaining": "{remaining} remaining to make up",
+    "qadaAllDone": "All recorded make-up fasts completed",
+    "qadaOwed": "Owed",
+    "qadaDone": "Made up",
+    "qadaAddOwed": "+1 owed",
+    "qadaSubOwed": "-1 owed",
+    "qadaMarkDone": "+1 fast made up",
+    "qadaUndoDone": "-1"
   },
   "iftar": {
     "title": "Iftar Together",

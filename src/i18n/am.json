@@ -259,7 +259,16 @@
     "iftarTogetherBody": "ዛሬ ማታ በአቅራቢያዎ ኢፍጣር ያግኙ ወይም ያዘጋጁ።",
     "iftarTogetherAction": "በአቅራቢያዎ ያሉ ኢፍጣሮች",
     "loadError": "የረመዳን ማዕከልን መጫን አልተቻለም።",
-    "retry": "እንደገና ሞክር"
+    "retry": "እንደገና ሞክር",
+    "qadaTitle": "ቀዷ የማካካሻ ፆሞች",
+    "qadaRemaining": "{remaining} የሚካካስ ፆም ቀርቷል",
+    "qadaAllDone": "ሁሉም የተመዘገቡ የማካካሻ ፆሞች ተፈጽመዋል",
+    "qadaOwed": "የሚጠበቅ",
+    "qadaDone": "የተካካሰ",
+    "qadaAddOwed": "+1 የሚጠበቅ",
+    "qadaSubOwed": "-1 የሚጠበቅ",
+    "qadaMarkDone": "+1 ተካክሷል",
+    "qadaUndoDone": "-1"
   },
   "iftar": {
     "title": "አብሮ ኢፍጣር",

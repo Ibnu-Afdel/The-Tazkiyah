@@ -8,7 +8,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 0 Plan, content, skeleton | planners | done | Docs, `content/`, project skeleton |
 | 1 Foundation | Lead | done | Live at https://the-tazkiyah.weamv3.workers.dev |
 | 2 Learn and game core | Track A | done | Content build, XP/levels/streak rules, Learn schedule, XP batch write path, Learn API, Learn screen, Lesson player, Quick Review, Chapter Review |
-| 3 Today and Ramadan hub | | not started | |
+| 3 Today and Ramadan hub | Track B | done | `adhan` prayer strip & map pin/city picker, Today screen & daily check-in, Demo Ramadan preview & Hijri adjustment, Ramadan hub (fasting log, khatm planner, last 10 nights), Qada make-up fasts |
 | 4 Iftar Together | | not started | |
 | 5 Quran | | not started | |
 | 6 Leagues, circles, nearby | | not started | |

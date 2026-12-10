@@ -117,4 +117,34 @@ describe('Ramadan hub API', () => {
     const reload = (await reloadRes.json()) as RamadanHubResponse
     expect(reload.khatm).toEqual(khatm)
   })
+
+  it('tracks and updates make-up fasts (qada) with done <= owed clamping', async () => {
+    await setupTestDb()
+    const guest = await createGuest()
+    const headers = {
+      Authorization: `Bearer ${guest.token}`,
+      'Content-Type': 'application/json',
+    }
+
+    const emptyRes = await exports.default.fetch('http://localhost/api/v1/qada', { headers })
+    expect(emptyRes.status).toBe(200)
+    expect(await emptyRes.json()).toEqual({ owed: 0, done: 0 })
+
+    const setOwed = await exports.default.fetch('http://localhost/api/v1/qada', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ owed: 4, done: 2 }),
+    })
+    expect(setOwed.status).toBe(200)
+    expect(await setOwed.json()).toEqual({ owed: 4, done: 2 })
+
+    // Reducing owed below done clamps done down cleanly
+    const clamped = await exports.default.fetch('http://localhost/api/v1/qada', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ owed: 1 }),
+    })
+    expect(clamped.status).toBe(200)
+    expect(await clamped.json()).toEqual({ owed: 1, done: 1 })
+  })
 })

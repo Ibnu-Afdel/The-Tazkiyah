@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import IconFlameFill from '~icons/ph/flame-fill'
 import IconGear from '~icons/ph/gear'
+import QadaCard from '@/components/ramadan/QadaCard.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -62,6 +63,8 @@ async function handleDelete(): Promise<void> {
         <Badge>{{ t('me.freezes', session.stats?.freezes ?? 0) }}</Badge>
       </div>
     </Card>
+
+    <QadaCard />
 
     <div class="space-y-2">
       <Button variant="secondary" block @click="handleSignOut">

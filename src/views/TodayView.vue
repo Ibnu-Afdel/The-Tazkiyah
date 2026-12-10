@@ -13,6 +13,7 @@ import { levelFromXp } from '@shared/levels'
 import { getSeasonalNotice } from '@shared/specialDays'
 import InstallCard from '@/components/InstallCard.vue'
 import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
+import QadaCard from '@/components/ramadan/QadaCard.vue'
 import CheckinSheet from '@/components/today/CheckinSheet.vue'
 import GrowthRing from '@/components/today/GrowthRing.vue'
 import SpecialDaysCard from '@/components/today/SpecialDaysCard.vue'
@@ -263,6 +264,9 @@ async function enableRamadanPreview(): Promise<void> {
 
     <!-- 6. Upcoming special days -->
     <SpecialDaysCard />
+
+    <!-- Sha'ban reminder: make-up fasts -->
+    <QadaCard v-if="session.dates?.hijri.month === 8" />
 
     <!-- 7. Install prompt (after 2nd visit) -->
     <InstallCard />

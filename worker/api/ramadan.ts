@@ -22,6 +22,11 @@ const UpdateKhatmSchema = v.object({
   targetDay: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(30))),
 })
 
+const UpdateQadaSchema = v.object({
+  owed: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(365))),
+  done: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(365))),
+})
+
 export const ramadanRoutes = new Hono<WorkerEnv>()
 
 const authGuard = requireAuth()
@@ -33,6 +38,7 @@ const defaultRateLimit = rateLimitMiddleware({
 
 ramadanRoutes.use('/ramadan', authGuard, defaultRateLimit)
 ramadanRoutes.use('/ramadan/*', authGuard, defaultRateLimit)
+ramadanRoutes.use('/qada', authGuard, defaultRateLimit)
 
 function computeRamadanWindow(hijri: { year: number; month: number; day: number }): {
   hijriYear: number
@@ -238,4 +244,43 @@ ramadanRoutes.put('/ramadan/khatm', async (c) => {
       currentRamadanDay: Math.max(1, day),
     }),
   })
+})
+
+ramadanRoutes.get('/qada', async (c) => {
+  const authUser = c.get('user')!
+  const row = await c.env.DB.prepare('SELECT owed, done FROM qada WHERE user_id = ?1')
+    .bind(authUser.id)
+    .first<{ owed: number; done: number }>()
+  return c.json({
+    owed: row?.owed ?? 0,
+    done: row?.done ?? 0,
+  })
+})
+
+ramadanRoutes.put('/qada', async (c) => {
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, UpdateQadaSchema)
+  if (body.owed === undefined && body.done === undefined) {
+    throw new AppError(400, 'validation_error', 'Provide owed or done to update')
+  }
+
+  const existing = await c.env.DB.prepare('SELECT owed, done FROM qada WHERE user_id = ?1')
+    .bind(authUser.id)
+    .first<{ owed: number; done: number }>()
+
+  const nextOwed = body.owed ?? existing?.owed ?? 0
+  const rawDone = body.done ?? existing?.done ?? 0
+  const nextDone = Math.min(nextOwed, rawDone)
+
+  await c.env.DB.prepare(
+    `INSERT INTO qada (user_id, owed, done)
+     VALUES (?1, ?2, ?3)
+     ON CONFLICT(user_id) DO UPDATE SET
+       owed = excluded.owed,
+       done = excluded.done`,
+  )
+    .bind(authUser.id, nextOwed, nextDone)
+    .run()
+
+  return c.json({ owed: nextOwed, done: nextDone })
 })

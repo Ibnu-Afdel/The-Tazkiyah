@@ -12,6 +12,7 @@ import { TOTAL_MUSHAF_PAGES } from '@shared/khatm'
 import { computePrayerTimes, formatCountdown, formatPrayerClock } from '@shared/prayer'
 import type { FastingStatus, RamadanDayEntry, RamadanHubResponse } from '@shared/types'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
+import QadaCard from '@/components/ramadan/QadaCard.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -361,6 +362,12 @@ function dayTileClasses(entry: RamadanDayEntry): string {
           </span>
         </div>
       </Card>
+
+      <QadaCard
+        v-if="data.qada.owed > 0 || data.qada.done > 0"
+        :initial="data.qada"
+        @updated="(q) => (data!.qada = q)"
+      />
 
       <!-- 4. Khatm planner -->
       <Card class="space-y-4">
