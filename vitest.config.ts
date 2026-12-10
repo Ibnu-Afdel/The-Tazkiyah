@@ -29,7 +29,12 @@ export default defineConfig({
               wrangler: { configPath: './wrangler.jsonc' },
               remoteBindings: false,
               miniflare: {
-                bindings: { TEST_MIGRATIONS: migrations },
+                bindings: {
+                  TEST_MIGRATIONS: migrations,
+                  QAF_API_KEY: '',
+                  QF_CLIENT_ID: '',
+                  QF_CLIENT_SECRET: '',
+                },
               },
             }
           }),
