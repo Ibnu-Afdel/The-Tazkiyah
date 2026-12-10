@@ -2,9 +2,9 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests/e2e',
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
@@ -17,8 +17,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npx vite preview --port 4173 --host 127.0.0.1',
-    url: 'http://127.0.0.1:4173',
+    command: 'npx wrangler dev --port 4173 --ip 127.0.0.1 --local',
+    url: 'http://127.0.0.1:4173/api/v1/health',
     reuseExistingServer: !process.env.CI,
+    timeout: 60_000,
   },
 })
