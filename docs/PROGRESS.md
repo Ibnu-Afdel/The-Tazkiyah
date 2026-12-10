@@ -10,7 +10,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 2 Learn and game core | Track A | done | Content build, XP/levels/streak rules, Learn schedule, XP batch write path, Learn API, Learn screen, Lesson player, Quick Review, Chapter Review |
 | 3 Today and Ramadan hub | Track B | done | `adhan` prayer strip & map pin/city picker, Today screen & daily check-in, Demo Ramadan preview & Hijri adjustment, Ramadan hub (fasting log, khatm planner, last 10 nights), Qada make-up fasts |
 | 4 Iftar Together | Track B | done | `shared/iftar.ts` rules, `0003_iftar.sql` & full Iftar API (privacy, conditional seats, reports, blocks, admin), Host form with Leaflet picker & safety tips, Nearby list/map & ask-to-join, Host management + updates dot, Report & block sheets, Demo 5s auto-accept |
-| 5 Quran | | not started | |
+| 5 Quran | Track C | done | Surah list & reader with `@fontsource/amiri-quran` and word-by-word modal, Listen player with reciter picker & word/ayah timing, Memorize A-B loop & preloading player, Hifz spaced-review plan (`0004_quran.sql`, SM-2, Today due card), Khatm reading link via 30-Juz Mushaf map |
 | 6 Leagues, circles, nearby | | not started | |
 | 7 Learn more, Quran ID, reminders | | not started | |
 | 8 Polish and judge-ready | | not started | |

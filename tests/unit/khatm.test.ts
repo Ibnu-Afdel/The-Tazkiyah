@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calculateKhatmProgress, TOTAL_MUSHAF_PAGES } from '@shared/khatm'
+import { khatmPageToTarget, MUSHAF_JUZ_STARTS } from '@shared/mushafJuz'
 
 describe('khatm planner math', () => {
   it('computes initial pace for 29-day khatm on Ramadan day 1 with 0 behind', () => {
@@ -46,5 +47,15 @@ describe('khatm planner math', () => {
     expect(res.targetDay).toBe(30)
     expect(res.pagesRead).toBe(604)
     expect(res.pagesToday).toBe(0)
+  })
+
+  it('maps Mushaf pages across all 30 Juz boundaries accurately', () => {
+    expect(MUSHAF_JUZ_STARTS).toHaveLength(30)
+    expect(khatmPageToTarget(1)).toEqual({ juz: 1, surah: 1, ayah: 1 })
+    expect(khatmPageToTarget(21)).toEqual({ juz: 1, surah: 1, ayah: 1 })
+    expect(khatmPageToTarget(22)).toEqual({ juz: 2, surah: 2, ayah: 142 })
+    expect(khatmPageToTarget(201)).toEqual({ juz: 11, surah: 9, ayah: 93 })
+    expect(khatmPageToTarget(582)).toEqual({ juz: 30, surah: 78, ayah: 1 })
+    expect(khatmPageToTarget(999)).toEqual({ juz: 30, surah: 78, ayah: 1 })
   })
 })

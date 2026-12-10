@@ -9,6 +9,7 @@ import IconMoon from '~icons/ph/moon'
 import IconPlay from '~icons/ph/play'
 import IconSparkle from '~icons/ph/sparkle'
 import { TOTAL_MUSHAF_PAGES } from '@shared/khatm'
+import { khatmPageToTarget } from '@shared/mushafJuz'
 import { computePrayerTimes, formatCountdown, formatPrayerClock } from '@shared/prayer'
 import type { FastingStatus, RamadanDayEntry, RamadanHubResponse } from '@shared/types'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
@@ -224,6 +225,13 @@ async function submitPagesInput(): Promise<void> {
     Math.min(TOTAL_MUSHAF_PAGES, Math.round(Number(pagesInput.value) || 0)),
   )
   await saveKhatm({ pagesRead: clamped })
+}
+
+function openTodayReading(): void {
+  const read = data.value?.khatm.pagesRead ?? 0
+  const nextPage = Math.min(TOTAL_MUSHAF_PAGES, read + 1)
+  const target = khatmPageToTarget(nextPage)
+  void router.push(`/quran/${target.surah}?ayah=${target.ayah}`)
 }
 
 function dayTileClasses(entry: RamadanDayEntry): string {
@@ -465,7 +473,7 @@ function dayTileClasses(entry: RamadanDayEntry): string {
           </form>
         </div>
 
-        <Button variant="secondary" class="w-full" @click="router.push('/quran')">
+        <Button variant="secondary" class="w-full" @click="openTodayReading">
           {{ t('ramadan.khatmReadToday') }}
         </Button>
       </Card>
