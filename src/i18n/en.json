@@ -349,7 +349,13 @@
     "distanceKm": "{km} km",
     "openMaps": "Open in maps",
     "busyError": "Maps are busy, try again.",
-    "osmAttribution": "Map data © OpenStreetMap contributors"
+    "osmAttribution": "Map data © OpenStreetMap contributors",
+    "qiblaTitle": "Qibla direction",
+    "qiblaBearing": "{deg}° from North",
+    "qiblaNeedLocation": "Choose a city or enable location to compute Qibla direction.",
+    "qiblaLiveCompass": "Live compass",
+    "qiblaStaticHint": "Showing bearing from true North.",
+    "northAbbr": "N"
   },
   "ramadan": {
     "title": "Ramadan",

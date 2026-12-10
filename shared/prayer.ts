@@ -127,3 +127,21 @@ export function formatCountdown(remainingMs: number): { hours: number; minutes: 
 export function roundCoord2(value: number): number {
   return Math.round(value * 100) / 100
 }
+
+export const KAABA_COORDS = { lat: 21.4225, lon: 39.8262 } as const
+
+/**
+ * Computes the great-circle initial bearing (0..360° clockwise from true North)
+ * from (lat, lon) to the Kaaba (21.4225, 39.8262).
+ */
+export function computeQiblaBearing(lat: number, lon: number): number {
+  const toRad = Math.PI / 180
+  const phi1 = lat * toRad
+  const phi2 = KAABA_COORDS.lat * toRad
+  const dLambda = (KAABA_COORDS.lon - lon) * toRad
+
+  const y = Math.sin(dLambda) * Math.cos(phi2)
+  const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda)
+  const theta = (Math.atan2(y, x) * 180) / Math.PI
+  return (theta + 360) % 360
+}

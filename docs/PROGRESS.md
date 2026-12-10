@@ -11,7 +11,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 3 Today and Ramadan hub | Track B | done | `adhan` prayer strip & map pin/city picker, Today screen & daily check-in, Demo Ramadan preview & Hijri adjustment, Ramadan hub (fasting log, khatm planner, last 10 nights), Qada make-up fasts |
 | 4 Iftar Together | Track B | done | `shared/iftar.ts` rules, `0003_iftar.sql` & full Iftar API (privacy, conditional seats, reports, blocks, admin), Host form with Leaflet picker & safety tips, Nearby list/map & ask-to-join, Host management + updates dot, Report & block sheets, Demo 5s auto-accept |
 | 5 Quran | Track C | done | Surah list & reader with `@fontsource/amiri-quran` and word-by-word modal, Listen player with reciter picker & word/ayah timing, Memorize A-B loop & preloading player, Hifz spaced-review plan (`0004_quran.sql`, SM-2, Today due card), Khatm reading link via 30-Juz Mushaf map |
-| 6 Leagues, circles, nearby | | not started | |
+| 6 Leagues, circles, nearby | Track D | done | `0005_leagues.sql` monthly Hijri seasons & scaled rollover + KV top-50 leaderboard + 7 plant emblems, `0006_circles.sql` invite circles & nearby discovery/requests + ownership handoff on leave/delete, Overpass nearby mosques with 24h KV cache, Qibla bearing & live compass |
 | 7 Learn more, Quran ID, reminders | | not started | |
 | 8 Polish and judge-ready | | not started | |
 

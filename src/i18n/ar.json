@@ -349,7 +349,13 @@
     "distanceKm": "{km} كم",
     "openMaps": "فتح في الخرائط",
     "busyError": "الخرائط مشغولة، حاول مرة أخرى.",
-    "osmAttribution": "بيانات الخريطة © مساهمو OpenStreetMap"
+    "osmAttribution": "بيانات الخريطة © مساهمو OpenStreetMap",
+    "qiblaTitle": "اتجاه القبلة",
+    "qiblaBearing": "{deg}° من الشمال",
+    "qiblaNeedLocation": "اختر مدينة أو فعّل الموقع لحساب اتجاه القبلة.",
+    "qiblaLiveCompass": "بوصلة مباشرة",
+    "qiblaStaticHint": "يعرض الاتجاه بالنسبة للشمال الجغرافي.",
+    "northAbbr": "ش"
   },
   "ramadan": {
     "title": "رمضان",

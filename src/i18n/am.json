@@ -349,7 +349,13 @@
     "distanceKm": "{km} ኪ.ሜ",
     "openMaps": "በካርታ ክፈት",
     "busyError": "ካርታዎች ተጨናንቀዋል፣ እንደገና ይሞክሩ።",
-    "osmAttribution": "የካርታ ውሂብ © OpenStreetMap አስተዋጽዖ አበርካቾች"
+    "osmAttribution": "የካርታ ውሂብ © OpenStreetMap አስተዋጽዖ አበርካቾች",
+    "qiblaTitle": "የቂብላ አቅጣጫ",
+    "qiblaBearing": "ከሰሜን {deg}°",
+    "qiblaNeedLocation": "የቂብላን አቅጣጫ ለማስላት ከተማ ይምረጡ ወይም ቦታዎን ይፍቀዱ።",
+    "qiblaLiveCompass": "ቀጥታ ኮምፓስ",
+    "qiblaStaticHint": "ከእውነተኛ ሰሜን ያለውን አቅጣጫ ያሳያል።",
+    "northAbbr": "ሰ"
   },
   "ramadan": {
     "title": "ረመዳን",

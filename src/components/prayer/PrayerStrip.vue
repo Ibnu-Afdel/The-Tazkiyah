@@ -1,23 +1,28 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import IconCompass from '~icons/ph/compass'
 import IconMapPin from '~icons/ph/map-pin'
 import {
   computePrayerTimes,
+  computeQiblaBearing,
   formatCountdown,
   formatPrayerClock,
   getNextPrayer,
   type PrayerName,
 } from '@shared/prayer'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
+import QiblaCard from '@/components/prayer/QiblaCard.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
 const session = useSessionStore()
 
 const pickerOpen = ref(false)
+const qiblaOpen = ref(false)
 const now = ref(new Date())
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -74,6 +79,12 @@ const prayerRows = computed(() => {
   }))
 })
 
+const qiblaDeg = computed(() =>
+  hasLocation.value
+    ? Math.round(computeQiblaBearing(session.settings!.prayerLat!, session.settings!.prayerLon!))
+    : null,
+)
+
 const locationSummary = computed(() => {
   if (!session.settings) return ''
   if (session.settings.prayerCity) return session.settings.prayerCity
@@ -112,13 +123,24 @@ const locationSummary = computed(() => {
           </p>
           <p v-if="locationSummary" class="text-xs text-[var(--muted)]">{{ locationSummary }}</p>
         </div>
-        <button
-          type="button"
-          class="min-h-[36px] shrink-0 rounded-full border border-[var(--hairline)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
-          @click="pickerOpen = true"
-        >
-          {{ t('prayer.changeLocation') }}
-        </button>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <button
+            v-if="qiblaDeg !== null"
+            type="button"
+            class="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
+            @click="qiblaOpen = true"
+          >
+            <IconCompass class="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span dir="ltr">{{ `${qiblaDeg}°` }}</span>
+          </button>
+          <button
+            type="button"
+            class="min-h-[36px] rounded-full border border-[var(--hairline)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
+            @click="pickerOpen = true"
+          >
+            {{ t('prayer.changeLocation') }}
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-5 gap-1">
@@ -143,5 +165,12 @@ const locationSummary = computed(() => {
     </template>
 
     <LocationPickerModal v-model:open="pickerOpen" />
+    <Dialog v-model:open="qiblaOpen" :title="t('places.qiblaTitle')">
+      <QiblaCard
+        :lat="session.settings?.prayerLat ?? null"
+        :lon="session.settings?.prayerLon ?? null"
+        :city="session.settings?.prayerCity ?? null"
+      />
+    </Dialog>
   </Card>
 </template>

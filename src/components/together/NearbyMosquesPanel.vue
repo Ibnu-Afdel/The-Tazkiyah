@@ -6,6 +6,7 @@ import IconCrosshair from '~icons/ph/crosshair'
 import IconMapPin from '~icons/ph/map-pin'
 import { CITIES } from '@shared/cities'
 import type { NearbyMosqueItem } from '@shared/types'
+import QiblaCard from '@/components/prayer/QiblaCard.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
@@ -18,11 +19,17 @@ const session = useSessionStore()
 const loading = ref(false)
 const errorMsg = ref('')
 const mosques = ref<NearbyMosqueItem[] | null>(null)
+const activeCoords = ref<{ lat: number; lon: number } | null>(
+  session.settings?.prayerLat != null && session.settings?.prayerLon != null
+    ? { lat: session.settings.prayerLat, lon: session.settings.prayerLon }
+    : null,
+)
 const activeLabel = ref(session.settings?.prayerCity ?? '')
 
 async function fetchMosques(lat: number, lon: number, label = ''): Promise<void> {
   loading.value = true
   errorMsg.value = ''
+  activeCoords.value = { lat, lon }
   activeLabel.value = label
   try {
     const qs = new URLSearchParams({ lat: String(lat), lon: String(lon) })
@@ -72,6 +79,12 @@ onMounted(() => {
 
 <template>
   <div class="space-y-4">
+    <QiblaCard
+      :lat="activeCoords?.lat ?? null"
+      :lon="activeCoords?.lon ?? null"
+      :city="activeLabel"
+    />
+
     <Card class="space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div>

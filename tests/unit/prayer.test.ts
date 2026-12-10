@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CITIES } from '@shared/cities'
 import {
   computePrayerTimes,
+  computeQiblaBearing,
   formatCountdown,
   formatPrayerClock,
   getNextPrayer,
@@ -64,5 +65,20 @@ describe('shared/prayer', () => {
     expect(formatPrayerClock(times.maghrib, 'Asia/Riyadh')).toMatch(/^\d{2}:\d{2}$/)
     expect(roundCoord2(9.0349)).toBe(9.03)
     expect(CITIES.length).toBeGreaterThanOrEqual(20)
+  })
+
+  it('computes Qibla great-circle bearing accurately around the globe', () => {
+    // Addis Ababa -> slightly east of north (~5 deg)
+    const addis = computeQiblaBearing(9.03, 38.74)
+    expect(addis).toBeGreaterThan(2)
+    expect(addis).toBeLessThan(8)
+    // London -> ESE (~119 deg)
+    const london = computeQiblaBearing(51.51, -0.13)
+    expect(london).toBeGreaterThan(117)
+    expect(london).toBeLessThan(121)
+    // Tokyo -> WNW (~293 deg)
+    const tokyo = computeQiblaBearing(35.68, 139.77)
+    expect(tokyo).toBeGreaterThan(291)
+    expect(tokyo).toBeLessThan(295)
   })
 })
