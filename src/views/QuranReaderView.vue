@@ -7,6 +7,7 @@ import IconBookmarkSimple from '~icons/ph/bookmark-simple'
 import IconBookmarkSimpleFill from '~icons/ph/bookmark-simple-fill'
 import IconPlay from '~icons/ph/play'
 import ListenPlayer from '@/components/quran/ListenPlayer.vue'
+import MemorizePlayer from '@/components/quran/MemorizePlayer.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -44,7 +45,7 @@ const bookmarkedAyah = ref<number | null>(null)
 
 const wordModalAyah = ref<number | null>(null)
 const selectedWordIdx = ref<number | null>(null)
-const mode = ref<'read' | 'listen'>('read')
+const mode = ref<'read' | 'listen' | 'memorize'>('read')
 const playingAyah = ref<number | null>(null)
 const jumpAyah = ref<number | null>(null)
 
@@ -182,9 +183,9 @@ const modalTokens = computed(() => {
         </p>
       </Card>
 
-      <!-- Mode tabs: Read / Listen -->
+      <!-- Mode tabs: Read / Listen / Memorize -->
       <div
-        class="grid grid-cols-2 gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+        class="grid grid-cols-3 gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
       >
         <button
           type="button"
@@ -202,6 +203,14 @@ const modalTokens = computed(() => {
         >
           {{ t('quran.listenMode') }}
         </button>
+        <button
+          type="button"
+          class="min-h-[40px] rounded-[10px] text-sm font-semibold transition-colors"
+          :class="mode === 'memorize' ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted)]'"
+          @click="mode = 'memorize'"
+        >
+          {{ t('quran.memorizeMode') }}
+        </button>
       </div>
 
       <ListenPlayer
@@ -209,6 +218,13 @@ const modalTokens = computed(() => {
         :surah="meta.n"
         :surah-name="session.user?.lang === 'ar' ? meta.nameAr : meta.name"
         :jump-to-ayah="jumpAyah"
+        @active-ayah="onActiveAyahChange"
+      />
+
+      <MemorizePlayer
+        v-else-if="mode === 'memorize'"
+        :surah-name="session.user?.lang === 'ar' ? meta.nameAr : meta.name"
+        :ayahs="ayahs"
         @active-ayah="onActiveAyahChange"
       />
 

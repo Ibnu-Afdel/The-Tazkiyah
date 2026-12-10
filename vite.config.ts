@@ -70,6 +70,20 @@ export default defineConfig({
               },
             },
           },
+          {
+            urlPattern: ({ url }) => url.origin === 'https://cdn.islamic.network',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'tazkiyah-memorize-audio',
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+              expiration: {
+                maxEntries: 300,
+                maxAgeSeconds: 7 * 24 * 60 * 60,
+              },
+            },
+          },
         ],
       },
     }),
