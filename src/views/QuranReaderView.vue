@@ -286,20 +286,20 @@ const modalTokens = computed(() => {
       <Card
         v-if="mode === 'listen'"
         padding="none"
-        class="border-[var(--gold)]/35 bg-[var(--sand)]/55 p-3 dark:bg-[var(--surface)] sm:p-5"
+        class="border-[var(--gold)]/35 bg-[var(--sand)]/50 p-2.5 dark:bg-[var(--surface)] sm:p-4"
       >
         <div
-          class="rounded-[16px] border border-[var(--gold)]/25 bg-[var(--surface)]/80 px-4 py-5 dark:bg-[var(--surface-2)]/70 sm:px-6 sm:py-6"
+          class="rounded-[16px] border border-[var(--gold)]/30 bg-[var(--surface)]/90 px-4 py-5 dark:bg-[var(--surface-2)]/80 sm:px-6 sm:py-6"
         >
           <div class="mb-4 border-b border-[var(--gold)]/25 pb-3 text-center">
-            <p lang="ar" dir="rtl" class="font-quran text-2xl text-[var(--text)]">
+            <p lang="ar" dir="rtl" class="font-quran text-2xl leading-snug text-[var(--text)]">
               {{ meta.nameAr }}
             </p>
             <p
               v-if="meta.basmala"
               lang="ar"
               dir="rtl"
-              class="font-quran mt-1 text-xl text-[var(--muted)]"
+              class="font-quran mt-1 text-lg leading-relaxed text-[var(--muted)]"
             >
               {{ basmalaText }}
             </p>
@@ -308,38 +308,37 @@ const modalTokens = computed(() => {
           <p
             lang="ar"
             dir="rtl"
-            class="font-quran text-justify text-[25px] leading-[2.4] text-[var(--text)] [text-align-last:center] select-text"
+            class="font-quran text-[24px] leading-[2.05] text-[var(--text)] select-text sm:text-[26px]"
+            :class="ayahs.length <= 15 ? 'text-center' : 'text-right'"
           >
-            <span
-              v-for="ayah in ayahs"
-              :id="`ayah-${ayah.n}`"
-              :key="ayah.n"
-              class="inline rounded-[8px] px-1 py-0.5 transition-colors duration-200"
-              :class="
-                playingAyah === ayah.n
-                  ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]/35'
-                  : ''
-              "
-            >
-              <button
-                v-for="(token, wi) in splitArabicTokens(ayah.ar)"
-                :key="wi"
-                type="button"
-                class="inline rounded px-0.5 transition-colors hover:bg-[var(--accent)]/12"
-                @click="openWordModal(ayah.n, wi)"
+            <template v-for="ayah in ayahs" :key="ayah.n">
+              <span
+                :id="`ayah-${ayah.n}`"
+                class="inline rounded-[10px] px-1 py-0.5 [box-decoration-break:clone] transition-colors duration-200"
+                :class="
+                  playingAyah === ayah.n
+                    ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]/35'
+                    : ''
+                "
               >
-                {{ token }}{{ ' ' }}
-              </button>
-              <button
-                type="button"
-                :aria-label="`${t('quran.play')} ${ayah.n}`"
-                class="mx-1 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-1.5 text-[18px] leading-none text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/12"
-                @click="playFromAyah(ayah.n)"
-              >
-                <span>{{ `﴿${toArabicDigits(ayah.n)}﴾` }}</span>
-              </button>
-              {{ ' ' }}
-            </span>
+                <template v-for="(token, wi) in splitArabicTokens(ayah.ar)" :key="wi">
+                  <button
+                    type="button"
+                    class="inline rounded-[6px] px-0.5 py-0 font-normal transition-colors hover:bg-[var(--accent)]/12"
+                    @click="openWordModal(ayah.n, wi)"
+                  >
+                    {{ token }}</button>{{ ' ' }}
+                </template>
+                <button
+                  type="button"
+                  :aria-label="`${t('quran.play')} ${ayah.n}`"
+                  class="mx-0.5 inline-block rounded-full px-1 py-1 align-baseline text-[0.76em] leading-none text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/12"
+                  @click="playFromAyah(ayah.n)"
+                >
+                  {{ `﴿${toArabicDigits(ayah.n)}﴾` }}
+                </button> </span
+              >{{ ' ' }}
+            </template>
           </p>
         </div>
       </Card>
@@ -384,17 +383,16 @@ const modalTokens = computed(() => {
           <p
             lang="ar"
             dir="rtl"
-            class="font-quran min-h-[68px] text-[26px] leading-[2.25] text-[var(--text)] select-text"
+            class="font-quran min-h-[68px] text-[25px] leading-[2.05] text-[var(--text)] select-text sm:text-[26px]"
           >
-            <button
-              v-for="(token, wi) in splitArabicTokens(ayah.ar)"
-              :key="wi"
-              type="button"
-              class="inline rounded px-0.5 transition-colors hover:bg-[var(--accent)]/12"
-              @click="openWordModal(ayah.n, wi)"
-            >
-              {{ token }}{{ ' ' }}
-            </button>
+            <template v-for="(token, wi) in splitArabicTokens(ayah.ar)" :key="wi">
+              <button
+                type="button"
+                class="inline rounded-[6px] px-0.5 py-0 font-normal transition-colors hover:bg-[var(--accent)]/12"
+                @click="openWordModal(ayah.n, wi)"
+              >
+                {{ token }}</button>{{ ' ' }}
+            </template>
           </p>
 
           <p v-if="showTranslation" class="text-sm leading-relaxed text-[var(--muted)]">

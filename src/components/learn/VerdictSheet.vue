@@ -21,9 +21,13 @@ interface Props {
   source: string
   isLast: boolean
   questionId?: string
+  finishing?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  questionId: undefined,
+  finishing: false,
+})
 const emit = defineEmits<{
   'update:open': [value: boolean]
   retry: []
@@ -80,9 +84,25 @@ async function loadLearnMore(): Promise<void> {
     @update:open="emit('update:open', $event)"
   >
     <div class="space-y-4">
-      <div class="flex items-center gap-2.5">
-        <IconCheckCircle v-if="props.correct" class="h-6 w-6 shrink-0 text-[var(--accent)]" />
-        <IconXCircle v-else class="h-6 w-6 shrink-0 text-[var(--danger)]" />
+      <div
+        class="flex items-center gap-3 rounded-[14px] px-3.5 py-2.5"
+        :class="
+          props.correct
+            ? 'bg-[var(--accent-soft)] text-[var(--text)]'
+            : 'bg-[var(--danger)]/10 text-[var(--text)]'
+        "
+      >
+        <span
+          class="taz-badge-pop flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+          :class="
+            props.correct
+              ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+              : 'bg-[var(--danger)] text-[var(--danger-fg)]'
+          "
+        >
+          <IconCheckCircle v-if="props.correct" class="h-5 w-5" />
+          <IconXCircle v-else class="h-5 w-5" />
+        </span>
         <p class="text-sm font-semibold text-[var(--text)]">
           {{
             props.correct
@@ -178,8 +198,13 @@ async function loadLearnMore(): Promise<void> {
       <Button v-if="!props.correct && props.canRetry" block size="lg" @click="emit('retry')">
         {{ t('learn.tryAgain') }}
       </Button>
-      <Button v-else block size="lg" @click="emit('next')">
-        {{ props.isLast ? t('learn.finish') : t('learn.continue') }}
+      <Button v-else block size="lg" :disabled="props.finishing" @click="emit('next')">
+        <span
+          v-if="props.finishing"
+          aria-hidden="true"
+          class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+        <span>{{ props.isLast ? t('learn.finish') : t('learn.continue') }}</span>
       </Button>
     </div>
   </Dialog>

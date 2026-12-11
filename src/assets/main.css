@@ -209,19 +209,128 @@
   100% {
     transform: translateX(0);
   }
-  25% {
-    transform: translateX(-4px);
+  20% {
+    transform: translateX(-6px);
   }
-  50% {
-    transform: translateX(4px);
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes taz-select-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  60% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes taz-correct-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  45% {
+    transform: scale(1.028);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes taz-badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes taz-ring-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes taz-burst-particle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
   }
   75% {
-    transform: translateX(-2px);
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -48px), 0) scale(1) rotate(var(--rot, 120deg));
+  }
+}
+
+@keyframes taz-xp-glow {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
 .taz-shake {
-  animation: taz-shake-x 260ms var(--ease-out);
+  animation: taz-shake-x 320ms var(--ease-out);
+}
+
+.taz-select-pop {
+  animation: taz-select-pop 200ms var(--ease-out);
+}
+
+.taz-correct-pop {
+  animation: taz-correct-pop 340ms var(--ease-out);
+}
+
+.taz-badge-pop {
+  animation: taz-badge-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.taz-ring-pulse {
+  animation: taz-ring-pulse 760ms var(--ease-out) both;
+}
+
+.taz-burst-particle {
+  animation: taz-burst-particle 920ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.taz-xp-glow {
+  animation: taz-xp-glow 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .taz-stagger {
@@ -272,13 +381,22 @@
   .taz-sheet[data-state='open'],
   .taz-dialog[data-state='open'],
   .taz-pop,
-  .taz-stagger {
+  .taz-stagger,
+  .taz-badge-pop,
+  .taz-xp-glow {
     animation: taz-fade-in 150ms ease forwards;
     transform: none;
   }
 
-  .taz-shake {
+  .taz-shake,
+  .taz-select-pop,
+  .taz-correct-pop {
     animation: none;
+  }
+
+  .taz-ring-pulse,
+  .taz-burst-particle {
+    display: none;
   }
 
   .taz-step-enter-active,

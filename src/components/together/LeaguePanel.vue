@@ -110,7 +110,7 @@ onMounted(() => {
         <!-- Pending season rewards banner -->
         <Card
           v-if="league.pendingReward"
-          class="space-y-3 border-[var(--gold)]/50 bg-[var(--gold)]/10"
+          class="taz-pop space-y-3 border-[var(--gold)]/50 bg-[var(--gold)]/10"
         >
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -130,7 +130,12 @@ onMounted(() => {
               </div>
             </div>
             <Button size="sm" :disabled="claiming" @click="claimRewards">
-              {{ t('leagues.claimAction') }}
+              <span
+                v-if="claiming"
+                aria-hidden="true"
+                class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+              />
+              <span>{{ t('leagues.claimAction') }}</span>
             </Button>
           </div>
         </Card>
@@ -178,11 +183,13 @@ onMounted(() => {
               <span
                 class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums"
                 :class="
-                  row.zone === 'promote'
-                    ? 'bg-[var(--accent)]/15 text-[var(--accent)]'
-                    : row.zone === 'demote'
-                      ? 'bg-[var(--danger)]/15 text-[var(--danger)]'
-                      : 'bg-[var(--bg)] text-[var(--muted)]'
+                  row.rank === 1
+                    ? 'bg-[var(--gold)]/25 text-[var(--gold-fg)] dark:text-[var(--gold)]'
+                    : row.zone === 'promote'
+                      ? 'bg-[var(--accent)]/15 text-[var(--accent)]'
+                      : row.zone === 'demote'
+                        ? 'bg-[var(--danger)]/15 text-[var(--danger)]'
+                        : 'bg-[var(--bg)] text-[var(--muted)]'
                 "
               >
                 {{ row.rank }}
@@ -248,7 +255,14 @@ onMounted(() => {
           >
             <div class="flex min-w-0 items-center gap-3">
               <span
-                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--bg)] text-xs font-bold tabular-nums text-[var(--muted)]"
+                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums"
+                :class="
+                  entry.rank === 1
+                    ? 'bg-[var(--gold)]/25 text-[var(--gold-fg)] dark:text-[var(--gold)]'
+                    : entry.rank <= 3
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'bg-[var(--bg)] text-[var(--muted)]'
+                "
               >
                 {{ entry.rank }}
               </span>

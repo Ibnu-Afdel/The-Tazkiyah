@@ -39,7 +39,7 @@ async function turnOffPreview(): Promise<void> {
 
 <template>
   <div
-    class="min-h-dvh bg-[var(--bg)] pt-[env(safe-area-inset-top)] text-[var(--text)]"
+    class="min-h-dvh bg-[var(--bg)] pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-[var(--text)]"
     :class="
       showTabs ? 'pb-[calc(72px+env(safe-area-inset-bottom))]' : 'pb-[env(safe-area-inset-bottom)]'
     "

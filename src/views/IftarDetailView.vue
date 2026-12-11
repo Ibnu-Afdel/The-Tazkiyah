@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import IconArrowSquareOut from '~icons/ph/arrow-square-out'
+import IconCheck from '~icons/ph/check'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconClock from '~icons/ph/clock'
 import IconFlag from '~icons/ph/flag'
@@ -549,38 +550,47 @@ async function confirmBlockHost(): Promise<void> {
 
         <div class="space-y-2">
           <p class="text-sm font-semibold">{{ t('iftar.detail.noteLabel') }}</p>
-          <div class="flex flex-wrap gap-2">
+          <div
+            class="max-h-60 divide-y divide-[var(--hairline)] overflow-y-auto overscroll-contain rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)]"
+          >
             <button
               type="button"
-              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
+              class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm transition-colors"
               :class="
                 guestNote === null
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+                  ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                  : 'font-medium text-[var(--text)]'
               "
               @click="guestNote = null"
             >
-              {{ t('iftar.detail.noNote') }}
+              <span>{{ t('iftar.detail.noNote') }}</span>
+              <IconCheck v-if="guestNote === null" class="h-4 w-4 shrink-0 text-[var(--accent)]" />
             </button>
             <button
               v-for="nid in IFTAR_GUEST_NOTES"
               :key="nid"
               type="button"
-              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
+              class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm transition-colors"
               :class="
                 guestNote === nid
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+                  ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                  : 'font-medium text-[var(--text)]'
               "
               @click="guestNote = nid"
             >
-              {{ t(`iftar.guestNotes.${nid}`) }}
+              <span>{{ t(`iftar.guestNotes.${nid}`) }}</span>
+              <IconCheck v-if="guestNote === nid" class="h-4 w-4 shrink-0 text-[var(--accent)]" />
             </button>
           </div>
         </div>
 
-        <Button block :disabled="submitting || !session.online" @click="submitRequest">
-          {{ t('iftar.detail.sendRequest') }}
+        <Button block size="lg" :disabled="submitting || !session.online" @click="submitRequest">
+          <span
+            v-if="submitting"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ t('iftar.detail.sendRequest') }}</span>
         </Button>
       </div>
     </Dialog>
@@ -603,21 +613,24 @@ async function confirmBlockHost(): Promise<void> {
     </Dialog>
 
     <Dialog v-model:open="reportOpen" :sheet="true" :title="t('iftar.detail.reportTitle')">
-      <div class="mt-3 space-y-3">
-        <div class="grid grid-cols-2 gap-2">
+      <div class="mt-3 space-y-4">
+        <div
+          class="divide-y divide-[var(--hairline)] overflow-hidden rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)]"
+        >
           <button
             v-for="r in IFTAR_REPORT_REASONS"
             :key="r"
             type="button"
-            class="min-h-[44px] rounded-[12px] border px-3 text-sm font-semibold transition-colors"
+            class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm transition-colors"
             :class="
               reportReason === r
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+                ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                : 'font-medium text-[var(--text)]'
             "
             @click="reportReason = r"
           >
-            {{ t(`iftar.detail.reportReasons.${r}`) }}
+            <span>{{ t(`iftar.detail.reportReasons.${r}`) }}</span>
+            <IconCheck v-if="reportReason === r" class="h-4 w-4 shrink-0 text-[var(--accent)]" />
           </button>
         </div>
         <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
@@ -631,6 +644,7 @@ async function confirmBlockHost(): Promise<void> {
 
     <Dialog
       v-model:open="blockOpen"
+      :sheet="true"
       :title="t('iftar.detail.blockConfirmTitle')"
       :description="t('iftar.detail.blockConfirmBody')"
     >

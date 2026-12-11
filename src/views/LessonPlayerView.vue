@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
+import IconCheckCircle from '~icons/ph/check-circle'
 import IconX from '~icons/ph/x'
 import type { LessonFile, QuestionItem } from '@shared/contentSchema'
 import type { GradeAnswerResponse, XpResult } from '@shared/types'
@@ -56,6 +57,19 @@ const xpResult = ref<XpResult | null>(null)
 
 const confirmLeaveOpen = ref(false)
 const allowLeave = ref(false)
+let verdictTimer: ReturnType<typeof setTimeout> | null = null
+
+function openVerdictSoon(): void {
+  if (verdictTimer !== null) clearTimeout(verdictTimer)
+  verdictTimer = setTimeout(() => {
+    verdictOpen.value = true
+    verdictTimer = null
+  }, 210)
+}
+
+onUnmounted(() => {
+  if (verdictTimer !== null) clearTimeout(verdictTimer)
+})
 
 const currentStep = computed(() => lesson.value?.steps[stepIndex.value] ?? null)
 const totalSteps = computed(() => lesson.value?.steps.length ?? 0)
@@ -127,13 +141,13 @@ async function handleCheck(): Promise<void> {
         firstTryCorrectCount.value++
       }
       answers.value.push({ questionId: q.id, choiceId: choice, attempts: attempt })
-      verdictOpen.value = true
+      openVerdictSoon()
     } else if (attempt === 1) {
       verdictCorrect.value = false
       verdictCanRetry.value = true
       wrongChoiceIds.value = [...wrongChoiceIds.value, choice]
       selectedChoiceId.value = null
-      verdictOpen.value = true
+      openVerdictSoon()
     } else {
       verdictCorrect.value = false
       verdictCanRetry.value = false
@@ -145,7 +159,7 @@ async function handleCheck(): Promise<void> {
         choiceId: res.correctId ?? choice,
         attempts: attempt,
       })
-      verdictOpen.value = true
+      openVerdictSoon()
     }
   } finally {
     checking.value = false
@@ -157,6 +171,7 @@ function handleRetry(): void {
 }
 
 async function advanceStep(): Promise<void> {
+  if (finishing.value) return
   verdictOpen.value = false
   if (stepIndex.value + 1 < totalSteps.value) {
     stepIndex.value++
@@ -171,7 +186,7 @@ async function advanceStep(): Promise<void> {
       body: { answers: answers.value },
     })
     session.applyXpResult(result)
-    await learn.loadLearnData(true)
+    void learn.loadLearnData(true)
     xpResult.value = result
   } finally {
     finishing.value = false
@@ -233,6 +248,25 @@ onBeforeRouteLeave(() => {
         }
       "
     />
+
+    <div
+      v-else-if="finishing"
+      class="flex flex-1 flex-col items-center justify-center gap-4 py-12 text-center"
+    >
+      <div class="relative flex h-20 w-20 items-center justify-center">
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 animate-ping rounded-full bg-[var(--accent)]/20"
+        />
+        <span
+          aria-hidden="true"
+          class="relative flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"
+        >
+          <IconCheckCircle class="h-8 w-8 animate-pulse" />
+        </span>
+      </div>
+      <p class="text-base font-semibold text-[var(--text)]">{{ t('learn.lessonComplete') }}</p>
+    </div>
 
     <template v-else-if="currentStep">
       <div class="space-y-4">
@@ -301,11 +335,21 @@ onBeforeRouteLeave(() => {
           :disabled="!selectedChoiceId || checking"
           @click="handleCheck"
         >
-          {{ t('learn.checkAnswer') }}
+          <span
+            v-if="checking"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ t('learn.checkAnswer') }}</span>
         </Button>
 
         <Button v-else block size="lg" :disabled="finishing" @click="advanceStep">
-          {{ stepIndex + 1 === totalSteps ? t('learn.finish') : t('learn.continue') }}
+          <span
+            v-if="finishing"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ stepIndex + 1 === totalSteps ? t('learn.finish') : t('learn.continue') }}</span>
         </Button>
       </div>
 
@@ -318,6 +362,7 @@ onBeforeRouteLeave(() => {
         :source="currentQuestion.source"
         :question-id="currentQuestion.id"
         :is-last="stepIndex + 1 === totalSteps"
+        :finishing="finishing"
         @retry="handleRetry"
         @next="advanceStep"
       />

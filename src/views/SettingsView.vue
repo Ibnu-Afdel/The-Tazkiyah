@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
+import IconCaretRight from '~icons/ph/caret-right'
+import IconCheck from '~icons/ph/check'
 import { MAX_REST_DAYS_PER_MONTH } from '@shared/constants'
 import type {
   Appearance,
@@ -24,6 +26,7 @@ import { useSessionStore } from '@/stores/session'
 const { t } = useI18n()
 const router = useRouter()
 const session = useSessionStore()
+
 const locationOpen = ref(false)
 const quranBusy = ref(false)
 const pushBusy = ref(false)
@@ -33,6 +36,17 @@ const takingRest = ref(false)
 const confirmDelete = ref(false)
 const deleting = ref(false)
 const nicknameInput = ref(session.user?.nickname ?? '')
+
+// Picker sheets
+const langSheetOpen = ref(false)
+const appearanceSheetOpen = ref(false)
+const goalSheetOpen = ref(false)
+const hijriSheetOpen = ref(false)
+const previewDaySheetOpen = ref(false)
+const methodSheetOpen = ref(false)
+const asrSheetOpen = ref(false)
+const reminderHourSheetOpen = ref(false)
+const boardNameSheetOpen = ref(false)
 
 const isIosNeedsInstall = computed(() => {
   if (typeof navigator === 'undefined' || typeof window === 'undefined') return false
@@ -131,6 +145,7 @@ async function togglePush(enable: boolean): Promise<void> {
 }
 
 async function setReminderHour(hour: number): Promise<void> {
+  reminderHourSheetOpen.value = false
   await session.updateSettings({ reminder_hour: hour })
 }
 
@@ -165,6 +180,43 @@ const hijriOffsets: { value: -1 | 0 | 1; labelKey: string }[] = [
 ]
 const previewDays = [1, 5, 15, 21, 27, 29, 30]
 
+const currentLanguageLabel = computed(() => {
+  const found = languages.find((l) => l.id === session.user?.lang)
+  return found ? t(found.labelKey) : ''
+})
+
+const currentAppearanceLabel = computed(() => {
+  const mode = session.settings?.appearance ?? 'auto'
+  return t(`settings.appearances.${mode}`)
+})
+
+const currentGoalLabel = computed(() => {
+  const val = session.settings?.dailyGoal ?? 30
+  const found = goals.find((g) => g.value === val)
+  return found ? `${t(found.labelKey)} (${val})` : String(val)
+})
+
+const currentHijriLabel = computed(() => {
+  const val = session.settings?.hijriAdjust ?? 0
+  const found = hijriOffsets.find((o) => o.value === val)
+  return found ? t(found.labelKey) : '0'
+})
+
+const currentPrayerMethodLabel = computed(() => {
+  const m = session.settings?.prayerMethod ?? 'MWL'
+  return t(`prayer.methods.${m}`)
+})
+
+const currentAsrLabel = computed(() => {
+  const a = session.settings?.asrMethod ?? 'standard'
+  return t(`prayer.asr.${a}`)
+})
+
+const currentReminderHourLabel = computed(() => {
+  const h = session.settings?.reminderHour ?? 19
+  return `${String(h).padStart(2, '0')}:00`
+})
+
 const locationLabel = computed(() => {
   const s = session.settings
   if (!s) return ''
@@ -176,16 +228,19 @@ const locationLabel = computed(() => {
 })
 
 async function setLanguage(lang: Lang): Promise<void> {
+  langSheetOpen.value = false
   if (session.user?.lang === lang) return
   await session.updateProfile({ lang })
 }
 
 async function setAppearance(appearance: Appearance): Promise<void> {
+  appearanceSheetOpen.value = false
   if (session.settings?.appearance === appearance) return
   await session.updateSettings({ appearance })
 }
 
 async function setGoal(dailyGoal: DailyGoal): Promise<void> {
+  goalSheetOpen.value = false
   if (session.settings?.dailyGoal === dailyGoal) return
   await session.updateSettings({ daily_goal: dailyGoal })
 }
@@ -195,16 +250,19 @@ async function setEthiopian(show: boolean): Promise<void> {
 }
 
 async function setPrayerMethod(method: PrayerMethod): Promise<void> {
+  methodSheetOpen.value = false
   if (session.settings?.prayerMethod === method) return
   await session.updateSettings({ prayer_method: method })
 }
 
 async function setAsrMethod(asr: AsrMethod): Promise<void> {
+  asrSheetOpen.value = false
   if (session.settings?.asrMethod === asr) return
   await session.updateSettings({ asr_method: asr })
 }
 
 async function setHijriAdjust(adjust: -1 | 0 | 1): Promise<void> {
+  hijriSheetOpen.value = false
   if (session.settings?.hijriAdjust === adjust) return
   await session.updateSettings({ hijri_adjust: adjust })
 }
@@ -214,6 +272,7 @@ async function toggleRamadanPreview(enabled: boolean): Promise<void> {
 }
 
 async function setPreviewDay(day: number): Promise<void> {
+  previewDaySheetOpen.value = false
   if (session.settings?.ramadanPreviewDay === day) return
   await session.updateSettings({ ramadan_preview_day: day })
 }
@@ -279,6 +338,9 @@ async function setNameMode(mode: NameMode): Promise<void> {
       ...(mode === 'nickname' ? { nickname: nicknameInput.value.trim() } : {}),
     })
     toast.success(t('settings.saved'))
+    if (mode !== 'nickname') {
+      boardNameSheetOpen.value = false
+    }
   } catch {
     // Error & rollback handled in updateProfile
   } finally {
@@ -292,6 +354,7 @@ async function saveNickname(): Promise<void> {
   try {
     await session.updateProfile({ name_mode: 'nickname', nickname: nicknameInput.value.trim() })
     toast.success(t('settings.saved'))
+    boardNameSheetOpen.value = false
   } catch {
     // Error & rollback handled in updateProfile
   } finally {
@@ -317,373 +380,611 @@ async function handleDeleteAccount(): Promise<void> {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <Card class="space-y-4">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.appSection') }}</h2>
+  <div class="space-y-5">
+    <!-- App section -->
+    <section class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('settings.appSection') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="langSheetOpen = true"
+        >
+          <span class="text-sm font-medium text-[var(--text)]">{{ t('settings.language') }}</span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span>{{ currentLanguageLabel }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
 
-      <div class="space-y-2">
-        <p class="text-sm font-medium">{{ t('settings.language') }}</p>
-        <div class="grid grid-cols-3 gap-2">
-          <button
-            v-for="item in languages"
-            :key="item.id"
-            type="button"
-            class="min-h-[44px] rounded-[14px] border px-2 py-2 text-sm font-semibold transition-colors"
-            :class="
-              session.user?.lang === item.id
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setLanguage(item.id)"
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="appearanceSheetOpen = true"
+        >
+          <span class="text-sm font-medium text-[var(--text)]">{{ t('settings.appearance') }}</span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span>{{ currentAppearanceLabel }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+      </Card>
+    </section>
+
+    <!-- Practice section -->
+    <section class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('settings.practiceSection') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <button
+          type="button"
+          :disabled="!session.online"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start disabled:opacity-60"
+          @click="goalSheetOpen = true"
+        >
+          <span class="text-sm font-medium text-[var(--text)]">{{ t('settings.dailyGoal') }}</span>
+          <span
+            class="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums text-[var(--accent)]"
           >
-            {{ t(item.labelKey) }}
-          </button>
-        </div>
-      </div>
+            <span>{{ currentGoalLabel }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
 
-      <div class="space-y-2">
-        <p class="text-sm font-medium">{{ t('settings.appearance') }}</p>
-        <div class="grid grid-cols-3 gap-2">
-          <button
-            v-for="mode in appearances"
-            :key="mode"
-            type="button"
-            class="min-h-[44px] rounded-[14px] border px-2 py-2 text-sm font-semibold transition-colors"
-            :class="
-              session.settings?.appearance === mode
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setAppearance(mode)"
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-medium text-[var(--text)]">{{ t('today.restDayAction') }}</p>
+            <p class="text-xs text-[var(--muted)]">
+              {{ t('today.restRemaining', restRemaining) }}
+            </p>
+          </div>
+          <Button
+            size="sm"
+            variant="secondary"
+            class="shrink-0"
+            :disabled="!canTakeRest || takingRest"
+            @click="handleRestDay"
           >
-            {{ t(`settings.appearances.${mode}`) }}
-          </button>
+            {{ t('today.restDayAction') }}
+          </Button>
         </div>
-      </div>
-    </Card>
+      </Card>
+    </section>
 
-    <Card class="space-y-3">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.practiceSection') }}</h2>
-      <p class="text-sm font-medium">{{ t('settings.dailyGoal') }}</p>
-      <div class="grid grid-cols-3 gap-2">
+    <!-- Prayer section -->
+    <section class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('prayer.title') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="locationOpen = true"
+        >
+          <span class="shrink-0 text-sm font-medium text-[var(--text)]">{{
+            t('prayer.locationLabel')
+          }}</span>
+          <span
+            class="flex min-w-0 max-w-[60%] items-center gap-1.5 text-sm font-medium text-[var(--accent)]"
+          >
+            <span class="truncate">{{ locationLabel }}</span>
+            <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="methodSheetOpen = true"
+        >
+          <span class="shrink-0 text-sm font-medium text-[var(--text)]">{{
+            t('prayer.methodLabel')
+          }}</span>
+          <span
+            class="flex min-w-0 max-w-[55%] items-center gap-1.5 text-sm font-medium text-[var(--accent)]"
+          >
+            <span class="truncate">{{ currentPrayerMethodLabel }}</span>
+            <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="asrSheetOpen = true"
+        >
+          <span class="text-sm font-medium text-[var(--text)]">{{ t('prayer.asrLabel') }}</span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span>{{ currentAsrLabel }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+      </Card>
+    </section>
+
+    <!-- Dates & Calendar section -->
+    <section class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('settings.datesSection') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="hijriSheetOpen = true"
+        >
+          <span class="text-sm font-medium text-[var(--text)]">{{
+            t('settings.hijriAdjust')
+          }}</span>
+          <span
+            class="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums text-[var(--accent)]"
+          >
+            <span>{{ currentHijriLabel }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <div class="flex min-h-[54px] items-center justify-between gap-3 px-4 py-2.5">
+          <span class="text-sm font-medium text-[var(--text)]">{{
+            t('settings.showEthiopian')
+          }}</span>
+          <Switch
+            :model-value="Boolean(session.settings?.showEthiopian)"
+            :label="t('settings.showEthiopian')"
+            @update:model-value="setEthiopian"
+          />
+        </div>
+
+        <template v-if="session.flags.demo">
+          <div class="flex min-h-[54px] items-center justify-between gap-3 px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-[var(--text)]">
+                {{ t('settings.ramadanPreviewTitle') }}
+              </p>
+              <p class="mt-0.5 text-xs text-[var(--muted)]">
+                {{ t('settings.ramadanPreviewDesc') }}
+              </p>
+            </div>
+            <Switch
+              :model-value="session.settings?.ramadanPreviewDay != null"
+              :label="t('settings.ramadanPreviewToggle')"
+              @update:model-value="toggleRamadanPreview"
+            />
+          </div>
+
+          <button
+            v-if="session.settings?.ramadanPreviewDay != null"
+            type="button"
+            class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+            @click="previewDaySheetOpen = true"
+          >
+            <span class="text-sm font-medium text-[var(--text)]">{{
+              t('settings.ramadanPreviewDayLabel')
+            }}</span>
+            <span
+              class="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums text-[var(--accent)]"
+            >
+              <span>{{
+                t('settings.ramadanPreviewDayPill', { day: session.settings.ramadanPreviewDay })
+              }}</span>
+              <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+            </span>
+          </button>
+        </template>
+      </Card>
+    </section>
+
+    <!-- Reminders section -->
+    <section v-if="session.flags.push" class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('settings.remindersTitle') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <p v-if="isIosNeedsInstall" class="px-4 py-3 text-xs text-[var(--muted)]">
+          {{ t('settings.remindersIosHint') }}
+        </p>
+
+        <template v-else>
+          <div class="flex min-h-[54px] items-center justify-between gap-3 px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-[var(--text)]">
+                {{ t('settings.remindersEnable') }}
+              </p>
+              <p class="text-xs text-[var(--muted)]">{{ t('settings.remindersSubtitle') }}</p>
+            </div>
+            <Switch
+              :model-value="pushSubscribed"
+              :label="t('settings.remindersEnable')"
+              :disabled="pushBusy"
+              @update:model-value="togglePush"
+            />
+          </div>
+
+          <template v-if="pushSubscribed">
+            <button
+              type="button"
+              class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+              @click="reminderHourSheetOpen = true"
+            >
+              <span class="text-sm font-medium text-[var(--text)]">{{
+                t('settings.reminderHour')
+              }}</span>
+              <span
+                class="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums text-[var(--accent)]"
+              >
+                <span dir="ltr">{{ currentReminderHourLabel }}</span>
+                <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+              </span>
+            </button>
+
+            <div class="flex min-h-[54px] items-center justify-between gap-3 px-4 py-2.5">
+              <span class="text-sm font-medium text-[var(--text)]">{{
+                t('settings.streakNudge')
+              }}</span>
+              <Switch
+                :model-value="Boolean(session.settings?.streakNudge)"
+                :label="t('settings.streakNudge')"
+                @update:model-value="setStreakNudge"
+              />
+            </div>
+          </template>
+        </template>
+      </Card>
+    </section>
+
+    <!-- Account & Profile section -->
+    <section class="space-y-2">
+      <h2 class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        {{ t('settings.accountSection') }}
+      </h2>
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="boardNameSheetOpen = true"
+        >
+          <span class="shrink-0 text-sm font-medium text-[var(--text)]">{{
+            t('settings.boardNameTitle')
+          }}</span>
+          <span
+            class="flex min-w-0 max-w-[55%] items-center gap-1.5 text-sm font-medium text-[var(--accent)]"
+          >
+            <span dir="auto" class="truncate">{{ session.user?.displayName }}</span>
+            <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <div
+          v-if="session.flags.quranId"
+          class="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+        >
+          <p v-if="session.user?.quranName" class="min-w-0 truncate text-sm font-medium">
+            {{ t('settings.quranConnectedAs', { name: session.user.quranName }) }}
+          </p>
+          <p v-else class="min-w-0 flex-1 text-xs text-[var(--muted)]">
+            {{ t('settings.connectSyncHint') }}
+          </p>
+          <Button
+            v-if="session.user?.quranName"
+            size="sm"
+            variant="secondary"
+            :disabled="quranBusy"
+            @click="disconnectQuranCom"
+          >
+            {{ t('settings.disconnectQuran') }}
+          </Button>
+          <Button
+            v-else
+            size="sm"
+            variant="secondary"
+            :disabled="quranBusy"
+            @click="connectQuranCom"
+          >
+            {{ t('settings.connectQuran') }}
+          </Button>
+        </div>
+
+        <div class="space-y-3 px-4 py-3">
+          <p class="text-xs text-[var(--muted)]">
+            {{ t('settings.guestHint') }}
+          </p>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <Button variant="secondary" size="sm" class="flex-1" @click="handleSignOut">
+              {{ t('me.signOut') }}
+            </Button>
+            <Button variant="soft-danger" size="sm" class="flex-1" @click="confirmDelete = true">
+              {{ t('me.deleteAccount') }}
+            </Button>
+          </div>
+        </div>
+      </Card>
+    </section>
+
+    <LocationPickerModal v-model:open="locationOpen" />
+
+    <!-- Sheet: Language -->
+    <Dialog v-model:open="langSheetOpen" :sheet="true" :title="t('settings.language')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="item in languages"
+          :key="item.id"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            session.user?.lang === item.id
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setLanguage(item.id)"
+        >
+          <span>{{ t(item.labelKey) }}</span>
+          <IconCheck v-if="session.user?.lang === item.id" class="h-4 w-4 text-[var(--accent)]" />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Appearance -->
+    <Dialog v-model:open="appearanceSheetOpen" :sheet="true" :title="t('settings.appearance')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="mode in appearances"
+          :key="mode"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            session.settings?.appearance === mode
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setAppearance(mode)"
+        >
+          <span>{{ t(`settings.appearances.${mode}`) }}</span>
+          <IconCheck
+            v-if="session.settings?.appearance === mode"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Daily Goal -->
+    <Dialog v-model:open="goalSheetOpen" :sheet="true" :title="t('settings.dailyGoal')">
+      <div class="divide-y divide-[var(--hairline)]">
         <button
           v-for="goal in goals"
           :key="goal.value"
           type="button"
-          :disabled="!session.online"
-          class="min-h-[44px] rounded-[14px] border px-2 py-2 text-sm font-semibold tabular-nums transition-colors disabled:opacity-60"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm tabular-nums"
           :class="
             session.settings?.dailyGoal === goal.value
-              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
           "
           @click="setGoal(goal.value)"
         >
-          {{ t(goal.labelKey) }} ({{ goal.value }})
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="min-w-0 flex-1">
-          <p class="text-sm font-medium">{{ t('today.restDayAction') }}</p>
-          <p class="text-xs text-[var(--muted)]">{{ t('today.restRemaining', restRemaining) }}</p>
-        </div>
-        <Button
-          size="sm"
-          variant="secondary"
-          class="shrink-0"
-          :disabled="!canTakeRest || takingRest"
-          @click="handleRestDay"
-        >
-          {{ t('today.restDayAction') }}
-        </Button>
-      </div>
-    </Card>
-
-    <Card class="space-y-4">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.datesSection') }}</h2>
-      <div class="space-y-2">
-        <p class="text-sm font-medium">{{ t('settings.hijriAdjust') }}</p>
-        <div class="grid grid-cols-3 gap-2">
-          <button
-            v-for="opt in hijriOffsets"
-            :key="opt.value"
-            type="button"
-            class="min-h-[44px] rounded-[12px] border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors"
-            :class="
-              session.settings?.hijriAdjust === opt.value
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setHijriAdjust(opt.value)"
-          >
-            {{ t(opt.labelKey) }}
-          </button>
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-3">
-        <span class="text-sm font-medium">{{ t('settings.showEthiopian') }}</span>
-        <Switch
-          :model-value="Boolean(session.settings?.showEthiopian)"
-          :label="t('settings.showEthiopian')"
-          @update:model-value="setEthiopian"
-        />
-      </div>
-    </Card>
-
-    <Card v-if="session.flags.demo" class="space-y-3">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <h2 class="text-sm font-semibold text-[var(--text)]">
-            {{ t('settings.ramadanPreviewTitle') }}
-          </h2>
-          <p class="mt-0.5 text-xs text-[var(--muted)]">
-            {{ t('settings.ramadanPreviewDesc') }}
-          </p>
-        </div>
-        <Switch
-          :model-value="session.settings?.ramadanPreviewDay != null"
-          :label="t('settings.ramadanPreviewToggle')"
-          @update:model-value="toggleRamadanPreview"
-        />
-      </div>
-      <div v-if="session.settings?.ramadanPreviewDay != null" class="space-y-2 pt-1">
-        <p class="text-xs font-medium text-[var(--muted)]">
-          {{ t('settings.ramadanPreviewDayLabel') }}
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="day in previewDays"
-            :key="day"
-            type="button"
-            class="min-h-[44px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
-            :class="
-              session.settings?.ramadanPreviewDay === day
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setPreviewDay(day)"
-          >
-            {{ t('settings.ramadanPreviewDayPill', { day }) }}
-          </button>
-        </div>
-      </div>
-    </Card>
-
-    <Card class="space-y-4">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('prayer.title') }}</h2>
-
-      <div class="flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-sm font-medium">{{ t('prayer.locationLabel') }}</p>
-          <p class="truncate text-xs text-[var(--muted)]">{{ locationLabel }}</p>
-        </div>
-        <Button size="sm" variant="secondary" @click="locationOpen = true">
-          {{ t('prayer.changeLocation') }}
-        </Button>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-sm font-medium">{{ t('prayer.methodLabel') }}</p>
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="m in prayerMethods"
-            :key="m"
-            type="button"
-            class="min-h-[44px] rounded-[12px] border px-3.5 py-2 text-xs font-semibold transition-colors"
-            :class="
-              session.settings?.prayerMethod === m
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setPrayerMethod(m)"
-          >
-            {{ t(`prayer.methods.${m}`) }}
-          </button>
-        </div>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-sm font-medium">{{ t('prayer.asrLabel') }}</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button
-            v-for="a in asrMethods"
-            :key="a"
-            type="button"
-            class="min-h-[44px] rounded-[14px] border px-3 py-2 text-sm font-semibold transition-colors"
-            :class="
-              session.settings?.asrMethod === a
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="setAsrMethod(a)"
-          >
-            {{ t(`prayer.asr.${a}`) }}
-          </button>
-        </div>
-      </div>
-    </Card>
-
-    <LocationPickerModal v-model:open="locationOpen" />
-
-    <Card v-if="session.flags.push" class="space-y-4">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.remindersTitle') }}</h2>
-
-      <p v-if="isIosNeedsInstall" class="text-xs text-[var(--muted)]">
-        {{ t('settings.remindersIosHint') }}
-      </p>
-
-      <template v-else>
-        <div class="flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-sm font-medium">{{ t('settings.remindersEnable') }}</p>
-            <p class="text-xs text-[var(--muted)]">{{ t('settings.remindersSubtitle') }}</p>
-          </div>
-          <Switch
-            :model-value="pushSubscribed"
-            :label="t('settings.remindersEnable')"
-            :disabled="pushBusy"
-            @update:model-value="togglePush"
+          <span>{{ t(goal.labelKey) }} ({{ goal.value }})</span>
+          <IconCheck
+            v-if="session.settings?.dailyGoal === goal.value"
+            class="h-4 w-4 text-[var(--accent)]"
           />
-        </div>
+        </button>
+      </div>
+    </Dialog>
 
-        <template v-if="pushSubscribed">
-          <div class="space-y-2">
-            <p class="text-xs font-medium text-[var(--muted)]">{{ t('settings.reminderHour') }}</p>
-            <div class="flex flex-wrap gap-1.5">
-              <button
-                v-for="h in reminderHours"
-                :key="h"
-                type="button"
-                class="min-h-[36px] rounded-[10px] border px-2.5 text-xs font-semibold tabular-nums transition-colors"
-                :class="
-                  session.settings?.reminderHour === h
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-                "
-                @click="setReminderHour(h)"
-              >
-                <span dir="ltr">{{ `${String(h).padStart(2, '0')}:00` }}</span>
-              </button>
-            </div>
-          </div>
+    <!-- Sheet: Prayer Method -->
+    <Dialog v-model:open="methodSheetOpen" :sheet="true" :title="t('prayer.methodLabel')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="m in prayerMethods"
+          :key="m"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            session.settings?.prayerMethod === m
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setPrayerMethod(m)"
+        >
+          <span>{{ t(`prayer.methods.${m}`) }}</span>
+          <IconCheck
+            v-if="session.settings?.prayerMethod === m"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
 
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-sm font-medium">{{ t('settings.streakNudge') }}</span>
-            <Switch
-              :model-value="Boolean(session.settings?.streakNudge)"
-              :label="t('settings.streakNudge')"
-              @update:model-value="setStreakNudge"
+    <!-- Sheet: Asr Method -->
+    <Dialog v-model:open="asrSheetOpen" :sheet="true" :title="t('prayer.asrLabel')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="a in asrMethods"
+          :key="a"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            session.settings?.asrMethod === a
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setAsrMethod(a)"
+        >
+          <span>{{ t(`prayer.asr.${a}`) }}</span>
+          <IconCheck
+            v-if="session.settings?.asrMethod === a"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Hijri Offset -->
+    <Dialog v-model:open="hijriSheetOpen" :sheet="true" :title="t('settings.hijriAdjust')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="opt in hijriOffsets"
+          :key="opt.value"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm tabular-nums"
+          :class="
+            session.settings?.hijriAdjust === opt.value
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setHijriAdjust(opt.value)"
+        >
+          <span>{{ t(opt.labelKey) }}</span>
+          <IconCheck
+            v-if="session.settings?.hijriAdjust === opt.value"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Ramadan Preview Day -->
+    <Dialog
+      v-model:open="previewDaySheetOpen"
+      :sheet="true"
+      :title="t('settings.ramadanPreviewDayLabel')"
+    >
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="day in previewDays"
+          :key="day"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm tabular-nums"
+          :class="
+            session.settings?.ramadanPreviewDay === day
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setPreviewDay(day)"
+        >
+          <span>{{ t('settings.ramadanPreviewDayPill', { day }) }}</span>
+          <IconCheck
+            v-if="session.settings?.ramadanPreviewDay === day"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Reminder Hour -->
+    <Dialog v-model:open="reminderHourSheetOpen" :sheet="true" :title="t('settings.reminderHour')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="h in reminderHours"
+          :key="h"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm tabular-nums"
+          :class="
+            session.settings?.reminderHour === h
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="setReminderHour(h)"
+        >
+          <span dir="ltr">{{ `${String(h).padStart(2, '0')}:00` }}</span>
+          <IconCheck
+            v-if="session.settings?.reminderHour === h"
+            class="h-4 w-4 text-[var(--accent)]"
+          />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Board Display Name -->
+    <Dialog v-model:open="boardNameSheetOpen" :sheet="true" :title="t('settings.boardNameTitle')">
+      <div class="space-y-4">
+        <div
+          class="divide-y divide-[var(--hairline)] overflow-hidden rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)]"
+        >
+          <button
+            type="button"
+            :disabled="!session.online || savingName"
+            class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm"
+            :class="
+              session.user?.nameMode === 'alias'
+                ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                : 'font-medium text-[var(--text)]'
+            "
+            @click="setNameMode('alias')"
+          >
+            <span dir="auto" class="truncate">{{ session.user?.alias }}</span>
+            <IconCheck
+              v-if="session.user?.nameMode === 'alias'"
+              class="h-4 w-4 shrink-0 text-[var(--accent)]"
             />
-          </div>
-        </template>
-      </template>
-    </Card>
+          </button>
 
-    <Card class="space-y-4">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.boardNameTitle') }}</h2>
-      <div class="flex flex-wrap gap-2">
-        <button
-          type="button"
-          :disabled="!session.online || savingName"
-          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
-          :class="
-            session.user?.nameMode === 'alias'
-              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-          "
-          @click="setNameMode('alias')"
-        >
-          {{ session.user?.alias }}
-        </button>
-        <button
-          type="button"
-          :disabled="!session.online || savingName"
-          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
-          :class="
-            session.user?.nameMode === 'nickname'
-              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-          "
-          @click="setNameMode('nickname')"
-        >
-          {{ t('settings.nicknameOption') }}
-        </button>
-        <button
-          v-if="session.user?.quranName"
-          type="button"
-          :disabled="!session.online || savingName"
-          class="min-h-[44px] max-w-full truncate rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
-          :class="
-            session.user?.nameMode === 'quran'
-              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-              : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-          "
-          @click="setNameMode('quran')"
-        >
-          {{ session.user.quranName }}
-        </button>
-      </div>
+          <button
+            type="button"
+            :disabled="!session.online || savingName"
+            class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm"
+            :class="
+              session.user?.nameMode === 'nickname'
+                ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                : 'font-medium text-[var(--text)]'
+            "
+            @click="setNameMode('nickname')"
+          >
+            <span>{{ t('settings.nicknameOption') }}</span>
+            <IconCheck
+              v-if="session.user?.nameMode === 'nickname'"
+              class="h-4 w-4 shrink-0 text-[var(--accent)]"
+            />
+          </button>
 
-      <form class="flex items-center gap-2" @submit.prevent="saveNickname">
-        <input
-          v-model="nicknameInput"
-          type="text"
-          enterkeyhint="done"
-          autocapitalize="words"
-          minlength="3"
-          maxlength="20"
-          :placeholder="t('settings.nicknamePlaceholder')"
-          :aria-label="t('settings.nicknameOption')"
-          class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
-        />
-        <Button
-          type="submit"
-          size="sm"
-          variant="secondary"
-          :disabled="!session.online || savingName"
-        >
-          {{ t('ramadan.khatmSavePages') }}
-        </Button>
-      </form>
-    </Card>
-
-    <Card class="space-y-3">
-      <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('settings.accountSection') }}</h2>
-      <p class="text-xs text-[var(--muted)]">
-        {{ t('settings.guestHint') }}
-        <template v-if="session.flags.quranId">{{ ` ${t('settings.connectSyncHint')}` }}</template>
-      </p>
-
-      <div v-if="session.flags.quranId" class="pt-1">
-        <div v-if="session.user?.quranName" class="flex items-center justify-between gap-2">
-          <p class="truncate text-xs font-medium text-[var(--text)]">
-            {{ t('settings.quranConnectedAs', { name: session.user.quranName }) }}
-          </p>
-          <Button size="sm" variant="secondary" :disabled="quranBusy" @click="disconnectQuranCom">
-            {{ t('settings.disconnectQuran') }}
-          </Button>
+          <button
+            v-if="session.user?.quranName"
+            type="button"
+            :disabled="!session.online || savingName"
+            class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm"
+            :class="
+              session.user?.nameMode === 'quran'
+                ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                : 'font-medium text-[var(--text)]'
+            "
+            @click="setNameMode('quran')"
+          >
+            <span dir="auto" class="truncate">{{ session.user.quranName }}</span>
+            <IconCheck
+              v-if="session.user?.nameMode === 'quran'"
+              class="h-4 w-4 shrink-0 text-[var(--accent)]"
+            />
+          </button>
         </div>
-        <Button v-else size="sm" variant="secondary" :disabled="quranBusy" @click="connectQuranCom">
-          {{ t('settings.connectQuran') }}
-        </Button>
-      </div>
 
-      <div class="flex flex-col gap-2 pt-2 sm:flex-row">
-        <Button variant="secondary" size="sm" class="flex-1" @click="handleSignOut">
-          {{ t('me.signOut') }}
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          class="flex-1 text-[var(--danger)]"
-          @click="confirmDelete = true"
-        >
-          {{ t('me.deleteAccount') }}
-        </Button>
+        <form class="flex items-center gap-2" @submit.prevent="saveNickname">
+          <input
+            v-model="nicknameInput"
+            type="text"
+            enterkeyhint="done"
+            autocapitalize="words"
+            minlength="3"
+            maxlength="20"
+            :placeholder="t('settings.nicknamePlaceholder')"
+            :aria-label="t('settings.nicknameOption')"
+            class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
+          />
+          <Button
+            type="submit"
+            size="sm"
+            :disabled="!session.online || savingName || nicknameInput.trim().length < 3"
+          >
+            {{ t('ramadan.khatmSavePages') }}
+          </Button>
+        </form>
       </div>
-    </Card>
+    </Dialog>
 
+    <!-- Sheet: Delete account confirmation -->
     <Dialog
       v-model:open="confirmDelete"
       sheet
@@ -695,7 +996,12 @@ async function handleDeleteAccount(): Promise<void> {
           {{ t('app.cancel') }}
         </Button>
         <Button variant="danger" :disabled="deleting" @click="handleDeleteAccount">
-          {{ t('me.deleteConfirmAction') }}
+          <span
+            v-if="deleting"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ t('me.deleteConfirmAction') }}</span>
         </Button>
       </div>
     </Dialog>

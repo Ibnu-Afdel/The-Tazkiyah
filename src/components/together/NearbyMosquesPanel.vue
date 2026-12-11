@@ -2,10 +2,12 @@
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconArrowSquareOut from '~icons/ph/arrow-square-out'
+import IconCaretDown from '~icons/ph/caret-down'
 import IconCrosshair from '~icons/ph/crosshair'
 import IconMapPin from '~icons/ph/map-pin'
-import { CITIES } from '@shared/cities'
+import type { CityPreset } from '@shared/cities'
 import type { NearbyMosqueItem } from '@shared/types'
+import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
 import QiblaCard from '@/components/prayer/QiblaCard.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -19,6 +21,7 @@ const session = useSessionStore()
 const loading = ref(false)
 const errorMsg = ref('')
 const mosques = ref<NearbyMosqueItem[] | null>(null)
+const citySheetOpen = ref(false)
 const activeCoords = ref<{ lat: number; lon: number } | null>(
   session.settings?.prayerLat != null && session.settings?.prayerLon != null
     ? { lat: session.settings.prayerLat, lon: session.settings.prayerLon }
@@ -52,6 +55,7 @@ async function useMyLocation(): Promise<void> {
   errorMsg.value = ''
   navigator.geolocation.getCurrentPosition(
     (pos) => {
+      citySheetOpen.value = false
       void fetchMosques(pos.coords.latitude, pos.coords.longitude, t('places.currentLocation'))
     },
     () => {
@@ -60,6 +64,10 @@ async function useMyLocation(): Promise<void> {
     },
     { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
   )
+}
+
+function handlePickCity(city: CityPreset): void {
+  void fetchMosques(city.lat, city.lon, city.name)
 }
 
 function mapsHref(m: NearbyMosqueItem): string {
@@ -86,27 +94,28 @@ onMounted(() => {
     />
 
     <Card class="space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
           <h2 class="text-base font-bold text-[var(--text)]">{{ t('places.mosquesTitle') }}</h2>
-          <p class="min-h-[16px] text-xs text-[var(--muted)]">{{ activeLabel || '\u00A0' }}</p>
+          <p class="min-h-[16px] truncate text-xs text-[var(--muted)]">
+            {{ activeLabel || '\u00A0' }}
+          </p>
         </div>
-        <Button size="sm" :disabled="loading" @click="useMyLocation">
-          <IconCrosshair class="h-4 w-4" />
-          <span>{{ t('places.useLocation') }}</span>
-        </Button>
-      </div>
-
-      <div class="flex flex-wrap gap-1.5">
-        <button
-          v-for="city in CITIES.slice(0, 6)"
-          :key="city.id"
-          type="button"
-          class="min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)]"
-          @click="fetchMosques(city.lat, city.lon, city.name)"
-        >
-          {{ city.name }}
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="press-row inline-flex min-h-[44px] max-w-[180px] items-center gap-1.5 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)]"
+            @click="citySheetOpen = true"
+          >
+            <IconMapPin class="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <span class="truncate">{{ activeLabel || t('iftar.nearby.pickCityInstead') }}</span>
+            <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
+          </button>
+          <Button size="sm" :disabled="loading" @click="useMyLocation">
+            <IconCrosshair class="h-4 w-4" />
+            <span>{{ t('places.useLocation') }}</span>
+          </Button>
+        </div>
       </div>
     </Card>
 
@@ -148,5 +157,14 @@ onMounted(() => {
 
       <p class="text-center text-[11px] text-[var(--muted)]">{{ t('places.osmAttribution') }}</p>
     </div>
+
+    <CityPickerSheet
+      v-model:open="citySheetOpen"
+      :selected-label="activeLabel || undefined"
+      :locating="loading"
+      :location-error="errorMsg"
+      @select="handlePickCity"
+      @use-location="useMyLocation"
+    />
   </div>
 </template>

@@ -3,12 +3,16 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
+import IconCaretRight from '~icons/ph/caret-right'
+import IconCheck from '~icons/ph/check'
 import IconCrosshair from '~icons/ph/crosshair'
+import IconMapPin from '~icons/ph/map-pin'
 import IconMinus from '~icons/ph/minus'
 import IconPlus from '~icons/ph/plus'
 import IconShieldCheck from '~icons/ph/shield-check'
+import IconX from '~icons/ph/x'
 import { addDaysToGregorian, formatLocalDate, parseLocalDate } from '@shared/calendar'
-import { CITIES } from '@shared/cities'
+import { CITIES, type CityPreset } from '@shared/cities'
 import {
   IFTAR_AUDIENCES,
   IFTAR_HOST_NOTES,
@@ -30,6 +34,7 @@ import SafetyTipsModal from '@/components/iftar/SafetyTipsModal.vue'
 import SeekerKindModal from '@/components/iftar/SeekerKindModal.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { ApiClientError, apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
@@ -75,8 +80,25 @@ const selectedDateString = computed(() => {
 
 const lat = ref<number>(session.settings?.prayerLat ?? CITIES[0]!.lat)
 const lon = ref<number>(session.settings?.prayerLon ?? CITIES[0]!.lon)
+const selectedCityName = ref<string>(session.settings?.prayerCity ?? CITIES[0]!.name)
 const locating = ref(false)
 const locationError = ref('')
+
+const daySheetOpen = ref(false)
+const spotSheetOpen = ref(false)
+const showMapInSheet = ref(false)
+const citySearch = ref('')
+const placeKindSheetOpen = ref(false)
+const audienceSheetOpen = ref(false)
+const notesSheetOpen = ref(false)
+
+const filteredCities = computed(() => {
+  const q = citySearch.value.trim().toLowerCase()
+  if (!q) return CITIES
+  return CITIES.filter(
+    (c) => c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q),
+  )
+})
 
 const computedPlaceTimes = computed(() =>
   computePlaceIftarTimes({
@@ -115,6 +137,11 @@ const safetyOpen = ref(false)
 const seekerOpen = ref(false)
 const submitting = ref(false)
 const pendingAfterPrechecks = ref(false)
+
+const spotSummaryLabel = computed(() => {
+  if (selectedCityName.value) return selectedCityName.value
+  return `${roundAreaCoord(lat.value).toFixed(2)}, ${roundAreaCoord(lon.value).toFixed(2)}`
+})
 
 const previewSummary = computed<IftarPublicSummary>(() => ({
   id: 'preview',
@@ -157,7 +184,9 @@ function useMyLocation(): void {
     (pos) => {
       lat.value = Math.round(pos.coords.latitude * 10000) / 10000
       lon.value = Math.round(pos.coords.longitude * 10000) / 10000
+      selectedCityName.value = ''
       locating.value = false
+      spotSheetOpen.value = false
     },
     () => {
       locating.value = false
@@ -170,14 +199,18 @@ function useMyLocation(): void {
 function onMapCoords(coords: { lat: number; lon: number }): void {
   lat.value = Math.round(coords.lat * 10000) / 10000
   lon.value = Math.round(coords.lon * 10000) / 10000
+  selectedCityName.value = ''
 }
 
-function pickCity(cLat: number, cLon: number, name: string): void {
-  lat.value = cLat
-  lon.value = cLon
+function pickCity(city: CityPreset): void {
+  lat.value = city.lat
+  lon.value = city.lon
+  selectedCityName.value = city.name
   if (!areaName.value.trim()) {
-    areaName.value = name
+    areaName.value = city.name
   }
+  citySearch.value = ''
+  spotSheetOpen.value = false
 }
 
 function stepPrechecksOrSubmit(): void {
@@ -273,70 +306,65 @@ async function enableDemoRamadan(): Promise<void> {
         <p>{{ t('iftar.form.privacyNote') }}</p>
       </div>
 
-      <!-- Date -->
-      <Card class="space-y-2.5">
-        <p class="text-sm font-semibold">{{ t('iftar.form.dateLabel') }}</p>
-        <div class="-mx-4 flex snap-x snap-proximity gap-2 overflow-x-auto px-4 pb-1">
-          <button
-            v-for="opt in dayOptions.slice(0, 10)"
-            :key="opt.hijriDay"
-            type="button"
-            class="min-h-[44px] shrink-0 snap-start rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
-            :class="
-              selectedDay === opt.hijriDay
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-            "
-            @click="selectedDay = opt.hijriDay"
-          >
-            {{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}
-          </button>
-        </div>
-      </Card>
-
-      <!-- Place + Map -->
-      <Card class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <p class="text-sm font-semibold">{{ t('iftar.form.placeLabel') }}</p>
-          <Button size="sm" variant="secondary" :disabled="locating" @click="useMyLocation">
-            <IconCrosshair class="h-4 w-4" />
-            <span>{{ locating ? t('prayer.locating') : t('prayer.useMyLocation') }}</span>
-          </Button>
-        </div>
-
-        <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
-
-        <div class="-mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-4 pb-1">
-          <button
-            v-for="city in CITIES.slice(0, 6)"
-            :key="city.id"
-            type="button"
-            class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium transition-colors"
-            :class="
-              Math.abs(lat - city.lat) < 0.0005 && Math.abs(lon - city.lon) < 0.0005
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
-                : 'border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--text)]'
-            "
-            @click="pickCity(city.lat, city.lon, city.name)"
-          >
-            {{ city.name }}
-          </button>
-        </div>
-
-        <div class="h-56 w-full overflow-hidden rounded-[14px]">
-          <MapPicker :lat="lat" :lon="lon" @update:coords="onMapCoords" />
-        </div>
-        <div
-          class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)] tabular-nums"
+      <!-- When & Where (grouped picker rows) -->
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <!-- Ramadan day -->
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="daySheetOpen = true"
         >
-          <span>{{ t('iftar.iftarAt', { time: computedPlaceTimes.iftarTime }) }}</span>
-          <span dir="ltr"
-            >{{ roundAreaCoord(lat).toFixed(2) }}, {{ roundAreaCoord(lon).toFixed(2) }}</span
+          <span class="text-sm font-semibold text-[var(--text)]">{{
+            t('iftar.form.dateLabel')
+          }}</span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span class="tabular-nums">{{ t('ramadan.dayLabel', { day: selectedDay }) }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <!-- Meeting spot (city / GPS / map pin in sheet) -->
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="spotSheetOpen = true"
+        >
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-[var(--text)]">{{ t('iftar.form.placeLabel') }}</p>
+            <p class="text-xs text-[var(--muted)] tabular-nums">
+              {{ t('iftar.iftarAt', { time: computedPlaceTimes.iftarTime }) }}
+            </p>
+          </div>
+          <span
+            class="flex min-w-0 max-w-[55%] items-center gap-1.5 text-sm font-medium text-[var(--accent)]"
           >
+            <IconMapPin class="h-4 w-4 shrink-0" />
+            <span class="truncate">{{ spotSummaryLabel }}</span>
+            <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
+
+        <!-- Meeting time -->
+        <div class="space-y-1.5 px-4 py-3">
+          <div class="flex items-center justify-between gap-3">
+            <label for="iftar-meet-time" class="text-sm font-semibold text-[var(--text)]">
+              {{ t('iftar.form.meetTimeLabel') }}
+            </label>
+            <input
+              id="iftar-meet-time"
+              v-model="meetTime"
+              type="time"
+              class="min-h-[44px] rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base tabular-nums text-[var(--text)]"
+              @input="customMeetTime = true"
+            />
+          </div>
+          <p class="text-xs text-[var(--muted)]">
+            {{ t('iftar.form.meetTimeHint', { iftar: computedPlaceTimes.iftarTime }) }}
+          </p>
         </div>
       </Card>
 
-      <!-- Details -->
+      <!-- Area & Private Address -->
       <Card class="space-y-4">
         <div class="space-y-1.5">
           <label for="iftar-area" class="block text-sm font-semibold">
@@ -371,65 +399,43 @@ async function enableDemoRamadan(): Promise<void> {
             class="w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
           />
         </div>
+      </Card>
 
-        <div class="space-y-1.5">
-          <label for="iftar-meet-time" class="block text-sm font-semibold">
-            {{ t('iftar.form.meetTimeLabel') }}
-          </label>
-          <input
-            id="iftar-meet-time"
-            v-model="meetTime"
-            type="time"
-            class="min-h-[44px] rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base tabular-nums text-[var(--text)]"
-            @input="customMeetTime = true"
-          />
-          <p class="min-h-[16px] text-xs text-[var(--muted)]">
-            {{ t('iftar.form.meetTimeHint', { iftar: computedPlaceTimes.iftarTime }) }}
-          </p>
-        </div>
+      <!-- Details & Preferences (grouped picker rows) -->
+      <Card padding="none" class="divide-y divide-[var(--hairline)] overflow-hidden">
+        <!-- Kind of place -->
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="placeKindSheetOpen = true"
+        >
+          <span class="text-sm font-semibold text-[var(--text)]">
+            {{ t('iftar.form.placeKindLabel') }}
+          </span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span>{{ t(`iftar.placeKinds.${placeKind}`) }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
 
-        <div class="space-y-2">
-          <p class="text-sm font-semibold">{{ t('iftar.form.placeKindLabel') }}</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              v-for="pk in IFTAR_PLACE_KINDS"
-              :key="pk"
-              type="button"
-              class="min-h-[44px] rounded-[12px] border px-3 text-sm font-semibold transition-colors"
-              :class="
-                placeKind === pk
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-              "
-              @click="placeKind = pk"
-            >
-              {{ t(`iftar.placeKinds.${pk}`) }}
-            </button>
-          </div>
-        </div>
+        <!-- Who can join -->
+        <button
+          type="button"
+          class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+          @click="audienceSheetOpen = true"
+        >
+          <span class="text-sm font-semibold text-[var(--text)]">
+            {{ t('iftar.form.audienceLabel') }}
+          </span>
+          <span class="flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
+            <span>{{ t(`iftar.audiences.${audience}`) }}</span>
+            <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+          </span>
+        </button>
 
-        <div class="space-y-2">
-          <p class="text-sm font-semibold">{{ t('iftar.form.audienceLabel') }}</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              v-for="aud in IFTAR_AUDIENCES"
-              :key="aud"
-              type="button"
-              class="min-h-[44px] rounded-[12px] border px-3 text-sm font-semibold transition-colors"
-              :class="
-                audience === aud
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-              "
-              @click="audience = aud"
-            >
-              {{ t(`iftar.audiences.${aud}`) }}
-            </button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-3">
-          <p class="text-sm font-semibold">{{ t('iftar.form.seatsLabel') }}</p>
+        <!-- Seats -->
+        <div class="flex min-h-[54px] items-center justify-between gap-3 px-4 py-2.5">
+          <p class="text-sm font-semibold text-[var(--text)]">{{ t('iftar.form.seatsLabel') }}</p>
           <div class="flex items-center gap-2">
             <Button
               size="sm"
@@ -453,27 +459,35 @@ async function enableDemoRamadan(): Promise<void> {
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-sm font-semibold">{{ t('iftar.form.notesLabel') }}</p>
-            <span dir="ltr" class="text-xs font-semibold tabular-nums text-[var(--muted)]">
-              {{ `${notes.length}/3` }}
+        <!-- Helpful notes -->
+        <div>
+          <button
+            type="button"
+            class="press-row flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
+            @click="notesSheetOpen = true"
+          >
+            <span class="text-sm font-semibold text-[var(--text)]">
+              {{ t('iftar.form.notesLabel') }}
             </span>
-          </div>
-          <div class="flex flex-wrap gap-2">
+            <span
+              class="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums"
+              :class="notes.length > 0 ? 'text-[var(--accent)]' : 'text-[var(--muted)]'"
+            >
+              <span dir="ltr">{{ `${notes.length}/3` }}</span>
+              <IconCaretRight class="h-4 w-4 text-[var(--muted)] rtl:rotate-180" />
+            </span>
+          </button>
+
+          <div v-if="notes.length > 0" class="flex flex-wrap gap-1.5 px-4 pb-3">
             <button
-              v-for="nid in IFTAR_HOST_NOTES"
+              v-for="nid in notes"
               :key="nid"
               type="button"
-              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
-              :class="
-                notes.includes(nid)
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
-              "
+              class="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]"
               @click="toggleNote(nid)"
             >
-              {{ t(`iftar.hostNotes.${nid}`) }}
+              <span>{{ t(`iftar.hostNotes.${nid}`) }}</span>
+              <IconX class="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -493,9 +507,207 @@ async function enableDemoRamadan(): Promise<void> {
         :disabled="submitting || !session.online || !isValidAreaName(areaName)"
         @click="stepPrechecksOrSubmit"
       >
-        {{ t('iftar.form.submitCreate') }}
+        <span
+          v-if="submitting"
+          aria-hidden="true"
+          class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+        <span>{{ t('iftar.form.submitCreate') }}</span>
       </Button>
     </template>
+
+    <!-- Sheet: Ramadan day picker -->
+    <Dialog v-model:open="daySheetOpen" :sheet="true" :title="t('iftar.form.dateLabel')">
+      <div class="max-h-72 divide-y divide-[var(--hairline)] overflow-y-auto overscroll-contain">
+        <button
+          v-for="opt in dayOptions"
+          :key="opt.hijriDay"
+          type="button"
+          class="press-row flex min-h-[48px] w-full items-center justify-between gap-2 px-2 py-2.5 text-start text-sm"
+          :class="
+            selectedDay === opt.hijriDay
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              selectedDay = opt.hijriDay
+              daySheetOpen = false
+            }
+          "
+        >
+          <span class="tabular-nums">{{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}</span>
+          <span class="flex items-center gap-2 text-xs text-[var(--muted)] tabular-nums">
+            <span dir="ltr">{{ opt.date }}</span>
+            <IconCheck v-if="selectedDay === opt.hijriDay" class="h-4 w-4 text-[var(--accent)]" />
+          </span>
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Meeting spot (GPS / city search / optional map pin) -->
+    <Dialog v-model:open="spotSheetOpen" :sheet="true" :title="t('iftar.form.placeLabel')">
+      <div class="space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <Button size="sm" :disabled="locating" @click="useMyLocation">
+            <IconCrosshair class="h-4 w-4" />
+            <span>{{ locating ? t('prayer.locating') : t('prayer.useMyLocation') }}</span>
+          </Button>
+          <Button variant="secondary" size="sm" @click="showMapInSheet = !showMapInSheet">
+            <IconMapPin class="h-4 w-4" />
+            <span>{{ t('prayer.mapPin') }}</span>
+          </Button>
+        </div>
+
+        <p
+          v-if="locationError"
+          class="rounded-[12px] bg-[var(--sand)] px-3 py-2 text-xs text-[var(--danger)]"
+        >
+          {{ locationError }}
+        </p>
+
+        <div v-if="showMapInSheet" class="space-y-2">
+          <div class="h-52 w-full overflow-hidden rounded-[14px]">
+            <MapPicker :lat="lat" :lon="lon" @update:coords="onMapCoords" />
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted)] tabular-nums">
+            <span>{{ t('iftar.iftarAt', { time: computedPlaceTimes.iftarTime }) }}</span>
+            <span dir="ltr"
+              >{{ roundAreaCoord(lat).toFixed(2) }}, {{ roundAreaCoord(lon).toFixed(2) }}</span
+            >
+          </div>
+          <Button block size="sm" @click="spotSheetOpen = false">
+            {{ t('app.save') }}
+          </Button>
+        </div>
+
+        <div class="space-y-2">
+          <input
+            v-model="citySearch"
+            type="search"
+            enterkeyhint="search"
+            autocorrect="off"
+            :placeholder="t('prayer.searchCity')"
+            :aria-label="t('prayer.searchCity')"
+            class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
+          />
+          <div
+            class="max-h-56 divide-y divide-[var(--hairline)] overflow-y-auto overscroll-contain"
+          >
+            <button
+              v-for="city in filteredCities"
+              :key="city.id"
+              type="button"
+              class="press-row flex min-h-[46px] w-full items-center justify-between gap-2 px-2 py-2 text-start text-sm font-medium"
+              :class="
+                selectedCityName === city.name
+                  ? 'font-semibold text-[var(--accent)]'
+                  : 'text-[var(--text)]'
+              "
+              @click="pickCity(city)"
+            >
+              <span class="min-w-0 truncate">{{ city.name }}</span>
+              <span class="flex shrink-0 items-center gap-2 text-xs text-[var(--muted)]">
+                <span>{{ city.country }}</span>
+                <IconCheck
+                  v-if="selectedCityName === city.name"
+                  class="h-4 w-4 text-[var(--accent)]"
+                />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Kind of place -->
+    <Dialog v-model:open="placeKindSheetOpen" :sheet="true" :title="t('iftar.form.placeKindLabel')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="pk in IFTAR_PLACE_KINDS"
+          :key="pk"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            placeKind === pk
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              placeKind = pk
+              placeKindSheetOpen = false
+            }
+          "
+        >
+          <span>{{ t(`iftar.placeKinds.${pk}`) }}</span>
+          <IconCheck v-if="placeKind === pk" class="h-4 w-4 text-[var(--accent)]" />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Who can join -->
+    <Dialog v-model:open="audienceSheetOpen" :sheet="true" :title="t('iftar.form.audienceLabel')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          v-for="aud in IFTAR_AUDIENCES"
+          :key="aud"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            audience === aud
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              audience = aud
+              audienceSheetOpen = false
+            }
+          "
+        >
+          <span>{{ t(`iftar.audiences.${aud}`) }}</span>
+          <IconCheck v-if="audience === aud" class="h-4 w-4 text-[var(--accent)]" />
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Sheet: Helpful notes (multi-select up to 3) -->
+    <Dialog v-model:open="notesSheetOpen" :sheet="true" :title="t('iftar.form.notesLabel')">
+      <div class="space-y-4">
+        <div class="max-h-72 divide-y divide-[var(--hairline)] overflow-y-auto overscroll-contain">
+          <button
+            v-for="nid in IFTAR_HOST_NOTES"
+            :key="nid"
+            type="button"
+            :disabled="!notes.includes(nid) && notes.length >= 3"
+            class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm disabled:opacity-45"
+            :class="
+              notes.includes(nid)
+                ? 'font-semibold text-[var(--accent)]'
+                : 'font-medium text-[var(--text)]'
+            "
+            @click="toggleNote(nid)"
+          >
+            <span>{{ t(`iftar.hostNotes.${nid}`) }}</span>
+            <span
+              class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors"
+              :class="
+                notes.includes(nid)
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'border-[var(--hairline)] bg-[var(--surface)]'
+              "
+            >
+              <IconCheck v-if="notes.includes(nid)" class="h-3.5 w-3.5" />
+            </span>
+          </button>
+        </div>
+
+        <Button block size="lg" @click="notesSheetOpen = false">
+          {{ t('app.save') }}
+        </Button>
+      </div>
+    </Dialog>
 
     <SafetyTipsModal v-model:open="safetyOpen" @acknowledged="onSafetyDone" />
     <SeekerKindModal v-model:open="seekerOpen" @selected="onSeekerDone" />

@@ -6,19 +6,23 @@ import { toast } from 'vue-sonner'
 import IconArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
 import IconCaretLeft from '~icons/ph/caret-left'
 import IconCaretRight from '~icons/ph/caret-right'
+import IconCheck from '~icons/ph/check'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconCrosshair from '~icons/ph/crosshair'
+import IconMapPin from '~icons/ph/map-pin'
 import IconPlus from '~icons/ph/plus'
 import IconShareNetwork from '~icons/ph/share-network'
 import IconTrash from '~icons/ph/trash'
 import IconUsersThree from '~icons/ph/users-three'
 import { CIRCLE_PURPOSES } from '@shared/circles'
+import type { CityPreset } from '@shared/cities'
 import type {
   CircleDetailResponse,
   CircleNearbyItem,
   CirclePurpose,
   CircleSummary,
 } from '@shared/types'
+import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -54,6 +58,8 @@ const shareOpen = ref(false)
 const nearbyCircles = ref<CircleNearbyItem[] | null>(null)
 const loadingNearby = ref(false)
 const nearbyError = ref('')
+const nearbyCitySheetOpen = ref(false)
+const nearbyCityLabel = ref(session.settings?.prayerCity ?? '')
 
 const CIRCLE_COUNT_KEY = 'tazkiyah_circle_count'
 const expectedCircleSkeletons = ref(
@@ -275,16 +281,11 @@ async function handleJoinRequest(uid: number, action: 'approve' | 'decline'): Pr
   }
 }
 
-async function searchNearbyCircles(): Promise<void> {
+async function fetchNearbyCirclesForCoords(lat: number, lon: number): Promise<void> {
   loadingNearby.value = true
   nearbyError.value = ''
   try {
-    const coords = await resolveDeviceCoords()
-    if (!coords) {
-      nearbyError.value = t('prayer.locationError')
-      return
-    }
-    const qs = new URLSearchParams({ lat: String(coords.lat), lon: String(coords.lon) })
+    const qs = new URLSearchParams({ lat: String(lat), lon: String(lon) })
     const res = await apiRequest<{ circles: CircleNearbyItem[] }>(`/circles/nearby?${qs}`)
     nearbyCircles.value = res.circles
   } catch {
@@ -292,6 +293,24 @@ async function searchNearbyCircles(): Promise<void> {
   } finally {
     loadingNearby.value = false
   }
+}
+
+async function searchNearbyCircles(): Promise<void> {
+  loadingNearby.value = true
+  nearbyError.value = ''
+  const coords = await resolveDeviceCoords()
+  if (!coords) {
+    loadingNearby.value = false
+    nearbyError.value = t('prayer.locationError')
+    return
+  }
+  nearbyCitySheetOpen.value = false
+  await fetchNearbyCirclesForCoords(coords.lat, coords.lon)
+}
+
+function searchNearbyCirclesByCity(city: CityPreset): void {
+  nearbyCityLabel.value = city.name
+  void fetchNearbyCirclesForCoords(city.lat, city.lon)
 }
 
 async function askToJoinNearby(circleId: number): Promise<void> {
@@ -585,21 +604,34 @@ onMounted(() => {
 
       <!-- Find circles nearby -->
       <Card class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
             <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
             <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('circles.nearbyHint') }}</p>
           </div>
-          <Button
-            size="sm"
-            variant="secondary"
-            class="shrink-0"
-            :disabled="loadingNearby"
-            @click="searchNearbyCircles"
-          >
-            <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
-            <span>{{ t('circles.useLocationForNearby') }}</span>
-          </Button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <Button
+              size="sm"
+              variant="secondary"
+              :disabled="loadingNearby"
+              @click="nearbyCitySheetOpen = true"
+            >
+              <IconMapPin class="h-4 w-4 text-[var(--accent)]" />
+              <span class="max-w-[120px] truncate">{{
+                nearbyCityLabel || t('iftar.nearby.pickCityInstead')
+              }}</span>
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              class="shrink-0"
+              :disabled="loadingNearby"
+              @click="searchNearbyCircles"
+            >
+              <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
+              <span>{{ t('circles.useLocationForNearby') }}</span>
+            </Button>
+          </div>
         </div>
 
         <p v-if="nearbyError" class="text-xs text-[var(--danger)]">{{ nearbyError }}</p>
@@ -661,29 +693,51 @@ onMounted(() => {
 
         <div class="space-y-1.5">
           <p class="text-xs font-semibold text-[var(--muted)]">{{ t('circles.purposeLabel') }}</p>
-          <div class="grid grid-cols-3 gap-2">
+          <div
+            class="divide-y divide-[var(--hairline)] overflow-hidden rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)]"
+          >
             <button
               v-for="p in CIRCLE_PURPOSES"
               :key="p"
               type="button"
-              class="min-h-[44px] rounded-[12px] border text-xs font-semibold transition-colors"
+              class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start text-sm transition-colors"
               :class="
                 createPurpose === p
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
-                  : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
+                  ? 'bg-[var(--accent-soft)]/70 font-semibold text-[var(--accent)]'
+                  : 'font-medium text-[var(--text)]'
               "
               @click="createPurpose = p"
             >
-              {{ t(`circles.purposes.${p}`) }}
+              <span>{{ t(`circles.purposes.${p}`) }}</span>
+              <IconCheck v-if="createPurpose === p" class="h-4 w-4 shrink-0 text-[var(--accent)]" />
             </button>
           </div>
         </div>
 
-        <Button type="submit" class="w-full" :disabled="creating || createName.trim().length < 2">
-          {{ t('circles.createAction') }}
+        <Button
+          type="submit"
+          size="lg"
+          class="w-full"
+          :disabled="creating || createName.trim().length < 2"
+        >
+          <span
+            v-if="creating"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ t('circles.createAction') }}</span>
         </Button>
       </form>
     </Dialog>
+
+    <CityPickerSheet
+      v-model:open="nearbyCitySheetOpen"
+      :selected-label="nearbyCityLabel || undefined"
+      :locating="loadingNearby"
+      :location-error="nearbyError"
+      @select="searchNearbyCirclesByCity"
+      @use-location="searchNearbyCircles"
+    />
 
     <ShareCardSheet
       v-if="activeCircle"

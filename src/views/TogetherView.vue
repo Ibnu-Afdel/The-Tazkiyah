@@ -2,6 +2,8 @@
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import IconCaretDown from '~icons/ph/caret-down'
+import IconCheck from '~icons/ph/check'
 import IconCrosshair from '~icons/ph/crosshair'
 import IconForkKnife from '~icons/ph/fork-knife'
 import IconList from '~icons/ph/list'
@@ -9,15 +11,17 @@ import IconMapPin from '~icons/ph/map-pin'
 import IconMapTrifold from '~icons/ph/map-trifold'
 import IconPlus from '~icons/ph/plus'
 import { addDaysToGregorian, formatLocalDate, parseLocalDate } from '@shared/calendar'
-import { CITIES } from '@shared/cities'
+import type { CityPreset } from '@shared/cities'
 import { IFTAR_AUDIENCES } from '@shared/iftar'
 import type { IftarAudience, IftarDetailResponse, IftarPublicSummary } from '@shared/types'
+import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
 import IftarCard from '@/components/iftar/IftarCard.vue'
 import CirclesPanel from '@/components/together/CirclesPanel.vue'
 import LeaguePanel from '@/components/together/LeaguePanel.vue'
 import NearbyMosquesPanel from '@/components/together/NearbyMosquesPanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
 import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import Switch from '@/components/ui/Switch.vue'
@@ -62,6 +66,15 @@ const searchCoords = ref<{ lat: number; lon: number; label?: string } | null>(
 )
 const locating = ref(false)
 const locationError = ref('')
+const citySheetOpen = ref(false)
+const daySheetOpen = ref(false)
+const audienceSheetOpen = ref(false)
+
+const selectedDayLabel = computed(() => {
+  const found = dayOptions.value.find((d) => d.date === selectedDate.value)
+  const dayNum = found?.hijriDay ?? session.dates?.hijri.day ?? 1
+  return t('ramadan.dayLabel', { day: dayNum })
+})
 
 const dayOptions = computed(() => {
   if (!session.dates || !isRamadan.value) return []
@@ -186,6 +199,7 @@ function useDeviceLocation(): void {
         lon: Math.round(pos.coords.longitude * 100) / 100,
       }
       locating.value = false
+      citySheetOpen.value = false
       void fetchNearby()
     },
     () => {
@@ -196,9 +210,9 @@ function useDeviceLocation(): void {
   )
 }
 
-function pickCity(lat: number, lon: number, label: string): void {
+function pickCity(city: CityPreset): void {
   locationError.value = ''
-  searchCoords.value = { lat, lon, label }
+  searchCoords.value = { lat: city.lat, lon: city.lon, label: city.name }
   void fetchNearby()
 }
 
@@ -328,42 +342,31 @@ watch(tab, (next) => {
                 <IconCrosshair class="h-4 w-4" />
                 <span>{{ locating ? t('prayer.locating') : t('iftar.findAction') }}</span>
               </Button>
+              <Button size="sm" variant="secondary" @click="citySheetOpen = true">
+                <IconMapPin class="h-4 w-4 text-[var(--accent)]" />
+                <span>{{ t('iftar.nearby.pickCityInstead') }}</span>
+              </Button>
             </div>
             <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
-            <p class="text-xs font-medium text-[var(--muted)]">
-              {{ t('iftar.nearby.pickCityInstead') }}
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="city in CITIES.slice(0, 8)"
-                :key="city.id"
-                type="button"
-                class="min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-semibold text-[var(--text)]"
-                @click="pickCity(city.lat, city.lon, city.name)"
-              >
-                {{ city.name }}
-              </button>
-            </div>
           </Card>
 
           <template v-else>
-            <!-- Location bar & List/Map toggle -->
+            <!-- Location trigger & List/Map toggle -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex min-w-0 flex-wrap items-center gap-1.5">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  :disabled="locating"
-                  @click="useDeviceLocation"
-                >
-                  <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
-                  <span class="truncate">{{
-                    locating
-                      ? t('prayer.locating')
-                      : (searchCoords.label ?? t('prayer.useMyLocation'))
-                  }}</span>
-                </Button>
-              </div>
+              <button
+                type="button"
+                class="press-row inline-flex min-h-[44px] max-w-[60%] items-center gap-1.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)]"
+                @click="citySheetOpen = true"
+              >
+                <IconMapPin class="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <span class="truncate">{{
+                  locating
+                    ? t('prayer.locating')
+                    : (searchCoords.label ?? t('prayer.useMyLocation'))
+                }}</span>
+                <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
+              </button>
+
               <div class="flex rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)] p-1">
                 <button
                   type="button"
@@ -398,54 +401,37 @@ watch(tab, (next) => {
 
             <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
 
-            <!-- Date chips -->
-            <div class="-mx-4 flex snap-x snap-proximity gap-2 overflow-x-auto px-4 pb-1">
-              <button
-                v-for="opt in dayOptions"
-                :key="opt.date"
-                type="button"
-                class="min-h-[44px] shrink-0 snap-start rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
-                :class="
-                  selectedDate === opt.date
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
-                "
-                @click="selectedDate = opt.date"
-              >
-                {{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}
-              </button>
-            </div>
-
-            <!-- Audience filter + hide toggle -->
+            <!-- Compact filter bar: Day + Audience pickers + Hide unavailable -->
             <div class="space-y-2">
-              <div class="-mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-4 pb-1">
+              <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium"
-                  :class="
-                    audienceFilter === 'all'
-                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
-                  "
-                  @click="audienceFilter = 'all'"
+                  class="press-row flex min-h-[44px] items-center justify-between gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)]"
+                  @click="daySheetOpen = true"
                 >
-                  {{ t('iftar.nearby.allAudiences') }}
+                  <span class="truncate tabular-nums">{{ selectedDayLabel }}</span>
+                  <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
                 </button>
+
                 <button
-                  v-for="aud in IFTAR_AUDIENCES"
-                  :key="aud"
                   type="button"
-                  class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium"
+                  class="press-row flex min-h-[44px] items-center justify-between gap-2 rounded-[14px] border px-3 text-xs font-semibold"
                   :class="
-                    audienceFilter === aud
+                    audienceFilter !== 'all'
                       ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)]'
                   "
-                  @click="audienceFilter = aud"
+                  @click="audienceSheetOpen = true"
                 >
-                  {{ t(`iftar.audiences.${aud}`) }}
+                  <span class="truncate">{{
+                    audienceFilter === 'all'
+                      ? t('iftar.nearby.allAudiences')
+                      : t(`iftar.audiences.${audienceFilter}`)
+                  }}</span>
+                  <IconCaretDown class="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
                 </button>
               </div>
+
               <div
                 class="flex items-center justify-between gap-3 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] px-3.5 py-1"
               >
@@ -594,5 +580,85 @@ watch(tab, (next) => {
         </template>
       </template>
     </template>
+
+    <CityPickerSheet
+      v-model:open="citySheetOpen"
+      :selected-label="searchCoords?.label"
+      :locating="locating"
+      :location-error="locationError"
+      @select="pickCity"
+      @use-location="useDeviceLocation"
+    />
+
+    <Dialog v-model:open="daySheetOpen" :sheet="true" :title="t('iftar.form.dateLabel')">
+      <div class="max-h-72 divide-y divide-[var(--hairline)] overflow-y-auto overscroll-contain">
+        <button
+          v-for="opt in dayOptions"
+          :key="opt.date"
+          type="button"
+          class="press-row flex min-h-[48px] w-full items-center justify-between gap-2 px-2 py-2.5 text-start text-sm"
+          :class="
+            selectedDate === opt.date
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              selectedDate = opt.date
+              daySheetOpen = false
+            }
+          "
+        >
+          <span class="tabular-nums">{{ t('ramadan.dayLabel', { day: opt.hijriDay }) }}</span>
+          <span class="flex items-center gap-2 text-xs text-[var(--muted)] tabular-nums">
+            <span dir="ltr">{{ opt.date }}</span>
+            <IconCheck v-if="selectedDate === opt.date" class="h-4 w-4 text-[var(--accent)]" />
+          </span>
+        </button>
+      </div>
+    </Dialog>
+
+    <Dialog v-model:open="audienceSheetOpen" :sheet="true" :title="t('iftar.form.audienceLabel')">
+      <div class="divide-y divide-[var(--hairline)]">
+        <button
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            audienceFilter === 'all'
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              audienceFilter = 'all'
+              audienceSheetOpen = false
+            }
+          "
+        >
+          <span>{{ t('iftar.nearby.allAudiences') }}</span>
+          <IconCheck v-if="audienceFilter === 'all'" class="h-4 w-4 text-[var(--accent)]" />
+        </button>
+        <button
+          v-for="aud in IFTAR_AUDIENCES"
+          :key="aud"
+          type="button"
+          class="press-row flex min-h-[50px] w-full items-center justify-between gap-3 px-2 py-2.5 text-start text-sm"
+          :class="
+            audienceFilter === aud
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--text)]'
+          "
+          @click="
+            () => {
+              audienceFilter = aud
+              audienceSheetOpen = false
+            }
+          "
+        >
+          <span>{{ t(`iftar.audiences.${aud}`) }}</span>
+          <IconCheck v-if="audienceFilter === aud" class="h-4 w-4 text-[var(--accent)]" />
+        </button>
+      </div>
+    </Dialog>
   </div>
 </template>

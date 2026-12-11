@@ -75,7 +75,7 @@ const tabs = computed(() => [
 <template>
   <nav
     :aria-label="t('app.name')"
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--hairline)] bg-[var(--surface)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--hairline)] bg-[var(--surface)]/95 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur-md"
   >
     <div class="mx-auto grid h-[56px] max-w-[560px] grid-cols-5">
       <RouterLink

@@ -52,6 +52,10 @@ function squareClass(day: HeatmapDayItem): string {
 }
 
 const earnedCount = computed(() => statsData.value?.badges.filter((b) => b.earned).length ?? 0)
+const avatarInitial = computed(() => {
+  const name = session.user?.displayName?.trim()
+  return name ? (Array.from(name)[0]?.toUpperCase() ?? 'T') : 'T'
+})
 
 const shareUrl = computed(() => (typeof window !== 'undefined' ? window.location.origin : ''))
 const shareText = computed(() =>
@@ -147,19 +151,30 @@ onMounted(() => {
       </div>
     </div>
 
-    <Card class="space-y-2">
-      <div class="flex items-start justify-between gap-2">
-        <p dir="auto" class="min-w-0 flex-1 text-lg font-bold [overflow-wrap:anywhere]">
-          {{ session.user?.displayName }}
-        </p>
-        <Badge tone="gold" class="shrink-0">{{
-          t('me.level', { level: session.stats?.level ?? 1 })
-        }}</Badge>
+    <Card class="space-y-3.5">
+      <div class="flex items-center gap-3">
+        <div
+          aria-hidden="true"
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] text-lg font-bold text-[var(--accent)]"
+        >
+          {{ avatarInitial }}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p dir="auto" class="min-w-0 flex-1 text-lg font-bold [overflow-wrap:anywhere]">
+              {{ session.user?.displayName }}
+            </p>
+            <Badge tone="gold" class="shrink-0 whitespace-nowrap">{{
+              t('me.level', { level: session.stats?.level ?? 1 })
+            }}</Badge>
+          </div>
+          <p class="text-xs font-medium text-[var(--muted)] tabular-nums">
+            {{ t('me.xpTotal', { xp: session.stats?.xpTotal ?? 0 }) }}
+          </p>
+        </div>
       </div>
-      <p class="text-sm text-[var(--muted)] tabular-nums">
-        {{ t('me.xpTotal', { xp: session.stats?.xpTotal ?? 0 }) }}
-      </p>
-      <div class="flex flex-wrap gap-2 pt-1">
+
+      <div class="flex flex-wrap gap-2">
         <Badge tone="flame">
           <IconFlameFill class="h-3.5 w-3.5" />
           <span>{{ t('today.streak', session.stats?.streakCurrent ?? 0) }}</span>
@@ -181,22 +196,32 @@ onMounted(() => {
 
       <Skeleton v-if="loadingStats" class="h-[135px] w-full rounded-[12px]" />
 
-      <div v-else-if="statsData" class="space-y-2">
-        <div
-          class="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto py-0.5"
-          dir="ltr"
-          role="img"
-          :aria-label="t('me.activityTitle')"
-        >
+      <div v-else-if="statsData" class="space-y-2.5">
+        <div class="overflow-x-auto py-0.5">
           <div
-            v-for="day in statsData.days"
-            :key="day.localDate"
-            :title="`${day.localDate}: ${day.xp} XP`"
-            class="h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5"
-            :class="squareClass(day)"
-          />
+            class="mx-auto grid w-fit grid-flow-col grid-rows-7 gap-1"
+            dir="ltr"
+            role="img"
+            :aria-label="t('me.activityTitle')"
+          >
+            <div
+              v-for="day in statsData.days"
+              :key="day.localDate"
+              :title="`${day.localDate}: ${day.xp} XP`"
+              class="h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5"
+              :class="squareClass(day)"
+            />
+          </div>
         </div>
-        <p class="text-[11px] text-[var(--muted)]">{{ t('me.activityLegend') }}</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-[11px] text-[var(--muted)]">{{ t('me.activityLegend') }}</p>
+          <div aria-hidden="true" class="flex items-center gap-1">
+            <span class="h-2.5 w-2.5 rounded-[2px] bg-[var(--hairline)]/80" />
+            <span class="h-2.5 w-2.5 rounded-[2px] bg-[var(--accent)]/30" />
+            <span class="h-2.5 w-2.5 rounded-[2px] bg-[var(--accent)]/60" />
+            <span class="h-2.5 w-2.5 rounded-[2px] bg-[var(--accent)]" />
+          </div>
+        </div>
       </div>
     </Card>
 
@@ -207,7 +232,7 @@ onMounted(() => {
         <Skeleton class="h-4 w-10 rounded-[6px]" />
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <Skeleton v-for="i in 6" :key="i" class="h-[34px] w-full rounded-[12px]" />
+        <Skeleton v-for="i in 6" :key="i" class="h-[38px] w-full rounded-[12px]" />
       </div>
     </Card>
 
@@ -222,10 +247,10 @@ onMounted(() => {
         <div
           v-for="badge in statsData.badges"
           :key="badge.id"
-          class="flex items-center gap-2 rounded-[12px] border px-2.5 py-2"
+          class="flex min-w-0 items-center gap-2 rounded-[12px] border px-2.5 py-2.5"
           :class="
             badge.earned
-              ? 'border-[var(--accent)]/40 bg-[var(--accent)]/8 text-[var(--text)]'
+              ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)]/70 text-[var(--text)]'
               : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--muted)] opacity-60'
           "
         >
@@ -233,7 +258,9 @@ onMounted(() => {
             class="h-4 w-4 shrink-0"
             :class="badge.earned ? 'text-[var(--gold)]' : 'text-[var(--muted)]'"
           />
-          <span class="truncate text-xs font-semibold">{{ t(`me.badges.${badge.id}`) }}</span>
+          <span class="min-w-0 truncate text-xs font-semibold">{{
+            t(`me.badges.${badge.id}`)
+          }}</span>
         </div>
       </div>
     </Card>
@@ -260,7 +287,12 @@ onMounted(() => {
           {{ t('app.cancel') }}
         </Button>
         <Button variant="danger" :disabled="deleting" @click="handleDelete">
-          {{ t('me.deleteConfirmAction') }}
+          <span
+            v-if="deleting"
+            aria-hidden="true"
+            class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>{{ t('me.deleteConfirmAction') }}</span>
         </Button>
       </div>
     </Dialog>

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import IconCheck from '~icons/ph/check'
+import IconMinus from '~icons/ph/minus'
+import IconPlus from '~icons/ph/plus'
 import type { QadaSummary } from '@shared/types'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
@@ -69,8 +72,8 @@ async function adjustDone(delta: number): Promise<void> {
 <template>
   <Card class="space-y-3">
     <div class="flex items-start justify-between gap-2">
-      <div>
-        <h2 class="text-base font-bold">{{ t('ramadan.qadaTitle') }}</h2>
+      <div class="min-w-0">
+        <h2 class="text-base font-bold text-[var(--text)]">{{ t('ramadan.qadaTitle') }}</h2>
         <p class="mt-0.5 text-xs text-[var(--muted)] tabular-nums">
           {{
             remaining === 0 && qada.owed > 0
@@ -79,8 +82,8 @@ async function adjustDone(delta: number): Promise<void> {
           }}
         </p>
       </div>
-      <Badge tone="neutral">
-        <span dir="ltr">{{ qada.done }} / {{ qada.owed }}</span>
+      <Badge :tone="remaining === 0 && qada.owed > 0 ? 'accent' : 'neutral'" class="shrink-0">
+        <span dir="ltr" class="tabular-nums">{{ qada.done }} / {{ qada.owed }}</span>
       </Badge>
     </div>
 
@@ -91,54 +94,78 @@ async function adjustDone(delta: number): Promise<void> {
       :label="t('ramadan.qadaTitle')"
     />
 
-    <div class="grid grid-cols-2 gap-2 text-xs font-semibold tabular-nums">
-      <div
-        class="flex items-center justify-between rounded-[12px] border border-[var(--hairline)] px-3 py-2"
-      >
-        <span class="text-[var(--muted)]">{{ t('ramadan.qadaOwed') }}</span>
-        <span>{{ qada.owed }}</span>
+    <!-- Clean grouped stepper rows that never break on small screens -->
+    <div
+      class="divide-y divide-[var(--hairline)] overflow-hidden rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)]"
+    >
+      <div class="flex min-h-[54px] items-center justify-between gap-2 px-3 py-2">
+        <span class="min-w-0 truncate text-sm font-medium text-[var(--text)]">
+          {{ t('ramadan.qadaOwed') }}
+        </span>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <Button
+            size="sm"
+            variant="secondary"
+            :aria-label="t('ramadan.qadaSubOwed')"
+            :disabled="saving || !session.online || qada.owed === 0"
+            @click="adjustOwed(-1)"
+          >
+            <IconMinus class="h-4 w-4" />
+          </Button>
+          <span class="w-8 text-center text-sm font-bold tabular-nums text-[var(--text)]">
+            {{ qada.owed }}
+          </span>
+          <Button
+            size="sm"
+            variant="secondary"
+            :aria-label="t('ramadan.qadaAddOwed')"
+            :disabled="saving || !session.online || qada.owed >= 365"
+            @click="adjustOwed(1)"
+          >
+            <IconPlus class="h-4 w-4" />
+          </Button>
+        </div>
       </div>
-      <div
-        class="flex items-center justify-between rounded-[12px] border border-[var(--hairline)] px-3 py-2"
-      >
-        <span class="text-[var(--muted)]">{{ t('ramadan.qadaDone') }}</span>
-        <span>{{ qada.done }}</span>
+
+      <div class="flex min-h-[54px] items-center justify-between gap-2 px-3 py-2">
+        <span class="min-w-0 truncate text-sm font-medium text-[var(--text)]">
+          {{ t('ramadan.qadaDone') }}
+        </span>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <Button
+            size="sm"
+            variant="secondary"
+            :aria-label="t('ramadan.qadaUndoDone')"
+            :disabled="saving || !session.online || qada.done === 0"
+            @click="adjustDone(-1)"
+          >
+            <IconMinus class="h-4 w-4" />
+          </Button>
+          <span class="w-8 text-center text-sm font-bold tabular-nums text-[var(--text)]">
+            {{ qada.done }}
+          </span>
+          <Button
+            size="sm"
+            variant="secondary"
+            :aria-label="t('ramadan.qadaMarkDone')"
+            :disabled="saving || !session.online || remaining === 0"
+            @click="adjustDone(1)"
+          >
+            <IconPlus class="h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
 
-    <div class="flex flex-wrap gap-2">
-      <Button
-        size="sm"
-        variant="secondary"
-        :disabled="saving || !session.online"
-        @click="adjustOwed(1)"
-      >
-        {{ t('ramadan.qadaAddOwed') }}
-      </Button>
-      <Button
-        size="sm"
-        variant="ghost"
-        :disabled="saving || !session.online || qada.owed === 0"
-        @click="adjustOwed(-1)"
-      >
-        {{ t('ramadan.qadaSubOwed') }}
-      </Button>
-      <Button
-        size="sm"
-        class="ms-auto"
-        :disabled="saving || !session.online || remaining === 0"
-        @click="adjustDone(1)"
-      >
-        {{ t('ramadan.qadaMarkDone') }}
-      </Button>
-      <Button
-        size="sm"
-        variant="ghost"
-        :disabled="saving || !session.online || qada.done === 0"
-        @click="adjustDone(-1)"
-      >
-        {{ t('ramadan.qadaUndoDone') }}
-      </Button>
-    </div>
+    <Button
+      v-if="remaining > 0"
+      block
+      size="sm"
+      :disabled="saving || !session.online"
+      @click="adjustDone(1)"
+    >
+      <IconCheck class="h-4 w-4" />
+      <span>{{ t('ramadan.qadaMarkDone') }}</span>
+    </Button>
   </Card>
 </template>
