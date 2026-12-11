@@ -110,7 +110,7 @@ const eventLabel = computed(() => {
             />
           </button>
 
-          <div v-if="showCatchUp" class="mt-2 space-y-1">
+          <div v-if="showCatchUp" class="taz-pop mt-2 space-y-1">
             <button
               v-for="cid in learn.schedule.eventCard.catchUpLessonIds"
               :key="cid"
@@ -195,7 +195,7 @@ const eventLabel = computed(() => {
           />
         </button>
 
-        <div v-if="showOtherMonths" class="space-y-3">
+        <div v-if="showOtherMonths" class="taz-pop space-y-3">
           <ChapterCard
             v-for="view in learn.schedule.otherMonths"
             :key="view.chapter.id"

@@ -40,7 +40,7 @@ const translateValue = computed(() => {
     "
   >
     <ProgressIndicator
-      class="h-full w-full rounded-[999px] bg-[var(--accent)] transition-transform duration-200 ease-[var(--ease-out)]"
+      class="h-full w-full rounded-[999px] bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)]"
       :style="{ transform: `translateX(${translateValue}%)` }"
     />
   </ProgressRoot>

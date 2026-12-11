@@ -78,14 +78,14 @@ async function submitCheckin(): Promise<void> {
         >
           <span class="text-sm font-medium">{{ t(`today.habits.${habit}`) }}</span>
           <span
-            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border"
+            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-out)]"
             :class="
               selected.includes(habit)
-                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                ? 'scale-105 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
                 : 'border-[var(--hairline)] bg-[var(--surface)]'
             "
           >
-            <IconCheck v-if="selected.includes(habit)" class="h-3.5 w-3.5" />
+            <IconCheck v-if="selected.includes(habit)" class="taz-pop h-3.5 w-3.5" />
           </span>
         </button>
       </div>

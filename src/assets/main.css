@@ -193,6 +193,73 @@
   animation: taz-dialog-in 240ms var(--ease-out);
 }
 
+@keyframes taz-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taz-shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.taz-shake {
+  animation: taz-shake-x 260ms var(--ease-out);
+}
+
+.taz-stagger {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: taz-rise-in 260ms var(--ease-out) forwards;
+}
+
+.taz-step-enter-active {
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.taz-step-leave-active {
+  transition:
+    opacity 100ms var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.taz-step-enter-from {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.taz-step-leave-to {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+[dir='rtl'] .taz-step-enter-from {
+  transform: translateX(-12px);
+}
+
+[dir='rtl'] .taz-step-leave-to {
+  transform: translateX(12px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-bounce,
   .animate-ping,
@@ -204,8 +271,26 @@
   .taz-overlay[data-state='open'],
   .taz-sheet[data-state='open'],
   .taz-dialog[data-state='open'],
-  .taz-pop {
-    animation: taz-fade-in 150ms ease;
+  .taz-pop,
+  .taz-stagger {
+    animation: taz-fade-in 150ms ease forwards;
+    transform: none;
+  }
+
+  .taz-shake {
+    animation: none;
+  }
+
+  .taz-step-enter-active,
+  .taz-step-leave-active {
+    transition: opacity 150ms ease;
+  }
+
+  .taz-step-enter-from,
+  .taz-step-leave-to,
+  [dir='rtl'] .taz-step-enter-from,
+  [dir='rtl'] .taz-step-leave-to {
+    transform: none;
   }
 
   button,

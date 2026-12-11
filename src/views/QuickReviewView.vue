@@ -222,15 +222,18 @@ async function advanceStep(): Promise<void> {
           />
         </div>
 
-        <QuestionCard
-          :question="currentQuestion"
-          :user-id="session.user.id"
-          :selected-id="selectedChoiceId"
-          :wrong-ids="wrongChoiceIds"
-          :revealed-correct-id="revealedCorrectId"
-          :locked="stepLocked"
-          @select="selectedChoiceId = $event"
-        />
+        <Transition name="taz-step" mode="out-in">
+          <QuestionCard
+            :key="currentQuestion.id"
+            :question="currentQuestion"
+            :user-id="session.user.id"
+            :selected-id="selectedChoiceId"
+            :wrong-ids="wrongChoiceIds"
+            :revealed-correct-id="revealedCorrectId"
+            :locked="stepLocked"
+            @select="selectedChoiceId = $event"
+          />
+        </Transition>
       </div>
 
       <div class="pb-2">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconFlameFill from '~icons/ph/flame-fill'
@@ -32,11 +32,18 @@ const celebrate = computed(
     props.xpResult.streak.event === 'milestone' ||
     props.xpResult.streak.event === 'streak_met',
 )
+
+const animatedLevelXp = ref(0)
+onMounted(() => {
+  requestAnimationFrame(() => {
+    animatedLevelXp.value = levelInfo.value.xpIntoLevel
+  })
+})
 </script>
 
 <template>
   <div class="space-y-4 py-4">
-    <Card class="lattice-bg relative overflow-hidden space-y-4 p-6 text-center">
+    <Card class="taz-stagger lattice-bg relative overflow-hidden space-y-4 p-6 text-center">
       <div
         v-if="celebrate"
         aria-hidden="true"
@@ -83,7 +90,11 @@ const celebrate = computed(
       </div>
     </Card>
 
-    <Card v-if="props.xpResult.breakdown.length > 0" class="space-y-2">
+    <Card
+      v-if="props.xpResult.breakdown.length > 0"
+      class="taz-stagger space-y-2"
+      style="animation-delay: 50ms"
+    >
       <div
         v-for="item in props.xpResult.breakdown"
         :key="item.reason"
@@ -94,7 +105,7 @@ const celebrate = computed(
       </div>
     </Card>
 
-    <Card class="space-y-3">
+    <Card class="taz-stagger space-y-3" style="animation-delay: 100ms">
       <div class="flex items-center justify-between gap-2">
         <span class="text-sm font-bold">{{ t('me.level', { level: levelInfo.level }) }}</span>
         <Badge v-if="props.xpResult.levelUp" tone="accent">
@@ -102,7 +113,7 @@ const celebrate = computed(
         </Badge>
       </div>
       <Progress
-        :value="levelInfo.xpIntoLevel"
+        :value="animatedLevelXp"
         :max="Math.max(1, levelInfo.xpForNextLevel)"
         :label="t('me.level', { level: levelInfo.level })"
       />
@@ -128,7 +139,13 @@ const celebrate = computed(
       </p>
     </Card>
 
-    <Button block size="lg" @click="emit('done')">
+    <Button
+      block
+      size="lg"
+      class="taz-stagger"
+      style="animation-delay: 150ms"
+      @click="emit('done')"
+    >
       {{ props.primaryActionLabel }}
     </Button>
   </div>

@@ -253,31 +253,34 @@ onBeforeRouteLeave(() => {
           />
         </div>
 
-        <Card v-if="currentStep.type === 'read'" class="space-y-4 p-5">
-          <p class="text-xs font-semibold text-[var(--muted)]">{{ lesson.title }}</p>
-          <h2 class="text-[20px] font-bold text-[var(--text)]">{{ currentStep.title }}</h2>
-          <p
-            v-if="currentStep.arabic"
-            dir="rtl"
-            lang="ar"
-            class="rounded-[14px] bg-[var(--sand)] p-4 text-[18.5px] leading-[1.85] text-[var(--text)]"
-            style="font-family: var(--font-ar)"
-          >
-            {{ currentStep.arabic }}
-          </p>
-          <p class="text-base leading-relaxed text-[var(--text)]">{{ currentStep.body }}</p>
-        </Card>
+        <Transition name="taz-step" mode="out-in">
+          <Card v-if="currentStep.type === 'read'" :key="`r-${stepIndex}`" class="space-y-4 p-5">
+            <p class="text-xs font-semibold text-[var(--muted)]">{{ lesson.title }}</p>
+            <h2 class="text-[20px] font-bold text-[var(--text)]">{{ currentStep.title }}</h2>
+            <p
+              v-if="currentStep.arabic"
+              dir="rtl"
+              lang="ar"
+              class="rounded-[14px] bg-[var(--sand)] p-4 text-[18.5px] leading-[1.85] text-[var(--text)]"
+              style="font-family: var(--font-ar)"
+            >
+              {{ currentStep.arabic }}
+            </p>
+            <p class="text-base leading-relaxed text-[var(--text)]">{{ currentStep.body }}</p>
+          </Card>
 
-        <QuestionCard
-          v-else-if="currentQuestion && session.user"
-          :question="currentQuestion"
-          :user-id="session.user.id"
-          :selected-id="selectedChoiceId"
-          :wrong-ids="wrongChoiceIds"
-          :revealed-correct-id="revealedCorrectId"
-          :locked="stepLocked"
-          @select="selectedChoiceId = $event"
-        />
+          <QuestionCard
+            v-else-if="currentQuestion && session.user"
+            :key="`q-${currentQuestion.id}`"
+            :question="currentQuestion"
+            :user-id="session.user.id"
+            :selected-id="selectedChoiceId"
+            :wrong-ids="wrongChoiceIds"
+            :revealed-correct-id="revealedCorrectId"
+            :locked="stepLocked"
+            @select="selectedChoiceId = $event"
+          />
+        </Transition>
       </div>
 
       <div class="pb-2">
