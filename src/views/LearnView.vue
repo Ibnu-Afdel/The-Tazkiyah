@@ -6,6 +6,7 @@ import IconArrowsClockwise from '~icons/ph/arrows-clockwise'
 import IconCaretDown from '~icons/ph/caret-down'
 import IconCheck from '~icons/ph/check'
 import IconMoonStars from '~icons/ph/moon-stars'
+import IconPlay from '~icons/ph/play'
 import IconSparkle from '~icons/ph/sparkle'
 import ChapterCard from '@/components/learn/ChapterCard.vue'
 import Badge from '@/components/ui/Badge.vue'
@@ -51,11 +52,15 @@ const eventLabel = computed(() => {
 
 <template>
   <div class="space-y-5">
-    <h1 class="text-[22px] font-bold">{{ t('learn.title') }}</h1>
+    <header class="pt-0.5">
+      <h1 class="text-[24px] leading-tight font-bold tracking-tight text-[var(--text)]">
+        {{ t('learn.title') }}
+      </h1>
+    </header>
 
     <div v-if="learn.loading && !learn.schedule" class="space-y-3">
-      <Skeleton class="h-28 w-full rounded-[20px]" />
-      <Skeleton class="h-48 w-full rounded-[20px]" />
+      <Skeleton class="h-32 w-full rounded-[20px]" />
+      <Skeleton class="h-52 w-full rounded-[20px]" />
     </div>
 
     <Card v-else-if="learn.error && !learn.schedule" class="space-y-3">
@@ -65,29 +70,31 @@ const eventLabel = computed(() => {
 
     <template v-else-if="learn.schedule">
       <!-- Event card -->
-      <Card v-if="learn.schedule.eventCard" class="lattice-bg space-y-3 border-[var(--accent)]/40">
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0 space-y-1">
-            <Badge tone="accent">
-              <IconMoonStars
-                v-if="learn.schedule.eventCard.kind === 'season'"
-                class="h-3.5 w-3.5"
-              />
-              <IconSparkle v-else class="h-3.5 w-3.5" />
-              <span>{{ eventLabel }}</span>
-            </Badge>
-            <h2 class="text-lg font-bold text-[var(--text)]">{{ eventTitle }}</h2>
-          </div>
-
-          <Button
-            size="sm"
-            :variant="learn.schedule.eventCard.done ? 'secondary' : 'primary'"
-            @click="router.push(`/learn/lesson/${learn.schedule.eventCard.lessonId}`)"
-          >
-            <IconCheck v-if="learn.schedule.eventCard.done" class="h-4 w-4" />
-            <span>{{ learn.schedule.eventCard.done ? t('learn.replay') : t('learn.start') }}</span>
-          </Button>
+      <Card
+        v-if="learn.schedule.eventCard"
+        class="lattice-bg space-y-3.5 border-[var(--accent)]/35"
+      >
+        <div class="space-y-2">
+          <Badge tone="accent">
+            <IconMoonStars v-if="learn.schedule.eventCard.kind === 'season'" class="h-3.5 w-3.5" />
+            <IconSparkle v-else class="h-3.5 w-3.5" />
+            <span>{{ eventLabel }}</span>
+          </Badge>
+          <h2 class="text-lg leading-snug font-bold text-[var(--text)] [overflow-wrap:anywhere]">
+            {{ eventTitle }}
+          </h2>
         </div>
+
+        <Button
+          block
+          size="md"
+          :variant="learn.schedule.eventCard.done ? 'secondary' : 'primary'"
+          @click="router.push(`/learn/lesson/${learn.schedule.eventCard.lessonId}`)"
+        >
+          <IconCheck v-if="learn.schedule.eventCard.done" class="h-4 w-4 shrink-0" />
+          <IconPlay v-else class="h-4 w-4 shrink-0" />
+          <span>{{ learn.schedule.eventCard.done ? t('learn.replay') : t('learn.start') }}</span>
+        </Button>
 
         <div
           v-if="
@@ -98,28 +105,32 @@ const eventLabel = computed(() => {
         >
           <button
             type="button"
-            class="press-row flex min-h-[44px] w-full items-center justify-between text-sm font-semibold text-[var(--accent)]"
+            class="press-row flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[10px] px-1 text-sm font-semibold text-[var(--accent)]"
             @click="showCatchUp = !showCatchUp"
           >
-            <span>
+            <span class="text-start">
               {{ t('learn.catchUp', { count: learn.schedule.eventCard.catchUpLessonIds.length }) }}
             </span>
             <IconCaretDown
-              class="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]"
+              class="h-4 w-4 shrink-0 transition-transform duration-200 ease-[var(--ease-out)]"
               :class="showCatchUp && 'rotate-180'"
             />
           </button>
 
-          <div v-if="showCatchUp" class="taz-pop mt-2 space-y-1">
+          <div v-if="showCatchUp" class="taz-pop mt-1.5 space-y-1.5">
             <button
               v-for="cid in learn.schedule.eventCard.catchUpLessonIds"
               :key="cid"
               type="button"
-              class="flex min-h-[44px] w-full items-center justify-between rounded-[12px] bg-[var(--bg)] px-3 py-2 text-start text-sm font-medium"
+              class="press-row flex min-h-[46px] w-full items-center justify-between gap-3 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-2 text-start text-sm font-medium"
               @click="router.push(`/learn/lesson/${cid}`)"
             >
-              <span class="min-w-0 truncate">{{ learn.lessonTitles[cid] ?? cid }}</span>
-              <span class="shrink-0 text-xs font-semibold text-[var(--accent)]">
+              <span class="min-w-0 flex-1 truncate text-[var(--text)]">
+                {{ learn.lessonTitles[cid] ?? cid }}
+              </span>
+              <span
+                class="shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]"
+              >
                 {{ t('learn.start') }}
               </span>
             </button>
@@ -129,7 +140,9 @@ const eventLabel = computed(() => {
 
       <!-- This month -->
       <section v-if="learn.schedule.thisMonth.length > 0" class="space-y-3">
-        <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('learn.thisMonth') }}</h2>
+        <h2 class="px-1 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+          {{ t('learn.thisMonth') }}
+        </h2>
         <ChapterCard
           v-for="view in learn.schedule.thisMonth"
           :key="view.chapter.id"
@@ -139,25 +152,27 @@ const eventLabel = computed(() => {
       </section>
 
       <!-- Quick Review slim row -->
-      <Card v-if="learn.schedule.showQuickReview" padding="sm">
+      <Card v-if="learn.schedule.showQuickReview" padding="none" class="overflow-hidden">
         <button
           type="button"
-          class="flex min-h-[48px] w-full items-center justify-between gap-3 px-1 text-start"
+          class="press-row flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3.5 text-start"
           @click="router.push('/learn/review')"
         >
-          <div class="flex min-w-0 items-center gap-3">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
             <span
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/12 text-[var(--accent)]"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent)]"
             >
               <IconArrowsClockwise class="h-5 w-5" />
             </span>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <p class="text-sm font-bold text-[var(--text)]">{{ t('learn.quickReviewTitle') }}</p>
-              <p class="text-xs text-[var(--muted)]">{{ t('learn.quickReviewSubtitle') }}</p>
+              <p class="mt-0.5 text-xs leading-snug text-[var(--muted)]">
+                {{ t('learn.quickReviewSubtitle') }}
+              </p>
             </div>
           </div>
           <span
-            class="shrink-0 rounded-[999px] bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)]"
+            class="shrink-0 rounded-[999px] bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)]"
           >
             {{ t('learn.quickReviewAction') }}
           </span>
@@ -166,7 +181,9 @@ const eventLabel = computed(() => {
 
       <!-- Next month -->
       <section v-if="learn.schedule.nextMonth.length > 0" class="space-y-3">
-        <h2 class="text-sm font-semibold text-[var(--muted)]">{{ t('learn.nextMonth') }}</h2>
+        <h2 class="px-1 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+          {{ t('learn.nextMonth') }}
+        </h2>
         <ChapterCard
           v-for="view in learn.schedule.nextMonth"
           :key="view.chapter.id"
@@ -179,10 +196,10 @@ const eventLabel = computed(() => {
       <section v-if="learn.schedule.otherMonths.length > 0" class="space-y-3">
         <button
           type="button"
-          class="flex min-h-[44px] w-full items-center justify-between rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--text)]"
+          class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] px-4 py-3 text-start text-sm font-semibold text-[var(--text)]"
           @click="showOtherMonths = !showOtherMonths"
         >
-          <span>
+          <span class="min-w-0 flex-1">
             {{
               showOtherMonths
                 ? t('learn.hideOtherMonths')
@@ -190,7 +207,7 @@ const eventLabel = computed(() => {
             }}
           </span>
           <IconCaretDown
-            class="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]"
+            class="h-4 w-4 shrink-0 text-[var(--muted)] transition-transform duration-200 ease-[var(--ease-out)]"
             :class="showOtherMonths && 'rotate-180'"
           />
         </button>
