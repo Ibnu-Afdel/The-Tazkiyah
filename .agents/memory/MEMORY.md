@@ -1,0 +1,1 @@
+- [UI/UX Focus and Backend Guardrail](ui-ux-scope-rule.md) — do not modify Cloudflare/D1; comment out local blockers only, and iterate UI/UX one page and component at a time.

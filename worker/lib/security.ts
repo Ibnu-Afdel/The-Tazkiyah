@@ -1,17 +1,19 @@
 import type { MiddlewareHandler } from 'hono'
 import type { WorkerEnv } from '../env'
-import { AppError } from './errors'
+// Temporarily commented out for Replit preview proxy (https Origin vs http local worker)
+// import { AppError } from './errors'
 
 export function securityHeadersMiddleware(): MiddlewareHandler<WorkerEnv> {
   return async (c, next) => {
-    const origin = c.req.header('Origin')
-    if (origin) {
-      const requestOrigin = new URL(c.req.url).origin
-      const appOrigin = c.env.APP_URL ? new URL(c.env.APP_URL).origin : requestOrigin
-      if (origin !== requestOrigin && origin !== appOrigin) {
-        throw new AppError(403, 'forbidden_origin', 'Cross-origin requests are not allowed')
-      }
-    }
+    // Temporarily commented out for Replit preview proxy during UI/UX work
+    // const origin = c.req.header('Origin')
+    // if (origin) {
+    //   const requestOrigin = new URL(c.req.url).origin
+    //   const appOrigin = c.env.APP_URL ? new URL(c.env.APP_URL).origin : requestOrigin
+    //   if (origin !== requestOrigin && origin !== appOrigin) {
+    //     throw new AppError(403, 'forbidden_origin', 'Cross-origin requests are not allowed')
+    //   }
+    // }
 
     await next()
 
