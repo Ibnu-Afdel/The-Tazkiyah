@@ -2,7 +2,6 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { toast } from 'vue-sonner'
 import IconFlameFill from '~icons/ph/flame-fill'
 import IconGear from '~icons/ph/gear'
 import IconMedal from '~icons/ph/medal'
@@ -14,8 +13,10 @@ import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
+import ShareCardSheet from '@/components/ui/ShareCardSheet.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
+import type { ShareCardSpec } from '@/lib/shareCard'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
@@ -23,6 +24,7 @@ const router = useRouter()
 const session = useSessionStore()
 const confirmDelete = ref(false)
 const deleting = ref(false)
+const shareOpen = ref(false)
 const loadingStats = ref(true)
 const statsData = ref<StatsHeatmapResponse | null>(null)
 
@@ -51,25 +53,54 @@ function squareClass(day: HeatmapDayItem): string {
 
 const earnedCount = computed(() => statsData.value?.badges.filter((b) => b.earned).length ?? 0)
 
-async function shareProgress(): Promise<void> {
-  const url = window.location.origin
-  const text = t('me.shareText', {
+const shareUrl = computed(() => (typeof window !== 'undefined' ? window.location.origin : ''))
+const shareText = computed(() =>
+  t('me.shareText', {
     level: session.stats?.level ?? 1,
     streak: session.stats?.streakCurrent ?? 0,
     xp: session.stats?.xpTotal ?? 0,
-  })
-  if (typeof navigator.share === 'function') {
-    try {
-      await navigator.share({ title: t('welcome.title'), text, url })
-      return
-    } catch {
-      // Cancelled or unsupported; fall back to clipboard
-    }
+  }),
+)
+const shareDateLabel = computed(() => {
+  const h = session.dates?.hijri
+  if (!h) return ''
+  return `${h.day} ${t(`hijriMonths.${h.monthKey}`)} ${h.year}`
+})
+const progressShareSpec = computed<ShareCardSpec | null>(() => {
+  if (!shareOpen.value) return null
+  return {
+    kind: 'progress',
+    lang: session.user?.lang ?? 'en',
+    brand: t('welcome.title'),
+    tagline: t('app.tagline'),
+    dateLabel: shareDateLabel.value,
+    displayName: session.user?.displayName ?? t('me.title'),
+    badgeText: t('me.level', { level: session.stats?.level ?? 1 }),
+    stats: [
+      {
+        label: t('share.streakStat'),
+        value: t('share.daysValue', { count: session.stats?.streakCurrent ?? 0 }),
+        tone: 'gold',
+      },
+      {
+        label: t('share.xpStat'),
+        value: String(session.stats?.xpTotal ?? 0),
+        tone: 'accent',
+      },
+      {
+        label: t('share.badgesStat'),
+        value: `${earnedCount.value}/6`,
+        tone: 'neutral',
+      },
+    ],
+    heatmap: statsData.value?.days,
+    heatmapCaption: t('share.activityCaption'),
+    footerUrl: shareUrl.value,
   }
-  if (navigator.clipboard) {
-    await navigator.clipboard.writeText(`${text} — ${url}`)
-    toast.success(t('me.shareCopied'))
-  }
+})
+
+function shareProgress(): void {
+  shareOpen.value = true
 }
 
 async function handleSignOut(): Promise<void> {
@@ -233,5 +264,14 @@ onMounted(() => {
         </Button>
       </div>
     </Dialog>
+
+    <ShareCardSheet
+      v-model:open="shareOpen"
+      :spec="progressShareSpec"
+      :share-title="t('welcome.title')"
+      :share-text="shareText"
+      :share-url="shareUrl"
+      file-name="tazkiyah-progress.png"
+    />
   </div>
 </template>

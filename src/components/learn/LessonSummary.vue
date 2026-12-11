@@ -3,12 +3,16 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconFlameFill from '~icons/ph/flame-fill'
+import IconShareNetwork from '~icons/ph/share-network'
 import { levelFromXp } from '@shared/levels'
 import type { XpResult } from '@shared/types'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
+import ShareCardSheet from '@/components/ui/ShareCardSheet.vue'
+import type { ShareCardSpec } from '@/lib/shareCard'
+import { useSessionStore } from '@/stores/session'
 
 interface Props {
   title: string
@@ -24,6 +28,43 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const session = useSessionStore()
+const shareOpen = ref(false)
+const shareUrl = computed(() => (typeof window !== 'undefined' ? window.location.origin : ''))
+const shareSpec = computed<ShareCardSpec | null>(() => {
+  if (!shareOpen.value) return null
+  const h = session.dates?.hijri
+  const dateLabel = h ? `${h.day} ${t(`hijriMonths.${h.monthKey}`)} ${h.year}` : ''
+  return {
+    kind: 'milestone',
+    lang: session.user?.lang ?? 'en',
+    brand: t('welcome.title'),
+    tagline: t('app.tagline'),
+    dateLabel,
+    title: props.title,
+    subtitle: t('learn.accuracy', {
+      correct: props.firstTryCorrect,
+      total: props.totalQuestions,
+    }),
+    xpBadge:
+      props.xpResult.xp > 0
+        ? t('learn.xpEarned', { xp: props.xpResult.xp })
+        : t('me.level', { level: levelInfo.value.level }),
+    stats: [
+      {
+        label: t('share.streakStat'),
+        value: t('share.daysValue', { count: props.xpResult.streak.current }),
+        tone: 'gold',
+      },
+      {
+        label: t('share.xpStat'),
+        value: String(props.xpResult.xpTotal),
+        tone: 'accent',
+      },
+    ],
+    footerUrl: shareUrl.value,
+  }
+})
 
 const levelInfo = computed(() => levelFromXp(props.xpResult.xpTotal))
 const celebrate = computed(
@@ -139,14 +180,23 @@ onMounted(() => {
       </p>
     </Card>
 
-    <Button
-      block
-      size="lg"
-      class="taz-stagger"
-      style="animation-delay: 150ms"
-      @click="emit('done')"
-    >
-      {{ props.primaryActionLabel }}
-    </Button>
+    <div class="taz-stagger space-y-2" style="animation-delay: 150ms">
+      <Button block size="lg" @click="emit('done')">
+        {{ props.primaryActionLabel }}
+      </Button>
+      <Button block variant="secondary" @click="shareOpen = true">
+        <IconShareNetwork class="h-4 w-4" />
+        <span>{{ t('share.title') }}</span>
+      </Button>
+    </div>
+
+    <ShareCardSheet
+      v-model:open="shareOpen"
+      :spec="shareSpec"
+      :share-title="props.title"
+      :share-text="`${props.title} — ${t('learn.accuracy', { correct: props.firstTryCorrect, total: props.totalQuestions })}`"
+      :share-url="shareUrl"
+      file-name="tazkiyah-milestone.png"
+    />
   </div>
 </template>

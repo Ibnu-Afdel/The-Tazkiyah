@@ -710,5 +710,17 @@
     "blocked": "This iftar is unavailable.",
     "own_iftar": "You cannot request your own iftar.",
     "guests_already_accepted": "Date and place cannot change after guests are accepted."
+  },
+  "share": {
+    "title": "Share card",
+    "shareImage": "Share image",
+    "downloadCard": "Save image",
+    "copyText": "Copy link & text",
+    "downloadedToast": "Share card saved.",
+    "streakStat": "Streak",
+    "xpStat": "Total XP",
+    "badgesStat": "Badges",
+    "daysValue": "{count}d",
+    "activityCaption": "Last 13 weeks"
   }
 }

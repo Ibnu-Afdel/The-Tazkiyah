@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
@@ -24,9 +24,11 @@ import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
 import Progress from '@/components/ui/Progress.vue'
+import ShareCardSheet from '@/components/ui/ShareCardSheet.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import Switch from '@/components/ui/Switch.vue'
 import { ApiClientError, apiRequest } from '@/lib/api'
+import type { ShareCardSpec } from '@/lib/shareCard'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
@@ -47,6 +49,7 @@ const creating = ref(false)
 const editName = ref('')
 const savingEdit = ref(false)
 const busy = ref(false)
+const shareOpen = ref(false)
 
 const nearbyCircles = ref<CircleNearbyItem[] | null>(null)
 const loadingNearby = ref(false)
@@ -117,25 +120,36 @@ async function createCircle(): Promise<void> {
   }
 }
 
-async function shareInvite(): Promise<void> {
+const circleInviteUrl = computed(() =>
+  activeCircle.value?.inviteCode && typeof window !== 'undefined'
+    ? `${window.location.origin}/join/${activeCircle.value.inviteCode}`
+    : '',
+)
+
+const circleShareSpec = computed<ShareCardSpec | null>(() => {
+  if (!shareOpen.value || !activeCircle.value) return null
+  const h = session.dates?.hijri
+  const dateLabel = h ? `${h.day} ${t(`hijriMonths.${h.monthKey}`)} ${h.year}` : ''
+  return {
+    kind: 'circle',
+    lang: session.user?.lang ?? 'en',
+    brand: t('welcome.title'),
+    tagline: t('app.tagline'),
+    dateLabel,
+    circleName: activeCircle.value.name,
+    purposeLabel: t(`circles.purposes.${activeCircle.value.purpose}`),
+    memberText: t('circles.memberCount', activeCircle.value.memberCount),
+    weeklyLabel: t('circles.weeklyGoalLabel'),
+    weeklyXp: activeCircle.value.weeklyXp,
+    weeklyGoal: activeCircle.value.weeklyGoal,
+    ctaHint: t('circles.shareText', { name: activeCircle.value.name }),
+    footerUrl: circleInviteUrl.value,
+  }
+})
+
+function shareInvite(): void {
   if (!activeCircle.value?.inviteCode) return
-  const url = `${window.location.origin}/join/${activeCircle.value.inviteCode}`
-  if (typeof navigator.share === 'function') {
-    try {
-      await navigator.share({
-        title: activeCircle.value.name,
-        text: t('circles.shareText', { name: activeCircle.value.name }),
-        url,
-      })
-      return
-    } catch {
-      // User cancelled or share unsupported; fall back to clipboard
-    }
-  }
-  if (navigator.clipboard) {
-    await navigator.clipboard.writeText(url)
-    toast.success(t('circles.linkCopied'))
-  }
+  shareOpen.value = true
 }
 
 async function rotateInvite(): Promise<void> {
@@ -670,5 +684,16 @@ onMounted(() => {
         </Button>
       </form>
     </Dialog>
+
+    <ShareCardSheet
+      v-if="activeCircle"
+      v-model:open="shareOpen"
+      :spec="circleShareSpec"
+      :share-title="activeCircle.name"
+      :share-text="t('circles.shareText', { name: activeCircle.name })"
+      :share-url="circleInviteUrl"
+      :copied-message="t('circles.linkCopied')"
+      file-name="tazkiyah-circle.png"
+    />
   </div>
 </template>

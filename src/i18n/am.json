@@ -710,5 +710,17 @@
     "blocked": "ይህ ኢፍጣር አይገኝም።",
     "own_iftar": "የራስዎን ኢፍጣር መጠየቅ አይችሉም።",
     "guests_already_accepted": "እንግዶች ከተቀበሉ በኋላ ቀንና ቦታ መቀየር አይቻልም።"
+  },
+  "share": {
+    "title": "የማጋሪያ ካርድ",
+    "shareImage": "ምስል አጋራ",
+    "downloadCard": "ምስል አስቀምጥ",
+    "copyText": "ጽሁፍና ሊንክ ቅዳ",
+    "downloadedToast": "የማጋሪያ ካርዱ ተቀምጧል።",
+    "streakStat": "ተከታታይ ቀን",
+    "xpStat": "ጠቅላላ XP",
+    "badgesStat": "ባጆች",
+    "daysValue": "{count} ቀን",
+    "activityCaption": "ያለፉት 13 ሳምንታት"
   }
 }

@@ -710,5 +710,17 @@
     "blocked": "هذا الإفطار غير متاح.",
     "own_iftar": "لا يمكنك طلب الانضمام إلى إفطارك.",
     "guests_already_accepted": "لا يمكن تغيير التاريخ والمكان بعد قبول ضيوف."
+  },
+  "share": {
+    "title": "بطاقة المشاركة",
+    "shareImage": "مشاركة الصورة",
+    "downloadCard": "حفظ الصورة",
+    "copyText": "نسخ النص والرابط",
+    "downloadedToast": "تم حفظ بطاقة المشاركة.",
+    "streakStat": "التتابع",
+    "xpStat": "مجموع النقاط",
+    "badgesStat": "الأوسمة",
+    "daysValue": "{count} ي",
+    "activityCaption": "آخر 13 أسبوعاً"
   }
 }
