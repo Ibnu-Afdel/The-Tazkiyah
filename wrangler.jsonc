@@ -12,6 +12,8 @@
     "enabled": true,
   },
   "upload_source_maps": true,
+  "workers_dev": true,
+  "routes": [{ "pattern": "tazkiyah.isnaad.tech", "custom_domain": true }],
   "d1_databases": [
     {
       "binding": "DB",
