@@ -310,7 +310,9 @@ async function enableDemoRamadan(): Promise<void> {
           </button>
         </div>
 
-        <MapPicker :lat="lat" :lon="lon" @update:coords="onMapCoords" />
+        <div class="h-56 w-full overflow-hidden rounded-[14px]">
+          <MapPicker :lat="lat" :lon="lon" @update:coords="onMapCoords" />
+        </div>
       </Card>
 
       <!-- Details -->
@@ -358,7 +360,7 @@ async function enableDemoRamadan(): Promise<void> {
             class="min-h-[44px] rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base tabular-nums text-[var(--text)]"
             @input="customMeetTime = true"
           />
-          <p class="text-xs text-[var(--muted)]">
+          <p class="min-h-[16px] text-xs text-[var(--muted)]">
             {{ t('iftar.form.meetTimeHint', { iftar: computedPlaceTimes.iftarTime }) }}
           </p>
         </div>
@@ -435,10 +437,10 @@ async function enableDemoRamadan(): Promise<void> {
               v-for="nid in IFTAR_HOST_NOTES"
               :key="nid"
               type="button"
-              class="min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
               :class="
                 notes.includes(nid)
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
               "
               @click="toggleNote(nid)"

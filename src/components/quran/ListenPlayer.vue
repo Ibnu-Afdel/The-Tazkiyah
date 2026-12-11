@@ -293,15 +293,17 @@ onUnmounted(() => {
         <span>{{ playing ? t('quran.pause') : t('quran.play') }}</span>
       </Button>
 
-      <input
-        type="range"
-        min="0"
-        :max="Math.max(1, Math.floor(durationSec))"
-        :value="Math.floor(currentSec)"
-        :aria-label="t('quran.listenMode')"
-        class="h-2 flex-1 accent-[var(--accent)]"
-        @input="handleSeek"
-      />
+      <div class="flex min-h-[44px] flex-1 items-center">
+        <input
+          type="range"
+          min="0"
+          :max="Math.max(1, Math.floor(durationSec))"
+          :value="Math.floor(currentSec)"
+          :aria-label="t('quran.listenMode')"
+          class="h-6 w-full accent-[var(--accent)]"
+          @input="handleSeek"
+        />
+      </div>
 
       <span dir="ltr" class="text-xs font-medium tabular-nums text-[var(--muted)]">
         {{ formatSec(currentSec) }} / {{ formatSec(durationSec) }}
@@ -309,16 +311,16 @@ onUnmounted(() => {
     </div>
 
     <!-- Speed selector -->
-    <div class="flex items-center gap-1.5">
+    <div class="flex flex-wrap items-center gap-1.5">
       <span class="text-xs text-[var(--muted)]">{{ t('quran.speedLabel') }}</span>
       <button
         v-for="s in speeds"
         :key="s"
         type="button"
-        class="min-h-[32px] rounded-full border px-2.5 text-xs font-semibold tabular-nums"
+        class="min-h-[44px] min-w-[44px] rounded-full border px-3 text-xs font-semibold tabular-nums"
         :class="
           speed === s
-            ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+            ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
             : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
         "
         @click="setSpeed(s)"

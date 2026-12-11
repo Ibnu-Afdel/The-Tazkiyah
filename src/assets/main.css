@@ -6,6 +6,38 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 400 500;
+  src: local('Liberation Sans'), local('Arial'), local('Helvetica Neue'), local('DejaVu Sans');
+  size-adjust: 96.5%;
+  ascent-override: 92%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 600 800;
+  src: local('Liberation Sans'), local('Arial'), local('Helvetica Neue'), local('DejaVu Sans');
+  size-adjust: 102.8%;
+  ascent-override: 101%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Amiri Quran Fallback';
+  font-weight: 400;
+  src:
+    local('Noto Naskh Arabic'), local('Amiri'), local('DejaVu Sans'), local('Liberation Serif'),
+    local('serif');
+  size-adjust: 87%;
+  ascent-override: 205%;
+  descent-override: 70%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
     background-color: var(--bg);
@@ -15,6 +47,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: hidden;
+    scrollbar-gutter: stable;
   }
 
   html[lang='am'] {

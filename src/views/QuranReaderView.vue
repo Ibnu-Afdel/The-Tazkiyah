@@ -222,7 +222,7 @@ const modalTokens = computed(() => {
             type="button"
             :aria-pressed="inHifzPlan"
             :disabled="togglingPlan"
-            class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 disabled:opacity-60"
+            class="inline-flex min-h-[44px] min-w-[188px] items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/25 disabled:opacity-60"
             @click="toggleHifzPlan"
           >
             <IconCheckCircle v-if="inHifzPlan" class="h-4 w-4" />
@@ -298,7 +298,7 @@ const modalTokens = computed(() => {
           <p
             lang="ar"
             dir="rtl"
-            class="font-quran text-[26px] leading-[2.25] text-[var(--text)] select-text"
+            class="font-quran min-h-[68px] text-[26px] leading-[2.25] text-[var(--text)] select-text"
           >
             <button
               v-for="(token, wi) in splitArabicTokens(ayah.ar)"

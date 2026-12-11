@@ -148,7 +148,7 @@ onMounted(() => {
         <span class="text-xs text-[var(--muted)]">{{ t('me.activityWeeks') }}</span>
       </div>
 
-      <Skeleton v-if="loadingStats" class="h-24 w-full rounded-[12px]" />
+      <Skeleton v-if="loadingStats" class="h-[135px] w-full rounded-[12px]" />
 
       <div v-else-if="statsData" class="space-y-2">
         <div
@@ -170,7 +170,17 @@ onMounted(() => {
     </Card>
 
     <!-- Badges -->
-    <Card v-if="statsData" class="space-y-3">
+    <Card v-if="loadingStats" class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <Skeleton class="h-5 w-20 rounded-[6px]" />
+        <Skeleton class="h-4 w-10 rounded-[6px]" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <Skeleton v-for="i in 6" :key="i" class="h-[34px] w-full rounded-[12px]" />
+      </div>
+    </Card>
+
+    <Card v-else-if="statsData" class="space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-[var(--text)]">{{ t('me.badgesTitle') }}</h2>
         <span dir="ltr" class="shrink-0 text-xs text-[var(--muted)] tabular-nums">

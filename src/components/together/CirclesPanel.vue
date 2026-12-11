@@ -52,12 +52,22 @@ const nearbyCircles = ref<CircleNearbyItem[] | null>(null)
 const loadingNearby = ref(false)
 const nearbyError = ref('')
 
+const CIRCLE_COUNT_KEY = 'tazkiyah_circle_count'
+const expectedCircleSkeletons = ref(
+  typeof localStorage !== 'undefined'
+    ? Math.max(1, Math.min(3, Number(localStorage.getItem(CIRCLE_COUNT_KEY) ?? '1') || 1))
+    : 1,
+)
+
 async function fetchCircles(): Promise<void> {
   if (!session.isAuthenticated) return
   loadingList.value = true
   try {
     const res = await apiRequest<{ circles: CircleSummary[] }>('/circles')
     circles.value = res.circles
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(CIRCLE_COUNT_KEY, String(res.circles.length))
+    }
   } catch {
     circles.value = []
   } finally {
@@ -504,7 +514,11 @@ onMounted(() => {
       </div>
 
       <div v-if="loadingList" class="space-y-3">
-        <Skeleton v-for="i in 2" :key="i" class="h-24 w-full rounded-[20px]" />
+        <Skeleton
+          v-for="i in expectedCircleSkeletons"
+          :key="i"
+          class="h-[108px] w-full rounded-[20px]"
+        />
       </div>
 
       <Card v-else-if="circles.length === 0" class="py-8 text-center space-y-2">

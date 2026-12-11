@@ -137,6 +137,8 @@ export const useSessionStore = defineStore('session', () => {
     setStoredToken(null)
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(CACHE_KEY)
+      localStorage.removeItem('tazkiyah_due_hifz')
+      localStorage.removeItem('tazkiyah_circle_count')
     }
     clearLastReadPosition()
     applyTheme('auto')

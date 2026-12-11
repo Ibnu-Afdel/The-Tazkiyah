@@ -490,10 +490,10 @@ async function handleDeleteAccount(): Promise<void> {
             v-for="m in prayerMethods"
             :key="m"
             type="button"
-            class="min-h-[40px] rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition-colors"
+            class="min-h-[44px] rounded-[12px] border px-3.5 py-2 text-xs font-semibold transition-colors"
             :class="
               session.settings?.prayerMethod === m
-                ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
             "
             @click="setPrayerMethod(m)"

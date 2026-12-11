@@ -127,7 +127,7 @@ const locationSummary = computed(() => {
           <button
             v-if="qiblaDeg !== null"
             type="button"
-            class="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
+            class="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--hairline)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
             @click="qiblaOpen = true"
           >
             <IconCompass class="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -135,7 +135,7 @@ const locationSummary = computed(() => {
           </button>
           <button
             type="button"
-            class="min-h-[36px] rounded-full border border-[var(--hairline)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
+            class="min-h-[44px] rounded-full border border-[var(--hairline)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg)]"
             @click="pickerOpen = true"
           >
             {{ t('prayer.changeLocation') }}

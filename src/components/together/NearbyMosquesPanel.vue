@@ -89,7 +89,7 @@ onMounted(() => {
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-[var(--text)]">{{ t('places.mosquesTitle') }}</h2>
-          <p v-if="activeLabel" class="text-xs text-[var(--muted)]">{{ activeLabel }}</p>
+          <p class="min-h-[16px] text-xs text-[var(--muted)]">{{ activeLabel || '\u00A0' }}</p>
         </div>
         <Button size="sm" :disabled="loading" @click="useMyLocation">
           <IconCrosshair class="h-4 w-4" />
@@ -139,7 +139,7 @@ onMounted(() => {
           :href="mapsHref(m)"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
         >
           <span>{{ t('places.openMaps') }}</span>
           <IconArrowSquareOut class="h-3.5 w-3.5" />

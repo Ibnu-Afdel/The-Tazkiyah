@@ -91,3 +91,26 @@ Audited across all routes and sheets in `docs/ui-audit/after-break-ui/` at `375p
 - **Deferred (left for subsequent dedicated passes):**
   - `ListenPlayer` speed chips (`32px`), `MemorizePlayer` short pause pills (`39-43px`), `IftarHostView` note pills (`36px`), `SettingsView` prayer method chips (`40px`), and `TodayView` empty-before-hydration flash -> addressed in `/fix-layout-shift` and `/mobile-native`.
   - Dev-only worst-case UI toggle avoided in production bundle (`dist/client`) to preserve the strict zero-bloat bundle budget (`~106 KB` gzip).
+
+---
+
+## Pass 2 — `/fix-layout-shift` (Slow 4G + Cache-Disabled + 4x CPU Throttle)
+
+Audited all 16 routes at `390x844` (with `4x` CPU throttle) and `1440x900` under Chrome CDP Slow 4G network throttling and disabled cache (`32` runs total). Screenshots archived in `docs/ui-audit/after-fix-layout-shift/`.
+
+- **Found (Baseline CLS):**
+  - `/iftar/host @390` (`CLS = 0.1285`): lazy-loaded `MapPicker` (`defineAsyncComponent`) rendered no height placeholder before mounting its `224px` (`h-56`) Leaflet map, and `computedPlaceTimes` injected an unsized hint line below.
+  - `/me @390` (`CLS = 0.1200`): `loadingStats` skeleton covered only the top profile card, omitting Activity (`135px`) and Badges (`6`-pill grid) placeholders and jumping `QadaCard` by `239px`.
+  - `/ @390` (`CLS = 0.0470`): async `/hifz` (`dueHifzCount`) inserted an `86px` card above `PrayerStrip` and `StreakCard`; also bold `Manrope` swapped from unsized fallback (`h1` height/wrap shift) and un-guarded `showDemoPreviewCard` / date sub-line changed height on bootstrap.
+  - `/together?section=circles @390` (`CLS = 0.0177`): fixed 2-card loading skeleton collapsed to 1 card (`88px` shift).
+  - `/quran/1 @390` (`CLS = 0.0047`), `/together?section=nearby @390` (`CLS = 0.0041`), and `Manrope` swap across sub-screens (`0.0001–0.0005`): `Amiri Quran` swapped with larger intrinsic ascent/narrower advance width, and `NearbyMosquesPanel` toggled its `activeLabel` subtitle with `v-if`.
+- **Fixed:**
+  - `IftarHostView.vue` & `TogetherView.vue`: wrapped async `MapPicker` (`h-56 w-full`) and `IftarNearbyMap` (`h-72 w-full`) in pre-sized containers, and reserved `min-h-[16px]` on `computedPlaceTimes` (`IftarHostView`).
+  - `MeView.vue`: added matching `h-[135px]` Activity skeleton and 6-pill Badges card skeleton while `loadingStats` is true.
+  - `TodayView.vue` & `CirclesPanel.vue`: moved the due-Hifz card below `SpecialDaysCard` (out of the initial fold above `PrayerStrip`), cached `dueHifzCount` and `circleCount` in `localStorage` (cleared cleanly in `session.ts` `clearLocalSession()`), reserved `min-h-[17px]` on the date row, and guarded `showDemoPreviewCard` on `session.settings != null`.
+  - `NearbyMosquesPanel.vue`: replaced conditional `v-if="activeLabel"` with a fixed `min-h-[16px]` line and raised `openMaps` link to `min-h-[44px]`.
+  - `QuranReaderView.vue`, `main.css`, & `tokens.css`: added weight-matched `'Manrope Fallback'` (`400–500` `96.5%` / `600–800` `102.8%`) and `'Amiri Quran Fallback'` `@font-face` metric overrides (`87%` size-adjust), `min-w-[188px]` on the Hifz toggle button, and `min-h-[68px]` on `.font-quran` ayahs.
+  - Upgraded small controls surfaced during the audit (`PrayerStrip`, `ListenPlayer`, `MemorizePlayer`, `IftarHostView`, `SettingsView`, `NearbyMosquesPanel`) to `>= 44px` height/width.
+- **Post-fix result:** `26 / 32` route runs achieved `CLS = 0` (including `/` `0`, `/iftar/host` `0`, `/me` `0`, `/learn` `0`, `/quran` `0`, `/ramadan` `0`, `/settings` `0`); max CLS across all 32 runs dropped to `0.0041` (`/together?section=nearby @390` from `QiblaCard` subtitle) and `0.0039` (`/quran/1 @390` from inline Arabic diacritic metrics) — over `24x` below the `0.10` Good threshold.
+- **Deferred (for next passes):**
+  - `RamadanView` 6-column tracker tiles (`42x54px`), `<input type="range">` `24px` vertical height in `ListenPlayer`/`MemorizePlayer`, and scoping `scrollbar-gutter: stable` to `@media (min-width: 640px)` (noted from `320px`/`375px` screenshots where the preview banner showed a classic scrollbar gutter on the right) -> scheduled for `/mobile-native`.

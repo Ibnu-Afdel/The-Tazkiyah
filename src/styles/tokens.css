@@ -67,8 +67,8 @@
   --radius-button: 14px;
   --radius-chip: 999px;
   --radius-sheet: 28px;
-  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-am: 'Noto Sans Ethiopic', 'Manrope', system-ui, sans-serif;
-  --font-ar: 'Noto Naskh Arabic', 'Manrope', system-ui, sans-serif;
-  --font-quran: 'Amiri Quran', 'Noto Naskh Arabic', serif;
+  --font-sans: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, sans-serif;
+  --font-am: 'Noto Sans Ethiopic', 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  --font-ar: 'Noto Naskh Arabic', 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri Quran Fallback', 'Noto Naskh Arabic', serif;
 }

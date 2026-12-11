@@ -472,13 +472,14 @@ watch(tab, (next) => {
               <p class="text-sm text-[var(--muted)]">{{ t('iftar.nearby.empty') }}</p>
             </Card>
 
-            <IftarNearbyMap
-              v-else-if="viewMode === 'map'"
-              :center-lat="searchCoords.lat"
-              :center-lon="searchCoords.lon"
-              :iftars="filteredNearby"
-              @select="openDetail"
-            />
+            <div v-else-if="viewMode === 'map'" class="h-72 w-full">
+              <IftarNearbyMap
+                :center-lat="searchCoords.lat"
+                :center-lon="searchCoords.lon"
+                :iftars="filteredNearby"
+                @select="openDetail"
+              />
+            </div>
 
             <div v-else class="space-y-3">
               <IftarCard

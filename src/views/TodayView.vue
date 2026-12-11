@@ -37,13 +37,19 @@ const learn = useLearnStore()
 
 const checkinOpen = ref(false)
 const lastRead = ref(getLastReadPosition())
-const dueHifzCount = ref(0)
+const DUE_HIFZ_KEY = 'tazkiyah_due_hifz'
+const dueHifzCount = ref(
+  typeof localStorage !== 'undefined' ? Number(localStorage.getItem(DUE_HIFZ_KEY) ?? '0') || 0 : 0,
+)
 
 async function loadDueHifz(): Promise<void> {
   if (!session.isAuthenticated || !session.online) return
   try {
     const res = await apiRequest<HifzPlanResponse>('/hifz')
     dueHifzCount.value = res.dueCount
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(DUE_HIFZ_KEY, String(res.dueCount))
+    }
   } catch {
     // Non-critical summary card
   }
@@ -100,7 +106,8 @@ const seasonalNotice = computed(() => {
 const showDemoPreviewCard = computed(
   () =>
     session.flags.demo &&
-    session.settings?.ramadanPreviewDay == null &&
+    session.settings != null &&
+    session.settings.ramadanPreviewDay == null &&
     session.dates?.hijri.month !== 9,
 )
 
@@ -121,7 +128,7 @@ async function enableRamadanPreview(): Promise<void> {
             </template>
           </i18n-t>
         </h1>
-        <p class="mt-0.5 text-xs font-medium text-[var(--muted)] tabular-nums">
+        <p class="mt-0.5 min-h-[17px] text-xs font-medium text-[var(--muted)] tabular-nums">
           <span>{{ hijriLine }}</span>
           <span v-if="gregorianLine"> · {{ gregorianLine }}</span>
           <span v-if="ethiopianLine"> · {{ ethiopianLine }}</span>
@@ -260,31 +267,6 @@ async function enableRamadanPreview(): Promise<void> {
       </Card>
     </button>
 
-    <!-- Hifz review due card -->
-    <button
-      v-if="dueHifzCount > 0"
-      type="button"
-      class="block w-full text-start"
-      @click="router.push('/quran?tab=plan')"
-    >
-      <Card
-        class="flex items-center justify-between gap-3 border-[var(--accent)]/35 bg-[var(--accent)]/6"
-      >
-        <div class="flex min-w-0 items-center gap-3">
-          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
-          <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
-              {{ t('quran.dueTodayTitle') }}
-            </p>
-            <p class="truncate text-sm font-bold text-[var(--text)]">
-              {{ t('quran.dueCount', dueHifzCount) }}
-            </p>
-          </div>
-        </div>
-        <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
-      </Card>
-    </button>
-
     <!-- 3. Seasonal card -->
     <Card v-if="seasonalNotice" class="lattice-bg border-none bg-[var(--night)] text-white">
       <div v-if="seasonalNotice.kind === 'ramadan_hub'" class="space-y-3">
@@ -350,6 +332,31 @@ async function enableRamadanPreview(): Promise<void> {
 
     <!-- 6. Upcoming special days -->
     <SpecialDaysCard />
+
+    <!-- Hifz review due card -->
+    <button
+      v-if="dueHifzCount > 0"
+      type="button"
+      class="block w-full text-start"
+      @click="router.push('/quran?tab=plan')"
+    >
+      <Card
+        class="flex items-center justify-between gap-3 border-[var(--accent)]/35 bg-[var(--accent)]/6"
+      >
+        <div class="flex min-w-0 items-center gap-3">
+          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+              {{ t('quran.dueTodayTitle') }}
+            </p>
+            <p class="truncate text-sm font-bold text-[var(--text)]">
+              {{ t('quran.dueCount', dueHifzCount) }}
+            </p>
+          </div>
+        </div>
+        <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:rotate-180" />
+      </Card>
+    </button>
 
     <!-- Sha'ban reminder: make-up fasts -->
     <QadaCard v-if="session.dates?.hijri.month === 8" />

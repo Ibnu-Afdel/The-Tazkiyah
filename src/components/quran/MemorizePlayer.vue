@@ -371,7 +371,7 @@ onUnmounted(() => {
           v-for="opt in pauseOptions"
           :key="opt.id"
           type="button"
-          class="min-h-[44px] rounded-full border px-3 text-xs font-semibold"
+          class="min-h-[44px] min-w-[44px] rounded-full border px-3.5 text-xs font-semibold"
           :class="
             pauseMode === opt.id
               ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
