@@ -88,12 +88,17 @@ export default defineConfig({
         ],
       },
     }),
-    cloudflare(),
+    cloudflare({ remoteBindings: false }),
   ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@shared': fileURLToPath(new URL('./shared', import.meta.url)),
     },
+  },
+  server: {
+    host: '0.0.0.0',
+    port: 5000,
+    allowedHosts: true,
   },
 })

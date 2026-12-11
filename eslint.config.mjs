@@ -13,6 +13,7 @@ export default withVueTs(
       '**/dist/**',
       '**/node_modules/**',
       '**/.wrangler/**',
+      '**/.local/**',
       '**/coverage/**',
       '**/playwright-report/**',
       '**/test-results/**',
