@@ -518,7 +518,7 @@ async function confirmBlockHost(): Promise<void> {
     </template>
 
     <!-- Ask to join dialog -->
-    <Dialog v-model:open="askOpen" :title="t('iftar.detail.askToJoin')">
+    <Dialog v-model:open="askOpen" :sheet="true" :title="t('iftar.detail.askToJoin')">
       <div class="mt-3 space-y-4">
         <div class="flex items-center justify-between gap-3">
           <span class="text-sm font-semibold">
@@ -552,10 +552,10 @@ async function confirmBlockHost(): Promise<void> {
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
-              class="min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium"
+              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
               :class="
                 guestNote === null
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
               "
               @click="guestNote = null"
@@ -566,10 +566,10 @@ async function confirmBlockHost(): Promise<void> {
               v-for="nid in IFTAR_GUEST_NOTES"
               :key="nid"
               type="button"
-              class="min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium"
+              class="min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
               :class="
                 guestNote === nid
-                  ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)]'
               "
               @click="guestNote = nid"
@@ -590,6 +590,7 @@ async function confirmBlockHost(): Promise<void> {
 
     <Dialog
       v-model:open="cancelOpen"
+      :sheet="true"
       :title="t('iftar.detail.cancelIftar')"
       :description="t('iftar.detail.cancelConfirm')"
     >
@@ -601,7 +602,7 @@ async function confirmBlockHost(): Promise<void> {
       </div>
     </Dialog>
 
-    <Dialog v-model:open="reportOpen" :title="t('iftar.detail.reportTitle')">
+    <Dialog v-model:open="reportOpen" :sheet="true" :title="t('iftar.detail.reportTitle')">
       <div class="mt-3 space-y-3">
         <div class="grid grid-cols-2 gap-2">
           <button

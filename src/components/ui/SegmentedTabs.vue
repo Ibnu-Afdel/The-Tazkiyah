@@ -33,7 +33,7 @@ const emit = defineEmits<{
       :key="String(opt.value)"
       type="button"
       :aria-pressed="props.modelValue === opt.value"
-      class="press-row relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-semibold transition-colors sm:text-sm"
+      class="press-row relative flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border px-1.5 text-[11px] font-semibold transition-colors min-[370px]:gap-1.5 min-[370px]:px-2 min-[370px]:text-xs sm:text-sm"
       :class="
         props.modelValue === opt.value
           ? 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] shadow-xs'

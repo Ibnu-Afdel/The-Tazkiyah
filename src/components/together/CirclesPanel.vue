@@ -328,7 +328,7 @@ onMounted(() => {
       <div class="flex items-center justify-between gap-2">
         <button
           type="button"
-          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)]"
+          class="-ms-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[var(--accent)]"
           @click="closeDetail"
         >
           <IconCaretLeft class="h-4 w-4 rtl:rotate-180" />
@@ -394,7 +394,7 @@ onMounted(() => {
             maxlength="32"
             enterkeyhint="done"
             :aria-label="t('circles.nameLabel')"
-            class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+            class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
           />
           <Button type="submit" size="sm" variant="secondary" :disabled="savingEdit">
             {{ t('ramadan.khatmSavePages') }}
@@ -536,7 +536,7 @@ onMounted(() => {
           class="block w-full text-start"
           @click="openCircle(circle.id)"
         >
-          <Card class="space-y-2.5">
+          <Card class="press-row space-y-2.5 transition-colors hover:border-[var(--accent)]/40">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex min-w-0 items-center gap-2">
@@ -572,14 +572,18 @@ onMounted(() => {
       <!-- Find circles nearby -->
       <Card class="space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
+            <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('circles.nearbyHint') }}</p>
+          </div>
           <Button
             size="sm"
             variant="secondary"
+            class="shrink-0"
             :disabled="loadingNearby"
             @click="searchNearbyCircles"
           >
-            <IconCrosshair class="h-4 w-4" />
+            <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
             <span>{{ t('circles.useLocationForNearby') }}</span>
           </Button>
         </div>
@@ -623,7 +627,7 @@ onMounted(() => {
     </template>
 
     <!-- Create circle dialog -->
-    <Dialog v-model:open="createOpen" :title="t('circles.createTitle')">
+    <Dialog v-model:open="createOpen" :sheet="true" :title="t('circles.createTitle')">
       <form class="space-y-4" @submit.prevent="createCircle">
         <div class="space-y-1.5">
           <label class="text-xs font-semibold text-[var(--muted)]">{{

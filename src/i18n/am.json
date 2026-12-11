@@ -346,6 +346,7 @@
     "approveAction": "ፍቀድ",
     "declineAction": "ከልክል",
     "nearbyTitle": "በአቅራቢያ ክቦችን ያግኙ",
+    "nearbyHint": "በ10 ኪ.ሜ አካባቢ ውስጥ የሚገኙ ክፍት ክቦችን ይፈልጉ።",
     "useLocationForNearby": "ቦታዬን ተጠቀም",
     "nearbyEmpty": "በ10 ኪ.ሜ ውስጥ የሚገኙ ክቦች አልተገኙም።",
     "askToJoin": "ለመቀላቀል ጠይቅ",
@@ -498,6 +499,7 @@
       "notesLabel": "ጠቃሚ ማስታወሻዎች (እስከ 3 ይምረጡ)",
       "previewLabel": "የህዝብ ቅድመ እይታ",
       "submitCreate": "ኢፍጣሩን አውጣ",
+      "privacyNote": "አጠቃላይ የአካባቢ ስም (~1 ኪ.ሜ) ብቻ በይፋ ይታያል። ትክክለኛው ቦታ እንግዳን እስኪቀበሉ ድረስ በግል ይቆያል።",
       "createdToast": "ኢፍጣሩ ወጥቷል"
     },
     "safety": {
@@ -525,6 +527,7 @@
       "findPrompt": "በ10 ኪ.ሜ ውስጥ ክፍት ኢፍጣሮችን ይፈልጉ።",
       "pickCityInstead": "ወይም ከተማ / ካርታ ይምረጡ",
       "empty": "በዚህ ቀን በዚህ አካባቢ የተገኘ ኢፍጣር የለም።",
+      "resetFilters": "ሁሉንም አሳይ",
       "demoExplain": "የረመዳን ቅድመ እይታ በርቶ እያለ በመረጡት አካባቢ የማሳያ ኢፍጣሮች ይታያሉ።"
     },
     "detail": {

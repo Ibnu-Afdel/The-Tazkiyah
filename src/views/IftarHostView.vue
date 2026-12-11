@@ -6,6 +6,7 @@ import { toast } from 'vue-sonner'
 import IconCrosshair from '~icons/ph/crosshair'
 import IconMinus from '~icons/ph/minus'
 import IconPlus from '~icons/ph/plus'
+import IconShieldCheck from '~icons/ph/shield-check'
 import { addDaysToGregorian, formatLocalDate, parseLocalDate } from '@shared/calendar'
 import { CITIES } from '@shared/cities'
 import {
@@ -265,6 +266,13 @@ async function enableDemoRamadan(): Promise<void> {
     </Card>
 
     <template v-else>
+      <div
+        class="flex items-start gap-2.5 rounded-[16px] border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text)]"
+      >
+        <IconShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+        <p>{{ t('iftar.form.privacyNote') }}</p>
+      </div>
+
       <!-- Date -->
       <Card class="space-y-2.5">
         <p class="text-sm font-semibold">{{ t('iftar.form.dateLabel') }}</p>
@@ -303,7 +311,12 @@ async function enableDemoRamadan(): Promise<void> {
             v-for="city in CITIES.slice(0, 6)"
             :key="city.id"
             type="button"
-            class="min-h-[44px] shrink-0 snap-start rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)]"
+            class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium transition-colors"
+            :class="
+              Math.abs(lat - city.lat) < 0.0005 && Math.abs(lon - city.lon) < 0.0005
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
+                : 'border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--text)]'
+            "
             @click="pickCity(city.lat, city.lon, city.name)"
           >
             {{ city.name }}
@@ -312,6 +325,14 @@ async function enableDemoRamadan(): Promise<void> {
 
         <div class="h-56 w-full overflow-hidden rounded-[14px]">
           <MapPicker :lat="lat" :lon="lon" @update:coords="onMapCoords" />
+        </div>
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)] tabular-nums"
+        >
+          <span>{{ t('iftar.iftarAt', { time: computedPlaceTimes.iftarTime }) }}</span>
+          <span dir="ltr"
+            >{{ roundAreaCoord(lat).toFixed(2) }}, {{ roundAreaCoord(lon).toFixed(2) }}</span
+          >
         </div>
       </Card>
 
@@ -328,7 +349,7 @@ async function enableDemoRamadan(): Promise<void> {
             enterkeyhint="next"
             maxlength="40"
             :placeholder="t('iftar.form.areaNamePlaceholder')"
-            class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+            class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
           />
           <p v-if="!areaValid" class="text-xs text-[var(--danger)]">
             {{ t('iftar.form.areaNameInvalid') }}
@@ -347,7 +368,7 @@ async function enableDemoRamadan(): Promise<void> {
             enterkeyhint="done"
             maxlength="140"
             :placeholder="t('iftar.form.addressDetailsPlaceholder')"
-            class="w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)]"
+            class="w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25"
           />
         </div>
 
@@ -433,7 +454,12 @@ async function enableDemoRamadan(): Promise<void> {
         </div>
 
         <div class="space-y-2">
-          <p class="text-sm font-semibold">{{ t('iftar.form.notesLabel') }}</p>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-semibold">{{ t('iftar.form.notesLabel') }}</p>
+            <span dir="ltr" class="text-xs font-semibold tabular-nums text-[var(--muted)]">
+              {{ `${notes.length}/3` }}
+            </span>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button
               v-for="nid in IFTAR_HOST_NOTES"
@@ -463,6 +489,7 @@ async function enableDemoRamadan(): Promise<void> {
 
       <Button
         block
+        size="lg"
         :disabled="submitting || !session.online || !isValidAreaName(areaName)"
         @click="stepPrechecksOrSubmit"
       >

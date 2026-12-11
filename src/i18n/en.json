@@ -346,6 +346,7 @@
     "approveAction": "Approve",
     "declineAction": "Decline",
     "nearbyTitle": "Find circles nearby",
+    "nearbyHint": "Browse open circles sharing your approximate neighbourhood within 10 km.",
     "useLocationForNearby": "Use my location",
     "nearbyEmpty": "No discoverable circles found within 10 km.",
     "askToJoin": "Ask to join",
@@ -498,6 +499,7 @@
       "notesLabel": "Helpful notes (pick up to 3)",
       "previewLabel": "Public preview",
       "submitCreate": "Publish iftar",
+      "privacyNote": "Only your general area name (~1 km cell) is shown publicly. Exact spot & gate details stay private until you accept a guest.",
       "createdToast": "Iftar published"
     },
     "safety": {
@@ -525,6 +527,7 @@
       "findPrompt": "Find open tables within 10 km.",
       "pickCityInstead": "Or pick a city / pin",
       "empty": "No iftars found near this spot on that day.",
+      "resetFilters": "Show all audiences",
       "demoExplain": "Demo iftars appear around your chosen area while Ramadan preview is active."
     },
     "detail": {

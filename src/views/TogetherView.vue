@@ -3,7 +3,9 @@ import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } fr
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import IconCrosshair from '~icons/ph/crosshair'
+import IconForkKnife from '~icons/ph/fork-knife'
 import IconList from '~icons/ph/list'
+import IconMapPin from '~icons/ph/map-pin'
 import IconMapTrifold from '~icons/ph/map-trifold'
 import IconPlus from '~icons/ph/plus'
 import { addDaysToGregorian, formatLocalDate, parseLocalDate } from '@shared/calendar'
@@ -347,31 +349,30 @@ watch(tab, (next) => {
           <template v-else>
             <!-- Location bar & List/Map toggle -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-1.5">
                 <Button
                   size="sm"
                   variant="secondary"
                   :disabled="locating"
                   @click="useDeviceLocation"
                 >
-                  <IconCrosshair class="h-4 w-4" />
-                  <span>{{
+                  <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
+                  <span class="truncate">{{
                     locating
                       ? t('prayer.locating')
                       : (searchCoords.label ?? t('prayer.useMyLocation'))
                   }}</span>
                 </Button>
               </div>
-              <div
-                class="flex rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
-              >
+              <div class="flex rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)] p-1">
                 <button
                   type="button"
-                  class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  :aria-pressed="viewMode === 'list'"
+                  class="press-row inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border px-3 text-xs font-semibold transition-colors"
                   :class="
                     viewMode === 'list'
-                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                      : 'text-[var(--muted)]'
+                      ? 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] shadow-xs'
+                      : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]'
                   "
                   @click="viewMode = 'list'"
                 >
@@ -380,11 +381,12 @@ watch(tab, (next) => {
                 </button>
                 <button
                   type="button"
-                  class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3 text-xs font-semibold"
+                  :aria-pressed="viewMode === 'map'"
+                  class="press-row inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border px-3 text-xs font-semibold transition-colors"
                   :class="
                     viewMode === 'map'
-                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                      : 'text-[var(--muted)]'
+                      ? 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] shadow-xs'
+                      : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]'
                   "
                   @click="viewMode = 'map'"
                 >
@@ -444,8 +446,10 @@ watch(tab, (next) => {
                   {{ t(`iftar.audiences.${aud}`) }}
                 </button>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-[var(--muted)]">{{
+              <div
+                class="flex items-center justify-between gap-3 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] px-3.5 py-1"
+              >
+                <span class="text-xs font-medium text-[var(--muted)]">{{
                   t('iftar.nearby.hideIneligible')
                 }}</span>
                 <Switch
@@ -468,8 +472,32 @@ watch(tab, (next) => {
               <Skeleton class="h-32 w-full rounded-[20px]" />
             </div>
 
-            <Card v-else-if="filteredNearby.length === 0">
-              <p class="text-sm text-[var(--muted)]">{{ t('iftar.nearby.empty') }}</p>
+            <Card v-else-if="filteredNearby.length === 0" class="py-7 text-center space-y-3">
+              <div
+                class="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"
+              >
+                <IconForkKnife class="h-5 w-5" />
+              </div>
+              <p class="text-sm font-medium text-[var(--muted)]">{{ t('iftar.nearby.empty') }}</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <Button
+                  v-if="audienceFilter !== 'all' || hideUnavailable"
+                  size="sm"
+                  variant="secondary"
+                  @click="
+                    () => {
+                      audienceFilter = 'all'
+                      hideUnavailable = false
+                    }
+                  "
+                >
+                  {{ t('iftar.nearby.resetFilters') }}
+                </Button>
+                <Button size="sm" @click="router.push('/iftar/host')">
+                  <IconPlus class="h-4 w-4" />
+                  <span>{{ t('iftar.hostAction') }}</span>
+                </Button>
+              </div>
             </Card>
 
             <div v-else-if="viewMode === 'map'" class="h-72 w-full">
@@ -502,8 +530,17 @@ watch(tab, (next) => {
               <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
                 {{ t('iftar.mine.hosting') }}
               </h2>
-              <Card v-if="mineData.hosting.length === 0">
+              <Card v-if="mineData.hosting.length === 0" class="py-6 text-center space-y-3">
+                <div
+                  class="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"
+                >
+                  <IconForkKnife class="h-5 w-5" />
+                </div>
                 <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyHosting') }}</p>
+                <Button size="sm" @click="router.push('/iftar/host')">
+                  <IconPlus class="h-4 w-4" />
+                  <span>{{ t('iftar.hostAction') }}</span>
+                </Button>
               </Card>
               <div v-else class="space-y-3">
                 <IftarCard
@@ -519,8 +556,16 @@ watch(tab, (next) => {
               <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
                 {{ t('iftar.mine.requested') }}
               </h2>
-              <Card v-if="mineData.requested.length === 0">
+              <Card v-if="mineData.requested.length === 0" class="py-6 text-center space-y-3">
+                <div
+                  class="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"
+                >
+                  <IconMapPin class="h-5 w-5" />
+                </div>
                 <p class="text-sm text-[var(--muted)]">{{ t('iftar.mine.emptyRequested') }}</p>
+                <Button size="sm" variant="secondary" @click="tab = 'nearby'">
+                  {{ t('iftar.findAction') }}
+                </Button>
               </Card>
               <div v-else class="space-y-3">
                 <IftarCard
