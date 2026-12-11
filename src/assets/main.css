@@ -47,8 +47,8 @@
     line-height: 1.4;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    overflow-x: hidden;
-    overscroll-behavior: none;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -73,8 +73,6 @@
     min-height: 100dvh;
     background-color: var(--bg);
     color: var(--text);
-    overflow-x: hidden;
-    overscroll-behavior: none;
   }
 
   button,

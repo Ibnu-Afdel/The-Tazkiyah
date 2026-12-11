@@ -157,10 +157,20 @@ test.describe('Tazkiyah E2E journeys', () => {
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
       await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
 
-      // Check Learn
+      // Check Learn & verify wheel scrolling works vertically
       await page.goto('/learn')
       await expect(page.locator('h1')).toBeVisible()
       await checkNoOverflow(page)
+      await page.mouse.move(160, 320)
+      await page.mouse.wheel(0, 300)
+      await expect
+        .poll(() =>
+          page.locator('html').evaluate((el) => (el as unknown as { scrollTop: number }).scrollTop),
+        )
+        .toBeGreaterThan(0)
+      await page
+        .locator('html')
+        .evaluate((el) => ((el as unknown as { scrollTop: number }).scrollTop = 0))
       await page.screenshot({ path: 'test-results/ar-learn-dark-320.png' })
 
       // Check Quran reader
