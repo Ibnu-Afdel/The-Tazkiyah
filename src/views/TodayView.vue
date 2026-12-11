@@ -119,31 +119,34 @@ async function enableRamadanPreview(): Promise<void> {
 <template>
   <div class="space-y-4">
     <!-- 1. Header -->
-    <header class="flex items-center justify-between gap-3">
+    <header class="flex items-start justify-between gap-3 pt-0.5">
       <div class="min-w-0 flex-1">
-        <h1 class="text-[22px] leading-tight font-bold tracking-tight [overflow-wrap:anywhere]">
+        <p class="min-h-[16px] text-xs font-medium text-[var(--muted)] tabular-nums">
+          <span>{{ hijriLine }}</span>
+          <span v-if="gregorianLine"> · {{ gregorianLine }}</span>
+          <span v-if="ethiopianLine"> · {{ ethiopianLine }}</span>
+        </p>
+        <h1
+          class="mt-0.5 text-[23px] leading-snug font-bold tracking-tight [overflow-wrap:anywhere]"
+        >
           <i18n-t keypath="today.greeting" tag="span">
             <template #name>
               <span dir="auto">{{ session.user?.displayName ?? '' }}</span>
             </template>
           </i18n-t>
         </h1>
-        <p class="mt-0.5 min-h-[17px] text-xs font-medium text-[var(--muted)] tabular-nums">
-          <span>{{ hijriLine }}</span>
-          <span v-if="gregorianLine"> · {{ gregorianLine }}</span>
-          <span v-if="ethiopianLine"> · {{ ethiopianLine }}</span>
-        </p>
       </div>
-      <div class="flex shrink-0 items-center gap-2">
-        <Badge tone="flame" class="h-11 px-3 text-sm">
-          <IconFlameFill v-if="todayMet" class="h-4.5 w-4.5" />
-          <IconFlame v-else class="h-4.5 w-4.5" />
+
+      <div class="flex shrink-0 items-center gap-1.5">
+        <Badge tone="flame" class="min-h-[44px] px-3 text-sm">
+          <IconFlameFill v-if="todayMet" class="h-4 w-4" />
+          <IconFlame v-else class="h-4 w-4" />
           <span class="font-bold">{{ session.stats?.streakCurrent ?? 0 }}</span>
         </Badge>
         <button
           type="button"
-          :aria-label="t('nav.settings')"
-          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)]"
+          :aria-label="t('settings.title')"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
           @click="router.push('/settings')"
         >
           <IconGear class="h-5 w-5" />
@@ -152,8 +155,8 @@ async function enableRamadanPreview(): Promise<void> {
     </header>
 
     <!-- 2. Today card: growth ring, level bar, Check-in row, Next lesson row -->
-    <Card class="lattice-bg space-y-4">
-      <div class="flex items-center gap-4">
+    <Card padding="none" class="lattice-bg overflow-hidden">
+      <div class="flex items-center gap-4 p-4">
         <GrowthRing
           :xp="session.today?.xp ?? 0"
           :goal="session.today?.goal ?? 30"
@@ -165,8 +168,8 @@ async function enableRamadanPreview(): Promise<void> {
           "
         />
         <div class="min-w-0 flex-1 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-sm font-bold text-[var(--text)] tabular-nums">
               {{
                 t('today.dailyGoal', {
                   xp: session.today?.xp ?? 0,
@@ -181,24 +184,32 @@ async function enableRamadanPreview(): Promise<void> {
             :max="Math.max(1, levelInfo.xpForNextLevel)"
             :label="t('me.level', { level: levelInfo.level })"
           />
-          <p class="text-[11px] text-[var(--muted)]">{{ t('today.hijriNote') }}</p>
+          <p class="text-[11px] leading-snug text-[var(--muted)]">{{ t('today.hijriNote') }}</p>
         </div>
       </div>
 
-      <div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)] pt-1">
+      <div
+        class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)] bg-[var(--surface)]/80"
+      >
         <!-- Check-in row -->
         <button
           type="button"
           :disabled="session.today?.checkinDone || !session.online"
-          class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start disabled:opacity-80"
+          class="press-row flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-start disabled:opacity-80"
           @click="checkinOpen = true"
         >
           <div class="flex min-w-0 items-center gap-3">
-            <IconCheckCircle
-              v-if="session.today?.checkinDone"
-              class="h-5 w-5 shrink-0 text-[var(--accent)]"
-            />
-            <IconCircle v-else class="h-5 w-5 shrink-0 text-[var(--muted)]" />
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"
+              :class="
+                session.today?.checkinDone
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'bg-[var(--surface-2)] text-[var(--muted)]'
+              "
+            >
+              <IconCheckCircle v-if="session.today?.checkinDone" class="h-5 w-5" />
+              <IconCircle v-else class="h-5 w-5" />
+            </div>
             <div class="min-w-0">
               <p class="text-sm font-semibold text-[var(--text)]">{{ t('today.checkinTitle') }}</p>
               <p class="truncate text-xs text-[var(--muted)]">
@@ -209,7 +220,10 @@ async function enableRamadanPreview(): Promise<void> {
           <Badge v-if="session.today?.checkinDone" tone="accent">
             {{ t('today.checkinDoneBadge') }}
           </Badge>
-          <span v-else class="shrink-0 text-xs font-semibold text-[var(--accent)]">
+          <span
+            v-else
+            class="shrink-0 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+          >
             {{ t('today.checkinAction') }}
           </span>
         </button>
@@ -217,14 +231,18 @@ async function enableRamadanPreview(): Promise<void> {
         <!-- Next lesson row -->
         <button
           type="button"
-          class="press-row flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-start"
+          class="press-row flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-start"
           @click="
             nextLesson ? router.push(`/learn/lesson/${nextLesson.id}`) : router.push('/learn')
           "
         >
           <div class="flex min-w-0 items-center gap-3">
-            <IconPlay v-if="nextLesson" class="h-5 w-5 shrink-0 text-[var(--accent)]" />
-            <IconCheckCircle v-else class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent)]"
+            >
+              <IconPlay v-if="nextLesson" class="h-5 w-5" />
+              <IconCheckCircle v-else class="h-5 w-5" />
+            </div>
             <div class="min-w-0">
               <p class="text-sm font-semibold text-[var(--text)]">
                 {{ t('today.nextLessonTitle') }}
@@ -246,11 +264,15 @@ async function enableRamadanPreview(): Promise<void> {
       class="block w-full text-start"
       @click="router.push(`/quran/${lastRead.surah}?ayah=${lastRead.ayah}`)"
     >
-      <Card class="flex items-center justify-between gap-3">
+      <Card class="flex items-center justify-between gap-3 hover:border-[var(--accent)]/40">
         <div class="flex min-w-0 items-center gap-3">
-          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent)]"
+          >
+            <IconBookBookmark class="h-5 w-5" />
+          </div>
           <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
               {{ t('quran.continueReading') }}
             </p>
             <p class="truncate text-sm font-bold text-[var(--text)]">
@@ -287,34 +309,42 @@ async function enableRamadanPreview(): Promise<void> {
         </Button>
       </div>
 
-      <div v-else class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <IconMoon class="h-5 w-5 shrink-0 text-emerald-200" />
-          <p class="text-base font-bold">
-            {{
-              seasonalNotice.kind === 'ramadan_countdown'
-                ? t('today.ramadanCountdown', { count: seasonalNotice.daysRemaining })
-                : t('today.eidAdhaCountdown', { count: seasonalNotice.daysRemaining })
-            }}
-          </p>
+      <div v-else class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white/10">
+          <IconMoon class="h-5 w-5 text-emerald-200" />
         </div>
+        <p class="text-base font-bold leading-snug">
+          {{
+            seasonalNotice.kind === 'ramadan_countdown'
+              ? t('today.ramadanCountdown', { count: seasonalNotice.daysRemaining })
+              : t('today.eidAdhaCountdown', { count: seasonalNotice.daysRemaining })
+          }}
+        </p>
       </div>
     </Card>
 
     <!-- Demo mode prompt for Ramadan preview (only outside Ramadan when preview is off) -->
     <Card
       v-if="showDemoPreviewCard"
-      class="border-[var(--accent)]/35 bg-[var(--accent)]/8 space-y-2.5"
+      class="border-[var(--accent)]/30 bg-[var(--accent-soft)]/60 space-y-3"
     >
-      <div class="flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+      <div class="flex items-start gap-3">
+        <div
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent)]/15 text-[var(--accent)]"
+        >
+          <IconMoon class="h-4.5 w-4.5" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
             {{ t('today.demoPreviewTitle') }}
           </p>
-          <p class="mt-1 text-xs text-[var(--muted)]">{{ t('today.demoPreviewBody') }}</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-[var(--muted)]">
+            {{ t('today.demoPreviewBody') }}
+          </p>
         </div>
       </div>
       <Button
+        block
         size="sm"
         variant="secondary"
         :disabled="!session.online"
@@ -324,11 +354,11 @@ async function enableRamadanPreview(): Promise<void> {
       </Button>
     </Card>
 
-    <!-- 4. Streak card -->
-    <StreakCard />
-
-    <!-- 5. Prayer times row -->
+    <!-- 4. Prayer times row -->
     <PrayerStrip />
+
+    <!-- 5. Streak card -->
+    <StreakCard />
 
     <!-- 6. Upcoming special days -->
     <SpecialDaysCard />
@@ -341,12 +371,16 @@ async function enableRamadanPreview(): Promise<void> {
       @click="router.push('/quran?tab=plan')"
     >
       <Card
-        class="flex items-center justify-between gap-3 border-[var(--accent)]/35 bg-[var(--accent)]/6"
+        class="flex items-center justify-between gap-3 border-[var(--accent)]/35 bg-[var(--accent-soft)]/50"
       >
         <div class="flex min-w-0 items-center gap-3">
-          <IconBookBookmark class="h-5 w-5 shrink-0 text-[var(--accent)]" />
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent)]/15 text-[var(--accent)]"
+          >
+            <IconBookBookmark class="h-5 w-5" />
+          </div>
           <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
               {{ t('quran.dueTodayTitle') }}
             </p>
             <p class="truncate text-sm font-bold text-[var(--text)]">

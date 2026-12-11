@@ -6,7 +6,6 @@ import IconFlameFill from '~icons/ph/flame-fill'
 import IconSnowflake from '~icons/ph/snowflake'
 import { MAX_REST_DAYS_PER_MONTH } from '@shared/constants'
 import type { RestDayResponse } from '@shared/types'
-import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Progress from '@/components/ui/Progress.vue'
@@ -49,25 +48,38 @@ async function handleRestDay(): Promise<void> {
 </script>
 
 <template>
-  <Card class="space-y-3">
+  <Card class="space-y-3.5">
     <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <IconFlameFill class="h-5 w-5 text-[var(--flame)]" />
-        <h2 class="text-sm font-bold">{{ t('today.streakCardTitle') }}</h2>
+      <div class="flex items-center gap-2.5">
+        <div
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--flame)]/12 text-[var(--flame)]"
+        >
+          <IconFlameFill class="h-5 w-5" />
+        </div>
+        <h2 class="text-sm font-bold text-[var(--text)]">{{ t('today.streakCardTitle') }}</h2>
       </div>
-      <span class="text-xs font-medium text-[var(--muted)] tabular-nums">
+      <span class="text-xs font-semibold text-[var(--muted)] tabular-nums">
         {{ t('today.streakBest', { count: session.stats?.streakBest ?? 0 }) }}
       </span>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <Badge tone="flame">
-        {{ t('today.streak', session.stats?.streakCurrent ?? 0) }}
-      </Badge>
-      <Badge tone="neutral">
-        <IconSnowflake class="h-3.5 w-3.5" />
-        <span>{{ t('today.streakFreezes', session.stats?.freezes ?? 0) }}</span>
-      </Badge>
+    <div class="grid grid-cols-2 gap-2">
+      <div
+        class="flex items-center gap-2.5 rounded-[14px] border border-[var(--flame)]/20 bg-[var(--flame)]/8 px-3 py-2.5"
+      >
+        <IconFlameFill class="h-4.5 w-4.5 shrink-0 text-[var(--flame)]" />
+        <span class="min-w-0 truncate text-xs font-bold text-[var(--flame)] tabular-nums">
+          {{ t('today.streak', session.stats?.streakCurrent ?? 0) }}
+        </span>
+      </div>
+      <div
+        class="flex items-center gap-2.5 rounded-[14px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-2.5"
+      >
+        <IconSnowflake class="h-4.5 w-4.5 shrink-0 text-[var(--muted)]" />
+        <span class="min-w-0 truncate text-xs font-semibold text-[var(--text)] tabular-nums">
+          {{ t('today.streakFreezes', session.stats?.freezes ?? 0) }}
+        </span>
+      </div>
     </div>
 
     <div
@@ -89,14 +101,16 @@ async function handleRestDay(): Promise<void> {
       />
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3"
+    >
       <span
         v-if="session.today?.status === 'rest'"
         class="text-xs font-semibold text-[var(--accent)]"
       >
         {{ t('today.restTakenToday') }}
       </span>
-      <span v-else class="text-xs text-[var(--muted)] tabular-nums">
+      <span v-else class="text-xs font-medium text-[var(--muted)] tabular-nums">
         {{ t('today.restRemaining', restRemaining) }}
       </span>
 

@@ -23,30 +23,36 @@ const hiddenCount = computed(() => Math.max(0, allDays.value.length - 2))
 <template>
   <Card v-if="allDays.length > 0" class="space-y-3">
     <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <IconCalendarBlank class="h-4 w-4 text-[var(--accent)]" />
-        <h2 class="text-sm font-bold">{{ t('today.upcomingTitle') }}</h2>
+      <div class="flex items-center gap-2.5">
+        <div
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent)]"
+        >
+          <IconCalendarBlank class="h-4.5 w-4.5" />
+        </div>
+        <h2 class="text-sm font-bold text-[var(--text)]">{{ t('today.upcomingTitle') }}</h2>
       </div>
       <button
         v-if="hiddenCount > 0"
         type="button"
-        class="inline-flex min-h-[44px] items-center px-1 text-xs font-semibold text-[var(--accent)]"
+        class="inline-flex min-h-[44px] items-center rounded-full px-2 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
         @click="expanded = !expanded"
       >
         {{ expanded ? t('today.showFewerDays') : t('today.showMoreDays', { count: hiddenCount }) }}
       </button>
     </div>
 
-    <div class="divide-y divide-[var(--hairline)]">
+    <div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)] pt-1">
       <div
         v-for="item in visibleDays"
         :key="item.key"
-        class="flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0"
+        class="flex items-center justify-between gap-3 py-2.5 last:pb-0"
       >
-        <span class="text-sm font-medium text-[var(--text)]">
+        <span class="min-w-0 text-sm font-medium text-[var(--text)]">
           {{ t(`today.specialDays.${item.key}`) }}
         </span>
-        <span class="shrink-0 text-xs text-[var(--muted)] tabular-nums">
+        <span
+          class="shrink-0 rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--muted)] tabular-nums"
+        >
           {{ item.hijriDay }} {{ t(`hijriMonths.${item.monthKey}`) }}
         </span>
       </div>
