@@ -14,6 +14,7 @@ Agents update this at the end of every phase. Keep it short and current.
 | 6 Leagues, circles, nearby | Track D | done | `0005_leagues.sql` monthly Hijri seasons & scaled rollover + KV top-50 leaderboard + 7 plant emblems, `0006_circles.sql` invite circles & nearby discovery/requests + ownership handoff on leave/delete, Overpass nearby mosques with 24h KV cache, Qibla bearing & live compass |
 | 7 Learn more, Quran ID, reminders | Track D | done | Qaf classical passages + Workers AI Gemma summary + 30d KV cache in VerdictSheet, Quran ID OAuth2 PKCE + HKDF AES-GCM sealed tokens + Welcome/Settings UI, Payload-less VAPID Web Push + SW receiver + 2/day & quiet-hour scheduler, 13-week activity heatmap + badges + Web Share on Me |
 | 8 Polish and judge-ready | All | done | Full Settings (board display name, rest day, sign out, delete account), `10-EASY-TO-MISS.md` audit, initial JS bundle 105.57 kB gzip (≤ 250 KB), Playwright E2E suite (onboarding+XP, 2-context iftar host/join, 320px dark Arabic RTL) passing |
+| 9 UI polish | Agent | done | Fixed broken layouts/i18n plurals & Leaflet z-index stacking; unified tokens/components; completed `/break-ui`, `/fix-layout-shift` (`CLS=0` on 26/32 runs, max `0.0041`), `/mobile-native` (`0` `<44px` controls), `/review-animations`, and `/emil-design-eng` (WCAG AA contrast >= `4.6:1` light & dark, initial JS `106.09 kB` gzip). Details in `docs/ui-audit/FINDINGS.md`. Left: real iPhone/Android hardware check (standalone safe areas, touch feel, soft keyboard `resizes-content`), and review/deploy when ready. |
 
 ## Human steps (cannot be done by an agent)
 - [x] Cloudflare: D1 `the-tazkiyah` and KV `the-tazkiyah-kv` created, ids in `wrangler.jsonc`, `ADMIN_TOKEN` set.
@@ -59,7 +60,7 @@ Vars: `wrangler.jsonc` holds the production values (`APP_URL` is the live URL, `
 - UI strings for Learn (`src/i18n/am.json`, `src/i18n/ar.json`) are drafted and marked for human review.
 - Quran fallback font uses `@fontsource/amiri-quran` (`D-014`) until human-verified `UthmanicHafs1Ver18.woff2` is added.
 - Learn More, Quran ID, and Web Push gracefully hide behind feature flags (`learnMore`, `quranId`, `push`) until production secrets (`QAF_API_KEY`, `QF_CLIENT_ID`/`QF_CLIENT_SECRET`, `VAPID_PRIVATE_KEY`) are configured.
-- All automated unit, integration, and Playwright E2E checks pass locally; manual testing on physical iPhone/Android hardware and Lighthouse production run remain recommended post-secret setup.
+- UI polish audit & Playwright visual checks passed at 320px/375px/390px/1440px (Light & Dark, EN/AR); physical phone testing (iOS Safari & Android Chrome standalone PWA safe areas, hardware touch/overscroll, keyboard `resizes-content`) remains open for hardware verification before deploy.
 
 ## Phase 8 checklist (`docs/10-EASY-TO-MISS.md` audit)
 - [x] Install & SW: iOS standalone check & prompt, `registerType: 'prompt'` update toast, `/api/*` `NetworkOnly` & excluded from navigateFallback, `?v=<contentVersion>` busting, 192/512/maskable/Apple-180 icons, SPA deep links (`/iftar/:id`, `/join/:code`) preserving `?redirect`, offline banner & disabled write controls.
