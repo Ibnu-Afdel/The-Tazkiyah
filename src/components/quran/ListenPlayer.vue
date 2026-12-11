@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
 import IconCaretDown from '~icons/ph/caret-down'
@@ -86,6 +86,10 @@ async function resolveAudioForSurah(): Promise<void> {
     times.value = entry.times
     currentSec.value = 0
     durationSec.value = 0
+    if (props.jumpToAyah) {
+      await nextTick()
+      seekToAyah(props.jumpToAyah)
+    }
   } catch {
     audioError.value = true
   } finally {

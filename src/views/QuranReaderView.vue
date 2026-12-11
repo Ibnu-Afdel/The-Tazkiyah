@@ -109,6 +109,14 @@ function splitArabicTokens(text: string): string[] {
   return text.split(' ').filter((w) => w.length > 0)
 }
 
+function toArabicDigits(num: number): string {
+  return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)] ?? d)
+}
+
+const activeAyahItem = computed(() =>
+  playingAyah.value ? (ayahs.value.find((a) => a.n === playingAyah.value) ?? null) : null,
+)
+
 function openWordModal(ayahNum: number, wordIdx: number): void {
   const ayahWords = wordsByAyah.value[ayahNum - 1]
   if (!ayahWords || ayahWords.length === 0) return
@@ -258,8 +266,86 @@ const modalTokens = computed(() => {
         @active-ayah="onActiveAyahChange"
       />
 
-      <!-- Ayahs -->
-      <div class="space-y-3">
+      <!-- Current playing ayah translation caption in printed Listen mode -->
+      <Card
+        v-if="mode === 'listen' && showTranslation && activeAyahItem"
+        class="taz-pop space-y-1 border-[var(--accent)]/35 bg-[var(--accent)]/6"
+        padding="sm"
+      >
+        <div class="flex items-center gap-2">
+          <Badge tone="accent">
+            <span dir="ltr">{{ activeAyahItem.n }}</span>
+          </Badge>
+        </div>
+        <p class="text-sm leading-relaxed text-[var(--text)]">
+          {{ translationFor(activeAyahItem) }}
+        </p>
+      </Card>
+
+      <!-- Printed Mushaf view for Listen mode -->
+      <Card
+        v-if="mode === 'listen'"
+        padding="none"
+        class="border-[var(--gold)]/35 bg-[var(--sand)]/55 p-3 dark:bg-[var(--surface)] sm:p-5"
+      >
+        <div
+          class="rounded-[16px] border border-[var(--gold)]/25 bg-[var(--surface)]/80 px-4 py-5 dark:bg-[var(--surface-2)]/70 sm:px-6 sm:py-6"
+        >
+          <div class="mb-4 border-b border-[var(--gold)]/25 pb-3 text-center">
+            <p lang="ar" dir="rtl" class="font-quran text-2xl text-[var(--text)]">
+              {{ meta.nameAr }}
+            </p>
+            <p
+              v-if="meta.basmala"
+              lang="ar"
+              dir="rtl"
+              class="font-quran mt-1 text-xl text-[var(--muted)]"
+            >
+              {{ basmalaText }}
+            </p>
+          </div>
+
+          <p
+            lang="ar"
+            dir="rtl"
+            class="font-quran text-justify text-[25px] leading-[2.4] text-[var(--text)] [text-align-last:center] select-text"
+          >
+            <span
+              v-for="ayah in ayahs"
+              :id="`ayah-${ayah.n}`"
+              :key="ayah.n"
+              class="inline rounded-[8px] px-1 py-0.5 transition-colors duration-200"
+              :class="
+                playingAyah === ayah.n
+                  ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]/35'
+                  : ''
+              "
+            >
+              <button
+                v-for="(token, wi) in splitArabicTokens(ayah.ar)"
+                :key="wi"
+                type="button"
+                class="inline rounded px-0.5 transition-colors hover:bg-[var(--accent)]/12"
+                @click="openWordModal(ayah.n, wi)"
+              >
+                {{ token }}{{ ' ' }}
+              </button>
+              <button
+                type="button"
+                :aria-label="`${t('quran.play')} ${ayah.n}`"
+                class="mx-1 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-1.5 text-[18px] leading-none text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/12"
+                @click="playFromAyah(ayah.n)"
+              >
+                <span>{{ `﴿${toArabicDigits(ayah.n)}﴾` }}</span>
+              </button>
+              {{ ' ' }}
+            </span>
+          </p>
+        </div>
+      </Card>
+
+      <!-- Ayah-by-ayah cards (Read & Memorize modes) -->
+      <div v-else class="space-y-3">
         <Card
           v-for="ayah in ayahs"
           :id="`ayah-${ayah.n}`"
