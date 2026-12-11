@@ -25,10 +25,10 @@ const emit = defineEmits<{
     @update:model-value="emit('update:modelValue', Boolean($event))"
   >
     <span
-      class="relative inline-flex h-[32px] w-[52px] items-center rounded-[999px] border border-[var(--hairline)] bg-[var(--hairline)] p-0.5 transition-colors duration-200 group-data-[state=checked]:border-[var(--accent)] group-data-[state=checked]:bg-[var(--accent)]"
+      class="relative inline-flex h-[32px] w-[52px] items-center rounded-[999px] border border-[var(--hairline)] bg-[var(--hairline)] p-0.5 transition-colors duration-[180ms] ease-[var(--ease-out)] group-data-[state=checked]:border-[var(--accent)] group-data-[state=checked]:bg-[var(--accent)]"
     >
       <SwitchThumb
-        class="block h-[26px] w-[26px] rounded-full bg-white shadow-sm transition-transform duration-200 ltr:data-[state=checked]:translate-x-[20px] rtl:data-[state=checked]:-translate-x-[20px]"
+        class="block h-[26px] w-[26px] rounded-full bg-white shadow-sm transition-transform duration-[180ms] ease-[var(--ease-out)] ltr:data-[state=checked]:translate-x-[20px] rtl:data-[state=checked]:-translate-x-[20px]"
       />
     </span>
   </SwitchRoot>

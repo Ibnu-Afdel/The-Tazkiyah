@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const classes = computed(() =>
   cn(
-    'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[14px] px-4 py-2.5 text-center text-base font-semibold transition-transform duration-[var(--dur-tap)] ease-[var(--ease-spring)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[14px] px-4 py-2.5 text-center text-base font-semibold transition-transform duration-[var(--dur-tap)] ease-[var(--ease-out)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
     props.block && 'w-full',
     props.size === 'sm' && 'min-h-[44px] px-3.5 py-2 text-sm',
     props.size === 'lg' && 'min-h-[50px] px-5 py-3 text-base',

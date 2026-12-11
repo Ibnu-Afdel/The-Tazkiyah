@@ -58,7 +58,7 @@ const goalMet = computed(() => props.xp >= props.goal)
         stroke-linecap="round"
         :stroke-dasharray="circumference"
         :stroke-dashoffset="dashOffset"
-        class="transition-[stroke-dashoffset] duration-600 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+        class="transition-[stroke-dashoffset] duration-300 ease-[var(--ease-out)]"
       />
     </svg>
 

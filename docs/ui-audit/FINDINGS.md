@@ -134,3 +134,21 @@ Audited across `index.html`, `vite.config.ts`, global styles, and every view/mod
 - **Verified in browser vs. needs real phone hardware:**
   - Verified in Chromium audit: zero `<44px` interactive targets across all screens, zero `>= 16px` input violations, zero horizontal overflow, clean full-bleed mobile banner edge alignment.
   - Requires verification on physical iOS Safari & Android Chrome (installed PWA standalone mode): real notch/Dynamic Island safe areas, Android keyboard `resizes-content` height adjustment, sticky hover elimination on coarse touchscreens, pull-to-refresh lock, and iOS long-press callout suppression.
+
+---
+
+## Pass 4 — `/review-animations` (Motion Craft, Curves, GPU & Reduced Motion)
+
+Audited every CSS transition, `@keyframes`, SVG animation, and Reka UI dialog/switch/progress transition across `src/`. Screenshots archived in `docs/ui-audit/after-review-animations/` (`106.07 kB` initial JS gzip).
+
+| Before | After | Why |
+| --- | --- | --- |
+| Only `--ease-spring` in `tokens.css` (`120ms` tap) | `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`, `--dur-tap: 150ms` | Built-in curves are too weak; UI transitions need strong custom ease-out/drawer curves |
+| `Dialog.vue` overlay, sheet & modal snap in abruptly | `.taz-overlay` (`200ms var(--ease-out)`), `.taz-sheet` (`320ms var(--ease-drawer)` `translateY(100%)`), `.taz-dialog` (`200ms var(--ease-out)` `scale(0.95)` + `opacity: 0`) | Occasional sheets/modals need responsive entry instead of popping in (never `scale(0)`) |
+| `LessonSummary.vue:45,51` infinite `animate-bounce` on milestone SVGs | One-shot `.taz-pop` (`240ms var(--ease-out)` `scale(0.95)->1`) | Infinite bounce draws post-settlement distraction; one-shot settle fits rare celebration |
+| `GrowthRing.vue:61` `duration-600` (`600ms`) on ring progress | `duration-300 ease-[var(--ease-out)]` (`300ms`) | UI progress stays within the sub-300ms budget |
+| `Switch.vue:28,31`, `Progress.vue:43`, `LearnView.vue:108,193`, `QiblaCard.vue:120`, `Button.vue:23` default/mixed easings | Custom `--ease-out` with explicit `150–200ms` budgets (`180ms` on Switch) | Snappy response on direct user controls; only `transform`/`opacity`/`background-color` animated |
+| `main.css:153` zeroed all transitions (`0.01ms !important`) under `prefers-reduced-motion` | Stops `.animate-bounce/ping/pulse/spin` and movement transforms (`scale(1)`, `translateY(0)`), keeping gentle `150ms ease` opacity fade on dialogs/sheets | Reduced motion eliminates vestibular movement while keeping state crossfades intelligible |
+
+- **Verdict:** **Approve** — zero `transition: all`, zero `scale(0)`, zero `ease-in`, zero keyboard-shortcut animations; all non-dialog UI transitions stay `<= 300ms` with explicit custom `--ease-out`/`--ease-drawer` curves and accessible `prefers-reduced-motion` opacity fallbacks.
+- **Chose not to add:** Reka UI unmounts closed `DialogContent` without `forceMount`, so closing transitions remain instant while opens animate smoothly; avoided `forceMount` exit orchestration to preserve lean runtime/dom footprint (`106 KB` gzip).

@@ -117,7 +117,7 @@ onUnmounted(() => {
         width="48"
         height="48"
         viewBox="0 0 48 48"
-        class="transition-transform duration-150"
+        class="transition-transform duration-150 ease-[var(--ease-out)]"
         :style="{ transform: `rotate(${pointerRotation}deg)` }"
       >
         <path d="M24 6L30 26L24 22L18 26L24 6Z" fill="var(--accent)" />

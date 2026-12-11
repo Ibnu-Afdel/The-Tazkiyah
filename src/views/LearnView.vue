@@ -105,7 +105,7 @@ const eventLabel = computed(() => {
               {{ t('learn.catchUp', { count: learn.schedule.eventCard.catchUpLessonIds.length }) }}
             </span>
             <IconCaretDown
-              class="h-4 w-4 transition-transform"
+              class="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]"
               :class="showCatchUp && 'rotate-180'"
             />
           </button>
@@ -190,7 +190,7 @@ const eventLabel = computed(() => {
             }}
           </span>
           <IconCaretDown
-            class="h-4 w-4 transition-transform"
+            class="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]"
             :class="showOtherMonths && 'rotate-180'"
           />
         </button>

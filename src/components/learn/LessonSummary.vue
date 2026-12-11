@@ -40,21 +40,25 @@ const celebrate = computed(
       <div
         v-if="celebrate"
         aria-hidden="true"
-        class="pointer-events-none flex justify-center gap-3 text-[var(--accent)] opacity-70"
+        class="taz-pop pointer-events-none flex justify-center gap-3 text-[var(--accent)] opacity-75"
       >
-        <svg viewBox="0 0 24 24" class="h-5 w-5 animate-bounce" fill="currentColor">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
           <path d="M12 2c4 3 6 7 4 12-4 1-8-1-9-5 0-3 2-5 5-7Z" />
         </svg>
         <svg viewBox="0 0 24 24" class="h-4 w-4 text-[var(--gold)]" fill="currentColor">
           <path d="M12 2c4 3 6 7 4 12-4 1-8-1-9-5 0-3 2-5 5-7Z" />
         </svg>
-        <svg viewBox="0 0 24 24" class="h-5 w-5 animate-bounce" fill="currentColor">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
           <path d="M12 2c4 3 6 7 4 12-4 1-8-1-9-5 0-3 2-5 5-7Z" />
         </svg>
       </div>
 
       <div
-        class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]"
+        :class="
+          celebrate
+            ? 'taz-pop mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]'
+            : 'mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]'
+        "
       >
         <IconCheckCircle class="h-7 w-7" />
       </div>

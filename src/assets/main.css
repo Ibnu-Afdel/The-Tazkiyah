@@ -83,10 +83,10 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     transition:
-      transform var(--dur-tap) var(--ease-spring),
-      opacity var(--dur-tap) var(--ease-spring),
-      background-color var(--dur-tap) var(--ease-spring),
-      border-color var(--dur-tap) var(--ease-spring);
+      transform var(--dur-tap) var(--ease-out),
+      opacity var(--dur-tap) var(--ease-out),
+      background-color var(--dur-tap) ease,
+      border-color var(--dur-tap) ease;
   }
 
   button:not(:disabled):active,
@@ -138,7 +138,7 @@
 
 /* Row inside a grouped card: tint on tap without shrinking. */
 .press-row {
-  transition: background-color var(--dur-tap) var(--ease-spring);
+  transition: background-color var(--dur-tap) ease;
 }
 
 .press-row:not(:disabled):active {
@@ -150,13 +150,75 @@
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
 
+@keyframes taz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes taz-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes taz-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.taz-overlay[data-state='open'] {
+  animation: taz-fade-in 200ms var(--ease-out);
+}
+
+.taz-sheet[data-state='open'] {
+  animation: taz-sheet-in 320ms var(--ease-drawer);
+}
+
+.taz-dialog[data-state='open'] {
+  animation: taz-dialog-in 200ms var(--ease-out);
+}
+
+.taz-pop {
+  animation: taz-dialog-in 240ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-bounce,
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .taz-overlay[data-state='open'],
+  .taz-sheet[data-state='open'],
+  .taz-dialog[data-state='open'],
+  .taz-pop {
+    animation: taz-fade-in 150ms ease;
+  }
+
+  button,
+  a,
+  [role='button'],
+  * {
     scroll-behavior: auto !important;
+  }
+
+  button:not(:disabled):active,
+  [role='button']:active {
+    transform: none !important;
   }
 }

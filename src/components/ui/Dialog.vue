@@ -33,12 +33,12 @@ const { t } = useI18n()
 <template>
   <DialogRoot :open="props.open" @update:open="emit('update:open', $event)">
     <DialogPortal>
-      <DialogOverlay class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]" />
+      <DialogOverlay class="taz-overlay fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]" />
       <DialogContent
         :class="
           props.sheet
-            ? 'sheet-bottom fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border-t border-[var(--hairline)] bg-[var(--surface)] px-5 pt-3 shadow-[var(--shadow-float)] outline-none'
-            : 'fixed top-1/2 left-1/2 z-50 max-h-[85dvh] w-[calc(100%-2rem)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--hairline)] bg-[var(--surface)] p-5 shadow-[var(--shadow-float)] outline-none'
+            ? 'taz-sheet sheet-bottom fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border-t border-[var(--hairline)] bg-[var(--surface)] px-5 pt-3 shadow-[var(--shadow-float)] outline-none'
+            : 'taz-dialog fixed top-1/2 left-1/2 z-50 max-h-[85dvh] w-[calc(100%-2rem)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--hairline)] bg-[var(--surface)] p-5 shadow-[var(--shadow-float)] outline-none'
         "
       >
         <div
