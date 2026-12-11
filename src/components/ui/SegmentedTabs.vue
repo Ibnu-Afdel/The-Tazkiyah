@@ -25,7 +25,7 @@ const emit = defineEmits<{
   <div
     role="group"
     :aria-label="props.ariaLabel"
-    class="grid gap-1 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+    class="grid gap-1 rounded-[16px] border border-[var(--hairline)] bg-[var(--bg)] p-1"
     :style="{ gridTemplateColumns: `repeat(${Math.max(1, props.options.length)}, minmax(0, 1fr))` }"
   >
     <button
@@ -33,11 +33,11 @@ const emit = defineEmits<{
       :key="String(opt.value)"
       type="button"
       :aria-pressed="props.modelValue === opt.value"
-      class="press-row relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] px-2 text-xs font-semibold transition-colors sm:text-sm"
+      class="press-row relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-semibold transition-colors sm:text-sm"
       :class="
         props.modelValue === opt.value
-          ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-          : 'text-[var(--muted)] hover:text-[var(--text)]'
+          ? 'border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] shadow-xs'
+          : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]'
       "
       @click="emit('update:modelValue', opt.value)"
     >

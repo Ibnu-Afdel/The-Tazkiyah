@@ -82,8 +82,10 @@ const tabs = computed(() => [
         v-for="tab in tabs"
         :key="tab.key"
         :to="tab.to"
-        class="relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold transition-colors"
-        :class="tab.active ? 'text-[var(--accent)]' : 'text-[var(--muted)]'"
+        class="press-row relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-[12px] px-1 text-[11px] font-semibold transition-colors"
+        :class="
+          tab.active ? 'text-[var(--accent)]' : 'text-[var(--muted)] hover:text-[var(--text)]'
+        "
       >
         <span class="relative inline-flex">
           <component :is="tab.active ? tab.activeIcon : tab.icon" class="h-6 w-6" />

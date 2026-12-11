@@ -60,11 +60,11 @@ function optionState(id: string): 'default' | 'selected' | 'wrong' | 'correct' {
         :class="{
           'border-[var(--hairline)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--accent)]/50':
             optionState(opt.id) === 'default',
-          'border-2 border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--text)]':
+          'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--text)] ring-1 ring-[var(--accent)]':
             optionState(opt.id) === 'selected',
           'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--text)] opacity-75':
             optionState(opt.id) === 'wrong',
-          'border-2 border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)]':
+          'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)] ring-1 ring-[var(--accent)]':
             optionState(opt.id) === 'correct',
         }"
         @click="emit('select', opt.id)"

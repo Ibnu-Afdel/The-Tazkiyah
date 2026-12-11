@@ -112,17 +112,21 @@ const statusBadge = computed<{
         </Badge>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)] tabular-nums">
-        <span class="inline-flex items-center gap-1">
+      <div
+        class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)] tabular-nums"
+      >
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
           <IconClock class="h-3.5 w-3.5" />
           <span>{{
             t('iftar.dateRamadan', { day: props.iftar.hijriDay, date: props.iftar.date })
           }}</span>
         </span>
-        <span>·</span>
-        <span>{{ t('iftar.iftarAt', { time: props.iftar.iftarTime }) }}</span>
-        <span>·</span>
-        <span>{{ t('iftar.meetAt', { time: props.iftar.meetTime }) }}</span>
+        <span class="whitespace-nowrap">{{
+          t('iftar.iftarAt', { time: props.iftar.iftarTime })
+        }}</span>
+        <span class="whitespace-nowrap">{{
+          t('iftar.meetAt', { time: props.iftar.meetTime })
+        }}</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">

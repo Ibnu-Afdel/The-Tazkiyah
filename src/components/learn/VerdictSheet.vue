@@ -119,7 +119,10 @@ async function loadLearnMore(): Promise<void> {
           <span>{{ t('learn.learnMoreAction') }}</span>
         </Button>
 
-        <div v-if="expanded" class="space-y-3 rounded-[14px] border border-[var(--hairline)] p-3">
+        <div
+          v-if="expanded"
+          class="taz-pop space-y-3 rounded-[14px] border border-[var(--hairline)] p-3"
+        >
           <div v-if="loadingMore" class="space-y-2">
             <Skeleton class="h-14 w-full rounded-[10px]" />
             <Skeleton class="h-20 w-full rounded-[10px]" />
@@ -158,7 +161,7 @@ async function loadLearnMore(): Promise<void> {
                     :href="passage.url"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent)]"
+                    class="-me-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 px-2 font-semibold text-[var(--accent)]"
                   >
                     <span>{{ t('learn.readPassage') }}</span>
                     <IconArrowSquareOut class="h-3 w-3" />

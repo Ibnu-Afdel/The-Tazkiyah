@@ -152,3 +152,20 @@ Audited every CSS transition, `@keyframes`, SVG animation, and Reka UI dialog/sw
 
 - **Verdict:** **Approve** — zero `transition: all`, zero `scale(0)`, zero `ease-in`, zero keyboard-shortcut animations; all non-dialog UI transitions stay `<= 300ms` with explicit custom `--ease-out`/`--ease-drawer` curves and accessible `prefers-reduced-motion` opacity fallbacks.
 - **Chose not to add:** Reka UI unmounts closed `DialogContent` without `forceMount`, so closing transitions remain instant while opens animate smoothly; avoided `forceMount` exit orchestration to preserve lean runtime/dom footprint (`106 KB` gzip).
+
+---
+
+## Pass 5 — `/emil-design-eng` (Tactile Polish, Hierarchy & WCAG AA Contrast)
+
+Audited across all views, sheets, and shared components; screenshots saved to `docs/ui-audit/after-emil-design-eng/` (`106.09 kB` initial JS gzip, `0` `<44px` touch targets, `0` horizontal overflow).
+
+| Before | After | Why |
+| --- | --- | --- |
+| Light `--accent` (`oklch(0.56 ...)` -> `4.42:1` white / `3.75:1` soft), `--flame` (`oklch(0.62 ...)` -> `3.55:1` tint), `--muted` (`4.53:1` on `--surface-2`) | `--accent: oklch(0.51 0.12 165)` (`5.30:1`), `--accent-soft: oklch(0.95 0.022 165)` (`4.61:1`), `--flame: oklch(0.52 0.195 28)` (`>= 5.6:1`), `--muted: #5b6964` (`5.10:1`) | Every interactive label, badge, and secondary caption must clear WCAG AA `>= 4.5:1` in both themes |
+| `SegmentedTabs.vue` active tab used heavy solid `--accent` fill | Grounded tray (`bg-[var(--bg)]`) + elevated active pill (`bg-[var(--surface)] border-[var(--hairline)] shadow-xs`) | Separates mode/view switchers cleanly from primary emerald CTAs (`+ New circle`, `+ Host an iftar`, `Play`) |
+| `IftarCard.vue:115-126` standalone `<span>·</span>` wrapped orphaned dots at 320/375px | `whitespace-nowrap` grouped time spans with `gap-x-3 gap-y-1` | Prevents stranded trailing middle-dot typography when wrapping onto narrow screens |
+| `QuestionCard.vue:63,67` toggled `border` (`1px`) -> `border-2` (`2px`) on selection | Constant `1px` border + `ring-1 ring-[var(--accent)]` | Eliminates subtle 1px content nudge when selecting or grading quiz choices |
+| `VerdictSheet.vue:157` "Read passage" `<a ...>` had `~16px` touch target and un-animated panel reveal | `min-h-[44px]` link hit area + subtle `.taz-pop` reveal on expanded passages | Ensures expandable external reference links meet `44px` mobile ergonomics |
+| `TabBar.vue:85` plain nav links lacked press tint and pointer hover affordance | Added `.press-row` + gated `hover:text-[var(--text)]` | Tactile tap feedback across bottom navigation tabs without scaling icons |
+
+- **Chose not to change:** `IftarDetailView` `Cancel iftar` keeps single-tap `soft-danger` action behavior as specified in existing flows rather than introducing an unrequested confirmation dialog; hover states remain gated behind `@media (hover: hover) and (pointer: fine)`.
