@@ -331,7 +331,7 @@ onUnmounted(() => {
 
     <!-- Reciter picker dialog -->
     <Dialog v-model:open="pickerOpen" :title="t('quran.reciterLabel')">
-      <div class="mt-3 max-h-[60dvh] space-y-4 overflow-y-auto">
+      <div class="mt-3 max-h-[60dvh] space-y-4 overflow-y-auto overscroll-contain">
         <div v-if="popularReciters.length > 0" class="space-y-1.5">
           <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
             {{ t('quran.popularReciters') }}

@@ -392,6 +392,7 @@ onMounted(() => {
             type="text"
             minlength="2"
             maxlength="32"
+            enterkeyhint="done"
             :aria-label="t('circles.nameLabel')"
             class="min-h-[44px] min-w-0 flex-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
           />
@@ -634,6 +635,7 @@ onMounted(() => {
             required
             minlength="2"
             maxlength="32"
+            enterkeyhint="done"
             :placeholder="t('circles.namePlaceholder')"
             class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
           />
@@ -646,7 +648,7 @@ onMounted(() => {
               v-for="p in CIRCLE_PURPOSES"
               :key="p"
               type="button"
-              class="min-h-[40px] rounded-[12px] border text-xs font-semibold transition-colors"
+              class="min-h-[44px] rounded-[12px] border text-xs font-semibold transition-colors"
               :class="
                 createPurpose === p
                   ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]'

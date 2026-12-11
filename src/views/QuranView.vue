@@ -210,6 +210,8 @@ function openSurah(n: number, ayah?: number): void {
           <input
             v-model="query"
             type="search"
+            enterkeyhint="search"
+            autocorrect="off"
             :placeholder="t('quran.searchPlaceholder')"
             class="min-h-[44px] w-full rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] ps-9 pe-3 text-base text-[var(--text)]"
           />

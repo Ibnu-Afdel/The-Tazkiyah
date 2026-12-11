@@ -334,7 +334,7 @@ function dayTileClasses(entry: RamadanDayEntry): string {
           </span>
         </div>
 
-        <div class="grid grid-cols-5 gap-2 min-[370px]:grid-cols-6">
+        <div class="grid grid-cols-5 gap-2 min-[410px]:grid-cols-6">
           <button
             v-for="entry in data.days"
             :key="entry.day"
@@ -457,6 +457,8 @@ function dayTileClasses(entry: RamadanDayEntry): string {
             <input
               v-model.number="pagesInput"
               type="number"
+              inputmode="numeric"
+              enterkeyhint="done"
               min="0"
               :max="TOTAL_MUSHAF_PAGES"
               :aria-label="t('ramadan.khatmSetPages')"

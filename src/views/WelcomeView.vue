@@ -90,7 +90,7 @@ async function startQuranAuth(): Promise<void> {
 </script>
 
 <template>
-  <div class="flex min-h-[calc(100dvh-2rem)] flex-col justify-center py-6">
+  <div class="flex min-h-[calc(100svh-2rem)] flex-col justify-center py-6">
     <div v-if="step === 'welcome'" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">

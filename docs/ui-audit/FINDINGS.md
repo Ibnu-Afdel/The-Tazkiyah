@@ -114,3 +114,23 @@ Audited all 16 routes at `390x844` (with `4x` CPU throttle) and `1440x900` under
 - **Post-fix result:** `26 / 32` route runs achieved `CLS = 0` (including `/` `0`, `/iftar/host` `0`, `/me` `0`, `/learn` `0`, `/quran` `0`, `/ramadan` `0`, `/settings` `0`); max CLS across all 32 runs dropped to `0.0041` (`/together?section=nearby @390` from `QiblaCard` subtitle) and `0.0039` (`/quran/1 @390` from inline Arabic diacritic metrics) — over `24x` below the `0.10` Good threshold.
 - **Deferred (for next passes):**
   - `RamadanView` 6-column tracker tiles (`42x54px`), `<input type="range">` `24px` vertical height in `ListenPlayer`/`MemorizePlayer`, and scoping `scrollbar-gutter: stable` to `@media (min-width: 640px)` (noted from `320px`/`375px` screenshots where the preview banner showed a classic scrollbar gutter on the right) -> scheduled for `/mobile-native`.
+
+---
+
+## Pass 3 — `/mobile-native` (Mobile Platform Layer & PWA Ergonomics)
+
+Audited across `index.html`, `vite.config.ts`, global styles, and every view/modal/carousel component; verified across all `292` captures in `docs/ui-audit/after-mobile-native/` (`0` small touch targets `< 44px`, `0` horizontal overflow, `0` clipped controls, `0` `< 16px` inputs).
+
+- **Found:**
+  - Single light-only `<meta name="theme-color" content="#F6F8F7">` (mismatched `--bg` `#f8faf9` and had no dark scheme meta); `viewport` lacked `interactive-widget=resizes-content`.
+  - Tailwind `hover:` utilities were gated only on `@media (hover: hover)` (default v4 behavior), allowing coarse-pointer Android devices to trigger sticky hover states; `html` did not set `-webkit-tap-highlight-color: transparent` or `overscroll-behavior: none`, while `scrollbar-gutter: stable` created a visible right gutter beside full-bleed mobile banners.
+  - `WelcomeView` used `100dvh` instead of `100svh` for the first-screen hero; `App.vue` `<Toaster>` used a static numeric `offset` instead of accounting for `env(safe-area-inset-bottom)`.
+  - Scroll containers in `QuranReaderView`, `ListenPlayer`, and `MemorizePlayer` dialogs lacked `overscroll-contain`; horizontal chip carousels (`IftarHostView`, `TogetherView`) lacked scroll-snap (`snap-x snap-proximity`); `RamadanView` 6-column day grid (`42px` at `375px`), `MemorizePlayer` `From`/`To` ayah inputs (`24px` tall), `ListenPlayer` range slider (`24px` tall), and `CirclesPanel` purpose pills (`40px`) fell under `44px`; search/numeric/text fields missed `inputmode` and `enterkeyhint` attributes.
+- **Fixed:**
+  - `index.html`, `vite.config.ts`, `src/lib/theme.ts`: added `interactive-widget=resizes-content`, scheme-matched `<meta name="theme-color">` (`#f8faf9` / `#000000`) + `<meta name="color-scheme" content="light dark">`, aligned manifest colors to `#f8faf9`, and updated all `theme-color` + `apple-mobile-web-app-status-bar-style` tags in `applyTheme()`.
+  - `src/assets/main.css`: added `@custom-variant hover (&:where(:hover):where(@media (hover: hover) and (pointer: fine)))`, moved `overscroll-behavior: none` and `-webkit-tap-highlight-color: transparent` onto `html` (and `overscroll-behavior: none` on `body`), scoped `scrollbar-gutter: stable` to `@media (min-width: 640px)`, and set `input[type='range'] { min-height: 44px; touch-action: none; }`.
+  - `src/App.vue` & `src/views/WelcomeView.vue`: switched hero to `min-h-[calc(100svh-2rem)]` and updated `<Toaster>` `:offset` & `:mobile-offset` to `calc(76px + env(safe-area-inset-bottom, 0px))`.
+  - Components & views: added `overscroll-contain` to modal scroll lists (`QuranReaderView`, `ListenPlayer`, `MemorizePlayer`), `snap-x snap-proximity` + `snap-start` to horizontal strips (`IftarHostView`, `TogetherView`), `5`-column mobile grid (`min-[410px]:grid-cols-6`) on `RamadanView`, `min-h-[44px]` on `CirclesPanel` purpose buttons and `MemorizePlayer` ayah number inputs, plus `inputmode` / `enterkeyhint` / `autocorrect` attributes across all forms.
+- **Verified in browser vs. needs real phone hardware:**
+  - Verified in Chromium audit: zero `<44px` interactive targets across all screens, zero `>= 16px` input violations, zero horizontal overflow, clean full-bleed mobile banner edge alignment.
+  - Requires verification on physical iOS Safari & Android Chrome (installed PWA standalone mode): real notch/Dynamic Island safe areas, Android keyboard `resizes-content` height adjustment, sticky hover elimination on coarse touchscreens, pull-to-refresh lock, and iOS long-press callout suppression.

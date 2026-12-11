@@ -23,8 +23,8 @@ export default defineConfig({
         short_name: 'Tazkiyah',
         description:
           'Grow a little every day through the Hijri year, and never break the fast alone.',
-        theme_color: '#F6F8F7',
-        background_color: '#F6F8F7',
+        theme_color: '#f8faf9',
+        background_color: '#f8faf9',
         display: 'standalone',
         start_url: '/',
         scope: '/',

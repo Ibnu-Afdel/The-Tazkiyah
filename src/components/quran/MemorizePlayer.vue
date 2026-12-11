@@ -319,27 +319,31 @@ onUnmounted(() => {
 
     <div class="grid grid-cols-2 gap-2">
       <label
-        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
+        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs"
       >
         <span class="shrink-0 text-[var(--muted)]">{{ t('quran.fromAyah') }}</span>
         <input
           v-model.number="fromAyah"
           type="number"
+          inputmode="numeric"
+          enterkeyhint="done"
           min="1"
           :max="toAyah"
-          class="w-12 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
+          class="min-h-[44px] min-w-[44px] flex-1 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
         />
       </label>
       <label
-        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1.5 text-xs"
+        class="flex min-h-[44px] items-center justify-between gap-1 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs"
       >
         <span class="shrink-0 text-[var(--muted)]">{{ t('quran.toAyah') }}</span>
         <input
           v-model.number="toAyah"
           type="number"
+          inputmode="numeric"
+          enterkeyhint="done"
           :min="fromAyah"
           :max="props.ayahs.length"
-          class="w-12 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
+          class="min-h-[44px] min-w-[44px] flex-1 bg-transparent text-end text-base font-bold tabular-nums text-[var(--text)]"
         />
       </label>
     </div>
@@ -396,7 +400,7 @@ onUnmounted(() => {
     </Button>
 
     <Dialog v-model:open="pickerOpen" :title="t('quran.reciterLabel')">
-      <div class="mt-3 max-h-[60dvh] space-y-4 overflow-y-auto">
+      <div class="mt-3 max-h-[60dvh] space-y-4 overflow-y-auto overscroll-contain">
         <div v-if="popularReciters.length > 0" class="space-y-1.5">
           <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
             {{ t('quran.popularReciters') }}

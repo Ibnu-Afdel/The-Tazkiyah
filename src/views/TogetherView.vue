@@ -397,12 +397,12 @@ watch(tab, (next) => {
             <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
 
             <!-- Date chips -->
-            <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            <div class="-mx-4 flex snap-x snap-proximity gap-2 overflow-x-auto px-4 pb-1">
               <button
                 v-for="opt in dayOptions"
                 :key="opt.date"
                 type="button"
-                class="min-h-[44px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
+                class="min-h-[44px] shrink-0 snap-start rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
                 :class="
                   selectedDate === opt.date
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -416,10 +416,10 @@ watch(tab, (next) => {
 
             <!-- Audience filter + hide toggle -->
             <div class="space-y-2">
-              <div class="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
+              <div class="-mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-4 pb-1">
                 <button
                   type="button"
-                  class="min-h-[44px] shrink-0 rounded-full border px-3.5 text-xs font-medium"
+                  class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium"
                   :class="
                     audienceFilter === 'all'
                       ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -433,7 +433,7 @@ watch(tab, (next) => {
                   v-for="aud in IFTAR_AUDIENCES"
                   :key="aud"
                   type="button"
-                  class="min-h-[44px] shrink-0 rounded-full border px-3.5 text-xs font-medium"
+                  class="min-h-[44px] shrink-0 snap-start rounded-full border px-3.5 text-xs font-medium"
                   :class="
                     audienceFilter === aud
                       ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'

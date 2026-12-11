@@ -16,9 +16,15 @@ export function applyTheme(appearance: Appearance): void {
   const dark = isDarkActive(appearance)
   document.documentElement.classList.toggle('dark', dark)
 
-  const themeMeta = document.querySelector('meta[name="theme-color"]')
-  if (themeMeta) {
-    themeMeta.setAttribute('content', dark ? '#000000' : '#F6F8F7')
+  const themeMetas = document.querySelectorAll('meta[name="theme-color"]')
+  const barColor = dark ? '#000000' : '#f8faf9'
+  themeMetas.forEach((meta) => {
+    meta.setAttribute('content', barColor)
+  })
+
+  const appleBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
+  if (appleBarMeta) {
+    appleBarMeta.setAttribute('content', dark ? 'black' : 'default')
   }
 
   if (typeof window !== 'undefined' && !mediaQuery) {

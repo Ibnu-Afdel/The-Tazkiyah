@@ -5,6 +5,7 @@
 @import '../styles/tokens.css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover (&:where(:hover):where(@media (hover: hover) and (pointer: fine)));
 
 @font-face {
   font-family: 'Manrope Fallback';
@@ -47,7 +48,14 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: hidden;
-    scrollbar-gutter: stable;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scrollbar-gutter: stable;
+    }
   }
 
   html[lang='am'] {
@@ -66,7 +74,7 @@
     background-color: var(--bg);
     color: var(--text);
     overflow-x: hidden;
-    overscroll-behavior-y: contain;
+    overscroll-behavior: none;
   }
 
   button,
@@ -98,6 +106,11 @@
   select,
   textarea {
     font-size: max(16px, 1em);
+  }
+
+  input[type='range'] {
+    min-height: 44px;
+    touch-action: none;
   }
 
   :focus-visible {

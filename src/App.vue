@@ -61,5 +61,11 @@ onUnmounted(() => {
   <AppShell>
     <RouterView />
   </AppShell>
-  <Toaster :theme="toasterTheme" :dir="toasterDir" position="bottom-center" :offset="72" />
+  <Toaster
+    :theme="toasterTheme"
+    :dir="toasterDir"
+    position="bottom-center"
+    :mobile-offset="{ bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))' }"
+    :offset="{ bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))' }"
+  />
 </template>

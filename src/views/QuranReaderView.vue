@@ -325,7 +325,10 @@ const modalTokens = computed(() => {
       :title="wordModalAyah ? t('quran.wordByWordTitle', { n: wordModalAyah }) : ''"
       @update:open="(val) => !val && (wordModalAyah = null)"
     >
-      <div v-if="wordModalAyah !== null" class="mt-3 max-h-[60dvh] space-y-2 overflow-y-auto">
+      <div
+        v-if="wordModalAyah !== null"
+        class="mt-3 max-h-[60dvh] space-y-2 overflow-y-auto overscroll-contain"
+      >
         <div
           v-for="([translit, gloss], idx) in modalWords"
           :key="idx"

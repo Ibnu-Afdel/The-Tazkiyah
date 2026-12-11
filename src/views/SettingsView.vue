@@ -629,6 +629,8 @@ async function handleDeleteAccount(): Promise<void> {
         <input
           v-model="nicknameInput"
           type="text"
+          enterkeyhint="done"
+          autocapitalize="words"
           minlength="3"
           maxlength="20"
           :placeholder="t('settings.nicknamePlaceholder')"

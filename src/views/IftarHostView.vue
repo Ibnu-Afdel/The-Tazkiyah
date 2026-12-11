@@ -268,12 +268,12 @@ async function enableDemoRamadan(): Promise<void> {
       <!-- Date -->
       <Card class="space-y-2.5">
         <p class="text-sm font-semibold">{{ t('iftar.form.dateLabel') }}</p>
-        <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div class="-mx-4 flex snap-x snap-proximity gap-2 overflow-x-auto px-4 pb-1">
           <button
             v-for="opt in dayOptions.slice(0, 10)"
             :key="opt.hijriDay"
             type="button"
-            class="min-h-[44px] shrink-0 rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
+            class="min-h-[44px] shrink-0 snap-start rounded-[12px] border px-3 text-xs font-semibold tabular-nums transition-colors"
             :class="
               selectedDay === opt.hijriDay
                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -298,12 +298,12 @@ async function enableDemoRamadan(): Promise<void> {
 
         <p v-if="locationError" class="text-xs text-[var(--danger)]">{{ locationError }}</p>
 
-        <div class="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
+        <div class="-mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-4 pb-1">
           <button
             v-for="city in CITIES.slice(0, 6)"
             :key="city.id"
             type="button"
-            class="min-h-[44px] shrink-0 rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)]"
+            class="min-h-[44px] shrink-0 snap-start rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)]"
             @click="pickCity(city.lat, city.lon, city.name)"
           >
             {{ city.name }}
@@ -325,6 +325,7 @@ async function enableDemoRamadan(): Promise<void> {
             id="iftar-area"
             v-model="areaName"
             type="text"
+            enterkeyhint="next"
             maxlength="40"
             :placeholder="t('iftar.form.areaNamePlaceholder')"
             class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
@@ -343,6 +344,7 @@ async function enableDemoRamadan(): Promise<void> {
             id="iftar-address"
             v-model="addressDetails"
             rows="2"
+            enterkeyhint="done"
             maxlength="140"
             :placeholder="t('iftar.form.addressDetailsPlaceholder')"
             class="w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)]"

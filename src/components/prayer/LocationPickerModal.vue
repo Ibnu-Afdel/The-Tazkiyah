@@ -132,6 +132,7 @@ function handleSaveCoordinates(): void {
             <input
               v-model="latInput"
               type="number"
+              inputmode="decimal"
               step="0.01"
               class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] tabular-nums"
             />
@@ -141,6 +142,7 @@ function handleSaveCoordinates(): void {
             <input
               v-model="lonInput"
               type="number"
+              inputmode="decimal"
               step="0.01"
               class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)] tabular-nums"
             />
@@ -155,6 +157,8 @@ function handleSaveCoordinates(): void {
         <input
           v-model="search"
           type="search"
+          enterkeyhint="search"
+          autocorrect="off"
           :placeholder="t('prayer.searchCity')"
           :aria-label="t('prayer.searchCity')"
           class="min-h-[44px] w-full rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
