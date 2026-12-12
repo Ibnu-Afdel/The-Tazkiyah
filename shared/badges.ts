@@ -1,3 +1,4 @@
+import { daysForBadge, JOURNEYS, type JourneyId } from './journeys'
 import type { BadgeId, UserBadgeItem } from './types'
 
 export const BADGE_IDS: readonly BadgeId[] = [
@@ -7,6 +8,7 @@ export const BADGE_IDS: readonly BadgeId[] = [
   'streak_30',
   'xp_500',
   'hifz_1',
+  ...JOURNEYS.map((j) => `journey_${j.id}` as const),
 ]
 
 export interface BadgeInputStats {
@@ -14,6 +16,8 @@ export interface BadgeInputStats {
   streakBest: number
   xpTotal: number
   hifzCount: number
+  /** Most days done in any one year's run of each journey. */
+  journeyBestDays?: Partial<Record<JourneyId, number>>
 }
 
 export function evaluateUserBadges(input: BadgeInputStats): UserBadgeItem[] {
@@ -24,6 +28,13 @@ export function evaluateUserBadges(input: BadgeInputStats): UserBadgeItem[] {
     streak_30: input.streakBest >= 30,
     xp_500: input.xpTotal >= 500,
     hifz_1: input.hifzCount >= 1,
+    journey_muharram10: false,
+    journey_shaban_prep: false,
+    journey_ramadan30: false,
+    journey_dhulhijjah10: false,
+  }
+  for (const j of JOURNEYS) {
+    earnedMap[`journey_${j.id}`] = (input.journeyBestDays?.[j.id] ?? 0) >= daysForBadge(j.days)
   }
 
   return BADGE_IDS.map((id) => ({

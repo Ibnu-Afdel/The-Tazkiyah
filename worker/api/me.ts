@@ -312,7 +312,7 @@ meRoutes.get('/stats/heatmap', async (c) => {
   const totalDays = weeks * 7
   const startDate = formatLocalDate(addDaysToGregorian(parseLocalDate(endDate), -(totalDays - 1)))
 
-  const [logsRes, lessonCountRow, hifzCountRow] = await Promise.all([
+  const [logsRes, lessonCountRow, hifzCountRow, journeyRows] = await Promise.all([
     c.env.DB.prepare(
       `SELECT local_date, xp, status
        FROM day_log
@@ -326,6 +326,14 @@ meRoutes.get('/stats/heatmap', async (c) => {
     c.env.DB.prepare('SELECT COUNT(*) AS cnt FROM hifz_progress WHERE user_id = ?1')
       .bind(authUser.id)
       .first<{ cnt: number }>(),
+    c.env.DB.prepare(
+      `SELECT journey_id, MAX(cnt) AS best FROM (
+         SELECT journey_id, hijri_year, COUNT(*) AS cnt FROM journey_days
+         WHERE user_id = ?1 GROUP BY journey_id, hijri_year
+       ) GROUP BY journey_id`,
+    )
+      .bind(authUser.id)
+      .all<{ journey_id: string; best: number }>(),
   ])
 
   const logByDate = new Map<string, { xp: number; status: DayStatus }>()
@@ -350,6 +358,7 @@ meRoutes.get('/stats/heatmap', async (c) => {
     streakBest: bundle.stats.streak_best,
     xpTotal: bundle.stats.xp_total,
     hifzCount: hifzCountRow?.cnt ?? 0,
+    journeyBestDays: Object.fromEntries(journeyRows.results.map((r) => [r.journey_id, r.best])),
   })
 
   const earnedBadges = badges.filter((b) => b.earned)

@@ -8,6 +8,7 @@ import { dailyRoutes } from './daily'
 import { healthRoutes } from './health'
 import { hifzRoutes } from './hifz'
 import { iftarRoutes } from './iftars'
+import { journeyRoutes } from './journeys'
 import { leagueRoutes } from './leagues'
 import { learnRoutes } from './learn'
 import { meRoutes } from './me'
@@ -35,6 +36,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', placesRoutes)
   app.route('/', pushRoutes)
   app.route('/', quranRoutes)
+  app.route('/', journeyRoutes)
 
   return app
 }

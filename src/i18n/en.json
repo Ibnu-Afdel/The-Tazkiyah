@@ -595,7 +595,11 @@
       "streak_7": "7-day streak",
       "streak_30": "30-day streak",
       "xp_500": "500 XP",
-      "hifz_1": "Hifz started"
+      "hifz_1": "Hifz started",
+      "journey_muharram10": "New year journey",
+      "journey_shaban_prep": "Ready for Ramadan",
+      "journey_ramadan30": "Ramadan journey",
+      "journey_dhulhijjah10": "Ten days journey"
     },
     "settings": "Settings",
     "signOut": "Sign out",

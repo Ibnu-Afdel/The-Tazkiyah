@@ -1,3 +1,5 @@
+import type { JourneyId } from './journeys'
+
 export type Lang = 'en' | 'am' | 'ar'
 export type Appearance = 'light' | 'dark' | 'auto'
 export type DailyGoal = 20 | 30 | 50
@@ -453,7 +455,14 @@ export interface LearnMoreResponse {
   cached: boolean
 }
 
-export type BadgeId = 'first_lesson' | 'lessons_10' | 'streak_7' | 'streak_30' | 'xp_500' | 'hifz_1'
+export type BadgeId =
+  | 'first_lesson'
+  | 'lessons_10'
+  | 'streak_7'
+  | 'streak_30'
+  | 'xp_500'
+  | 'hifz_1'
+  | `journey_${JourneyId}`
 
 export interface UserBadgeItem {
   id: BadgeId
@@ -478,4 +487,10 @@ export interface QuranSyncStatus {
   lastSyncAt: string | null
   /** Current Quran streak on Quran.com; null when unknown. */
   streakDays: number | null
+}
+
+export interface JourneyStateResponse {
+  /** The journey running today, with the days ticked done this year. */
+  active: { id: JourneyId; hijriYear: number; day: number; days: number; doneDays: number[] } | null
+  upcoming: { id: JourneyId; startsInDays: number } | null
 }
