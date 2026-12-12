@@ -3,21 +3,32 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 import IconArrowUpRight from '~icons/ph/arrow-up-right'
 import IconCaretDown from '~icons/ph/caret-down'
 import IconCaretRight from '~icons/ph/caret-right'
 import IconCompass from '~icons/ph/compass'
 import IconCrosshair from '~icons/ph/crosshair-simple'
+import IconFlag from '~icons/ph/flag'
 import IconForkKnife from '~icons/ph/fork-knife-fill'
 import IconMapPin from '~icons/ph/map-pin'
 import IconMosque from '~icons/ph/mosque-fill'
 import type { CityPreset } from '@shared/cities'
 import { computeQiblaBearing } from '@shared/prayer'
 import { compassPoint, formatDistance } from '@shared/qibla'
-import type { NearbyPlace, NearbyPlaceKind, NearbyPlacesResponse } from '@shared/types'
+import type {
+  HalalLevel,
+  NearbyPlace,
+  NearbyPlaceKind,
+  NearbyPlacesResponse,
+  PlaceReportIssue,
+  PlaceReportRequest,
+} from '@shared/types'
 import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
+import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import Dialog from '@/components/ui/Dialog.vue'
 import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
@@ -95,6 +106,45 @@ async function useMyLocation(): Promise<void> {
 function pickCity(city: CityPreset): void {
   fix.value = null
   pickedCity.value = city
+}
+
+const HALAL_TONE: Record<HalalLevel, 'accent' | 'gold' | 'neutral'> = {
+  certified: 'accent',
+  'fully-halal': 'accent',
+  'partly-halal': 'gold',
+  'no-meat': 'neutral',
+  unknown: 'neutral',
+}
+const REPORT_ISSUES: PlaceReportIssue[] = ['halal', 'closed', 'location', 'other']
+const reportTarget = ref<NearbyPlace | null>(null)
+const reportIssue = ref<PlaceReportIssue>('halal')
+const reportDetails = ref('')
+const reporting = ref(false)
+
+function openReport(p: NearbyPlace): void {
+  reportTarget.value = p
+  reportIssue.value = kind.value === 'halal' ? 'halal' : 'closed'
+  reportDetails.value = ''
+}
+
+async function sendReport(): Promise<void> {
+  const placeId = reportTarget.value?.makanId
+  if (!placeId || reporting.value) return
+  reporting.value = true
+  try {
+    const body: PlaceReportRequest = {
+      placeId,
+      issue: reportIssue.value,
+      details: reportDetails.value.trim() || undefined,
+    }
+    await apiRequest('/places/report', { method: 'POST', body })
+    toast.success(t('nearby.reportSent'))
+    reportTarget.value = null
+  } catch {
+    toast.error(t('nearby.reportFailed'))
+  } finally {
+    reporting.value = false
+  }
 }
 
 function mapsHref(p: NearbyPlace): string {
@@ -204,12 +254,16 @@ onMounted(search)
       </Card>
 
       <ul v-else class="space-y-2">
-        <li v-for="p in result.places" :key="`${p.lat},${p.lon}`">
+        <li
+          v-for="p in result.places"
+          :key="`${p.lat},${p.lon}`"
+          class="flex items-stretch rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)]"
+        >
           <a
             :href="mapsHref(p)"
             target="_blank"
             rel="noopener noreferrer"
-            class="press-row flex w-full items-center gap-3 rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)] p-3"
+            class="press-row flex min-w-0 flex-1 items-center gap-3 rounded-[var(--radius-card)] p-3"
           >
             <span
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
@@ -219,7 +273,7 @@ onMounted(search)
               <IconMosque v-else class="h-5 w-5 text-[var(--accent)]" />
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate text-sm font-semibold text-[var(--text)]">
+              <span dir="auto" class="block truncate text-sm font-semibold text-[var(--text)]">
                 {{ p.name }}
                 <span v-if="p.verified" class="text-xs font-semibold text-[var(--accent)]">
                   {{ t('nearby.verified') }}
@@ -228,12 +282,25 @@ onMounted(search)
               <span v-if="p.address" class="block truncate text-xs text-[var(--muted)]">
                 {{ p.address }}
               </span>
+              <Badge v-if="p.halalLevel" :tone="HALAL_TONE[p.halalLevel]" class="mt-1">
+                {{ t(`nearby.halalLevel.${p.halalLevel}`) }}
+              </Badge>
             </span>
             <span class="shrink-0 text-xs font-semibold tabular-nums text-[var(--muted)]">
               {{ formatDistance(p.distanceKm, units) }}
             </span>
             <IconArrowUpRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:-scale-x-100" />
           </a>
+          <button
+            v-if="p.makanId"
+            type="button"
+            :aria-label="t('nearby.report')"
+            :title="t('nearby.report')"
+            class="press-row inline-flex w-11 shrink-0 items-center justify-center border-s border-[var(--hairline)] text-[var(--muted)] hover:text-[var(--danger)]"
+            @click="openReport(p)"
+          >
+            <IconFlag class="h-4 w-4" />
+          </button>
         </li>
       </ul>
 
@@ -242,6 +309,51 @@ onMounted(search)
         <p v-if="result.places.some((p) => p.source === 'osm')">{{ t('nearby.sourceOsm') }}</p>
       </div>
     </template>
+
+    <Dialog
+      sheet
+      :open="reportTarget !== null"
+      :title="t('nearby.reportTitle')"
+      :description="t('nearby.reportBody')"
+      @update:open="(v) => !v && (reportTarget = null)"
+    >
+      <div class="space-y-4">
+        <p dir="auto" class="text-sm font-semibold text-[var(--text)]">{{ reportTarget?.name }}</p>
+        <fieldset class="space-y-2">
+          <legend class="sr-only">{{ t('nearby.reportTitle') }}</legend>
+          <label
+            v-for="issue in REPORT_ISSUES"
+            :key="issue"
+            class="press-row flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[var(--radius-button)] border px-3.5 text-sm"
+            :class="
+              reportIssue === issue
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--text)]'
+                : 'border-[var(--hairline)] text-[var(--text)]'
+            "
+          >
+            <input
+              v-model="reportIssue"
+              type="radio"
+              :value="issue"
+              class="accent-[var(--accent)]"
+            />
+            {{ t(`nearby.reportIssue.${issue}`) }}
+          </label>
+        </fieldset>
+        <textarea
+          v-model="reportDetails"
+          dir="auto"
+          rows="3"
+          maxlength="500"
+          :placeholder="t('nearby.reportDetails')"
+          class="w-full resize-none rounded-[var(--radius-button)] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)] placeholder:text-[var(--muted)]"
+        />
+        <div class="flex justify-end gap-2">
+          <Button variant="secondary" @click="reportTarget = null">{{ t('app.cancel') }}</Button>
+          <Button :disabled="reporting" @click="sendReport">{{ t('nearby.reportSend') }}</Button>
+        </div>
+      </div>
+    </Dialog>
 
     <CityPickerSheet
       v-model:open="citySheetOpen"

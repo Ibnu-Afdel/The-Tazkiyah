@@ -866,7 +866,27 @@
     "verified": "✓ የተረጋገጠ",
     "sourceMakan": "መረጃ፦ Makan (Isnaad)",
     "sourceOsm": "የካርታ መረጃ © OpenStreetMap",
-    "pickCity": "ከተማ ምረጥ"
+    "pickCity": "ከተማ ምረጥ",
+    "halalLevel": {
+      "certified": "የሐላል ሰርተፍኬት ያለው",
+      "fully-halal": "ሙሉ በሙሉ ሐላል",
+      "partly-halal": "በከፊል ሐላል",
+      "no-meat": "ሥጋ የማይሸጥበት",
+      "unknown": "የሐላል ሁኔታ ያልተረጋገጠ"
+    },
+    "report": "ችግር ሪፖርት ያድርጉ",
+    "reportTitle": "ችግር ሪፖርት ያድርጉ",
+    "reportBody": "ምንም ከመቀየሩ በፊት የማካን ገምጋሚዎች እያንዳንዱን ሪፖርት ያጣራሉ።",
+    "reportIssue": {
+      "halal": "የሐላል መረጃው ትክክል አይደለም",
+      "closed": "ተዘግቷል",
+      "location": "ቦታው ትክክል አይደለም",
+      "other": "ሌላ ነገር"
+    },
+    "reportDetails": "ምን አዩ? (አማራጭ)",
+    "reportSend": "ሪፖርት ላክ",
+    "reportSent": "እናመሰግናለን። ገምጋሚ ያጣራዋል።",
+    "reportFailed": "ሪፖርቱን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
   },
   "units": {
     "m": "{n} m",

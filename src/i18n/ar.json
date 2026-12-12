@@ -866,7 +866,27 @@
     "verified": "✓ موثّق",
     "sourceMakan": "البيانات: مكان من إسناد",
     "sourceOsm": "بيانات الخريطة © مساهمو OpenStreetMap",
-    "pickCity": "اختر مدينة"
+    "pickCity": "اختر مدينة",
+    "halalLevel": {
+      "certified": "حلال بشهادة",
+      "fully-halal": "حلال بالكامل",
+      "partly-halal": "حلال جزئيًا",
+      "no-meat": "لا يقدّم اللحوم",
+      "unknown": "حالة الحلال غير مؤكدة"
+    },
+    "report": "الإبلاغ عن مشكلة",
+    "reportTitle": "الإبلاغ عن مشكلة",
+    "reportBody": "يراجع مراجعو «مكان» كل بلاغ قبل أي تغيير.",
+    "reportIssue": {
+      "halal": "معلومات الحلال غير صحيحة",
+      "closed": "المكان مغلق",
+      "location": "الموقع غير صحيح",
+      "other": "شيء آخر"
+    },
+    "reportDetails": "ماذا رأيت؟ (اختياري)",
+    "reportSend": "إرسال البلاغ",
+    "reportSent": "شكرًا لك. سيراجعه أحد المراجعين.",
+    "reportFailed": "تعذّر إرسال البلاغ. حاول مرة أخرى."
   },
   "units": {
     "m": "{n} م",

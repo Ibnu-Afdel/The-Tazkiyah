@@ -866,7 +866,27 @@
     "verified": "✓ verified",
     "sourceMakan": "Data: Makan by Isnaad",
     "sourceOsm": "Map data © OpenStreetMap contributors",
-    "pickCity": "Choose a city"
+    "pickCity": "Choose a city",
+    "halalLevel": {
+      "certified": "Certified halal",
+      "fully-halal": "Fully halal",
+      "partly-halal": "Partly halal",
+      "no-meat": "No meat served",
+      "unknown": "Halal status not confirmed"
+    },
+    "report": "Report a problem",
+    "reportTitle": "Report a problem",
+    "reportBody": "Makan’s reviewers check every report before anything changes.",
+    "reportIssue": {
+      "halal": "The halal information is wrong",
+      "closed": "It is closed",
+      "location": "It is in the wrong place",
+      "other": "Something else"
+    },
+    "reportDetails": "What did you see? (optional)",
+    "reportSend": "Send report",
+    "reportSent": "Thank you. A reviewer will check it.",
+    "reportFailed": "Could not send the report. Please try again."
   },
   "units": {
     "m": "{n} m",
