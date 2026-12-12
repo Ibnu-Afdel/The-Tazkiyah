@@ -10,9 +10,11 @@ import IconFlame from '~icons/ph/flame'
 import IconFlameFill from '~icons/ph/flame-fill'
 import IconGear from '~icons/ph/gear'
 import IconMoon from '~icons/ph/moon'
+import IconMoonStars from '~icons/ph/moon-stars'
 import IconPlay from '~icons/ph/play'
 import { levelFromXp } from '@shared/levels'
-import { getSeasonalNotice } from '@shared/specialDays'
+import { HIJRI_MONTH_KEYS } from '@shared/calendar'
+import { getSeasonalNotice, moonWatchMonth } from '@shared/specialDays'
 import type { HifzPlanResponse } from '@shared/types'
 import InstallButton from '@/components/InstallButton.vue'
 import ReciteNowCard from '@/components/ReciteNowCard.vue'
@@ -103,6 +105,13 @@ const seasonalNotice = computed(() => {
   const h = session.dates?.hijri
   if (!h) return null
   return getSeasonalNotice(h.month, h.day)
+})
+
+const moonWatch = computed(() => {
+  const h = session.dates?.hijri
+  if (!h || h.isPreview) return null
+  const month = moonWatchMonth(h.month, h.day)
+  return month ? t(`hijriMonths.${HIJRI_MONTH_KEYS[month - 1]}`) : null
 })
 
 const showDemoPreviewCard = computed(
@@ -307,23 +316,64 @@ async function enableRamadanPreview(): Promise<void> {
             {{ t('today.ramadanHubTitle', { day: seasonalNotice.ramadanDay }) }}
           </h2>
           <p class="mt-0.5 text-sm text-emerald-100/80">{{ t('today.ramadanHubSubtitle') }}</p>
+          <p
+            v-if="seasonalNotice.daysRemaining"
+            class="mt-2 inline-flex rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-emerald-100"
+          >
+            {{ t('today.eidFitrCountdown', { count: seasonalNotice.daysRemaining }) }}
+          </p>
         </div>
         <Button size="sm" class="bg-white text-[var(--night)]" @click="router.push('/ramadan')">
           {{ t('today.openRamadanHub') }}
         </Button>
       </div>
 
-      <div v-else class="flex items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white/10">
-          <IconMoon class="h-5 w-5 text-emerald-200" />
-        </div>
-        <p class="text-base font-bold leading-snug">
-          {{
+      <div v-else class="space-y-3">
+        <div class="flex items-center gap-2 text-emerald-200">
+          <IconMoon class="h-4 w-4" />
+          <span class="text-xs font-semibold uppercase tracking-wide">{{
             seasonalNotice.kind === 'ramadan_countdown'
-              ? t('today.ramadanCountdown', { count: seasonalNotice.daysRemaining })
-              : t('today.eidAdhaCountdown', { count: seasonalNotice.daysRemaining })
-          }}
+              ? t('today.countdownLabelRamadan')
+              : t('today.countdownLabelEidAdha')
+          }}</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-[40px] leading-none font-bold tabular-nums">{{
+            seasonalNotice.daysRemaining
+          }}</span>
+          <span class="text-sm text-emerald-100/80">{{ t('today.daysLeft') }}</span>
+        </div>
+        <div
+          v-if="seasonalNotice.window"
+          class="h-1.5 overflow-hidden rounded-full bg-white/15"
+          role="presentation"
+        >
+          <div
+            class="h-full rounded-full bg-emerald-300 transition-[width] duration-500"
+            :style="{
+              width: `${Math.min(100, Math.max(4, (1 - (seasonalNotice.daysRemaining ?? 0) / seasonalNotice.window) * 100))}%`,
+            }"
+          />
+        </div>
+        <p class="text-[11px] text-emerald-100/70">{{ t('today.countdownNote') }}</p>
+      </div>
+    </Card>
+
+    <!-- Moon watch: the night a season's month may begin -->
+    <Card v-if="moonWatch" class="flex items-start gap-3 border-[var(--gold)]/35">
+      <span
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--gold)]/15 text-[var(--gold)]"
+      >
+        <IconMoonStars class="h-5 w-5" />
+      </span>
+      <div class="min-w-0 flex-1 space-y-2">
+        <p class="text-sm font-bold text-[var(--text)]">{{ t('today.moonWatchTitle') }}</p>
+        <p class="text-xs leading-relaxed text-[var(--muted)]">
+          {{ t('today.moonWatchBody', { month: moonWatch }) }}
         </p>
+        <Button size="sm" variant="secondary" @click="router.push('/settings')">
+          {{ t('today.moonWatchAction') }}
+        </Button>
       </div>
     </Card>
 
