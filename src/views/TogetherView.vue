@@ -18,7 +18,7 @@ import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
 import IftarCard from '@/components/iftar/IftarCard.vue'
 import CirclesPanel from '@/components/together/CirclesPanel.vue'
 import LeaguePanel from '@/components/together/LeaguePanel.vue'
-import NearbyMosquesPanel from '@/components/together/NearbyMosquesPanel.vue'
+import NearbyPanel from '@/components/together/NearbyPanel.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
@@ -301,7 +301,7 @@ watch(tab, (next) => {
 
     <CirclesPanel v-if="section === 'circles'" />
     <LeaguePanel v-else-if="section === 'leagues'" />
-    <NearbyMosquesPanel v-else-if="section === 'nearby'" />
+    <NearbyPanel v-else-if="section === 'nearby'" />
 
     <template v-else>
       <Card v-if="!isRamadan" class="space-y-3">
