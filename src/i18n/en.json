@@ -659,6 +659,24 @@
     "saved": "Saved",
     "saveFailed": "Could not save change"
   },
+  "journey": {
+    "label": "Journey",
+    "dayOf": "Day {day} of {days}",
+    "markToday": "Mark today done",
+    "doneToday": "Done today",
+    "seeAll": "See all days",
+    "progress": "{done} of {days} done",
+    "badgeGoal": "{n} days earn the badge",
+    "badgeEarned": "Badge earned",
+    "startsIn": "Starts in {n} days",
+    "today": "Today",
+    "locked": "Opens later",
+    "noXp": "Private, and no XP: these are acts of worship. Marked for scholarly review.",
+    "notRunning": "No journey is running now.",
+    "loadError": "The journey could not be loaded.",
+    "retry": "Try again",
+    "saveFailed": "Could not save. Try again."
+  },
   "recite": {
     "title": "Recite",
     "intro": "Surahs and ayahs the Sunnah ties to a time of day.",

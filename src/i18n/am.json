@@ -659,6 +659,24 @@
     "saved": "ተቀምጧል",
     "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም"
   },
+  "journey": {
+    "label": "ጉዞ",
+    "dayOf": "ቀን {day} ከ {days}",
+    "markToday": "የዛሬውን ጨርሻለሁ",
+    "doneToday": "ዛሬ ተጠናቋል",
+    "seeAll": "ሁሉንም ቀናት ይመልከቱ",
+    "progress": "{done} ከ {days} ተጠናቋል",
+    "badgeGoal": "{n} ቀናት ባጁን ያስገኛሉ",
+    "badgeEarned": "ባጅ ተገኝቷል",
+    "startsIn": "በ{n} ቀናት ውስጥ ይጀምራል",
+    "today": "ዛሬ",
+    "locked": "በኋላ ይከፈታል",
+    "noXp": "የግል ነው፣ XP የለውም፦ እነዚህ ዒባዳዎች ናቸው። ለምሁራን ግምገማ ተለይተዋል።",
+    "notRunning": "አሁን የሚካሄድ ጉዞ የለም።",
+    "loadError": "ጉዞውን መጫን አልተቻለም።",
+    "retry": "እንደገና ይሞክሩ",
+    "saveFailed": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
+  },
   "recite": {
     "title": "ቂርኣት",
     "intro": "ሱንና ከቀኑ ጊዜ ጋር ያያዛቸው ሱራዎችና አንቀጾች።",

@@ -62,6 +62,12 @@ const router = createRouter({
       meta: { subScreen: true, titleKey: 'recite.title' },
     },
     {
+      path: '/journey',
+      name: 'journey',
+      component: () => import('@/views/JourneyView.vue'),
+      meta: { subScreen: true, titleKey: 'journey.label' },
+    },
+    {
       path: '/together',
       name: 'together',
       component: () => import('@/views/TogetherView.vue'),
