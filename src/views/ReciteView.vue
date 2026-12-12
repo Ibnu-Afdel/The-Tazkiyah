@@ -24,6 +24,7 @@ import Card from '@/components/ui/Card.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { createAyahQueue } from '@/lib/ayahQueue'
 import { ensureQuranFont } from '@/lib/fonts'
+import { startReading } from '@/lib/quranSync'
 import {
   buildMemorizeAudioUrl,
   loadQuranIndex,
@@ -177,6 +178,16 @@ function selectOccasion(id: RecitationOccasion): void {
   })
 }
 
+const reportRead = startReading()
+
+/** Toggles a card; finishing one read on its card reports its ayahs to Quran.com. */
+function markDone(index: number, item: RecitationItem): void {
+  const finishing = !doneList.value.includes(index)
+  toggleDone(occasion.value, index)
+  if (!finishing || !itemIsInline(item)) return
+  reportRead(item.passages.map((p) => ({ surah: p.surah, ...passageSpan(p, ayahCount(p.surah)) })))
+}
+
 // Tap counter for items recited several times (the Mu'awwidhat 3×).
 const counts = ref<Record<number, number>>({})
 
@@ -185,7 +196,7 @@ function tapCount(index: number, item: RecitationItem): void {
   const next = Math.min(target, (counts.value[index] ?? 0) + 1)
   counts.value = { ...counts.value, [index]: next }
   if ('vibrate' in navigator) navigator.vibrate(12)
-  if (next >= target && !doneList.value.includes(index)) toggleDone(occasion.value, index)
+  if (next >= target && !doneList.value.includes(index)) markDone(index, item)
 }
 
 // Audio: the item's ayahs, one recording each, by the Memorize reciter.
@@ -430,7 +441,7 @@ onUnmounted(() => {
                 : 'border border-[var(--hairline)] text-[var(--text)] hover:bg-[var(--surface-2)]'
             "
             :aria-pressed="doneList.includes(index)"
-            @click="toggleDone(occasion, index)"
+            @click="markDone(index, item)"
           >
             <IconCheck class="h-4 w-4" />
             <span>{{ t('recite.markDone') }}</span>

@@ -19,6 +19,7 @@ import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
 import { ensureQuranFont } from '@/lib/fonts'
+import { useReadingTracker } from '@/lib/quranSync'
 import {
   getLastReadPosition,
   loadQuranIndex,
@@ -51,6 +52,10 @@ const bookmarkedAyah = ref<number | null>(null)
 const wordModalAyah = ref<number | null>(null)
 const selectedWordIdx = ref<number | null>(null)
 const mode = ref<'read' | 'listen' | 'memorize'>('read')
+useReadingTracker(
+  surahNum,
+  computed(() => (loading.value ? null : `${surahNum.value}:${mode.value}`)),
+)
 const playingAyah = ref<number | null>(null)
 const jumpAyah = ref<number | null>(null)
 const inHifzPlan = ref(false)

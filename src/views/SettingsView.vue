@@ -16,11 +16,13 @@ import type {
   RestDayResponse,
 } from '@shared/types'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
+import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import Dialog from '@/components/ui/Dialog.vue'
 import Switch from '@/components/ui/Switch.vue'
 import { apiRequest } from '@/lib/api'
+import { loadQuranSyncStatus, quranSyncStatus } from '@/lib/quranSync'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
@@ -153,7 +155,19 @@ async function setStreakNudge(on: boolean): Promise<void> {
   await session.updateSettings({ streak_nudge: on })
 }
 
+const quranLinked = computed(
+  () => Boolean(session.user?.quranName) || quranSyncStatus.value?.linked === true,
+)
+
+function formatSyncTime(iso: string): string {
+  return new Date(iso).toLocaleString(session.user?.lang ?? 'en', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
+}
+
 onMounted(() => {
+  void loadQuranSyncStatus(true)
   if (session.flags.push) {
     void checkPushStatus()
   }
@@ -294,7 +308,7 @@ async function disconnectQuranCom(): Promise<void> {
   quranBusy.value = true
   try {
     await apiRequest('/auth/quran', { method: 'DELETE' })
-    await session.refreshSession()
+    await Promise.all([session.refreshSession(), loadQuranSyncStatus(true)])
     toast.success(t('settings.quranDisconnected'))
   } catch {
     toast.error(t('settings.saveFailed'))
@@ -658,34 +672,55 @@ async function handleDeleteAccount(): Promise<void> {
           </span>
         </button>
 
-        <div
-          v-if="session.flags.quranId"
-          class="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-        >
-          <p v-if="session.user?.quranName" class="min-w-0 truncate text-sm font-medium">
-            {{ t('settings.quranConnectedAs', { name: session.user.quranName }) }}
-          </p>
-          <p v-else class="min-w-0 flex-1 text-xs text-[var(--muted)]">
-            {{ t('settings.connectSyncHint') }}
-          </p>
-          <Button
-            v-if="session.user?.quranName"
-            size="sm"
-            variant="secondary"
-            :disabled="quranBusy"
-            @click="disconnectQuranCom"
+        <div v-if="session.flags.quranId" class="space-y-2 px-4 py-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div v-if="quranLinked" class="min-w-0 flex-1">
+              <p class="truncate text-sm font-medium">
+                {{
+                  session.user?.quranName
+                    ? t('settings.quranConnectedAs', { name: session.user.quranName })
+                    : t('settings.quranConnected')
+                }}
+              </p>
+              <p class="text-xs text-[var(--muted)]">{{ t('settings.quranSyncOn') }}</p>
+            </div>
+            <p v-else class="min-w-0 flex-1 text-xs text-[var(--muted)]">
+              {{ t('settings.connectSyncHint') }}
+            </p>
+            <Button
+              v-if="quranLinked"
+              size="sm"
+              variant="secondary"
+              :disabled="quranBusy"
+              @click="disconnectQuranCom"
+            >
+              {{ t('settings.disconnectQuran') }}
+            </Button>
+            <Button
+              v-else
+              size="sm"
+              variant="secondary"
+              :disabled="quranBusy"
+              @click="connectQuranCom"
+            >
+              {{ t('settings.connectQuran') }}
+            </Button>
+          </div>
+          <div
+            v-if="
+              quranLinked && (quranSyncStatus?.streakDays != null || quranSyncStatus?.lastSyncAt)
+            "
+            class="flex flex-wrap gap-1.5"
           >
-            {{ t('settings.disconnectQuran') }}
-          </Button>
-          <Button
-            v-else
-            size="sm"
-            variant="secondary"
-            :disabled="quranBusy"
-            @click="connectQuranCom"
-          >
-            {{ t('settings.connectQuran') }}
-          </Button>
+            <Badge v-if="quranSyncStatus?.streakDays != null" tone="flame">
+              {{ t('settings.quranStreak', { n: quranSyncStatus.streakDays }) }}
+            </Badge>
+            <Badge v-if="quranSyncStatus?.lastSyncAt" tone="neutral">
+              {{
+                t('settings.quranLastSync', { when: formatSyncTime(quranSyncStatus.lastSyncAt) })
+              }}
+            </Badge>
+          </div>
         </div>
 
         <div class="space-y-3 px-4 py-3">
