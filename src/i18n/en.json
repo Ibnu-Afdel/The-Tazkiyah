@@ -872,7 +872,6 @@
     "noneMosque": "No mosques found within 6 km on the map data.",
     "noneHalal": "We don't have halal food listings for your area yet.",
     "noneHalalHint": "Until we do, people at your nearest mosque usually know the halal places around them.",
-    "showMosques": "Show mosques nearby",
     "suggestPlace": "Suggest a place",
     "verified": "✓ verified",
     "sourceMakan": "Data: Makan by Isnaad",
@@ -885,22 +884,66 @@
       "no-meat": "No meat served",
       "unknown": "Halal status not confirmed"
     },
-    "report": "Report a problem",
-    "reportTitle": "Report a problem",
-    "reportBody": "Makan’s reviewers check every report before anything changes.",
-    "reportIssue": {
-      "halal": "The halal information is wrong",
-      "closed": "It is closed",
-      "location": "It is in the wrong place",
-      "other": "Something else"
-    },
     "reportDetails": "What did you see? (optional)",
     "reportSend": "Send report",
     "reportSent": "Thank you. A reviewer will check it.",
-    "reportFailed": "Could not send the report. Please try again."
+    "reportFailed": "Could not send the report. Please try again.",
+    "allFoodTitle": "All food nearby",
+    "allFoodNote": "Cafés and restaurants from the map. They are not checked for halal: check yourself before you eat, and tell others what you find.",
+    "allFoodButton": "Search all food nearby",
+    "noFood": "No cafés or restaurants on the map here.",
+    "saysHalal": "{n} say halal",
+    "saysNotHalal": "{n} say not halal"
   },
   "units": {
     "m": "{n} m",
     "km": "{n} km"
+  },
+  "place": {
+    "directions": "Directions",
+    "call": "Call",
+    "website": "Website",
+    "hours": "Hours",
+    "everyDay": "Every day {open}–{close}",
+    "closedDay": "Closed",
+    "yes": "yes",
+    "no": "no",
+    "photoCredit": "Photo: {credit}",
+    "lastChecked": "Checked {date}",
+    "failed": "Could not load this place.",
+    "notChecked": "Halal not checked",
+    "isItHalal": "Is it halal?",
+    "halalHintOsm": "Tell others what you know. When 5 people say not halal, it leaves the list.",
+    "halalHintMakan": "Makan's reviewers see your answer.",
+    "halal": "Halal",
+    "notHalal": "Not halal",
+    "peopleSay": "{n} people",
+    "sendUpdate": "Send an update",
+    "rightName": "The right name",
+    "reviewNote": "Makan's reviewers check every update before anything changes.",
+    "fixOnOsm": "Fix the name, photo or place on OpenStreetMap",
+    "updateIssue": {
+      "name": "The name is wrong",
+      "photo": "The photo is old",
+      "gone": "It's not here any more",
+      "closed": "It has closed",
+      "location": "It's in the wrong place",
+      "halal": "The halal information is wrong",
+      "other": "Something else"
+    },
+    "facts": {
+      "jumuah": "Jumu'ah prayer",
+      "wudu": "Wudu area",
+      "womens-prayer-space": "Women's prayer space",
+      "daily-jamaah": "Daily jamaah",
+      "alcohol-served": "Alcohol served",
+      "separate-seating": "Family / separate seating",
+      "women-only-hours": "Women-only hours",
+      "music-played": "Music played",
+      "prayer-space-on-site": "Prayer space on site",
+      "muslim-owned": "Muslim-owned"
+    },
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp"
   }
 }

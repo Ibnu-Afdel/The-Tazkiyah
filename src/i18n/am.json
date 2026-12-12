@@ -872,7 +872,6 @@
     "noneMosque": "በ6 ኪ.ሜ ውስጥ በካርታው መረጃ ላይ መስጊድ አልተገኘም።",
     "noneHalal": "ለአካባቢዎ የሐላል ምግብ ቤቶች ዝርዝር ገና የለንም።",
     "noneHalalHint": "እስከዚያው በአቅራቢያዎ ባለው መስጊድ ያሉ ሰዎች በአካባቢው ያሉትን ሐላል ቦታዎች ብዙውን ጊዜ ያውቃሉ።",
-    "showMosques": "በአቅራቢያ ያሉ መስጊዶችን አሳይ",
     "suggestPlace": "ቦታ ይጠቁሙ",
     "verified": "✓ የተረጋገጠ",
     "sourceMakan": "መረጃ፦ Makan (Isnaad)",
@@ -885,22 +884,66 @@
       "no-meat": "ሥጋ የማይሸጥበት",
       "unknown": "የሐላል ሁኔታ ያልተረጋገጠ"
     },
-    "report": "ችግር ሪፖርት ያድርጉ",
-    "reportTitle": "ችግር ሪፖርት ያድርጉ",
-    "reportBody": "ምንም ከመቀየሩ በፊት የማካን ገምጋሚዎች እያንዳንዱን ሪፖርት ያጣራሉ።",
-    "reportIssue": {
-      "halal": "የሐላል መረጃው ትክክል አይደለም",
-      "closed": "ተዘግቷል",
-      "location": "ቦታው ትክክል አይደለም",
-      "other": "ሌላ ነገር"
-    },
     "reportDetails": "ምን አዩ? (አማራጭ)",
     "reportSend": "ሪፖርት ላክ",
     "reportSent": "እናመሰግናለን። ገምጋሚ ያጣራዋል።",
-    "reportFailed": "ሪፖርቱን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    "reportFailed": "ሪፖርቱን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "allFoodTitle": "በአቅራቢያ ያሉ ሁሉም ምግብ ቤቶች",
+    "allFoodNote": "ከካርታው የተገኙ ካፌዎችና ምግብ ቤቶች። ሐላልነታቸው አልተረጋገጠም፤ ከመመገብዎ በፊት ራስዎ ያረጋግጡ፣ ያገኙትንም ለሌሎች ይንገሩ።",
+    "allFoodButton": "በአቅራቢያ ያሉ ምግብ ቤቶችን ፈልግ",
+    "noFood": "እዚህ በካርታው ላይ ካፌ ወይም ምግብ ቤት የለም።",
+    "saysHalal": "{n} ሐላል ነው ብለዋል",
+    "saysNotHalal": "{n} ሐላል አይደለም ብለዋል"
   },
   "units": {
     "m": "{n} m",
     "km": "{n} km"
+  },
+  "place": {
+    "directions": "አቅጣጫ",
+    "call": "ይደውሉ",
+    "website": "ድረ-ገጽ",
+    "hours": "የሥራ ሰዓት",
+    "everyDay": "በየቀኑ {open}–{close}",
+    "closedDay": "ዝግ",
+    "yes": "አዎ",
+    "no": "አይ",
+    "photoCredit": "ፎቶ፦ {credit}",
+    "lastChecked": "የተረጋገጠው {date}",
+    "failed": "ይህን ቦታ መጫን አልተቻለም።",
+    "notChecked": "ሐላልነቱ አልተረጋገጠም",
+    "isItHalal": "ሐላል ነው?",
+    "halalHintOsm": "የሚያውቁትን ለሌሎች ይንገሩ። 5 ሰዎች ሐላል አይደለም ካሉ ከዝርዝሩ ይወጣል።",
+    "halalHintMakan": "የማካን ገምጋሚዎች መልስዎን ያያሉ።",
+    "halal": "ሐላል ነው",
+    "notHalal": "ሐላል አይደለም",
+    "peopleSay": "{n} ሰዎች",
+    "sendUpdate": "ማስተካከያ ይላኩ",
+    "rightName": "ትክክለኛው ስም",
+    "reviewNote": "ምንም ከመቀየሩ በፊት የማካን ገምጋሚዎች እያንዳንዱን ማስተካከያ ያጣራሉ።",
+    "fixOnOsm": "ስሙን፣ ፎቶውን ወይም ቦታውን በOpenStreetMap ላይ ያስተካክሉ",
+    "updateIssue": {
+      "name": "ስሙ ትክክል አይደለም",
+      "photo": "ፎቶው የቆየ ነው",
+      "gone": "አሁን እዚህ የለም",
+      "closed": "ተዘግቷል",
+      "location": "ቦታው ትክክል አይደለም",
+      "halal": "የሐላል መረጃው ትክክል አይደለም",
+      "other": "ሌላ ነገር"
+    },
+    "facts": {
+      "jumuah": "የጁሙዓ ሶላት",
+      "wudu": "የውዱእ ቦታ",
+      "womens-prayer-space": "የሴቶች የሶላት ቦታ",
+      "daily-jamaah": "የዕለት ጀመዓ",
+      "alcohol-served": "አልኮል ይሸጣል",
+      "separate-seating": "የቤተሰብ / የተለየ መቀመጫ",
+      "women-only-hours": "የሴቶች ብቻ ሰዓት",
+      "music-played": "ሙዚቃ ይከፈታል",
+      "prayer-space-on-site": "የሶላት ቦታ አለ",
+      "muslim-owned": "የሙስሊም ንብረት"
+    },
+    "telegram": "ቴሌግራም",
+    "whatsapp": "ዋትስአፕ"
   }
 }

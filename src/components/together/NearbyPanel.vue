@@ -3,32 +3,31 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { toast } from 'vue-sonner'
 import IconArrowUpRight from '~icons/ph/arrow-up-right'
 import IconCaretDown from '~icons/ph/caret-down'
 import IconCaretRight from '~icons/ph/caret-right'
 import IconCompass from '~icons/ph/compass'
 import IconCrosshair from '~icons/ph/crosshair-simple'
-import IconFlag from '~icons/ph/flag'
 import IconForkKnife from '~icons/ph/fork-knife-fill'
+import IconMagnifyingGlass from '~icons/ph/magnifying-glass'
 import IconMapPin from '~icons/ph/map-pin'
 import IconMosque from '~icons/ph/mosque-fill'
 import type { CityPreset } from '@shared/cities'
 import { computeQiblaBearing } from '@shared/prayer'
 import { compassPoint, formatDistance } from '@shared/qibla'
 import type {
+  AllFoodResponse,
+  FoodPlace,
   HalalLevel,
-  NearbyPlace,
-  NearbyPlaceKind,
-  NearbyPlacesResponse,
-  PlaceReportIssue,
-  PlaceReportRequest,
-} from '@shared/types'
+  PlaceRef,
+  PlaceVotes,
+} from '@shared/placeDetail'
+import type { NearbyPlace, NearbyPlaceKind, NearbyPlacesResponse } from '@shared/types'
 import CityPickerSheet from '@/components/iftar/CityPickerSheet.vue'
+import PlaceSheet from '@/components/together/PlaceSheet.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
-import Dialog from '@/components/ui/Dialog.vue'
 import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
 import { apiRequest } from '@/lib/api'
@@ -115,43 +114,51 @@ const HALAL_TONE: Record<HalalLevel, 'accent' | 'gold' | 'neutral'> = {
   'no-meat': 'neutral',
   unknown: 'neutral',
 }
-const REPORT_ISSUES: PlaceReportIssue[] = ['halal', 'closed', 'location', 'other']
-const reportTarget = ref<NearbyPlace | null>(null)
-const reportIssue = ref<PlaceReportIssue>('halal')
-const reportDetails = ref('')
-const reporting = ref(false)
+/** With this many checked halal places, the "all food" search is not offered. */
+const ENOUGH_HALAL = 5
+const openPlace = ref<PlaceRef | null>(null)
+const food = ref<FoodPlace[] | null>(null)
+const foodLoading = ref(false)
+const foodFailed = ref(false)
 
-function openReport(p: NearbyPlace): void {
-  reportTarget.value = p
-  reportIssue.value = kind.value === 'halal' ? 'halal' : 'closed'
-  reportDetails.value = ''
+const offerAllFood = computed(
+  () =>
+    kind.value === 'halal' && result.value !== null && result.value.places.length < ENOUGH_HALAL,
+)
+
+function refFor(p: NearbyPlace): PlaceRef | null {
+  if (p.makanId) return { source: 'makan', id: p.makanId, name: p.name, distanceKm: p.distanceKm }
+  if (p.osmId) return { source: 'osm', id: p.osmId, name: p.name, distanceKm: p.distanceKm }
+  return null
 }
 
-async function sendReport(): Promise<void> {
-  const placeId = reportTarget.value?.makanId
-  if (!placeId || reporting.value) return
-  reporting.value = true
+async function searchAllFood(): Promise<void> {
+  if (!origin.value || foodLoading.value) return
+  foodLoading.value = true
+  foodFailed.value = false
   try {
-    const body: PlaceReportRequest = {
-      placeId,
-      issue: reportIssue.value,
-      details: reportDetails.value.trim() || undefined,
-    }
-    await apiRequest('/places/report', { method: 'POST', body })
-    toast.success(t('nearby.reportSent'))
-    reportTarget.value = null
+    const qs = new URLSearchParams({ lat: String(origin.value.lat), lon: String(origin.value.lon) })
+    food.value = (await apiRequest<AllFoodResponse>(`/places/food?${qs}`)).places
   } catch {
-    toast.error(t('nearby.reportFailed'))
+    foodFailed.value = true
   } finally {
-    reporting.value = false
+    foodLoading.value = false
   }
+}
+
+function onVoted(osmId: string, votes: PlaceVotes): void {
+  if (!food.value) return
+  food.value = food.value.map((p) => (p.osmId === osmId ? { ...p, votes } : p))
 }
 
 function mapsHref(p: NearbyPlace): string {
   return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`
 }
 
-watch([kind, origin], search)
+watch([kind, origin], () => {
+  food.value = null
+  void search()
+})
 onMounted(search)
 </script>
 
@@ -236,34 +243,58 @@ onMounted(search)
         </p>
         <template v-if="kind === 'halal'">
           <p class="text-xs text-[var(--muted)]">{{ t('nearby.noneHalalHint') }}</p>
-          <div class="flex flex-wrap justify-center gap-2">
-            <Button size="sm" variant="secondary" @click="kind = 'mosque'">
-              {{ t('nearby.showMosques') }}
-            </Button>
-            <a
-              v-if="result.suggestUrl"
-              :href="result.suggestUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="press-row inline-flex min-h-[44px] items-center rounded-[var(--radius-button)] border border-[var(--hairline)] px-3.5 text-sm font-semibold text-[var(--text)]"
-            >
-              {{ t('nearby.suggestPlace') }}
-            </a>
-          </div>
+          <a
+            v-if="result.suggestUrl"
+            :href="result.suggestUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="press-row inline-flex min-h-[44px] items-center rounded-[var(--radius-button)] border border-[var(--hairline)] px-3.5 text-sm font-semibold text-[var(--text)]"
+          >
+            {{ t('nearby.suggestPlace') }}
+          </a>
         </template>
       </Card>
 
       <ul v-else class="space-y-2">
-        <li
-          v-for="p in result.places"
-          :key="`${p.lat},${p.lon}`"
-          class="flex items-stretch rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)]"
-        >
+        <li v-for="p in result.places" :key="`${p.lat},${p.lon}`">
+          <button
+            v-if="refFor(p)"
+            type="button"
+            class="press-row flex w-full items-center gap-3 rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)] p-3 text-start"
+            @click="openPlace = refFor(p)"
+          >
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+              :class="kind === 'halal' ? 'bg-[var(--sand)]' : 'bg-[var(--accent-soft)]'"
+            >
+              <IconForkKnife v-if="kind === 'halal'" class="h-5 w-5 text-[var(--gold)]" />
+              <IconMosque v-else class="h-5 w-5 text-[var(--accent)]" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span dir="auto" class="block truncate text-sm font-semibold text-[var(--text)]">
+                {{ p.name }}
+                <span v-if="p.verified" class="text-xs font-semibold text-[var(--accent)]">
+                  {{ t('nearby.verified') }}
+                </span>
+              </span>
+              <span v-if="p.address" class="block truncate text-xs text-[var(--muted)]">
+                {{ p.address }}
+              </span>
+              <Badge v-if="p.halalLevel" :tone="HALAL_TONE[p.halalLevel]" class="mt-1">
+                {{ t(`nearby.halalLevel.${p.halalLevel}`) }}
+              </Badge>
+            </span>
+            <span class="shrink-0 text-xs font-semibold tabular-nums text-[var(--muted)]">
+              {{ formatDistance(p.distanceKm, units) }}
+            </span>
+            <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:-scale-x-100" />
+          </button>
           <a
+            v-else
             :href="mapsHref(p)"
             target="_blank"
             rel="noopener noreferrer"
-            class="press-row flex min-w-0 flex-1 items-center gap-3 rounded-[var(--radius-card)] p-3"
+            class="press-row flex w-full items-center gap-3 rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)] p-3"
           >
             <span
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
@@ -291,16 +322,6 @@ onMounted(search)
             </span>
             <IconArrowUpRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:-scale-x-100" />
           </a>
-          <button
-            v-if="p.makanId"
-            type="button"
-            :aria-label="t('nearby.report')"
-            :title="t('nearby.report')"
-            class="press-row inline-flex w-11 shrink-0 items-center justify-center border-s border-[var(--hairline)] text-[var(--muted)] hover:text-[var(--danger)]"
-            @click="openReport(p)"
-          >
-            <IconFlag class="h-4 w-4" />
-          </button>
         </li>
       </ul>
 
@@ -308,52 +329,95 @@ onMounted(search)
         <p v-if="result.places.some((p) => p.source === 'makan')">{{ t('nearby.sourceMakan') }}</p>
         <p v-if="result.places.some((p) => p.source === 'osm')">{{ t('nearby.sourceOsm') }}</p>
       </div>
+
+      <!-- Fewer than five checked halal places: every food place nearby, for people to check -->
+      <section v-if="offerAllFood" class="space-y-3 pt-1">
+        <Card v-if="food === null" class="space-y-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sand)]"
+            >
+              <IconMagnifyingGlass class="h-5 w-5 text-[var(--gold)]" />
+            </span>
+            <div class="min-w-0 space-y-1">
+              <p class="text-sm font-semibold text-[var(--text)]">{{ t('nearby.allFoodTitle') }}</p>
+              <p class="text-xs text-[var(--muted)]">{{ t('nearby.allFoodNote') }}</p>
+            </div>
+          </div>
+          <Button block :disabled="foodLoading" @click="searchAllFood">
+            {{ t('nearby.allFoodButton') }}
+          </Button>
+          <p v-if="foodFailed" class="text-center text-xs text-[var(--muted)]">
+            {{ t('nearby.busy') }}
+          </p>
+        </Card>
+
+        <template v-else>
+          <div class="space-y-1">
+            <h3 class="text-sm font-semibold text-[var(--text)]">{{ t('nearby.allFoodTitle') }}</h3>
+            <p class="text-xs text-[var(--muted)]">{{ t('nearby.allFoodNote') }}</p>
+          </div>
+          <p v-if="food.length === 0" class="text-sm text-[var(--muted)]">
+            {{ t('nearby.noFood') }}
+          </p>
+          <ul v-else class="space-y-2">
+            <li v-for="f in food" :key="f.osmId">
+              <button
+                type="button"
+                class="press-row flex w-full items-center gap-3 rounded-[var(--radius-card)] border border-[var(--hairline)] bg-[var(--surface)] p-3 text-start"
+                @click="
+                  openPlace = { source: 'osm', id: f.osmId, name: f.name, distanceKm: f.distanceKm }
+                "
+              >
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)]"
+                >
+                  <IconForkKnife class="h-5 w-5 text-[var(--muted)]" />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span dir="auto" class="block truncate text-sm font-semibold text-[var(--text)]">
+                    {{ f.name }}
+                  </span>
+                  <span
+                    v-if="f.cuisine || f.address"
+                    class="block truncate text-xs text-[var(--muted)]"
+                  >
+                    {{ [f.cuisine, f.address].filter(Boolean).join(' · ') }}
+                  </span>
+                  <span class="mt-0.5 block text-xs font-semibold">
+                    <span v-if="f.votes.halal > 0" class="text-[var(--accent)]">
+                      {{ t('nearby.saysHalal', { n: f.votes.halal }) }}
+                    </span>
+                    <span
+                      v-if="f.votes.halal > 0 && f.votes.notHalal > 0"
+                      class="text-[var(--muted)]"
+                    >
+                      ·
+                    </span>
+                    <span v-if="f.votes.notHalal > 0" class="text-[var(--danger)]">
+                      {{ t('nearby.saysNotHalal', { n: f.votes.notHalal }) }}
+                    </span>
+                    <span
+                      v-if="f.votes.halal === 0 && f.votes.notHalal === 0"
+                      class="font-medium text-[var(--muted)]"
+                    >
+                      {{ t('place.notChecked') }}
+                    </span>
+                  </span>
+                </span>
+                <span class="shrink-0 text-xs font-semibold tabular-nums text-[var(--muted)]">
+                  {{ formatDistance(f.distanceKm, units) }}
+                </span>
+                <IconCaretRight class="h-4 w-4 shrink-0 text-[var(--muted)] rtl:-scale-x-100" />
+              </button>
+            </li>
+          </ul>
+          <p class="text-[11px] text-[var(--muted)]">{{ t('nearby.sourceOsm') }}</p>
+        </template>
+      </section>
     </template>
 
-    <Dialog
-      sheet
-      :open="reportTarget !== null"
-      :title="t('nearby.reportTitle')"
-      :description="t('nearby.reportBody')"
-      @update:open="(v) => !v && (reportTarget = null)"
-    >
-      <div class="space-y-4">
-        <p dir="auto" class="text-sm font-semibold text-[var(--text)]">{{ reportTarget?.name }}</p>
-        <fieldset class="space-y-2">
-          <legend class="sr-only">{{ t('nearby.reportTitle') }}</legend>
-          <label
-            v-for="issue in REPORT_ISSUES"
-            :key="issue"
-            class="press-row flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[var(--radius-button)] border px-3.5 text-sm"
-            :class="
-              reportIssue === issue
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--text)]'
-                : 'border-[var(--hairline)] text-[var(--text)]'
-            "
-          >
-            <input
-              v-model="reportIssue"
-              type="radio"
-              :value="issue"
-              class="accent-[var(--accent)]"
-            />
-            {{ t(`nearby.reportIssue.${issue}`) }}
-          </label>
-        </fieldset>
-        <textarea
-          v-model="reportDetails"
-          dir="auto"
-          rows="3"
-          maxlength="500"
-          :placeholder="t('nearby.reportDetails')"
-          class="w-full resize-none rounded-[var(--radius-button)] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)] placeholder:text-[var(--muted)]"
-        />
-        <div class="flex justify-end gap-2">
-          <Button variant="secondary" @click="reportTarget = null">{{ t('app.cancel') }}</Button>
-          <Button :disabled="reporting" @click="sendReport">{{ t('nearby.reportSend') }}</Button>
-        </div>
-      </div>
-    </Dialog>
+    <PlaceSheet :place="openPlace" @close="openPlace = null" @voted="onVoted" />
 
     <CityPickerSheet
       v-model:open="citySheetOpen"
