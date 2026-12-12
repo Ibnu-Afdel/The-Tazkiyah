@@ -5,7 +5,7 @@ import type { NearbyPlace, NearbyPlaceKind } from '@shared/types'
 import type { WorkerBindings } from '../env'
 import { makanConfigured, searchMakan } from './makan'
 
-const CACHE_PREFIX = 'places3:'
+const CACHE_PREFIX = 'places4:'
 const CACHE_TTL_MAKAN_SEC = 6 * 60 * 60
 const CACHE_TTL_OSM_SEC = 24 * 60 * 60
 /** An answer taken while Makan was down is kept briefly, so Makan's data returns soon. */
