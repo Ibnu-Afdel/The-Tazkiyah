@@ -1,7 +1,9 @@
 import {
+  CIRCLE_DAILY_ENCOURAGE_CAP,
   CIRCLE_MAX_MEMBERS,
   CIRCLE_MAX_PER_USER,
   computeCircleWeeklyGoal,
+  type EncouragementPhrase,
   getWeekBounds,
 } from '@shared/circles'
 import type {
@@ -111,7 +113,7 @@ export async function loadCircleBoard(
 ): Promise<CircleDetailResponse> {
   const { weekStart, weekEnd } = getWeekBounds(todayLocalDate)
 
-  const [membersRes, reqsRes] = await Promise.all([
+  const [membersRes, reqsRes, encRes] = await Promise.all([
     db
       .prepare(
         `SELECT m.user_id, m.joined_at,
@@ -163,7 +165,24 @@ export async function loadCircleBoard(
             quran_name: string | null
           }>()
       : Promise.resolve({ results: [] }),
+    db
+      .prepare(
+        `SELECT e.recipient_id, e.sender_id, e.phrase_id
+         FROM encouragements e
+         JOIN circle_members m ON m.circle_id = ?1 AND m.user_id = e.recipient_id
+         WHERE e.local_date = ?2
+         ORDER BY e.sent_at ASC`,
+      )
+      .bind(circle.id, todayLocalDate)
+      .all<{ recipient_id: number; sender_id: number; phrase_id: EncouragementPhrase }>(),
   ])
+
+  const received = new Map<number, number>()
+  const sentByViewer = new Set<number>()
+  for (const e of encRes.results) {
+    received.set(e.recipient_id, (received.get(e.recipient_id) ?? 0) + 1)
+    if (e.sender_id === viewerId) sentByViewer.add(e.recipient_id)
+  }
 
   const members: CircleMemberItem[] = membersRes.results.map((r, idx) => ({
     userId: r.user_id,
@@ -178,7 +197,10 @@ export async function loadCircleBoard(
     dailyGoal: r.daily_goal,
     isMe: r.user_id === viewerId,
     isOwner: r.user_id === circle.owner_id,
+    encouragedToday: sentByViewer.has(r.user_id),
+    inboxFull: (received.get(r.user_id) ?? 0) >= CIRCLE_DAILY_ENCOURAGE_CAP,
   }))
+  const nameById = new Map(members.map((m) => [m.userId, m.name]))
 
   const weeklyGoal = computeCircleWeeklyGoal(members.map((m) => m.dailyGoal))
   const weeklyXp = members.reduce((sum, m) => sum + m.weeklyXp, 0)
@@ -194,6 +216,9 @@ export async function loadCircleBoard(
     weeklyGoal,
     weeklyXp,
     members,
+    encouragements: encRes.results
+      .filter((e) => e.recipient_id === viewerId)
+      .map((e) => ({ phraseId: e.phrase_id, fromName: nameById.get(e.sender_id) ?? '' })),
     pendingRequests: reqsRes.results.map((r) => ({
       userId: r.user_id,
       name: resolveBoardName(

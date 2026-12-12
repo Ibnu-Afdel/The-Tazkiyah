@@ -1,11 +1,14 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import {
+  CIRCLE_DAILY_ENCOURAGE_CAP,
   CIRCLE_MAX_MEMBERS,
   CIRCLE_MAX_PER_USER,
   CIRCLE_NAME_MAX,
   CIRCLE_NAME_MIN,
   CIRCLE_NEARBY_RADIUS_KM,
+  CIRCLE_REPORTS_TO_HIDE,
+  ENCOURAGEMENT_PHRASES,
 } from '@shared/circles'
 import { approximateKm, haversineKm, roundAreaCoord } from '@shared/iftar'
 import type { CircleInvitePreview, CircleNearbyItem, CirclePurpose, Lang } from '@shared/types'
@@ -48,6 +51,11 @@ const NearbySettingSchema = v.object({
       lon: v.pipe(v.number(), v.minValue(-180), v.maxValue(180)),
     }),
   ),
+})
+
+const EncourageSchema = v.object({
+  recipientId: v.pipe(v.number(), v.integer(), v.minValue(1)),
+  phraseId: v.picklist(ENCOURAGEMENT_PHRASES),
 })
 
 export const circleRoutes = new Hono<WorkerEnv>()
@@ -235,13 +243,15 @@ circleRoutes.get('/circles/nearby', async (c) => {
       `SELECT id, name, purpose, member_count, lat, lon
        FROM circles
        WHERE discoverable = 1
+         AND hidden = 0
+         AND id NOT IN (SELECT circle_id FROM circle_reports WHERE user_id = ?5)
          AND purpose IN ('friends', 'class')
          AND lat IS NOT NULL AND lon IS NOT NULL
          AND lat BETWEEN ?1 AND ?2
          AND lon BETWEEN ?3 AND ?4
        LIMIT 60`,
     )
-      .bind(lat - latDelta, lat + latDelta, lon - lonDelta, lon + lonDelta)
+      .bind(lat - latDelta, lat + latDelta, lon - lonDelta, lon + lonDelta, authUser.id)
       .all<{
         id: number
         name: string
@@ -541,4 +551,75 @@ circleRoutes.post('/circles/:id/requests/:uid/decline', async (c) => {
     .run()
 
   return c.body(null, 204)
+})
+
+/** A member sends another member one pre-written encouragement a day. */
+circleRoutes.post('/circles/:id/encourage', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const body = await parseJsonBody(c, EncourageSchema)
+  if (body.recipientId === authUser.id) {
+    throw new AppError(400, 'cannot_encourage_self', 'Choose another member.')
+  }
+  await requireMember(c.env.DB, circleId, authUser.id)
+  const recipient = await c.env.DB.prepare(
+    'SELECT 1 AS ok FROM circle_members WHERE circle_id = ?1 AND user_id = ?2',
+  )
+    .bind(circleId, body.recipientId)
+    .first<{ ok: number }>()
+  if (!recipient) throw new AppError(404, 'member_not_found', 'Member not found.')
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  const { localDate } = resolveUserDates(c.env, bundle!.user.tz, bundle!.settings).dates
+  const result = await c.env.DB.prepare(
+    `INSERT INTO encouragements (recipient_id, local_date, sender_id, phrase_id, sent_at)
+     SELECT ?1, ?2, ?3, ?4, ?5
+     WHERE (SELECT COUNT(*) FROM encouragements WHERE recipient_id = ?1 AND local_date = ?2) < ?6
+     ON CONFLICT DO NOTHING`,
+  )
+    .bind(
+      body.recipientId,
+      localDate,
+      authUser.id,
+      body.phraseId,
+      new Date().toISOString(),
+      CIRCLE_DAILY_ENCOURAGE_CAP,
+    )
+    .run()
+  if (result.meta.changes === 0) {
+    const mine = await c.env.DB.prepare(
+      'SELECT 1 AS ok FROM encouragements WHERE recipient_id = ?1 AND local_date = ?2 AND sender_id = ?3',
+    )
+      .bind(body.recipientId, localDate, authUser.id)
+      .first<{ ok: number }>()
+    throw mine
+      ? new AppError(409, 'already_encouraged', 'You already encouraged this member today.')
+      : new AppError(409, 'inbox_full', 'This member has had enough encouragement today.')
+  }
+  return c.json({ ok: true })
+})
+
+/** Anyone but the owner can report a circle listed nearby once; enough reports hide it. */
+circleRoutes.post('/circles/:id/report', async (c) => {
+  const authUser = c.get('user')!
+  const circleId = parseCircleId(c.req.param('id'))
+  const circle = await c.env.DB.prepare('SELECT owner_id, discoverable FROM circles WHERE id = ?1')
+    .bind(circleId)
+    .first<{ owner_id: number; discoverable: number }>()
+  if (!circle || circle.discoverable !== 1) {
+    throw new AppError(404, 'circle_not_found', 'Circle not found.')
+  }
+  if (circle.owner_id === authUser.id) {
+    throw new AppError(400, 'cannot_report_own', 'You cannot report your own circle.')
+  }
+  await c.env.DB.batch([
+    c.env.DB.prepare(
+      'INSERT INTO circle_reports (circle_id, user_id, reported_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING',
+    ).bind(circleId, authUser.id, new Date().toISOString()),
+    c.env.DB.prepare(
+      `UPDATE circles SET hidden = 1
+       WHERE id = ?1 AND (SELECT COUNT(*) FROM circle_reports WHERE circle_id = ?1) >= ?2`,
+    ).bind(circleId, CIRCLE_REPORTS_TO_HIDE),
+  ])
+  return c.json({ reported: true })
 })

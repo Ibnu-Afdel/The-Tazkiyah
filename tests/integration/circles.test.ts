@@ -234,4 +234,97 @@ describe('Circles API', () => {
     ).circle
     expect(seekerBoard.memberCount).toBe(2)
   })
+
+  it('lets members encourage each other once a day, within the daily cap', async () => {
+    await setupTestDb()
+    const owner = await createHeaders()
+    const others = await Promise.all([1, 2, 3, 4].map(() => createHeaders()))
+    const circle = (
+      (await (
+        await exports.default.fetch('http://localhost/api/v1/circles', {
+          method: 'POST',
+          headers: owner.headers,
+          body: JSON.stringify({ name: 'Iftar Table', purpose: 'friends' }),
+        })
+      ).json()) as { circle: CircleDetailResponse }
+    ).circle
+    for (const o of others) {
+      await exports.default.fetch('http://localhost/api/v1/circles/join', {
+        method: 'POST',
+        headers: o.headers,
+        body: JSON.stringify({ code: circle.inviteCode }),
+      })
+    }
+    const encourage = (from: Record<string, string>, recipientId: number) =>
+      exports.default.fetch(`http://localhost/api/v1/circles/${circle.id}/encourage`, {
+        method: 'POST',
+        headers: from,
+        body: JSON.stringify({ recipientId, phraseId: 'keep_going' }),
+      })
+
+    expect((await encourage(owner.headers, owner.userId)).status).toBe(400)
+    expect((await encourage(others[0]!.headers, owner.userId)).status).toBe(200)
+    const again = await encourage(others[0]!.headers, owner.userId)
+    expect(again.status).toBe(409)
+    expect(((await again.json()) as { error: { code: string } }).error.code).toBe(
+      'already_encouraged',
+    )
+    expect((await encourage(others[1]!.headers, owner.userId)).status).toBe(200)
+    expect((await encourage(others[2]!.headers, owner.userId)).status).toBe(200)
+    const full = await encourage(others[3]!.headers, owner.userId)
+    expect(((await full.json()) as { error: { code: string } }).error.code).toBe('inbox_full')
+
+    const board = (
+      (await (
+        await exports.default.fetch(`http://localhost/api/v1/circles/${circle.id}`, {
+          headers: owner.headers,
+        })
+      ).json()) as { circle: CircleDetailResponse }
+    ).circle
+    expect(board.encouragements).toHaveLength(3)
+    expect(board.encouragements[0]!.phraseId).toBe('keep_going')
+    expect(board.members.find((m) => m.isMe)!.inboxFull).toBe(true)
+  })
+
+  it('hides a nearby circle after enough reports and never from the reporter twice', async () => {
+    await setupTestDb()
+    const owner = await createHeaders()
+    const circle = (
+      (await (
+        await exports.default.fetch('http://localhost/api/v1/circles', {
+          method: 'POST',
+          headers: owner.headers,
+          body: JSON.stringify({ name: 'Study Night', purpose: 'class' }),
+        })
+      ).json()) as { circle: CircleDetailResponse }
+    ).circle
+    await exports.default.fetch(`http://localhost/api/v1/circles/${circle.id}/nearby`, {
+      method: 'PUT',
+      headers: owner.headers,
+      body: JSON.stringify({ on: true, location: { lat: 9.01, lon: 38.75 } }),
+    })
+    const nearby = async (h: Record<string, string>) =>
+      (
+        (await (
+          await exports.default.fetch('http://localhost/api/v1/circles/nearby?lat=9.01&lon=38.75', {
+            headers: h,
+          })
+        ).json()) as { circles: CircleNearbyItem[] }
+      ).circles.filter((x) => x.id === circle.id).length
+    const report = (h: Record<string, string>) =>
+      exports.default.fetch(`http://localhost/api/v1/circles/${circle.id}/report`, {
+        method: 'POST',
+        headers: h,
+      })
+
+    expect((await report(owner.headers)).status).toBe(400)
+    const reporters = await Promise.all([1, 2, 3].map(() => createHeaders()))
+    const bystander = await createHeaders()
+    expect((await report(reporters[0]!.headers)).status).toBe(200)
+    expect(await nearby(reporters[0]!.headers)).toBe(0)
+    expect(await nearby(bystander.headers)).toBe(1)
+    await report(reporters[1]!.headers)
+    await report(reporters[2]!.headers)
+    expect(await nearby(bystander.headers)).toBe(0)
+  })
 })

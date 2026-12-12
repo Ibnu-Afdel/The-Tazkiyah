@@ -1,3 +1,4 @@
+import type { EncouragementPhrase } from './circles'
 import type { JourneyId } from './journeys'
 
 export type Lang = 'en' | 'am' | 'ar'
@@ -398,6 +399,15 @@ export interface CircleMemberItem {
   dailyGoal: number
   isMe: boolean
   isOwner: boolean
+  /** The viewer already encouraged this member today. */
+  encouragedToday: boolean
+  /** This member received the most encouragements allowed today. */
+  inboxFull: boolean
+}
+
+export interface CircleEncouragementItem {
+  phraseId: EncouragementPhrase
+  fromName: string
 }
 
 export interface CirclePendingRequestItem {
@@ -418,6 +428,8 @@ export interface CircleDetailResponse {
   weeklyXp: number
   members: CircleMemberItem[]
   pendingRequests: CirclePendingRequestItem[]
+  /** Encouragements the viewer received in this circle today. */
+  encouragements: CircleEncouragementItem[]
 }
 
 export interface CircleNearbyItem {

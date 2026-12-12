@@ -6,15 +6,22 @@ export const CIRCLE_MAX_PER_USER = 5
 export const CIRCLE_NAME_MIN = 2
 export const CIRCLE_NAME_MAX = 32
 export const CIRCLE_NEARBY_RADIUS_KM = 10
+/** Encouragements one member can receive a day, from all senders together. */
 export const CIRCLE_DAILY_ENCOURAGE_CAP = 3
+/** Reports from different users that hide a circle from the nearby list. */
+export const CIRCLE_REPORTS_TO_HIDE = 3
 export const CIRCLE_PURPOSES: readonly CirclePurpose[] = ['friends', 'family', 'class']
 
+/** Pre-written encouragements (no free text), the same set as the Tazkiyah Telegram app. */
 export const ENCOURAGEMENT_PHRASES = [
   'keep_going',
+  'proud',
+  'together',
+  'streak',
+  'missed_you',
   'barakallah',
-  'missed_you_read',
-  'see_at_iftar',
-  'dua_for_you',
+  'make_it_easy',
+  'accept',
 ] as const
 export type EncouragementPhrase = (typeof ENCOURAGEMENT_PHRASES)[number]
 
