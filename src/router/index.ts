@@ -56,6 +56,12 @@ const router = createRouter({
       meta: { subScreen: true, titleKey: 'quran.title' },
     },
     {
+      path: '/recite',
+      name: 'recite',
+      component: () => import('@/views/ReciteView.vue'),
+      meta: { subScreen: true, titleKey: 'recite.title' },
+    },
+    {
       path: '/together',
       name: 'together',
       component: () => import('@/views/TogetherView.vue'),

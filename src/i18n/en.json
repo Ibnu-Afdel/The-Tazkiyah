@@ -651,6 +651,34 @@
     "saved": "Saved",
     "saveFailed": "Could not save change"
   },
+  "recite": {
+    "title": "Recite",
+    "intro": "Surahs and ayahs the Sunnah ties to a time of day.",
+    "now": "Now",
+    "occasion": {
+      "morning_evening": "Morning and evening",
+      "sleep": "Before sleep",
+      "night": "Waking at night",
+      "after_prayer": "After each prayer",
+      "friday": "Friday",
+      "anytime": "Any time"
+    },
+    "ayatAlKursi": "Ayat al-Kursi",
+    "times": "{n}×",
+    "authenticOnly": "Only narrations graded authentic are included. Marked for scholarly review.",
+    "readSource": "Read the hadith",
+    "play": "Listen",
+    "pause": "Pause",
+    "openSurah": "Read and listen",
+    "tapCount": "Tap to count",
+    "markDone": "Done",
+    "doneToday": "{done} of {total} done today",
+    "allDone": "All done today",
+    "loadError": "Recitations could not be loaded.",
+    "retry": "Try again",
+    "cardTitle": "Recite now",
+    "cardOpen": "Open"
+  },
   "pwa": {
     "updateReady": "New version ready",
     "refresh": "Refresh",

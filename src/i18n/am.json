@@ -651,6 +651,34 @@
     "saved": "ተቀምጧል",
     "saveFailed": "ለውጡን ማስቀመጥ አልተቻለም"
   },
+  "recite": {
+    "title": "ቂርኣት",
+    "intro": "ሱንና ከቀኑ ጊዜ ጋር ያያዛቸው ሱራዎችና አንቀጾች።",
+    "now": "አሁን",
+    "occasion": {
+      "morning_evening": "ጠዋትና ማታ",
+      "sleep": "ከመተኛት በፊት",
+      "night": "ሌሊት ሲነቁ",
+      "after_prayer": "ከእያንዳንዱ ሶላት በኋላ",
+      "friday": "ዓርብ (ጁሙዓ)",
+      "anytime": "በማንኛውም ጊዜ"
+    },
+    "ayatAlKursi": "አየተል ኩርሲ",
+    "times": "{n}×",
+    "authenticOnly": "ትክክለኛ (ሶሒሕ) ተብለው የተረጋገጡ ዘገባዎች ብቻ ተካትተዋል። ለምሁራን ግምገማ ተለይተዋል።",
+    "readSource": "ሐዲሱን ያንብቡ",
+    "play": "አዳምጥ",
+    "pause": "አቁም",
+    "openSurah": "ያንብቡና ያዳምጡ",
+    "tapCount": "ለመቁጠር ይንኩ",
+    "markDone": "ጨርሻለሁ",
+    "doneToday": "ዛሬ {done} ከ {total} ተጠናቋል",
+    "allDone": "ለዛሬ ሁሉም ተጠናቋል",
+    "loadError": "ቂርኣቶቹን መጫን አልተቻለም።",
+    "retry": "እንደገና ይሞክሩ",
+    "cardTitle": "አሁን ይቅሩ",
+    "cardOpen": "ክፈት"
+  },
   "pwa": {
     "updateReady": "አዲስ ስሪት ዝግጁ ነው",
     "refresh": "አድስ",

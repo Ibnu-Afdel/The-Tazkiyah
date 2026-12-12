@@ -651,6 +651,34 @@
     "saved": "تم الحفظ",
     "saveFailed": "تعذّر حفظ التغيير"
   },
+  "recite": {
+    "title": "التلاوة",
+    "intro": "سور وآيات ربطتها السنة بأوقات اليوم.",
+    "now": "الآن",
+    "occasion": {
+      "morning_evening": "الصباح والمساء",
+      "sleep": "قبل النوم",
+      "night": "عند الاستيقاظ ليلًا",
+      "after_prayer": "بعد كل صلاة",
+      "friday": "الجمعة",
+      "anytime": "في أي وقت"
+    },
+    "ayatAlKursi": "آية الكرسي",
+    "times": "{n}×",
+    "authenticOnly": "لا نذكر إلا ما صحّ من الروايات، وهي معروضة للمراجعة العلمية.",
+    "readSource": "اقرأ الحديث",
+    "play": "استمع",
+    "pause": "إيقاف",
+    "openSurah": "اقرأ واستمع",
+    "tapCount": "اضغط للعدّ",
+    "markDone": "تمّ",
+    "doneToday": "أتممت {done} من {total} اليوم",
+    "allDone": "أتممتها كلها اليوم",
+    "loadError": "تعذّر تحميل التلاوات.",
+    "retry": "أعد المحاولة",
+    "cardTitle": "اقرأ الآن",
+    "cardOpen": "افتح"
+  },
   "pwa": {
     "updateReady": "إصدار جديد جاهز",
     "refresh": "تحديث",
