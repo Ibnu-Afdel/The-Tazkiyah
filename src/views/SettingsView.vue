@@ -95,7 +95,7 @@ async function togglePush(enable: boolean): Promise<void> {
       if (sub) {
         await apiRequest('/push/subscribe', {
           method: 'DELETE',
-          body: JSON.stringify({ endpoint: sub.endpoint }),
+          body: { endpoint: sub.endpoint },
         })
         await sub.unsubscribe()
       }
@@ -129,10 +129,10 @@ async function togglePush(enable: boolean): Promise<void> {
     }
     await apiRequest('/push/subscribe', {
       method: 'POST',
-      body: JSON.stringify({
+      body: {
         endpoint: json.endpoint,
         keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
-      }),
+      },
     })
     if (session.settings?.reminderHour === null) {
       await session.updateSettings({ reminder_hour: 19 })

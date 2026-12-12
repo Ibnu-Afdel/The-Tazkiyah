@@ -105,7 +105,7 @@ async function gradeSurah(surah: number, grade: HifzGrade): Promise<void> {
   try {
     await apiRequest(`/hifz/${surah}/review`, {
       method: 'POST',
-      body: JSON.stringify({ grade }),
+      body: { grade },
     })
     await fetchHifz()
   } catch {

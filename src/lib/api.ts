@@ -43,11 +43,14 @@ export function translateErrorCode(code: string): string {
   return i18n.global.t('errors.generic')
 }
 
+/** A request body, sent as JSON. Pass the object itself: a string here would be encoded twice. */
+export type ApiBody = object
+
 export async function apiRequest<T>(
   path: string,
   options: {
     method?: string
-    body?: unknown
+    body?: ApiBody
     auth?: boolean
   } = {},
 ): Promise<T> {

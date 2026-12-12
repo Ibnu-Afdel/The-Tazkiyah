@@ -115,7 +115,7 @@ async function createCircle(): Promise<void> {
   try {
     const res = await apiRequest<{ circle: CircleDetailResponse }>('/circles', {
       method: 'POST',
-      body: JSON.stringify({ name: createName.value.trim(), purpose: createPurpose.value }),
+      body: { name: createName.value.trim(), purpose: createPurpose.value },
     })
     createOpen.value = false
     createName.value = ''
@@ -186,7 +186,7 @@ async function saveRename(): Promise<void> {
       `/circles/${activeCircle.value.id}`,
       {
         method: 'PATCH',
-        body: JSON.stringify({ name: editName.value.trim() }),
+        body: { name: editName.value.trim() },
       },
     )
     activeCircle.value = res.circle
@@ -246,7 +246,7 @@ async function toggleDiscoverable(next: boolean): Promise<void> {
     if (!next) {
       await apiRequest(`/circles/${activeCircle.value.id}/nearby`, {
         method: 'PUT',
-        body: JSON.stringify({ on: false }),
+        body: { on: false },
       })
       activeCircle.value.discoverable = false
     } else {
@@ -257,7 +257,7 @@ async function toggleDiscoverable(next: boolean): Promise<void> {
       }
       await apiRequest(`/circles/${activeCircle.value.id}/nearby`, {
         method: 'PUT',
-        body: JSON.stringify({ on: true, location: coords }),
+        body: { on: true, location: coords },
       })
       activeCircle.value.discoverable = true
     }

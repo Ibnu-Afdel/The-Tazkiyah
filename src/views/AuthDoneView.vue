@@ -28,7 +28,7 @@ onMounted(async () => {
   try {
     const auth = await apiRequest<GuestAuthResponse>('/auth/quran/finish', {
       method: 'POST',
-      body: JSON.stringify({ code }),
+      body: { code },
     })
     setStoredToken(auth.token)
     await session.refreshSession()

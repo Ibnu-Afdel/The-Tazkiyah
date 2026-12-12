@@ -44,7 +44,7 @@ async function joinCircle(): Promise<void> {
   try {
     const res = await apiRequest<{ circle: CircleDetailResponse }>('/circles/join', {
       method: 'POST',
-      body: JSON.stringify({ code: code.value }),
+      body: { code: code.value },
     })
     toast.success(t('circles.joinedToast'))
     await router.replace(`/together?section=circles&circle=${res.circle.id}`)
