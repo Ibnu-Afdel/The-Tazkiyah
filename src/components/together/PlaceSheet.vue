@@ -5,6 +5,8 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import IconArrowUpRight from '~icons/ph/arrow-up-right'
+import IconCheck from '~icons/ph/check-circle-fill'
+import IconSpinner from '~icons/ph/circle-notch-bold'
 import IconGlobe from '~icons/ph/globe'
 import IconNavigation from '~icons/ph/navigation-arrow'
 import IconPhone from '~icons/ph/phone'
@@ -40,7 +42,13 @@ const { t, locale } = useI18n()
 const units = { m: (n: string) => t('units.m', { n }), km: (n: string) => t('units.km', { n }) }
 const detail = ref<PlaceDetail | null>(null)
 const failed = ref(false)
-const busy = ref(false)
+type Sending = 'update' | 'gone' | HalalAnswer
+const sending = ref<Sending | null>(null)
+const busy = computed(() => sending.value !== null)
+/** Makan can take several seconds to accept an update; after a while, say so. */
+const slow = ref(false)
+const sent = ref(false)
+const SLOW_AFTER_MS = 4000
 const updateOpen = ref(false)
 const issue = ref<PlaceReportIssue>('gone')
 const rightName = ref('')
@@ -64,6 +72,7 @@ async function load(place: PlaceRef): Promise<void> {
   failed.value = false
   updateOpen.value = false
   halalSent.value = null
+  sent.value = false
   try {
     const qs = new URLSearchParams({ source: place.source, id: place.id })
     detail.value = await apiRequest<PlaceDetail>(`/places/detail?${qs}`)
@@ -104,7 +113,7 @@ function hoursLines(hours: PlaceHours): string[] {
 async function answerHalal(answer: HalalAnswer): Promise<void> {
   const place = detail.value
   if (!place || busy.value) return
-  busy.value = true
+  sending.value = answer
   try {
     if (place.source === 'makan') {
       await apiRequest('/places/confirm', { method: 'POST', body: { placeId: place.id, answer } })
@@ -117,20 +126,20 @@ async function answerHalal(answer: HalalAnswer): Promise<void> {
   } catch {
     toast.error(t('nearby.reportFailed'))
   } finally {
-    busy.value = false
+    sending.value = null
   }
 }
 
 async function toggleGone(): Promise<void> {
   const place = detail.value
   if (!place || busy.value) return
-  busy.value = true
+  sending.value = 'gone'
   try {
     await vote({ osmId: place.id, gone: !place.myVote?.gone })
   } catch {
     toast.error(t('nearby.reportFailed'))
   } finally {
-    busy.value = false
+    sending.value = null
   }
 }
 
@@ -149,7 +158,8 @@ async function sendUpdate(): Promise<void> {
   const place = detail.value
   if (!place || busy.value) return
   if (issue.value === 'name' && !rightName.value.trim()) return
-  busy.value = true
+  sending.value = 'update'
+  const slowTimer = setTimeout(() => (slow.value = true), SLOW_AFTER_MS)
   try {
     const body: PlaceReportRequest = {
       placeId: place.id,
@@ -158,14 +168,16 @@ async function sendUpdate(): Promise<void> {
       details: details.value.trim() || undefined,
     }
     await apiRequest('/places/report', { method: 'POST', body })
-    toast.success(t('nearby.reportSent'))
     updateOpen.value = false
+    sent.value = true
     rightName.value = ''
     details.value = ''
   } catch {
     toast.error(t('nearby.reportFailed'))
   } finally {
-    busy.value = false
+    clearTimeout(slowTimer)
+    slow.value = false
+    sending.value = null
   }
 }
 </script>
@@ -348,7 +360,14 @@ async function sendUpdate(): Promise<void> {
             "
             @click="answerHalal(answer)"
           >
-            {{ answer === 'halal' ? t('place.halal') : t('place.notHalal') }}
+            <span class="inline-flex items-center gap-1.5">
+              <IconSpinner
+                v-if="sending === answer"
+                class="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
+              {{ answer === 'halal' ? t('place.halal') : t('place.notHalal') }}
+            </span>
             <span
               v-if="
                 detail.votes &&
@@ -381,7 +400,14 @@ async function sendUpdate(): Promise<void> {
             "
             @click="toggleGone"
           >
-            {{ t('place.updateIssue.gone') }}
+            <span class="inline-flex items-center gap-1.5">
+              <IconSpinner
+                v-if="sending === 'gone'"
+                class="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
+              {{ t('place.updateIssue.gone') }}
+            </span>
             <span
               v-if="(detail.votes?.gone ?? 0) > 0"
               class="text-xs text-[var(--muted)] tabular-nums"
@@ -403,7 +429,15 @@ async function sendUpdate(): Promise<void> {
         </template>
 
         <template v-else>
-          <Button v-if="!updateOpen" block variant="secondary" @click="updateOpen = true">
+          <div
+            v-if="sent"
+            role="status"
+            class="sent-note flex min-h-[48px] items-center gap-2.5 rounded-[var(--radius-button)] bg-[var(--accent-soft)] px-3.5 text-sm font-semibold text-[var(--accent)]"
+          >
+            <IconCheck class="sent-check h-5 w-5 shrink-0" aria-hidden="true" />
+            {{ t('nearby.reportSent') }}
+          </div>
+          <Button v-else-if="!updateOpen" block variant="secondary" @click="updateOpen = true">
             {{ t('place.sendUpdate') }}
           </Button>
           <div v-else class="space-y-2">
@@ -437,14 +471,27 @@ async function sendUpdate(): Promise<void> {
               :placeholder="t('nearby.reportDetails')"
               class="w-full resize-none rounded-[var(--radius-button)] border border-[var(--hairline)] bg-[var(--bg)] p-3 text-base text-[var(--text)] placeholder:text-[var(--muted)]"
             />
-            <p class="text-xs text-[var(--muted)]">{{ t('place.reviewNote') }}</p>
+            <p class="text-xs text-[var(--muted)]" aria-live="polite">
+              {{ slow ? t('place.stillSending') : t('place.reviewNote') }}
+            </p>
             <div class="flex justify-end gap-2">
-              <Button variant="secondary" @click="updateOpen = false">{{ t('app.cancel') }}</Button>
+              <Button
+                variant="secondary"
+                :disabled="sending === 'update'"
+                @click="updateOpen = false"
+              >
+                {{ t('app.cancel') }}
+              </Button>
               <Button
                 :disabled="busy || (issue === 'name' && !rightName.trim())"
                 @click="sendUpdate"
               >
-                {{ t('nearby.reportSend') }}
+                <IconSpinner
+                  v-if="sending === 'update'"
+                  class="h-4 w-4 animate-spin"
+                  aria-hidden="true"
+                />
+                {{ sending === 'update' ? t('place.sending') : t('nearby.reportSend') }}
               </Button>
             </div>
           </div>
@@ -454,3 +501,31 @@ async function sendUpdate(): Promise<void> {
     </div>
   </Dialog>
 </template>
+
+<style scoped>
+/* The confirmation settles in once, after a send. */
+.sent-note {
+  animation: sent-in 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.sent-check {
+  animation: sent-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms both;
+}
+@keyframes sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+@keyframes sent-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sent-note,
+  .sent-check {
+    animation: none;
+  }
+}
+</style>

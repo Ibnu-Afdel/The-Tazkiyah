@@ -945,6 +945,8 @@
       "muslim-owned": "የሙስሊም ንብረት"
     },
     "telegram": "ቴሌግራም",
-    "whatsapp": "ዋትስአፕ"
+    "whatsapp": "ዋትስአፕ",
+    "sending": "በመላክ ላይ…",
+    "stillSending": "አሁንም በመላክ ላይ ነው። ጥቂት ሰከንዶች ሊወስድ ይችላል።"
   }
 }

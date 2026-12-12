@@ -945,6 +945,8 @@
       "muslim-owned": "Muslim-owned"
     },
     "telegram": "Telegram",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "sending": "Sending…",
+    "stillSending": "Still sending. This can take a few seconds."
   }
 }
