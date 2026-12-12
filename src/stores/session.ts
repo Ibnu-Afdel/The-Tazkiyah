@@ -40,7 +40,7 @@ export const useSessionStore = defineStore('session', () => {
   const stats = ref<UserStats | null>(null)
   const today = ref<SessionResponse['today'] | null>(null)
   const dates = ref<CalendarDates | null>(null)
-  const contentVersion = ref<string>('2026.12.09')
+  const contentVersion = ref<string>('2026.12.12')
   const flags = ref<FeatureFlags>({
     learnMore: false,
     quranId: false,

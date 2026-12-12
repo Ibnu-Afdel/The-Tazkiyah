@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { RECITATION_OCCASIONS } from './recitations.ts'
 
 export const VersionSchema = v.object({
   version: v.pipe(v.string(), v.minLength(1)),
@@ -138,6 +139,39 @@ export const QuranListenTimingsSchema = v.object({
     v.object({
       url: v.pipe(v.string(), v.minLength(1)),
       times: v.array(v.tuple([v.number(), v.number()])),
+    }),
+  ),
+})
+
+export const RecitationsFileSchema = v.object({
+  _status: v.string(),
+  _note: v.string(),
+  occasions: v.array(
+    v.object({
+      id: v.picklist(RECITATION_OCCASIONS),
+      items: v.array(
+        v.object({
+          passages: v.pipe(
+            v.array(
+              v.object({
+                surah: v.number(),
+                from: v.optional(v.number()),
+                to: v.optional(v.number()),
+              }),
+            ),
+            v.minLength(1),
+          ),
+          repeat: v.optional(v.number()),
+          virtue: v.object({
+            en: v.pipe(v.string(), v.minLength(1)),
+            am: v.nullable(v.string()),
+            ar: v.nullable(v.string()),
+          }),
+          source: v.pipe(v.string(), v.minLength(1)),
+          sourceAr: v.string(),
+          url: v.optional(v.string()),
+        }),
+      ),
     }),
   ),
 })

@@ -12,7 +12,7 @@ describe('Worker health and D1 core', () => {
 
     const body = (await res.json()) as HealthResponse
     expect(body.ok).toBe(true)
-    expect(body.version).toBe('2026.12.09')
+    expect(body.version).toBe('2026.12.12')
     expect(Number.isNaN(Date.parse(body.time))).toBe(false)
   })
 

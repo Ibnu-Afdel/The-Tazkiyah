@@ -13,10 +13,12 @@ import {
   QuranRecitersSchema,
   QuranSurahFileSchema,
   QuranWordsFileSchema,
+  RecitationsFileSchema,
   VersionSchema,
   type ChapterMeta,
   type ChaptersFile,
 } from '../shared/contentSchema.ts'
+import { isValidPassage } from '../shared/recitations.ts'
 
 const LANGS = ['en', 'am', 'ar'] as const
 
@@ -253,6 +255,21 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
       )
       if (words.n !== surahMeta.n || words.ayahs.length !== surahMeta.ayahs) {
         throw new Error(`Words ${surahMeta.n} ayah count mismatch`)
+      }
+    }
+
+    const recitationsPath = join(contentDir, 'quran', 'recitations.json')
+    if (existsSync(recitationsPath)) {
+      const recitations = readJson(recitationsPath, RecitationsFileSchema)
+      const ayahCounts = new Map(quranIndex.surahs.map((s) => [s.n, s.ayahs]))
+      for (const occasion of recitations.occasions) {
+        for (const item of occasion.items) {
+          for (const passage of item.passages) {
+            if (!isValidPassage(passage, (n) => ayahCounts.get(n))) {
+              throw new Error(`Invalid recitation passage ${JSON.stringify(passage)}`)
+            }
+          }
+        }
       }
     }
 

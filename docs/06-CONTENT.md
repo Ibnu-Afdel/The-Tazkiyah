@@ -7,7 +7,7 @@ Lesson and quiz sources were researched with Qaf's library of classical books (Q
 ## Map
 ```
 content/
-  version.json                         {"version": "2026.12.09"}  bump on any content change (cache key)
+  version.json                         {"version": "2026.12.12"}  bump on any content change (cache key)
   learn/
     en/ am/ ar/                        same ids in every language
       chapters.json                    18 chapters (Foundations, 12 months, 5 day-by-day seasons)
@@ -22,6 +22,7 @@ content/
     words/<n>.json                     word by word (transliteration, English meaning)
     reciters.json                      Listen (17) and Memorize (18) reciters
     listen-timings/<reciterId>.json    whole-surah audio URL + ayah start/end times
+    recitations.json                   surahs and ayahs tied to a time of day (morning/evening, sleep, Friday...) with their narration; needs_review
 ```
 
 ## Learn

@@ -1,0 +1,134 @@
+{
+  "_status": "needs_review",
+  "_note": "Seed content. Surahs and ayahs the Sunnah ties to a time, with the narration for each. Only narrations graded authentic (sahih or hasan) are listed; gradings outside al-Bukhari and Muslim follow al-Albani. The English virtue lines summarise the narration in short and must be checked against the source, as must every reference and link. Amharic is null until a translator provides it; the app then shows only the reference. Arabic lines are not translations: each is copied word for word from the Arabic of the linked sunnah.com page (… marks words left out), and stays null where no linked source text was checked. Weak narrations left out on purpose: Ya-Sin as the heart of the Quran or over the dying, al-Waqi'ah against poverty, ad-Dukhan on Thursday night, the last three ayahs of al-Hashr in the morning, the musabbihat before sleep.",
+  "occasions": [
+    {
+      "id": "morning_evening",
+      "items": [
+        {
+          "passages": [{ "surah": 112 }, { "surah": 113 }, { "surah": 114 }],
+          "repeat": 3,
+          "virtue": { "en": "Recited three times in the morning and in the evening, they will suffice you against everything.", "am": null, "ar": "«قُلْ هُوَ اللَّهُ أَحَدٌ وَالْمُعَوِّذَتَيْنِ حِينَ تُمْسِي وَحِينَ تُصْبِحُ ثَلاَثَ مَرَّاتٍ تَكْفِيكَ مِنْ كُلِّ شَىْءٍ»" },
+          "source": "Sunan Abi Dawud 5082; Jami' at-Tirmidhi 3575 (hasan, al-Albani)",
+          "sourceAr": "سنن أبي داود 5082؛ جامع الترمذي 3575 (حسن، الألباني)",
+          "url": "https://sunnah.com/abudawud:5082"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "items": [
+        {
+          "passages": [{ "surah": 2, "from": 255, "to": 255 }],
+          "virtue": { "en": "Recite Ayat al-Kursi when you go to bed: a guardian from Allah stays with you, and no devil comes near you until morning.", "am": null, "ar": "«إِذَا أَوَيْتَ إِلَى فِرَاشِكَ فَاقْرَأْ آيَةَ الْكُرْسِيِّ … لَنْ يَزَالَ عَلَيْكَ مِنَ اللَّهِ حَافِظٌ وَلاَ يَقْرَبَكَ شَيْطَانٌ حَتَّى تُصْبِحَ»، فَقَالَ النَّبِيُّ ﷺ: «أَمَا إِنَّهُ قَدْ صَدَقَكَ وَهُوَ كَذُوبٌ»" },
+          "source": "Sahih al-Bukhari 2311",
+          "sourceAr": "صحيح البخاري 2311",
+          "url": "https://sunnah.com/bukhari:2311"
+        },
+        {
+          "passages": [{ "surah": 2, "from": 285, "to": 286 }],
+          "virtue": { "en": "Whoever recites the last two ayahs of Surat al-Baqarah at night, they will suffice him.", "am": null, "ar": "«مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ»" },
+          "source": "Sahih al-Bukhari 5009; Sahih Muslim 807",
+          "sourceAr": "صحيح البخاري 5009؛ صحيح مسلم 807",
+          "url": "https://sunnah.com/bukhari:5009"
+        },
+        {
+          "passages": [{ "surah": 112 }, { "surah": 113 }, { "surah": 114 }],
+          "repeat": 3,
+          "virtue": { "en": "Each night the Prophet ﷺ cupped his hands, blew into them, recited these three surahs and wiped over as much of his body as he could, three times.", "am": null, "ar": "عَنْ عَائِشَةَ، أَنَّ النَّبِيَّ ﷺ كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ ثُمَّ نَفَثَ فِيهِمَا فَقَرَأَ فِيهِمَا {قُلْ هُوَ اللَّهُ أَحَدٌ} وَ{قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ} وَ{قُلْ أَعُوذُ بِرَبِّ النَّاسِ} ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ … يَفْعَلُ ذَلِكَ ثَلاَثَ مَرَّاتٍ" },
+          "source": "Sahih al-Bukhari 5017",
+          "sourceAr": "صحيح البخاري 5017",
+          "url": "https://sunnah.com/bukhari:5017"
+        },
+        {
+          "passages": [{ "surah": 67 }, { "surah": 32 }],
+          "virtue": { "en": "The Prophet ﷺ would not sleep until he had recited Tabarak (al-Mulk) and Alif Lam Mim Tanzil (as-Sajdah).", "am": null, "ar": "عَنْ جَابِرٍ، أَنَّ النَّبِيَّ ﷺ كَانَ لاَ يَنَامُ حَتَّى يَقْرَأَ: (الم * تَنْزِيلُ) وَ(تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ)" },
+          "source": "Jami' at-Tirmidhi 2892 (sahih, al-Albani)",
+          "sourceAr": "جامع الترمذي 2892 (صحيح، الألباني)",
+          "url": "https://sunnah.com/tirmidhi:2892"
+        },
+        {
+          "passages": [{ "surah": 109 }],
+          "virtue": { "en": "Recite Qul ya ayyuhal-kafirun, then sleep at its end, for it is a declaration of freedom from shirk.", "am": null, "ar": "أَنَّ النَّبِيَّ ﷺ قَالَ لِنَوْفَلٍ: «اقْرَأْ {قُلْ يَا أَيُّهَا الْكَافِرُونَ} ثُمَّ نَمْ عَلَى خَاتِمَتِهَا فَإِنَّهَا بَرَاءَةٌ مِنَ الشِّرْكِ»" },
+          "source": "Sunan Abi Dawud 5055 (sahih, al-Albani)",
+          "sourceAr": "سنن أبي داود 5055 (صحيح، الألباني)",
+          "url": "https://sunnah.com/abudawud:5055"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "items": [
+        {
+          "passages": [{ "surah": 3, "from": 190, "to": 200 }],
+          "virtue": { "en": "When the Prophet ﷺ woke in the night, he recited the last ten ayahs of Surat Al Imran before praying.", "am": null, "ar": "اسْتَيْقَظَ رَسُولُ اللَّهِ ﷺ فَجَلَسَ يَمْسَحُ النَّوْمَ عَنْ وَجْهِهِ بِيَدِهِ، ثُمَّ قَرَأَ الْعَشْرَ الآيَاتِ الْخَوَاتِمَ مِنْ سُورَةِ آلِ عِمْرَانَ … ثُمَّ قَامَ يُصَلِّي" },
+          "source": "Sahih al-Bukhari 183; Sahih Muslim 763",
+          "sourceAr": "صحيح البخاري 183؛ صحيح مسلم 763",
+          "url": "https://sunnah.com/bukhari:183"
+        }
+      ]
+    },
+    {
+      "id": "after_prayer",
+      "items": [
+        {
+          "passages": [{ "surah": 2, "from": 255, "to": 255 }],
+          "virtue": { "en": "Whoever recites Ayat al-Kursi after every obligatory prayer, nothing keeps him from entering Paradise except death.", "am": null, "ar": null },
+          "source": "An-Nasa'i, as-Sunan al-Kubra 9928 (sahih, al-Albani, Sahih al-Jami' 6464)",
+          "sourceAr": "النسائي، السنن الكبرى 9928 (صحيح، الألباني، صحيح الجامع 6464)"
+        },
+        {
+          "passages": [{ "surah": 112 }, { "surah": 113 }, { "surah": 114 }],
+          "virtue": { "en": "The Prophet ﷺ told 'Uqbah ibn 'Amir to recite the Mu'awwidhat after every prayer.", "am": null, "ar": "عَنْ عُقْبَةَ بْنِ عَامِرٍ، قَالَ: أَمَرَنِي رَسُولُ اللَّهِ ﷺ أَنْ أَقْرَأَ بِالْمُعَوِّذَاتِ دُبُرَ كُلِّ صَلاَةٍ" },
+          "source": "Sunan Abi Dawud 1523 (sahih, al-Albani)",
+          "sourceAr": "سنن أبي داود 1523 (صحيح، الألباني)",
+          "url": "https://sunnah.com/abudawud:1523"
+        }
+      ]
+    },
+    {
+      "id": "friday",
+      "items": [
+        {
+          "passages": [{ "surah": 18 }],
+          "virtue": { "en": "Whoever recites Surat al-Kahf on Friday, light will shine for him between the two Fridays.", "am": null, "ar": null },
+          "source": "Al-Hakim and al-Bayhaqi (sahih, al-Albani, Sahih al-Jami' 6470)",
+          "sourceAr": "الحاكم والبيهقي (صحيح، الألباني، صحيح الجامع 6470)"
+        }
+      ]
+    },
+    {
+      "id": "anytime",
+      "items": [
+        {
+          "passages": [{ "surah": 18, "from": 1, "to": 10 }],
+          "virtue": { "en": "Whoever memorises the first ten ayahs of Surat al-Kahf will be protected from the Dajjal.", "am": null, "ar": "«مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ»" },
+          "source": "Sahih Muslim 809",
+          "sourceAr": "صحيح مسلم 809",
+          "url": "https://sunnah.com/muslim:809"
+        },
+        {
+          "passages": [{ "surah": 67 }],
+          "virtue": { "en": "A surah of thirty ayahs interceded for a man until he was forgiven: Tabarak alladhi biyadihil-mulk.", "am": null, "ar": "«إِنَّ سُورَةً مِنَ الْقُرْآنِ ثَلاَثُونَ آيَةً شَفَعَتْ لِرَجُلٍ حَتَّى غُفِرَ لَهُ وَهِيَ سُورَةُ تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ»" },
+          "source": "Jami' at-Tirmidhi 2891 (hasan, al-Albani)",
+          "sourceAr": "جامع الترمذي 2891 (حسن، الألباني)",
+          "url": "https://sunnah.com/tirmidhi:2891"
+        },
+        {
+          "passages": [{ "surah": 2 }],
+          "virtue": { "en": "Do not make your houses graves: the devil flees from the house in which Surat al-Baqarah is recited.", "am": null, "ar": "«لاَ تَجْعَلُوا بُيُوتَكُمْ مَقَابِرَ إِنَّ الشَّيْطَانَ يَنْفِرُ مِنَ الْبَيْتِ الَّذِي تُقْرَأُ فِيهِ سُورَةُ الْبَقَرَةِ»" },
+          "source": "Sahih Muslim 780",
+          "sourceAr": "صحيح مسلم 780",
+          "url": "https://sunnah.com/muslim:780"
+        },
+        {
+          "passages": [{ "surah": 112 }],
+          "virtue": { "en": "Qul huwallahu ahad is equal to a third of the Quran.", "am": null, "ar": "«وَالَّذِي نَفْسِي بِيَدِهِ إِنَّهَا لَتَعْدِلُ ثُلُثَ الْقُرْآنِ»" },
+          "source": "Sahih al-Bukhari 5013",
+          "sourceAr": "صحيح البخاري 5013",
+          "url": "https://sunnah.com/bukhari:5013"
+        }
+      ]
+    }
+  ]
+}
