@@ -46,7 +46,7 @@ const section = ref<'iftar' | 'circles' | 'leagues' | 'nearby'>(
       ? 'leagues'
       : route.query.section === 'nearby'
         ? 'nearby'
-        : isRamadan.value
+        : route.query.section === 'iftar'
           ? 'iftar'
           : 'leagues',
 )
@@ -220,12 +220,6 @@ function openDetail(iftar: IftarPublicSummary): void {
   void router.push(`/iftar/${iftar.id}`)
 }
 
-watch(isRamadan, (nowRamadan) => {
-  if (nowRamadan && !route.query.section) {
-    section.value = 'iftar'
-  }
-})
-
 watch(
   () => route.query.section,
   (val) => {
@@ -293,14 +287,14 @@ watch(tab, (next) => {
     <SegmentedTabs
       :model-value="section"
       :options="[
+        { value: 'leagues', label: t('together.leaguesTab') },
+        { value: 'nearby', label: t('together.nearbyTab') },
+        { value: 'circles', label: t('together.circlesTab') },
         {
           value: 'iftar',
           label: t('together.iftarTab'),
           dot: session.unseenIftarUpdates > 0,
         },
-        { value: 'circles', label: t('together.circlesTab') },
-        { value: 'leagues', label: t('together.leaguesTab') },
-        { value: 'nearby', label: t('together.nearbyTab') },
       ]"
       @update:model-value="(val) => setSection(val as 'iftar' | 'circles' | 'leagues' | 'nearby')"
     />

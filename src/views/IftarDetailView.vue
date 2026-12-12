@@ -254,7 +254,7 @@ async function confirmBlockHost(): Promise<void> {
     await apiRequest(`/users/${detail.value.hostId}/block`, { method: 'POST' })
     blockOpen.value = false
     toast.success(t('iftar.detail.blockedToast'))
-    await router.replace('/together')
+    await router.replace('/together?section=iftar')
   } finally {
     submitting.value = false
   }

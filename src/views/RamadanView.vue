@@ -529,7 +529,7 @@ function dayTileClasses(entry: RamadanDayEntry): string {
           </div>
           <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('ramadan.iftarTogetherBody') }}</p>
         </div>
-        <Button size="sm" variant="secondary" @click="router.push('/together')">
+        <Button size="sm" variant="secondary" @click="router.push('/together?section=iftar')">
           {{ t('ramadan.iftarTogetherAction') }}
         </Button>
       </Card>
