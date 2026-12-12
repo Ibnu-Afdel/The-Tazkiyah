@@ -23,7 +23,7 @@ No XP for prayer, fasting, charity, Quran reading, Ramadan logs, hifz reviews or
 Cumulative XP to reach level L: `xpForLevel(L) = 50(L−1) + 25(L−1)(L−2)/2`. L2 = 50, L3 = 125, L10 = 1,350, L30 = 11,600. Max level 99. `levelFromXp(xp)` is the inverse; also return progress inside the current level for the bar.
 
 ## 4. Daily goal
-Light 20, **Steady 30 (default)**, Serious 50 XP. A day is **met** when the day's XP reaches the goal. A goal change applies from the next local day. Check-in plus one lesson meets Steady.
+Light 20, **Steady 30 (default)**, Serious 50 XP. A day is **met** when the day's XP reaches the goal, or when a lesson or review is finished (D-017). A goal change applies from the next local day. Check-in plus one lesson meets Steady.
 
 ## 5. Streak with mercy
 State per user: `streak_current`, `streak_best`, `streak_last_met` (local date), `freezes` (0 to 3, season rewards up to 5), `repair_open`, `repair_date`, `repair_target`, `rest_used`, `rest_period` (Hijri `YYYY-MM`).

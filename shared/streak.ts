@@ -145,12 +145,14 @@ export interface XpStreakResult {
   repaired: boolean
 }
 
+/** A day is met when its XP reaches the goal, or when a lesson or review was finished (D-017). */
 export function applyXpToStreak(
   state: StreakState,
   todayLocalDate: string,
   newTodayXp: number,
   dailyGoal: DailyGoal,
   currentTodayStatus: DayStatus,
+  learningDone = false,
 ): XpStreakResult {
   const next: StreakState = { ...state }
   let todayStatus: DayStatus = currentTodayStatus
@@ -172,7 +174,7 @@ export function applyXpToStreak(
     } else {
       return { next, todayStatus, milestoneReached, freezeEarned, repaired }
     }
-  } else if (newTodayXp >= dailyGoal && next.streakLastMet !== todayLocalDate) {
+  } else if ((newTodayXp >= dailyGoal || learningDone) && next.streakLastMet !== todayLocalDate) {
     next.streakCurrent += 1
     next.streakBest = Math.max(next.streakBest, next.streakCurrent)
     next.streakLastMet = todayLocalDate

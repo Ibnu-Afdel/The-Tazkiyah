@@ -131,6 +131,20 @@ describe('shared/streak', () => {
     expect(done.todayStatus).toBe('met')
   })
 
+  it('counts a finished lesson as a met day even below the daily goal', () => {
+    const below = applyXpToStreak(baseStreak({}), '2026-12-09', 19, 30, 'open')
+    expect(below.todayStatus).toBe('open')
+    expect(below.next.streakCurrent).toBe(0)
+
+    const lesson = applyXpToStreak(baseStreak({}), '2026-12-09', 19, 30, 'open', true)
+    expect(lesson.todayStatus).toBe('met')
+    expect(lesson.next.streakCurrent).toBe(1)
+    expect(lesson.next.streakLastMet).toBe('2026-12-09')
+
+    const again = applyXpToStreak(lesson.next, '2026-12-09', 38, 30, 'met', true)
+    expect(again.next.streakCurrent).toBe(1)
+  })
+
   it('resets streak when g == 2, no freezes, and streak < 3, preserving streakBest', () => {
     const s = baseStreak({
       streakCurrent: 2,

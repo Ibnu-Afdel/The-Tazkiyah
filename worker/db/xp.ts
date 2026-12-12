@@ -159,6 +159,7 @@ export async function grantXpBatch(
     todayLocalDate: string
     dayLog: DayLogRow | null
     earnedXp: number
+    learningDone?: boolean
     breakdown: XpBreakdownItem[]
     flagsJson?: string | null
     extraStatements?: D1PreparedStatement[]
@@ -172,6 +173,7 @@ export async function grantXpBatch(
     todayLocalDate,
     dayLog,
     earnedXp,
+    learningDone = false,
     breakdown,
     flagsJson = null,
     extraStatements = [],
@@ -196,6 +198,7 @@ export async function grantXpBatch(
     newTodayXp,
     dailyGoal,
     currentTodayStatus,
+    learningDone,
   )
 
   const stmts: D1PreparedStatement[] = [...extraStatements]
