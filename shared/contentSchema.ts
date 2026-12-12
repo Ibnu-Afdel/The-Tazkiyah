@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { JOURNEY_IDS, type JourneyId } from './journeys.ts'
 import { RECITATION_OCCASIONS } from './recitations.ts'
 
 export const VersionSchema = v.object({
@@ -173,6 +174,24 @@ export const RecitationsFileSchema = v.object({
         }),
       ),
     }),
+  ),
+})
+
+const JourneyTextSchema = v.object({
+  title: v.pipe(v.string(), v.minLength(1)),
+  description: v.pipe(v.string(), v.minLength(1)),
+  badge: v.pipe(v.string(), v.minLength(1)),
+  days: v.array(v.pipe(v.string(), v.minLength(1))),
+})
+
+export const JourneysFileSchema = v.object({
+  _status: v.string(),
+  _note: v.string(),
+  journeys: v.object(
+    Object.fromEntries(JOURNEY_IDS.map((id) => [id, JourneyTextSchema])) as Record<
+      JourneyId,
+      typeof JourneyTextSchema
+    >,
   ),
 })
 

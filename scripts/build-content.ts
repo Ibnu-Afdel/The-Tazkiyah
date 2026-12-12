@@ -12,12 +12,14 @@ import {
   QuranListenTimingsSchema,
   QuranRecitersSchema,
   QuranSurahFileSchema,
+  JourneysFileSchema,
   QuranWordsFileSchema,
   RecitationsFileSchema,
   VersionSchema,
   type ChapterMeta,
   type ChaptersFile,
 } from '../shared/contentSchema.ts'
+import { JOURNEYS } from '../shared/journeys.ts'
 import { isValidPassage } from '../shared/recitations.ts'
 
 const LANGS = ['en', 'am', 'ar'] as const
@@ -281,6 +283,19 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
     }
   }
 
+  const journeysDir = join(contentDir, 'journeys')
+  const hasJourneys = existsSync(journeysDir)
+  if (hasJourneys) {
+    for (const lang of LANGS) {
+      const file = readJson(join(journeysDir, `${lang}.json`), JourneysFileSchema)
+      for (const def of JOURNEYS) {
+        if (file.journeys[def.id].days.length !== def.days) {
+          throw new Error(`Journey ${def.id} in ${lang} must have ${def.days} days`)
+        }
+      }
+    }
+  }
+
   if (!options.checkOnly) {
     if (options.publicOutDir) {
       rmSync(options.publicOutDir, { recursive: true, force: true })
@@ -295,6 +310,9 @@ export function validateAndBuildContent(options: BuildContentOptions): BuildCont
           JSON.stringify(lessonTitlesByLang[lang] ?? {}),
           'utf8',
         )
+      }
+      if (hasJourneys) {
+        cpSync(journeysDir, join(options.publicOutDir, 'journeys'), { recursive: true })
       }
       if (options.validateQuran !== false) {
         cpSync(join(contentDir, 'quran'), join(options.publicOutDir, 'quran'), {

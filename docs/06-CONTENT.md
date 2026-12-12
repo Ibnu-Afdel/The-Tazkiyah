@@ -16,6 +16,7 @@ content/
     keys/answers.json                  {"<questionId>": "<correct option id>"}  SERVER ONLY
     sources/learn_more.json            {"<questionId>": ["<Qaf passage id>", ...]}  1 to 3 ids per question, all 210
     sources/trusted_authors.json       Qaf author ids used for search filters
+  journeys/<lang>.json                 seasonal journeys (Muharram, Sha'ban, Ramadan, Dhul Hijjah): one small action per day; draft_needs_review
   quran/
     index.json                         114 surahs (Juz' Amma first) + sources + basmala
     surahs/<n>.json                    ayahs: Arabic (QPC Hafs), English, Amharic

@@ -1,0 +1,94 @@
+{
+ "_status": "draft_needs_review",
+ "_note": "One small action per journey day. Drafts: the religious reviewer must approve. Keep the number of days per journey.",
+ "journeys": {
+  "muharram10": {
+   "title": "A new Hijri year",
+   "description": "Ten small steps from the first of Muharram to Ashura.",
+   "badge": "New year journey",
+   "days": [
+    "Welcome the new Hijri year: write one goal for it.",
+    "Learn the story of the Hijrah from Makkah to Madinah.",
+    "Ask Allah's forgiveness for the shortcomings of last year.",
+    "Fast a voluntary day this month if you are able.",
+    "Read your daily Quran portion.",
+    "Give something in charity, however small.",
+    "Learn the story of Musa and how Allah saved him from Pharaoh.",
+    "Plan to fast Ashura, with the day before it, if you are able.",
+    "Fast today, the 9th, if you are able.",
+    "Fast Ashura today if you are able, and make much du'a."
+   ]
+  },
+  "shaban_prep": {
+   "title": "Get ready for Ramadan",
+   "description": "Ten small steps in the last days of Sha'ban, so Ramadan starts calm and planned.",
+   "badge": "Ready for Ramadan",
+   "days": [
+    "Write down three goals for Ramadan.",
+    "Make up fasts you still owe, or plan when you will.",
+    "Fast one voluntary day this week if you are able.",
+    "Pick a daily Quran portion you can keep all month.",
+    "Plan simple suhoor and iftar meals to save time.",
+    "Ask forgiveness from someone you may have wronged.",
+    "Choose where you will give charity this Ramadan.",
+    "Cut back one habit that eats your evenings.",
+    "Check the Fajr and Maghrib times for your city.",
+    "Make du'a that Allah lets you reach Ramadan."
+   ]
+  },
+  "ramadan30": {
+   "title": "30 days of Ramadan",
+   "description": "One small good deed for each day of the month.",
+   "badge": "Ramadan journey",
+   "days": [
+    "Renew your intention for the month.",
+    "Read your daily Quran portion.",
+    "Make du'a before you break your fast.",
+    "Give something in charity, however small.",
+    "Pray a few rak'ahs at night.",
+    "Share iftar with someone.",
+    "Call a relative you haven't spoken to in a while.",
+    "Guard your tongue today: no complaining or backbiting.",
+    "Read the meaning of a surah you recite often.",
+    "Help at home with suhoor or iftar.",
+    "Say astaghfirullah one hundred times.",
+    "Check on a neighbour.",
+    "Learn one new du'a.",
+    "Give food or water to someone who is fasting.",
+    "Halfway: look again at your three goals.",
+    "Spend ten minutes in dhikr after Fajr.",
+    "Forgive someone who hurt you.",
+    "Read today's Quran portion with its translation.",
+    "Give charity in secret.",
+    "Plan your evenings for the last ten nights.",
+    "Give extra time to prayer tonight.",
+    "Make a list of people to pray for, and pray for them.",
+    "Recite the surahs you know by heart in your night prayer.",
+    "Put your phone away for an hour and spend it in worship.",
+    "Give extra time to prayer and du'a tonight.",
+    "Give charity on behalf of someone you love.",
+    "Spend part of the night in prayer and du'a.",
+    "Thank three people who helped you this month.",
+    "Make sure Zakat al-Fitr is paid before Eid.",
+    "Choose one Ramadan habit to keep after Eid."
+   ]
+  },
+  "dhulhijjah10": {
+   "title": "The first ten days of Dhul Hijjah",
+   "description": "A small deed for each of the ten days, ending with Arafah and Eid.",
+   "badge": "Ten days journey",
+   "days": [
+    "Plan what you will add on each of the ten days.",
+    "Say takbir through the day.",
+    "Fast today if you are able.",
+    "Give charity today.",
+    "Read your daily Quran portion.",
+    "Call your parents, or pray for them.",
+    "Learn how Hajj is performed.",
+    "Make du'a for the pilgrims.",
+    "Fast the Day of Arafah if you are not on Hajj, and make much du'a.",
+    "Pray the Eid prayer and share your joy with others."
+   ]
+  }
+ }
+}
