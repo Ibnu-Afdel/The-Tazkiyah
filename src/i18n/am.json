@@ -61,11 +61,10 @@
     "streak": "የ{count} ቀን ተከታታይነት",
     "hijriNote": "የሂጅራ ቀናት በስሌት የቀረቡ ናቸው፤ የአካባቢዎ ማስታወቂያ ይወስናል።",
     "checkinTitle": "የዕለት ምዝገባ",
-    "checkinTodo": "ዛሬ የፈጸሙትን ምልክት ያድርጉ (+10 XP)",
+    "checkinTodo": "እያንዳንዱን ሶላት በቀኑ ውስጥ ይመዝግቡ (አምስቱም ሲሞሉ +10 XP)",
     "checkinDone": "ዛሬ ተመዝግቧል",
     "checkinAction": "መዝግብ",
     "checkinDoneBadge": "ተፈጽሟል",
-    "checkinSubmit": "ምዝገባ አስቀምጥ (+10 XP)",
     "checkinPrayerNote": "አላህ ከእኛ ይቀበል፤ እንድናሻሽልም ይርዳን።",
     "nextLessonTitle": "ቀጣይ ትምህርት",
     "nextLessonDone": "የዛሬው መንገድ ተጠናቋል",
@@ -99,7 +98,11 @@
     "showMoreDays": "ተጨማሪ {count} አሳይ",
     "showFewerDays": "ያነሰ አሳይ",
     "habits": {
-      "prayers_5": "አምስቱ የዕለት ሶላቶች",
+      "fajr": "ፈጅር",
+      "dhuhr": "ዙህር",
+      "asr": "ዐስር",
+      "maghrib": "መግሪብ",
+      "isha": "ዒሻ",
       "morning_adhkar": "የጠዋት አዝካር",
       "evening_adhkar": "የማታ አዝካር",
       "quran": "የቁርኣን ንባብ",
@@ -116,7 +119,15 @@
       "arafah": "የዓረፋ ቀን",
       "eid_adha": "ዒድ አል-አድሐ",
       "tashriq": "የተሽሪቅ ቀናት"
-    }
+    },
+    "checkinSheetNote": "ይህን የሚያዩት እርስዎ ብቻ ነዎት። እያንዳንዱን ሶላት ከሰገዱ በኋላ ይመዝግቡ። አምስቱም ሲሞሉ +10 XP።",
+    "checkinPrayers": "ሶላቶች",
+    "checkinPrayersCount": "ከ5 {n}",
+    "checkinPrayersLeft": "ዛሬ {n} ሶላቶች ቀርተዋል",
+    "checkinRecordPrayer": "{prayer}ን መዝግብ",
+    "checkinAllPrayers": "አምስቱም ሶላቶች ተመዝግበዋል · +10 XP",
+    "checkinOther": "ሌሎች መልካም ሥራዎች",
+    "checkinSaveFailed": "ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
   },
   "prayer": {
     "title": "የሶላት ጊዜያት",

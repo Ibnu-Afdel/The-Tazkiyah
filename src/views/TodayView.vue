@@ -12,6 +12,7 @@ import IconGear from '~icons/ph/gear'
 import IconMoon from '~icons/ph/moon'
 import IconMoonStars from '~icons/ph/moon-stars'
 import IconPlay from '~icons/ph/play'
+import { recordedPrayers } from '@shared/checkin'
 import { levelFromXp } from '@shared/levels'
 import { HIJRI_MONTH_KEYS } from '@shared/calendar'
 import { getSeasonalNotice, moonWatchMonth } from '@shared/specialDays'
@@ -40,6 +41,7 @@ const session = useSessionStore()
 const learn = useLearnStore()
 
 const checkinOpen = ref(false)
+const prayersLogged = computed(() => recordedPrayers(session.today?.checkinHabits ?? []).length)
 const lastRead = ref(getLastReadPosition())
 const DUE_HIFZ_KEY = 'tazkiyah_due_hifz'
 const dueHifzCount = ref(
@@ -203,7 +205,7 @@ async function enableRamadanPreview(): Promise<void> {
         <!-- Check-in row -->
         <button
           type="button"
-          :disabled="session.today?.checkinDone || !session.online"
+          :disabled="!session.online"
           class="press-row flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-start disabled:opacity-80"
           @click="checkinOpen = true"
         >
@@ -222,7 +224,13 @@ async function enableRamadanPreview(): Promise<void> {
             <div class="min-w-0">
               <p class="text-sm font-semibold text-[var(--text)]">{{ t('today.checkinTitle') }}</p>
               <p class="truncate text-xs text-[var(--muted)]">
-                {{ session.today?.checkinDone ? t('today.checkinDone') : t('today.checkinTodo') }}
+                {{
+                  session.today?.checkinDone
+                    ? t('today.checkinDone')
+                    : prayersLogged > 0
+                      ? t('today.checkinPrayersLeft', { n: 5 - prayersLogged })
+                      : t('today.checkinTodo')
+                }}
               </p>
             </div>
           </div>
@@ -231,9 +239,9 @@ async function enableRamadanPreview(): Promise<void> {
           </Badge>
           <span
             v-else
-            class="shrink-0 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+            class="shrink-0 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)] tabular-nums"
           >
-            {{ t('today.checkinAction') }}
+            {{ prayersLogged > 0 ? `${prayersLogged}/5` : t('today.checkinAction') }}
           </span>
         </button>
 

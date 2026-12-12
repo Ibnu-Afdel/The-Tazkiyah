@@ -61,11 +61,10 @@
     "streak": "تتابع {count} أيام | تتابع يوم واحد | تتابع يومين | تتابع {count} أيام | تتابع {count} يوماً | تتابع {count} يوم",
     "hijriNote": "التواريخ الهجرية محسوبة؛ الإعلان المحلي هو المعتمد.",
     "checkinTitle": "تسجيل اليوم",
-    "checkinTodo": "حدّد ما حافظت عليه اليوم (+10 XP)",
+    "checkinTodo": "سجّل كل صلاة خلال اليوم (+10 نقاط عند الخمس)",
     "checkinDone": "تم تسجيل اليوم",
     "checkinAction": "تسجيل",
     "checkinDoneBadge": "تم",
-    "checkinSubmit": "حفظ التسجيل (+10 XP)",
     "checkinPrayerNote": "تقبل الله منا وأعاننا على التحسن.",
     "nextLessonTitle": "الدرس التالي",
     "nextLessonDone": "مسار اليوم مكتمل",
@@ -99,7 +98,11 @@
     "showMoreDays": "عرض {count} أيام إضافية",
     "showFewerDays": "عرض أقل",
     "habits": {
-      "prayers_5": "الصلوات الخمس",
+      "fajr": "الفجر",
+      "dhuhr": "الظهر",
+      "asr": "العصر",
+      "maghrib": "المغرب",
+      "isha": "العشاء",
       "morning_adhkar": "أذكار الصباح",
       "evening_adhkar": "أذكار المساء",
       "quran": "قراءة القرآن",
@@ -116,7 +119,15 @@
       "arafah": "يوم عرفة",
       "eid_adha": "عيد الأضحى",
       "tashriq": "أيام التشريق"
-    }
+    },
+    "checkinSheetNote": "لا يراها أحد غيرك. سجّل كل صلاة بعد أن تصلّيها. +10 نقاط عند اكتمال الخمس.",
+    "checkinPrayers": "الصلوات",
+    "checkinPrayersCount": "{n} من 5",
+    "checkinPrayersLeft": "بقيت {n} صلوات اليوم",
+    "checkinRecordPrayer": "سجّل {prayer}",
+    "checkinAllPrayers": "سُجّلت الصلوات الخمس · +10 نقاط",
+    "checkinOther": "أعمال صالحة أخرى",
+    "checkinSaveFailed": "تعذّر الحفظ. حاول مرة أخرى."
   },
   "prayer": {
     "title": "أوقات الصلاة",

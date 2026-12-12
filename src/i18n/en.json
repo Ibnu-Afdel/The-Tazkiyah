@@ -61,11 +61,10 @@
     "streak": "{count} day streak",
     "hijriNote": "Hijri dates are calculated; your local announcement decides.",
     "checkinTitle": "Daily check-in",
-    "checkinTodo": "Tick what you kept today (+10 XP)",
+    "checkinTodo": "Record each prayer through the day (+10 XP for all five)",
     "checkinDone": "Checked in today",
     "checkinAction": "Check in",
     "checkinDoneBadge": "Done",
-    "checkinSubmit": "Save check-in (+10 XP)",
     "checkinPrayerNote": "May Allah accept from us and help us improve.",
     "nextLessonTitle": "Next lesson",
     "nextLessonDone": "Today's path is caught up",
@@ -99,7 +98,11 @@
     "showMoreDays": "Show {count} more",
     "showFewerDays": "Show fewer",
     "habits": {
-      "prayers_5": "Five daily prayers",
+      "fajr": "Fajr",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha",
       "morning_adhkar": "Morning adhkar",
       "evening_adhkar": "Evening adhkar",
       "quran": "Quran reading",
@@ -116,7 +119,15 @@
       "arafah": "Day of Arafah",
       "eid_adha": "Eid al-Adha",
       "tashriq": "Days of Tashriq"
-    }
+    },
+    "checkinSheetNote": "Only you can see this. Record each prayer after you pray it. +10 XP once all five are in.",
+    "checkinPrayers": "Prayers",
+    "checkinPrayersCount": "{n} of 5",
+    "checkinPrayersLeft": "{n} prayers left today",
+    "checkinRecordPrayer": "Record {prayer}",
+    "checkinAllPrayers": "All five prayers recorded · +10 XP",
+    "checkinOther": "More good deeds",
+    "checkinSaveFailed": "Could not save. Please try again."
   },
   "prayer": {
     "title": "Prayer times",
