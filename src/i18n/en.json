@@ -188,6 +188,18 @@
     "learnMoreError": "Could not load additional passages right now.",
     "aiSummaryBadge": "AI summary",
     "readPassage": "Read source",
+    "askTitle": "Ask a follow-up",
+    "askPlaceholder": "For example: why is the month counted by the moon?",
+    "askSend": "Ask",
+    "askHint": "Answered only from classical books, with a short AI summary. 3 questions a day.",
+    "askLeft": "{n} questions left today",
+    "ask_limit": "No questions left today. Come back tomorrow.",
+    "ask_busy": "Questions are paused until tomorrow.",
+    "askDeclined": {
+      "personal": "For your own situation, please ask a scholar you trust. Tazkiyah does not give rulings.",
+      "offtopic": "Ask about this topic or about Islam.",
+      "none": "The books had nothing clear on this. Try asking another way."
+    },
     "scholarViewNote": "Passages are quoted verbatim from classical texts and may reflect one scholar's view.",
     "lessonComplete": "Lesson complete",
     "reviewComplete": "Review complete",

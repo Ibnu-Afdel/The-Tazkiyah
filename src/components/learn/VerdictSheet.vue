@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import IconArrowSquareOut from '~icons/ph/arrow-square-out'
 import IconBookOpen from '~icons/ph/book-open'
 import IconCheckCircle from '~icons/ph/check-circle'
+import IconSpinner from '~icons/ph/circle-notch-bold'
+import IconSend from '~icons/ph/paper-plane-right-fill'
 import IconXCircle from '~icons/ph/x-circle'
-import type { LearnMoreResponse } from '@shared/types'
-import Badge from '@/components/ui/Badge.vue'
+import { ASK_MAX_CHARS, ASK_MIN_CHARS } from '@shared/learnAsk'
+import type { LearnAskResponse, LearnMoreResponse } from '@shared/types'
+import PassageList from '@/components/learn/PassageList.vue'
 import Button from '@/components/ui/Button.vue'
 import Dialog from '@/components/ui/Dialog.vue'
 import Skeleton from '@/components/ui/Skeleton.vue'
-import { apiRequest } from '@/lib/api'
+import { ApiClientError, apiRequest } from '@/lib/api'
 import { useSessionStore } from '@/stores/session'
 
 interface Props {
@@ -42,6 +44,39 @@ const loadingMore = ref(false)
 const errorMore = ref(false)
 const moreData = ref<LearnMoreResponse | null>(null)
 
+const askInputId = useId()
+const askText = ref('')
+const asking = ref(false)
+const askedQuestion = ref('')
+const askResult = ref<LearnAskResponse | null>(null)
+const askError = ref<string | null>(null)
+const askLeft = ref<number | null>(null)
+
+async function ask(): Promise<void> {
+  const question = askText.value.trim()
+  if (!props.questionId || asking.value || question.length < ASK_MIN_CHARS) return
+  asking.value = true
+  askError.value = null
+  askResult.value = null
+  askedQuestion.value = question
+  try {
+    const res = await apiRequest<LearnAskResponse>('/learn/ask', {
+      method: 'POST',
+      body: { questionId: props.questionId, question, lang: session.user?.lang ?? 'en' },
+    })
+    askResult.value = res
+    askLeft.value = res.left
+    askText.value = ''
+  } catch (err) {
+    const code = err instanceof ApiClientError ? err.code : ''
+    if (code === 'ask_limit') askLeft.value = 0
+    askError.value =
+      code === 'ask_limit' || code === 'ask_busy' ? t(`learn.${code}`) : t('learn.learnMoreError')
+  } finally {
+    asking.value = false
+  }
+}
+
 watch(
   () => [props.open, props.questionId],
   () => {
@@ -49,6 +84,9 @@ watch(
     loadingMore.value = false
     errorMore.value = false
     moreData.value = null
+    askText.value = ''
+    askResult.value = null
+    askError.value = null
   },
 )
 
@@ -153,44 +191,56 @@ async function loadLearnMore(): Promise<void> {
           </p>
 
           <template v-else-if="moreData">
-            <div
-              v-if="moreData.summary"
-              class="space-y-1.5 rounded-[10px] bg-[var(--accent)]/8 p-2.5"
-            >
-              <Badge tone="accent">{{ t('learn.aiSummaryBadge') }}</Badge>
-              <p class="text-xs leading-relaxed text-[var(--text)]">{{ moreData.summary }}</p>
-            </div>
-
-            <div class="space-y-2">
-              <div
-                v-for="passage in moreData.passages"
-                :key="passage.id"
-                class="space-y-1 border-b border-[var(--hairline)] pb-2 last:border-b-0 last:pb-0"
-              >
-                <p class="text-xs leading-relaxed text-[var(--text)]">{{ passage.text }}</p>
-                <div
-                  class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]"
-                >
-                  <span>
-                    {{ passage.book }} · {{ passage.author }}
-                    <template v-if="passage.volume || passage.page">
-                      ({{ [passage.volume, passage.page].filter(Boolean).join('/') }})
-                    </template>
-                  </span>
-                  <a
-                    :href="passage.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="-me-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 px-2 font-semibold text-[var(--accent)]"
-                  >
-                    <span>{{ t('learn.readPassage') }}</span>
-                    <IconArrowSquareOut class="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
+            <PassageList :summary="moreData.summary" :passages="moreData.passages" />
             <p class="text-[11px] text-[var(--muted)]">{{ t('learn.scholarViewNote') }}</p>
+
+            <form class="space-y-2 border-t border-[var(--hairline)] pt-3" @submit.prevent="ask">
+              <label :for="askInputId" class="text-xs font-semibold text-[var(--text)]">
+                {{ t('learn.askTitle') }}
+              </label>
+              <div class="flex items-end gap-2">
+                <textarea
+                  :id="askInputId"
+                  v-model="askText"
+                  rows="2"
+                  :minlength="ASK_MIN_CHARS"
+                  :maxlength="ASK_MAX_CHARS"
+                  enterkeyhint="send"
+                  :placeholder="t('learn.askPlaceholder')"
+                  :disabled="asking || askLeft === 0"
+                  class="min-h-[44px] min-w-0 flex-1 resize-none rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)] px-3 py-2 text-base text-[var(--text)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none"
+                  @keydown.enter.exact.prevent="ask"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  :aria-label="t('learn.askSend')"
+                  :disabled="asking || askText.trim().length < ASK_MIN_CHARS || askLeft === 0"
+                >
+                  <IconSpinner v-if="asking" class="h-4 w-4 animate-spin" />
+                  <IconSend v-else class="h-4 w-4 rtl:-scale-x-100" />
+                </Button>
+              </div>
+              <p class="text-[11px] text-[var(--muted)]">
+                {{ askLeft === null ? t('learn.askHint') : t('learn.askLeft', { n: askLeft }) }}
+              </p>
+            </form>
+
+            <div v-if="askError" class="text-xs text-[var(--danger)]">{{ askError }}</div>
+            <div
+              v-else-if="askResult"
+              class="taz-pop space-y-2 rounded-[12px] border border-[var(--hairline)] p-2.5"
+            >
+              <p dir="auto" class="text-xs font-semibold text-[var(--text)]">{{ askedQuestion }}</p>
+              <PassageList
+                v-if="askResult.kind === 'answer'"
+                :summary="askResult.summary"
+                :passages="askResult.passages"
+              />
+              <p v-else class="text-xs text-[var(--muted)]">
+                {{ t(`learn.askDeclined.${askResult.kind}`) }}
+              </p>
+            </div>
           </template>
         </div>
       </div>
