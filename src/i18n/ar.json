@@ -372,7 +372,31 @@
     "nearbyEmpty": "لم يتم العثور على حلقات قريبة ضمن 10 كم.",
     "askToJoin": "طلب الانضمام",
     "requestedBadge": "تم الطلب",
-    "distanceKm": "على بعد {km} كم"
+    "distanceKm": "على بعد {km} كم",
+    "encourage": "شجّع",
+    "encourageTitle": "شجّع {name}",
+    "encourageHint": "اختر رسالة. سيراها في هذه الحلقة اليوم.",
+    "encourageSent": "أُرسل التشجيع",
+    "encouragedToday": "شُجِّع",
+    "alreadyEncouraged": "شجّعته اليوم من قبل.",
+    "inboxFull": "وصله ما يكفي من التشجيع اليوم.",
+    "forYouToday": "تشجيع لك اليوم",
+    "fromName": "من {name}",
+    "report": "الإبلاغ عن الحلقة",
+    "reportTitle": "الإبلاغ عن هذه الحلقة؟",
+    "reportBody": "أبلغ عن حلقة اسمها مسيء أو مضلل. لن تظهر لك بعد ذلك، وبعد عدة بلاغات تُخفى عن الجميع.",
+    "reportConfirm": "إبلاغ",
+    "reported": "تم الإبلاغ. شكرًا لك.",
+    "phrases": {
+      "keep_going": "استمر، أنت تُحسن",
+      "proud": "فخور بجهدك اليوم",
+      "together": "نحن معًا في هذا",
+      "streak": "لا تدع سلسلتك تنقطع",
+      "missed_you": "افتقدناك، عُد اليوم",
+      "barakallah": "بارك الله فيك",
+      "make_it_easy": "يسّر الله لك",
+      "accept": "تقبّل الله منك"
+    }
   },
   "places": {
     "mosquesTitle": "المساجد القريبة",

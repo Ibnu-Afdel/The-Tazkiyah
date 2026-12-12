@@ -9,12 +9,15 @@ import IconCaretRight from '~icons/ph/caret-right'
 import IconCheck from '~icons/ph/check'
 import IconCheckCircle from '~icons/ph/check-circle'
 import IconCrosshair from '~icons/ph/crosshair'
+import IconFlag from '~icons/ph/flag'
+import IconHandsClapping from '~icons/ph/hands-clapping'
+import IconHandsClappingFill from '~icons/ph/hands-clapping-fill'
 import IconMapPin from '~icons/ph/map-pin'
 import IconPlus from '~icons/ph/plus'
 import IconShareNetwork from '~icons/ph/share-network'
 import IconTrash from '~icons/ph/trash'
 import IconUsersThree from '~icons/ph/users-three'
-import { CIRCLE_PURPOSES } from '@shared/circles'
+import { CIRCLE_PURPOSES, ENCOURAGEMENT_PHRASES, type EncouragementPhrase } from '@shared/circles'
 import type { CityPreset } from '@shared/cities'
 import type {
   CircleDetailResponse,
@@ -313,6 +316,69 @@ function searchNearbyCirclesByCity(city: CityPreset): void {
   void fetchNearbyCirclesForCoords(city.lat, city.lon)
 }
 
+const PHRASE_EMOJI: Record<EncouragementPhrase, string> = {
+  keep_going: '💪',
+  proud: '🌟',
+  together: '🤝',
+  streak: '🔥',
+  missed_you: '🌱',
+  barakallah: '✨',
+  make_it_easy: '🤲',
+  accept: '🕋',
+}
+
+const encourageTarget = ref<{ userId: number; name: string } | null>(null)
+const encouraging = ref(false)
+
+async function sendEncouragement(phraseId: EncouragementPhrase): Promise<void> {
+  const circle = activeCircle.value
+  const target = encourageTarget.value
+  if (!circle || !target || encouraging.value) return
+  encouraging.value = true
+  try {
+    await apiRequest(`/circles/${circle.id}/encourage`, {
+      method: 'POST',
+      body: { recipientId: target.userId, phraseId },
+    })
+    circle.members = circle.members.map((m) =>
+      m.userId === target.userId ? { ...m, encouragedToday: true } : m,
+    )
+    toast.success(t('circles.encourageSent'))
+    encourageTarget.value = null
+  } catch (err) {
+    const code = err instanceof ApiClientError ? err.code : ''
+    toast.error(
+      code === 'already_encouraged'
+        ? t('circles.alreadyEncouraged')
+        : code === 'inbox_full'
+          ? t('circles.inboxFull')
+          : t('circles.actionFailed'),
+    )
+    encourageTarget.value = null
+  } finally {
+    encouraging.value = false
+  }
+}
+
+const reportTarget = ref<CircleNearbyItem | null>(null)
+const reporting = ref(false)
+
+async function reportNearby(): Promise<void> {
+  const target = reportTarget.value
+  if (!target || reporting.value) return
+  reporting.value = true
+  try {
+    await apiRequest(`/circles/${target.id}/report`, { method: 'POST' })
+    nearbyCircles.value = nearbyCircles.value?.filter((c) => c.id !== target.id) ?? null
+    toast.success(t('circles.reported'))
+    reportTarget.value = null
+  } catch {
+    toast.error(t('circles.actionFailed'))
+  } finally {
+    reporting.value = false
+  }
+}
+
 async function askToJoinNearby(circleId: number): Promise<void> {
   try {
     await apiRequest(`/circles/${circleId}/request`, { method: 'POST' })
@@ -487,6 +553,31 @@ onMounted(() => {
         </div>
       </Card>
 
+      <!-- Encouragement received today -->
+      <Card
+        v-if="activeCircle.encouragements.length > 0"
+        class="taz-pop space-y-2 border-[var(--gold)]/35 bg-[var(--gold)]/8"
+      >
+        <p class="text-xs font-semibold uppercase tracking-wide text-[var(--gold)]">
+          {{ t('circles.forYouToday') }}
+        </p>
+        <ul class="space-y-1.5">
+          <li
+            v-for="(e, i) in activeCircle.encouragements"
+            :key="i"
+            class="flex items-baseline gap-2 text-sm text-[var(--text)]"
+          >
+            <span aria-hidden="true">{{ PHRASE_EMOJI[e.phraseId] }}</span>
+            <span class="min-w-0">
+              <span class="font-semibold">{{ t(`circles.phrases.${e.phraseId}`) }}</span>
+              <span dir="auto" class="text-xs text-[var(--muted)]">
+                · {{ t('circles.fromName', { name: e.fromName }) }}</span
+              >
+            </span>
+          </li>
+        </ul>
+      </Card>
+
       <!-- Members board -->
       <Card class="divide-y divide-[var(--hairline)] p-0 overflow-hidden">
         <div
@@ -522,6 +613,21 @@ onMounted(() => {
             <span class="text-sm font-bold tabular-nums text-[var(--text)]">
               {{ t('learn.xpValue', { n: m.weeklyXp }) }}
             </span>
+            <button
+              v-if="!m.isMe"
+              type="button"
+              :aria-label="
+                m.encouragedToday ? t('circles.encouragedToday') : t('circles.encourage')
+              "
+              :title="m.encouragedToday ? t('circles.encouragedToday') : t('circles.encourage')"
+              :disabled="m.encouragedToday || m.inboxFull"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--accent)] transition-transform hover:bg-[var(--accent)]/10 active:scale-95 disabled:opacity-100"
+              :class="!m.encouragedToday && m.inboxFull ? 'text-[var(--muted)] opacity-50' : ''"
+              @click="encourageTarget = { userId: m.userId, name: m.name }"
+            >
+              <IconHandsClappingFill v-if="m.encouragedToday" class="h-5 w-5" />
+              <IconHandsClapping v-else class="h-5 w-5" />
+            </button>
             <button
               v-if="activeCircle.isOwner && !m.isMe"
               type="button"
@@ -677,11 +783,62 @@ onMounted(() => {
               <Button v-else size="sm" class="shrink-0" @click="askToJoinNearby(item.id)">
                 {{ t('circles.askToJoin') }}
               </Button>
+              <button
+                v-if="!item.alreadyMember"
+                type="button"
+                :aria-label="t('circles.report')"
+                :title="t('circles.report')"
+                class="-me-2 inline-flex h-11 w-9 shrink-0 items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--danger)]"
+                @click="reportTarget = item"
+              >
+                <IconFlag class="h-4 w-4" />
+              </button>
             </div>
           </div>
         </template>
       </Card>
     </template>
+
+    <!-- Encourage a member -->
+    <Dialog
+      :open="encourageTarget !== null"
+      :sheet="true"
+      :title="t('circles.encourageTitle', { name: encourageTarget?.name ?? '' })"
+      @update:open="(v) => !v && (encourageTarget = null)"
+    >
+      <p class="mb-3 text-xs text-[var(--muted)]">{{ t('circles.encourageHint') }}</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          v-for="phrase in ENCOURAGEMENT_PHRASES"
+          :key="phrase"
+          type="button"
+          :disabled="encouraging"
+          class="flex min-h-[56px] items-center gap-2 rounded-[14px] border border-[var(--hairline)] bg-[var(--surface)] px-3 py-2 text-start text-sm font-medium text-[var(--text)] transition-transform hover:border-[var(--accent)] active:scale-[0.97] disabled:opacity-60"
+          @click="sendEncouragement(phrase)"
+        >
+          <span aria-hidden="true" class="text-lg">{{ PHRASE_EMOJI[phrase] }}</span>
+          <span class="min-w-0">{{ t(`circles.phrases.${phrase}`) }}</span>
+        </button>
+      </div>
+    </Dialog>
+
+    <!-- Report a nearby circle -->
+    <Dialog
+      :open="reportTarget !== null"
+      :title="t('circles.reportTitle')"
+      @update:open="(v) => !v && (reportTarget = null)"
+    >
+      <div class="space-y-4">
+        <p dir="auto" class="text-sm font-semibold text-[var(--text)]">{{ reportTarget?.name }}</p>
+        <p class="text-sm text-[var(--muted)]">{{ t('circles.reportBody') }}</p>
+        <div class="flex justify-end gap-2">
+          <Button variant="secondary" @click="reportTarget = null">{{ t('app.cancel') }}</Button>
+          <Button variant="soft-danger" :disabled="reporting" @click="reportNearby">
+            {{ t('circles.reportConfirm') }}
+          </Button>
+        </div>
+      </div>
+    </Dialog>
 
     <!-- Create circle dialog -->
     <Dialog v-model:open="createOpen" :sheet="true" :title="t('circles.createTitle')">

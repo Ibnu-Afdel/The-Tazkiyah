@@ -372,7 +372,31 @@
     "nearbyEmpty": "በ10 ኪ.ሜ ውስጥ የሚገኙ ክቦች አልተገኙም።",
     "askToJoin": "ለመቀላቀል ጠይቅ",
     "requestedBadge": "ተጠይቋል",
-    "distanceKm": "{km} ኪ.ሜ ርቀት"
+    "distanceKm": "{km} ኪ.ሜ ርቀት",
+    "encourage": "አበረታታ",
+    "encourageTitle": "{name}ን ያበረታቱ",
+    "encourageHint": "መልእክት ይምረጡ። ዛሬ በዚህ ክበብ ውስጥ ያዩታል።",
+    "encourageSent": "ማበረታቻ ተልኳል",
+    "encouragedToday": "ተበረታቷል",
+    "alreadyEncouraged": "ዛሬ አበረታተዋቸዋል።",
+    "inboxFull": "ዛሬ በቂ ማበረታቻ ደርሷቸዋል።",
+    "forYouToday": "ዛሬ ለእርስዎ የደረሰ ማበረታቻ",
+    "fromName": "ከ{name}",
+    "report": "ክበቡን ሪፖርት አድርግ",
+    "reportTitle": "ይህን ክበብ ሪፖርት ያደርጋሉ?",
+    "reportBody": "ስሙ አጸያፊ ወይም አሳሳች የሆነ ክበብ ሪፖርት ያድርጉ። ለእርስዎ መታየቱ ይቆማል፣ ከጥቂት ሪፖርቶች በኋላ ለሁሉም ይደበቃል።",
+    "reportConfirm": "ሪፖርት አድርግ",
+    "reported": "ሪፖርት ተደርጓል። እናመሰግናለን።",
+    "phrases": {
+      "keep_going": "በርቱ፣ ጥሩ እየሄዱ ነው",
+      "proud": "በዛሬው ጥረትዎ ኮርቻለሁ",
+      "together": "አብረን ነን",
+      "streak": "ተከታታይነትዎ እንዳይቋረጥ",
+      "missed_you": "ናፍቀውናል፣ ዛሬ ይመለሱ",
+      "barakallah": "ባረከላሁ ፊክ",
+      "make_it_easy": "አላህ ያግራልዎት",
+      "accept": "አላህ ይቀበልዎት"
+    }
   },
   "places": {
     "mosquesTitle": "በአቅራቢያ ያሉ መስጂዶች",

@@ -372,7 +372,31 @@
     "nearbyEmpty": "No discoverable circles found within 10 km.",
     "askToJoin": "Ask to join",
     "requestedBadge": "Requested",
-    "distanceKm": "{km} km away"
+    "distanceKm": "{km} km away",
+    "encourage": "Encourage",
+    "encourageTitle": "Encourage {name}",
+    "encourageHint": "Pick a message. They see it in this circle today.",
+    "encourageSent": "Encouragement sent",
+    "encouragedToday": "Encouraged",
+    "alreadyEncouraged": "You already encouraged them today.",
+    "inboxFull": "They have had enough encouragement today.",
+    "forYouToday": "Encouragement for you today",
+    "fromName": "from {name}",
+    "report": "Report circle",
+    "reportTitle": "Report this circle?",
+    "reportBody": "Report a circle whose name is offensive or misleading. It will stop showing for you, and after a few reports it is hidden for everyone.",
+    "reportConfirm": "Report",
+    "reported": "Reported. Thank you.",
+    "phrases": {
+      "keep_going": "Keep going, you're doing well",
+      "proud": "Proud of your effort today",
+      "together": "We're in this together",
+      "streak": "Don't let your streak go out",
+      "missed_you": "We missed you, come back today",
+      "barakallah": "BarakAllahu feek",
+      "make_it_easy": "May Allah make it easy for you",
+      "accept": "May Allah accept it from you"
+    }
   },
   "places": {
     "mosquesTitle": "Mosques nearby",
