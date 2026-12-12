@@ -465,7 +465,8 @@
     "qadaAddOwed": "+1 owed",
     "qadaSubOwed": "-1 owed",
     "qadaMarkDone": "+1 fast made up",
-    "qadaUndoDone": "-1"
+    "qadaUndoDone": "-1",
+    "qadaSaveFailed": "Could not save. Try again."
   },
   "iftar": {
     "title": "Iftar Together",

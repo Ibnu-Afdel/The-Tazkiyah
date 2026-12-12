@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { toast } from 'vue-sonner'
 import IconCheck from '~icons/ph/check'
 import IconMinus from '~icons/ph/minus'
 import IconPlus from '~icons/ph/plus'
@@ -23,12 +24,18 @@ const { t } = useI18n()
 const session = useSessionStore()
 
 const qada = ref<QadaSummary>(props.initial ?? { owed: 0, done: 0 })
-const saving = ref(false)
+
+// Taps change the numbers at once; saving follows behind and sends only the latest numbers.
+let lastSaved: QadaSummary = { ...qada.value }
+let inFlight = false
+let changedWhileSaving = false
 
 watch(
   () => props.initial,
   (val) => {
-    if (val) qada.value = { ...val }
+    if (!val || inFlight) return
+    qada.value = { ...val }
+    lastSaved = { ...val }
   },
 )
 
@@ -36,6 +43,7 @@ onMounted(async () => {
   if (props.initial) return
   try {
     qada.value = await apiRequest<QadaSummary>('/qada')
+    lastSaved = { ...qada.value }
   } catch {
     // Offline fallback preserves default zeros
   }
@@ -43,29 +51,37 @@ onMounted(async () => {
 
 const remaining = computed(() => Math.max(0, qada.value.owed - qada.value.done))
 
-async function saveQada(patch: Partial<QadaSummary>): Promise<void> {
-  if (saving.value || !session.online) return
-  saving.value = true
+async function save(): Promise<void> {
+  if (inFlight) {
+    changedWhileSaving = true
+    return
+  }
+  inFlight = true
   try {
-    const res = await apiRequest<QadaSummary>('/qada', {
-      method: 'PUT',
-      body: patch,
-    })
-    qada.value = res
-    emit('updated', res)
+    do {
+      changedWhileSaving = false
+      lastSaved = await apiRequest<QadaSummary>('/qada', { method: 'PUT', body: { ...qada.value } })
+    } while (changedWhileSaving)
+    qada.value = { ...lastSaved }
+    emit('updated', lastSaved)
+  } catch {
+    qada.value = { ...lastSaved }
+    toast.error(t('ramadan.qadaSaveFailed'))
   } finally {
-    saving.value = false
+    inFlight = false
   }
 }
 
-async function adjustOwed(delta: number): Promise<void> {
-  const nextOwed = Math.max(0, Math.min(365, qada.value.owed + delta))
-  await saveQada({ owed: nextOwed })
+function adjustOwed(delta: number): void {
+  const owed = Math.max(0, Math.min(365, qada.value.owed + delta))
+  qada.value = { owed, done: Math.min(owed, qada.value.done) }
+  void save()
 }
 
-async function adjustDone(delta: number): Promise<void> {
-  const nextDone = Math.max(0, Math.min(qada.value.owed, qada.value.done + delta))
-  await saveQada({ done: nextDone })
+function adjustDone(delta: number): void {
+  const done = Math.max(0, Math.min(qada.value.owed, qada.value.done + delta))
+  qada.value = { ...qada.value, done }
+  void save()
 }
 </script>
 
@@ -107,7 +123,7 @@ async function adjustDone(delta: number): Promise<void> {
             size="sm"
             variant="secondary"
             :aria-label="t('ramadan.qadaSubOwed')"
-            :disabled="saving || !session.online || qada.owed === 0"
+            :disabled="!session.online || qada.owed === 0"
             @click="adjustOwed(-1)"
           >
             <IconMinus class="h-4 w-4" />
@@ -119,7 +135,7 @@ async function adjustDone(delta: number): Promise<void> {
             size="sm"
             variant="secondary"
             :aria-label="t('ramadan.qadaAddOwed')"
-            :disabled="saving || !session.online || qada.owed >= 365"
+            :disabled="!session.online || qada.owed >= 365"
             @click="adjustOwed(1)"
           >
             <IconPlus class="h-4 w-4" />
@@ -136,7 +152,7 @@ async function adjustDone(delta: number): Promise<void> {
             size="sm"
             variant="secondary"
             :aria-label="t('ramadan.qadaUndoDone')"
-            :disabled="saving || !session.online || qada.done === 0"
+            :disabled="!session.online || qada.done === 0"
             @click="adjustDone(-1)"
           >
             <IconMinus class="h-4 w-4" />
@@ -148,7 +164,7 @@ async function adjustDone(delta: number): Promise<void> {
             size="sm"
             variant="secondary"
             :aria-label="t('ramadan.qadaMarkDone')"
-            :disabled="saving || !session.online || remaining === 0"
+            :disabled="!session.online || remaining === 0"
             @click="adjustDone(1)"
           >
             <IconPlus class="h-4 w-4" />
@@ -157,13 +173,7 @@ async function adjustDone(delta: number): Promise<void> {
       </div>
     </div>
 
-    <Button
-      v-if="remaining > 0"
-      block
-      size="sm"
-      :disabled="saving || !session.online"
-      @click="adjustDone(1)"
-    >
+    <Button v-if="remaining > 0" block size="sm" :disabled="!session.online" @click="adjustDone(1)">
       <IconCheck class="h-4 w-4" />
       <span>{{ t('ramadan.qadaMarkDone') }}</span>
     </Button>

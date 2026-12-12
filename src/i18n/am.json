@@ -465,7 +465,8 @@
     "qadaAddOwed": "+1 የሚጠበቅ",
     "qadaSubOwed": "-1 የሚጠበቅ",
     "qadaMarkDone": "+1 ተካክሷል",
-    "qadaUndoDone": "-1"
+    "qadaUndoDone": "-1",
+    "qadaSaveFailed": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
   },
   "iftar": {
     "title": "አብሮ ኢፍጣር",

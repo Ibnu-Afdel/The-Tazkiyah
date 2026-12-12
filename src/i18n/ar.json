@@ -465,7 +465,8 @@
     "qadaAddOwed": "+1 واجب",
     "qadaSubOwed": "-1 واجب",
     "qadaMarkDone": "+1 يوم مقضي",
-    "qadaUndoDone": "-1"
+    "qadaUndoDone": "-1",
+    "qadaSaveFailed": "تعذّر الحفظ. أعد المحاولة."
   },
   "iftar": {
     "title": "إفطار معاً",
