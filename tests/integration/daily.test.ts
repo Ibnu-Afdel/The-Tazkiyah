@@ -54,6 +54,32 @@ describe('Daily check-in, rest day, and XP write path', () => {
     expect(again.result).toBeNull()
   })
 
+  it('saves a check-in that still holds the retired prayers_5 id', async () => {
+    const db = await setupTestDb()
+    const guest = await createGuest()
+    await db
+      .prepare(
+        `INSERT INTO day_log (user_id, local_date, xp, league_xp, status, checkin)
+         VALUES (?1, ?2, 0, 0, 'open', ?3)`,
+      )
+      // The guest's time zone is UTC.
+      .bind(
+        guest.user.id,
+        new Date().toISOString().slice(0, 10),
+        JSON.stringify(['prayers_5', 'quran']),
+      )
+      .run()
+
+    const res = await exports.default.fetch('http://localhost/api/v1/checkin', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${guest.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ habits: ['prayers_5', 'quran', 'fajr'] }),
+    })
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as CheckinResponse
+    expect(body).toEqual({ habits: ['quran', 'fajr'], complete: false, result: null })
+  })
+
   it('marks rest days and enforces the 5-per-month cap', async () => {
     const db = await setupTestDb()
     const guest = await createGuest()

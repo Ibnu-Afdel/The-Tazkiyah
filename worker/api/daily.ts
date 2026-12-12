@@ -18,8 +18,15 @@ import { AppError } from '../lib/errors'
 import { rateLimitMiddleware } from '../lib/rateLimit'
 import { parseJsonBody } from '../lib/validate'
 
+// Ids the app no longer uses (a check-in saved under the old rule holds 'prayers_5') are dropped,
+// not refused, so an older list still saves.
+const KNOWN_HABITS: readonly string[] = CHECKIN_HABITS
 const CheckinSchema = v.object({
-  habits: v.array(v.picklist([...CHECKIN_HABITS])),
+  habits: v.pipe(
+    v.array(v.pipe(v.string(), v.maxLength(48))),
+    v.maxLength(20),
+    v.transform((ids) => ids.filter((id) => KNOWN_HABITS.includes(id))),
+  ),
 })
 
 export const dailyRoutes = new Hono<WorkerEnv>()
@@ -55,7 +62,8 @@ dailyRoutes.post('/checkin', async (c) => {
   )
 
   const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
-  const { habits, completedNow } = mergeCheckin(parseCheckin(dayLog?.checkin), body.habits)
+  const stored = parseCheckin(dayLog?.checkin).filter((id) => KNOWN_HABITS.includes(id))
+  const { habits, completedNow } = mergeCheckin(stored, body.habits)
 
   // Saved only if nobody changed today's check-in since it was read, so the XP is granted once.
   const write = await c.env.DB.prepare(
