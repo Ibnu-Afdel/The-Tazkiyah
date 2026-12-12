@@ -62,6 +62,12 @@ const router = createRouter({
       meta: { subScreen: true, titleKey: 'recite.title' },
     },
     {
+      path: '/qibla',
+      name: 'qibla',
+      component: () => import('@/views/QiblaView.vue'),
+      meta: { subScreen: true, titleKey: 'qibla.title' },
+    },
+    {
       path: '/journey',
       name: 'journey',
       component: () => import('@/views/JourneyView.vue'),

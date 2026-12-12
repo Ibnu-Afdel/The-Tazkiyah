@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import IconCompass from '~icons/ph/compass'
 import IconMapPin from '~icons/ph/map-pin'
 import {
@@ -12,17 +13,15 @@ import {
   type PrayerName,
 } from '@shared/prayer'
 import LocationPickerModal from '@/components/prayer/LocationPickerModal.vue'
-import QiblaCard from '@/components/prayer/QiblaCard.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
-import Dialog from '@/components/ui/Dialog.vue'
 import { useSessionStore } from '@/stores/session'
 
 const { t } = useI18n()
+const router = useRouter()
 const session = useSessionStore()
 
 const pickerOpen = ref(false)
-const qiblaOpen = ref(false)
 const now = ref(new Date())
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -143,7 +142,7 @@ const locationSummary = computed(() => {
             v-if="qiblaDeg !== null"
             type="button"
             class="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)]"
-            @click="qiblaOpen = true"
+            @click="router.push('/qibla')"
           >
             <IconCompass class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
             <span dir="ltr" class="tabular-nums">{{ `${qiblaDeg}°` }}</span>
@@ -193,12 +192,5 @@ const locationSummary = computed(() => {
     </template>
 
     <LocationPickerModal v-model:open="pickerOpen" />
-    <Dialog v-model:open="qiblaOpen" :title="t('places.qiblaTitle')">
-      <QiblaCard
-        :lat="session.settings?.prayerLat ?? null"
-        :lon="session.settings?.prayerLon ?? null"
-        :city="session.settings?.prayerCity ?? null"
-      />
-    </Dialog>
   </Card>
 </template>
