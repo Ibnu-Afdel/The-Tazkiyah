@@ -84,6 +84,11 @@ describe('Quran ID OAuth flow', () => {
     )
     expect(cbRes.status).toBe(302)
     const loc = new URL(cbRes.headers.get('Location')!)
+    // Started on localhost, so the user is sent back to localhost, not to APP_URL.
+    expect(loc.origin).toBe('http://localhost')
+    expect(new URL(url).searchParams.get('redirect_uri')).toBe(
+      'https://the-tazkiyah.weamv3.workers.dev/api/v1/auth/quran/callback',
+    )
     expect(loc.pathname).toBe('/auth/done')
     const oneTimeCode = loc.searchParams.get('code')!
 

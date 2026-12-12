@@ -99,6 +99,9 @@ const OAUTH_STATE_MAX_AGE_MS = 600_000 // 10 minutes
 /** Sign-in, a refresh token, the profile name, and the User APIs Tazkiyah writes to (activity days, reading sessions, streak). */
 const QURAN_ID_SCOPES = 'openid offline_access user activity_day reading_session streak'
 const QAUTH_FINISH_KV_PREFIX = 'qauth:'
+/** Where a sign-in started (the site the user is on), by OAuth state. */
+const QAUTH_RETURN_KV_PREFIX = 'qreturn:'
+const QAUTH_RETURN_TTL_SECONDS = 600
 
 function appBaseUrl(envUrl: string, requestUrl: string): string {
   const trimmed = envUrl?.trim().replace(/\/+$/g, '')
@@ -147,6 +150,14 @@ authRoutes.get(
 
     const endpoints = getQuranOAuthEndpoints(c.env.QF_ENV)
     const base = appBaseUrl(c.env.APP_URL, c.req.url)
+    // Quran ID only knows one callback (APP_URL). The request reached this Worker, so its
+    // origin is one of this app's own hosts: send the user back there, where their session is.
+    const startOrigin = new URL(c.req.url).origin
+    if (startOrigin !== base) {
+      await c.env.KV.put(`${QAUTH_RETURN_KV_PREFIX}${state}`, startOrigin, {
+        expirationTtl: QAUTH_RETURN_TTL_SECONDS,
+      })
+    }
     const params = new URLSearchParams({
       client_id: c.env.QF_CLIENT_ID,
       redirect_uri: `${base}/api/v1/auth/quran/callback`,
@@ -178,8 +189,10 @@ authRoutes.get(
     const oauthErr = c.req.query('error')
     const code = c.req.query('code')
     const state = c.req.query('state')
+    const returnBase =
+      (state ? await c.env.KV.get(`${QAUTH_RETURN_KV_PREFIX}${state}`) : null) ?? base
     if (oauthErr || !code || !state) {
-      return c.redirect(`${base}/auth/done?error=cancelled`, 302)
+      return c.redirect(`${returnBase}/auth/done?error=cancelled`, 302)
     }
 
     const saved = await c.env.DB.prepare(
@@ -195,7 +208,7 @@ authRoutes.get(
       }>()
 
     if (!saved || Date.now() - Date.parse(saved.created_at) > OAUTH_STATE_MAX_AGE_MS) {
-      return c.redirect(`${base}/auth/done?error=invalid_state`, 302)
+      return c.redirect(`${returnBase}/auth/done?error=invalid_state`, 302)
     }
 
     const endpoints = getQuranOAuthEndpoints(c.env.QF_ENV)
@@ -216,7 +229,7 @@ authRoutes.get(
     })
 
     if (!tokenRes.ok) {
-      return c.redirect(`${base}/auth/done?error=token_exchange_failed`, 302)
+      return c.redirect(`${returnBase}/auth/done?error=token_exchange_failed`, 302)
     }
 
     const tokens = (await tokenRes.json()) as {
@@ -226,7 +239,7 @@ authRoutes.get(
       id_token?: string
     }
     if (!tokens.access_token) {
-      return c.redirect(`${base}/auth/done?error=token_missing`, 302)
+      return c.redirect(`${returnBase}/auth/done?error=token_missing`, 302)
     }
 
     let sub: string | null = null
@@ -257,7 +270,7 @@ authRoutes.get(
     }
 
     if (!sub) {
-      return c.redirect(`${base}/auth/done?error=profile_missing`, 302)
+      return c.redirect(`${returnBase}/auth/done?error=profile_missing`, 302)
     }
 
     const nowIso = new Date().toISOString()
@@ -278,7 +291,7 @@ authRoutes.get(
     let targetUserId: number
     if (saved.user_id !== null) {
       if (existingIdentity && existingIdentity.user_id !== saved.user_id) {
-        return c.redirect(`${base}/auth/done?error=already_linked`, 302)
+        return c.redirect(`${returnBase}/auth/done?error=already_linked`, 302)
       }
       targetUserId = saved.user_id
     } else if (existingIdentity) {
@@ -292,7 +305,7 @@ authRoutes.get(
         .bind(nowIso, displayName ? 'quran' : 'alias')
         .first<{ id: number }>()
       if (!created) {
-        return c.redirect(`${base}/auth/done?error=account_create_failed`, 302)
+        return c.redirect(`${returnBase}/auth/done?error=account_create_failed`, 302)
       }
       targetUserId = created.id
       const alias = generateAlias(targetUserId, 'en')
@@ -334,7 +347,7 @@ authRoutes.get(
       },
     )
 
-    return c.redirect(`${base}/auth/done?code=${encodeURIComponent(oneTimeCode)}`, 302)
+    return c.redirect(`${returnBase}/auth/done?code=${encodeURIComponent(oneTimeCode)}`, 302)
   },
 )
 
