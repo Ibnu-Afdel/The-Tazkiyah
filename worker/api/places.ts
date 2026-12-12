@@ -1,11 +1,15 @@
 // Nearby mosques and halal food (worker/places). Coordinates are rounded and never stored per user.
 import { Hono } from 'hono'
-import type { NearbyPlacesResponse } from '@shared/types'
+import type { NearbyPlacesResponse, PlaceReportIssue } from '@shared/types'
 import { requireAuth } from '../auth/middleware'
 import type { WorkerEnv } from '../env'
 import { AppError } from '../lib/errors'
 import { rateLimitMiddleware } from '../lib/rateLimit'
 import { findNearby, PlacesUnavailableError, suggestPlaceUrl } from '../places'
+import { makanConfigured, reportMakanPlace } from '../places/makan'
+
+const REPORT_ISSUES: readonly PlaceReportIssue[] = ['halal', 'closed', 'location', 'other']
+const MAX_DETAILS = 500
 
 export const placesRoutes = new Hono<WorkerEnv>()
 
@@ -38,3 +42,42 @@ placesRoutes.get('/places/nearby', async (c) => {
     throw err
   }
 })
+
+placesRoutes.post(
+  '/places/report',
+  rateLimitMiddleware({ bucket: 'places_report', limit: 10, windowSeconds: 60 * 60 }),
+  async (c) => {
+    const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null
+    const placeId = body?.placeId
+    const issue = body?.issue
+    const details = body?.details
+    if (typeof placeId !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(placeId)) {
+      throw new AppError(400, 'validation_error', 'placeId is required.')
+    }
+    if (typeof issue !== 'string' || !REPORT_ISSUES.includes(issue as PlaceReportIssue)) {
+      throw new AppError(400, 'validation_error', 'issue is not valid.')
+    }
+    if (details != null && (typeof details !== 'string' || details.length > MAX_DETAILS)) {
+      throw new AppError(
+        400,
+        'validation_error',
+        `details must be at most ${MAX_DETAILS} characters.`,
+      )
+    }
+    if (!makanConfigured(c.env)) {
+      throw new AppError(503, 'maps_busy', 'Reports are not available right now.')
+    }
+    try {
+      await reportMakanPlace(c.env, c.get('user')!.id, {
+        placeId,
+        issue: issue as PlaceReportIssue,
+        details: details ?? undefined,
+      })
+    } catch (error) {
+      console.error(JSON.stringify({ event: 'makan_report_failed', error: String(error) }))
+      throw new AppError(503, 'maps_busy', 'Reports are not available right now.')
+    }
+    // Makan's reviewers decide; a hidden place leaves the list when its 6 h cache entry expires.
+    return c.json({ ok: true }, 202)
+  },
+)

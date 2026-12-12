@@ -78,11 +78,13 @@ describe('Nearby places API', () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
     const makan = makanFetcher([
       {
+        id: 'plc_hayat',
         name: 'Hayat Restaurant',
         lat: 9.01,
         lon: 38.76,
         area: { name: 'Bole' },
         verification: 'team-verified',
+        halal_level: 'fully-halal',
         distance_m: 1200,
       },
     ])
@@ -103,6 +105,8 @@ describe('Nearby places API', () => {
         distanceKm: 1.2,
         source: 'makan',
         verified: true,
+        makanId: 'plc_hayat',
+        halalLevel: 'fully-halal',
       },
     ])
     expect(fetchMock).not.toHaveBeenCalled()
@@ -123,5 +127,43 @@ describe('Nearby places API', () => {
     )
     expect(res.status).toBe(503)
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe('maps_busy')
+  })
+
+  it('sends a report to Makan under a hashed actor, never the user id', async () => {
+    await setupTestDb()
+    const headers = await createHeaders()
+    const app = createApiApp()
+    const makanFetch = vi.fn(async (_req: Request) => new Response('{}', { status: 202 }))
+    const reportEnv = {
+      ...env,
+      MAKAN_API: { fetch: makanFetch } as unknown as Fetcher,
+      MAKAN_API_KEY: 'test-key',
+    }
+    const send = (body: unknown) =>
+      app.fetch(
+        new Request('http://localhost/api/v1/places/report', {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }),
+        reportEnv,
+        dummyCtx,
+      )
+
+    const res = await send({ placeId: 'plc_hayat', issue: 'closed', details: ' Shut for months ' })
+    expect(res.status).toBe(202)
+    const req = makanFetch.mock.calls[0]![0]
+    expect(new URL(req.url).pathname).toBe('/v1/reports')
+    expect(req.headers.get('x-makan-actor')).toMatch(/^tazkiyah-web:[0-9a-f]{32}$/)
+    expect(req.headers.get('idempotency-key')).toMatch(/^[0-9a-f]{40}$/)
+    expect(await req.json()).toEqual({
+      place: 'plc_hayat',
+      issues: ['status'],
+      status_reason: 'closed',
+      details: 'Shut for months',
+    })
+
+    expect((await send({ placeId: 'plc_hayat', issue: 'pork' })).status).toBe(400)
+    expect(makanFetch).toHaveBeenCalledTimes(1)
   })
 })
