@@ -348,6 +348,7 @@
     "nearbyTitle": "Find circles nearby",
     "nearbyHint": "Browse open circles sharing your approximate neighbourhood within 10 km.",
     "useLocationForNearby": "Use my location",
+    "pickCity": "Pick a city",
     "nearbyEmpty": "No discoverable circles found within 10 km.",
     "askToJoin": "Ask to join",
     "requestedBadge": "Requested",
@@ -655,9 +656,7 @@
     "refresh": "Refresh",
     "installTitle": "Install Tazkiyah",
     "installBody": "Open offline, keep your streak handy, and launch from your home screen.",
-    "installAction": "Install app",
-    "iosInstallBody": "Tap Share in Safari, then choose Add to Home Screen.",
-    "dismiss": "Not now"
+    "iosInstallBody": "Tap Share in Safari, then choose Add to Home Screen."
   },
   "hijriMonths": {
     "muharram": "Muharram",

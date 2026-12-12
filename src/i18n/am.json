@@ -348,6 +348,7 @@
     "nearbyTitle": "በአቅራቢያ ክቦችን ያግኙ",
     "nearbyHint": "በ10 ኪ.ሜ አካባቢ ውስጥ የሚገኙ ክፍት ክቦችን ይፈልጉ።",
     "useLocationForNearby": "ቦታዬን ተጠቀም",
+    "pickCity": "ከተማ ይምረጡ",
     "nearbyEmpty": "በ10 ኪ.ሜ ውስጥ የሚገኙ ክቦች አልተገኙም።",
     "askToJoin": "ለመቀላቀል ጠይቅ",
     "requestedBadge": "ተጠይቋል",
@@ -655,9 +656,7 @@
     "refresh": "አድስ",
     "installTitle": "ተዝኪያን ጫን",
     "installBody": "ከመስመር ውጭ ይክፈቱ፣ ስትሪክዎን በቅርብ ያቆዩ እና ከመነሻ ማያ ገጽዎ ያስጀምሩ።",
-    "installAction": "መተግበሪያ ጫን",
-    "iosInstallBody": "በSafari ውስጥ Shareን ይንኩ፣ ከዚያ Add to Home Screen የሚለውን ይምረጡ።",
-    "dismiss": "አሁን አይደለም"
+    "iosInstallBody": "በSafari ውስጥ Shareን ይንኩ፣ ከዚያ Add to Home Screen የሚለውን ይምረጡ።"
   },
   "hijriMonths": {
     "muharram": "ሙሐረም",

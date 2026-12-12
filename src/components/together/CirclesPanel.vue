@@ -539,14 +539,6 @@ onMounted(() => {
 
     <!-- List view -->
     <template v-else>
-      <div class="flex items-center justify-between gap-3">
-        <p class="text-xs text-[var(--muted)]">{{ t('circles.listSubtitle') }}</p>
-        <Button size="sm" @click="createOpen = true">
-          <IconPlus class="h-4 w-4" />
-          <span>{{ t('circles.createAction') }}</span>
-        </Button>
-      </div>
-
       <div v-if="loadingList" class="space-y-3">
         <Skeleton
           v-for="i in expectedCircleSkeletons"
@@ -555,10 +547,23 @@ onMounted(() => {
         />
       </div>
 
-      <Card v-else-if="circles.length === 0" class="py-8 text-center space-y-2">
-        <IconUsersThree class="mx-auto h-8 w-8 text-[var(--accent)]" />
-        <p class="text-sm font-bold text-[var(--text)]">{{ t('circles.emptyTitle') }}</p>
-        <p class="text-xs text-[var(--muted)]">{{ t('circles.emptyBody') }}</p>
+      <Card v-else-if="circles.length === 0" class="space-y-2 py-7 text-center">
+        <span
+          class="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent)]"
+        >
+          <IconUsersThree class="h-6 w-6" />
+        </span>
+        <p class="pt-1 text-base font-bold text-[var(--text)]">{{ t('circles.emptyTitle') }}</p>
+        <p class="mx-auto max-w-[300px] text-sm text-[var(--muted)]">
+          {{ t('circles.emptyBody') }}
+        </p>
+        <p class="text-xs text-[var(--muted)]">{{ t('circles.listSubtitle') }}</p>
+        <div class="pt-2">
+          <Button @click="createOpen = true">
+            <IconPlus class="h-4 w-4" />
+            <span>{{ t('circles.createAction') }}</span>
+          </Button>
+        </div>
       </Card>
 
       <div v-else class="space-y-3">
@@ -600,38 +605,44 @@ onMounted(() => {
             </div>
           </Card>
         </button>
+
+        <button
+          type="button"
+          class="press-row flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[20px] border border-dashed border-[var(--accent)]/45 text-sm font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+          @click="createOpen = true"
+        >
+          <IconPlus class="h-4 w-4" />
+          <span>{{ t('circles.createAction') }}</span>
+        </button>
       </div>
 
       <!-- Find circles nearby -->
       <Card class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
-            <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('circles.nearbyHint') }}</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <Button
-              size="sm"
-              variant="secondary"
-              :disabled="loadingNearby"
-              @click="nearbyCitySheetOpen = true"
-            >
-              <IconMapPin class="h-4 w-4 text-[var(--accent)]" />
-              <span class="max-w-[120px] truncate">{{
-                nearbyCityLabel || t('iftar.nearby.pickCityInstead')
-              }}</span>
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
-              class="shrink-0"
-              :disabled="loadingNearby"
-              @click="searchNearbyCircles"
-            >
-              <IconCrosshair class="h-4 w-4 text-[var(--accent)]" />
-              <span>{{ t('circles.useLocationForNearby') }}</span>
-            </Button>
-          </div>
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold text-[var(--text)]">{{ t('circles.nearbyTitle') }}</h2>
+          <p class="mt-0.5 text-xs text-[var(--muted)]">{{ t('circles.nearbyHint') }}</p>
+        </div>
+        <div class="grid gap-2 min-[420px]:grid-cols-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            class="w-full"
+            :disabled="loadingNearby"
+            @click="searchNearbyCircles"
+          >
+            <IconCrosshair class="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <span class="truncate">{{ t('circles.useLocationForNearby') }}</span>
+          </Button>
+          <Button
+            size="sm"
+            variant="secondary"
+            class="w-full"
+            :disabled="loadingNearby"
+            @click="nearbyCitySheetOpen = true"
+          >
+            <IconMapPin class="h-4 w-4 shrink-0 text-[var(--accent)]" />
+            <span class="truncate">{{ nearbyCityLabel || t('circles.pickCity') }}</span>
+          </Button>
         </div>
 
         <p v-if="nearbyError" class="text-xs text-[var(--danger)]">{{ nearbyError }}</p>
