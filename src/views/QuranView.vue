@@ -8,6 +8,7 @@ import IconCaretRight from '~icons/ph/caret-right'
 import IconMagnifyingGlass from '~icons/ph/magnifying-glass'
 import IconTrash from '~icons/ph/trash'
 import type { HifzGrade, HifzPlanResponse } from '@shared/types'
+import ReciteNowCard from '@/components/ReciteNowCard.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -167,6 +168,8 @@ function openSurah(n: number, ayah?: number): void {
     />
 
     <template v-if="activeTab === 'surahs'">
+      <ReciteNowCard />
+
       <!-- Continue reading -->
       <button
         v-if="lastRead"

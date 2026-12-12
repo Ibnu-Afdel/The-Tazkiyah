@@ -15,6 +15,7 @@ import { levelFromXp } from '@shared/levels'
 import { getSeasonalNotice } from '@shared/specialDays'
 import type { HifzPlanResponse } from '@shared/types'
 import InstallButton from '@/components/InstallButton.vue'
+import ReciteNowCard from '@/components/ReciteNowCard.vue'
 import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
 import QadaCard from '@/components/ramadan/QadaCard.vue'
 import CheckinSheet from '@/components/today/CheckinSheet.vue'
@@ -254,6 +255,8 @@ async function enableRamadanPreview(): Promise<void> {
         </button>
       </div>
     </Card>
+
+    <ReciteNowCard />
 
     <!-- Continue reading Quran card -->
     <button
