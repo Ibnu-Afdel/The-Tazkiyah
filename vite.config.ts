@@ -24,7 +24,8 @@ export default defineConfig({
         description:
           'Grow a little every day through the Hijri year, and never break the fast alone.',
         theme_color: '#f8faf9',
-        background_color: '#f8faf9',
+        // Android draws the splash from this colour and the icon: the logo's dark tile.
+        background_color: '#262626',
         display: 'standalone',
         start_url: '/',
         scope: '/',

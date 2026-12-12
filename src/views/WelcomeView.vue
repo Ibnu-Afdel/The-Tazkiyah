@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import IconArrowLeft from '~icons/ph/arrow-left'
 import IconCheck from '~icons/ph/check'
 import Badge from '@/components/ui/Badge.vue'
+import BrandMark from '@/components/brand/BrandMark.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import { applyLanguage, detectInitialLang } from '@/i18n'
@@ -94,33 +95,7 @@ async function startQuranAuth(): Promise<void> {
     <div v-if="step === 'welcome'" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 40 40"
-            class="h-9 w-9 shrink-0 text-[var(--accent)]"
-            fill="none"
-          >
-            <circle
-              cx="20"
-              cy="20"
-              r="17"
-              stroke="currentColor"
-              stroke-width="2.5"
-              opacity="0.25"
-            />
-            <circle
-              cx="20"
-              cy="20"
-              r="12"
-              stroke="currentColor"
-              stroke-width="2.5"
-              opacity="0.55"
-            />
-            <path
-              d="M20 11c4.5 2.5 6.5 6.8 4.8 11.2-3.8 1-8.1-0.6-9.8-4.4 0-3.2 2-5.4 5-6.8Z"
-              fill="currentColor"
-            />
-          </svg>
+          <BrandMark :size="36" />
           <span class="text-xl font-bold tracking-tight">{{ t('welcome.title') }}</span>
         </div>
 
