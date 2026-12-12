@@ -472,3 +472,10 @@ export interface StatsHeatmapResponse {
   days: HeatmapDayItem[]
   badges: UserBadgeItem[]
 }
+
+export interface QuranSyncStatus {
+  linked: boolean
+  lastSyncAt: string | null
+  /** Current Quran streak on Quran.com; null when unknown. */
+  streakDays: number | null
+}

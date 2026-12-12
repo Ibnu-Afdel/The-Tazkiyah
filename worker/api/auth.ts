@@ -96,6 +96,8 @@ const FinishQuranAuthSchema = v.object({
 })
 
 const OAUTH_STATE_MAX_AGE_MS = 600_000 // 10 minutes
+/** Sign-in, a refresh token, the profile name, and the User APIs Tazkiyah writes to (activity days, reading sessions, streak). */
+const QURAN_ID_SCOPES = 'openid offline_access user activity_day reading_session streak'
 const QAUTH_FINISH_KV_PREFIX = 'qauth:'
 
 function appBaseUrl(envUrl: string, requestUrl: string): string {
@@ -149,7 +151,7 @@ authRoutes.get(
       client_id: c.env.QF_CLIENT_ID,
       redirect_uri: `${base}/api/v1/auth/quran/callback`,
       response_type: 'code',
-      scope: 'openid offline_access user',
+      scope: QURAN_ID_SCOPES,
       state,
       nonce,
       code_challenge: challenge,

@@ -13,6 +13,7 @@ import { learnRoutes } from './learn'
 import { meRoutes } from './me'
 import { placesRoutes } from './places'
 import { pushRoutes } from './push'
+import { quranRoutes } from './quran'
 import { ramadanRoutes } from './ramadan'
 
 export function createApiApp(): Hono<WorkerEnv> {
@@ -33,6 +34,7 @@ export function createApiApp(): Hono<WorkerEnv> {
   app.route('/', circleRoutes)
   app.route('/', placesRoutes)
   app.route('/', pushRoutes)
+  app.route('/', quranRoutes)
 
   return app
 }
