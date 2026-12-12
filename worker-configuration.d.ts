@@ -13,6 +13,8 @@ interface __BaseEnv_Env {
 	QF_ENV: "prelive";
 	ALLOW_UNREVIEWED: "1";
 	VAPID_PUBLIC_KEY: "";
+	MAKAN_BOT_USERNAME: "UseWeamBot";
+	MAKAN_API: Fetcher /* makan-api */;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
@@ -25,7 +27,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "APP_URL" | "ENV" | "DEMO_MODE" | "HIJRI_OFFSET_DAYS" | "QF_ENV" | "ALLOW_UNREVIEWED" | "VAPID_PUBLIC_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "APP_URL" | "ENV" | "DEMO_MODE" | "HIJRI_OFFSET_DAYS" | "QF_ENV" | "ALLOW_UNREVIEWED" | "VAPID_PUBLIC_KEY" | "MAKAN_BOT_USERNAME">> {}
 }
 declare module "*.txt" {
 	const value: string;

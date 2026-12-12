@@ -31,6 +31,9 @@
   "ai": {
     "binding": "AI",
   },
+  // Makan, Isnaad's places data, for nearby mosques and halal food (read only). Calls also need
+  // the secret MAKAN_API_KEY (scope read); without it, places come from OpenStreetMap.
+  "services": [{ "binding": "MAKAN_API", "service": "makan-api" }],
   "triggers": {
     "crons": ["*/10 * * * *"],
   },
@@ -41,6 +44,7 @@
     "HIJRI_OFFSET_DAYS": "0",
     "QF_ENV": "prelive",
     "ALLOW_UNREVIEWED": "1",
+    "MAKAN_BOT_USERNAME": "UseWeamBot",
     "VAPID_PUBLIC_KEY": "BL2DyBKRANE0-EYanFUeVsrLv9smpt8NNbhg7QvI83D9z8DiP1ZvkD9aFadF-k6WBmn4CksUgP9-h_kwnYeF2ik",
   },
 }

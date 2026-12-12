@@ -9,6 +9,8 @@ export interface WorkerBindings extends Omit<
   | 'QF_ENV'
   | 'ALLOW_UNREVIEWED'
   | 'VAPID_PUBLIC_KEY'
+  | 'MAKAN_API'
+  | 'MAKAN_BOT_USERNAME'
 > {
   APP_URL: string
   ENV: string
@@ -22,6 +24,11 @@ export interface WorkerBindings extends Omit<
   QAF_API_KEY?: string
   VAPID_PRIVATE_KEY?: string
   ADMIN_TOKEN?: string
+  /** Makan, Isnaad's places data (service binding to `makan-api`), and its read key. */
+  MAKAN_API?: Fetcher
+  MAKAN_API_KEY?: string
+  /** Weam's bot, where people add a missing place. */
+  MAKAN_BOT_USERNAME?: string
 }
 
 export interface AuthUser {

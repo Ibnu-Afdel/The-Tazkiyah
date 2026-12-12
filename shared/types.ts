@@ -442,13 +442,24 @@ export interface CircleNearbyItem {
   alreadyMember: boolean
 }
 
-export interface NearbyMosqueItem {
-  id: string
+export type NearbyPlaceKind = 'mosque' | 'halal'
+
+/** A nearby mosque or halal place, from Makan (Isnaad's places data) or OpenStreetMap. */
+export interface NearbyPlace {
   name: string
   lat: number
   lon: number
+  address?: string
   distanceKm: number
-  address: string | null
+  source: 'makan' | 'osm'
+  /** Makan only: checked by the Makan team or a halal certificate. */
+  verified?: boolean
+}
+
+export interface NearbyPlacesResponse {
+  places: NearbyPlace[]
+  /** Telegram link to add a missing place in Weam's bot, when configured. */
+  suggestUrl: string | null
 }
 
 export interface LearnMorePassage {
