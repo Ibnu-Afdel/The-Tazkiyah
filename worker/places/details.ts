@@ -298,6 +298,8 @@ export async function voteOsm(
 // A service binding ignores the host; it only has to be a valid URL.
 const MAKAN_ORIGIN = 'https://makan-api.internal'
 const MAKAN_TIMEOUT_MS = 5_000
+// Makan's write routes make many database round trips; from far away they take several seconds.
+const MAKAN_WRITE_TIMEOUT_MS = 20_000
 const VERIFIED = new Set(['team-verified', 'certificate-checked'])
 /** Our proxy for Makan's published photos (Makan has no public URL). */
 export const MAKAN_MEDIA_PATH = '/api/v1/places/media/'
@@ -309,6 +311,23 @@ function makanHeaders(env: PlacesEnv, extra: Record<string, string> = {}): Recor
 function requireMakan(env: PlacesEnv): Fetcher {
   if (!env.MAKAN_API || !env.MAKAN_API_KEY) throw new PlacesBusyError()
   return env.MAKAN_API
+}
+
+/** A Makan call. A timeout or a network failure reads as "busy", not as a crash. */
+async function callMakan(
+  env: PlacesEnv,
+  path: string,
+  init: RequestInit = {},
+  timeoutMs = MAKAN_TIMEOUT_MS,
+): Promise<Response> {
+  const makan = requireMakan(env)
+  try {
+    return await makan.fetch(
+      new Request(`${MAKAN_ORIGIN}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) }),
+    )
+  } catch {
+    throw new PlacesBusyError()
+  }
 }
 
 async function sha256Hex(text: string): Promise<string> {
@@ -388,12 +407,9 @@ export function fromMakanPlace(p: MakanPlace): PlaceDetail {
 }
 
 async function makanDetail(env: PlacesEnv, placeId: string): Promise<PlaceDetail> {
-  const res = await requireMakan(env).fetch(
-    new Request(`${MAKAN_ORIGIN}/v1/places/${encodeURIComponent(placeId)}`, {
-      headers: makanHeaders(env),
-      signal: AbortSignal.timeout(MAKAN_TIMEOUT_MS),
-    }),
-  )
+  const res = await callMakan(env, `/v1/places/${encodeURIComponent(placeId)}`, {
+    headers: makanHeaders(env),
+  })
   if (res.status === 404) throw new PlaceNotFoundError()
   if (!res.ok) throw new PlacesBusyError()
   return fromMakanPlace((await res.json()) as MakanPlace)
@@ -426,14 +442,15 @@ export async function reportMakanPlace(
   actor: string,
   report: PlaceReportRequest,
 ): Promise<void> {
-  const makan = requireMakan(env)
   const idempotencyKey = (await sha256Hex(`${actor}:${report.placeId}:${report.issue}`)).slice(
     0,
     40,
   )
   const name = report.issue === 'name' ? report.name?.trim() : undefined
-  const res = await makan.fetch(
-    new Request(`${MAKAN_ORIGIN}/v1/reports`, {
+  const res = await callMakan(
+    env,
+    '/v1/reports',
+    {
       method: 'POST',
       headers: makanHeaders(env, {
         'content-type': 'application/json',
@@ -446,8 +463,8 @@ export async function reportMakanPlace(
         details: report.details?.trim() || null,
         ...(name ? { corrections: { name } } : {}),
       }),
-      signal: AbortSignal.timeout(MAKAN_TIMEOUT_MS),
-    }),
+    },
+    MAKAN_WRITE_TIMEOUT_MS,
   )
   if (res.status === 404) throw new PlaceNotFoundError()
   // 409: this user already sent this report with other words; the first one stands.
@@ -461,17 +478,18 @@ export async function confirmMakanPlace(
   placeId: string,
   answer: HalalAnswer,
 ): Promise<void> {
-  const makan = requireMakan(env)
-  const res = await makan.fetch(
-    new Request(`${MAKAN_ORIGIN}/v1/places/${encodeURIComponent(placeId)}/confirmations`, {
+  const res = await callMakan(
+    env,
+    `/v1/places/${encodeURIComponent(placeId)}/confirmations`,
+    {
       method: 'POST',
       headers: makanHeaders(env, {
         'content-type': 'application/json',
         'x-makan-actor': actor,
       }),
       body: JSON.stringify({ answer: answer === 'halal' ? 'open-and-same' : 'not-halal' }),
-      signal: AbortSignal.timeout(MAKAN_TIMEOUT_MS),
-    }),
+    },
+    MAKAN_WRITE_TIMEOUT_MS,
   )
   if (res.status === 404) throw new PlaceNotFoundError()
   // 409: answered for this place in the last 30 days; Makan keeps the first answer.
@@ -483,12 +501,7 @@ const MEDIA_KEY_RE = /^places\/[a-z0-9_]{1,40}\/[a-z0-9_-]{1,60}\.webp$/
 /** A published Makan photo, streamed through this Worker and cached for a year. */
 export async function makanMedia(env: PlacesEnv, key: string): Promise<Response> {
   if (!MEDIA_KEY_RE.test(key)) return new Response('Not found', { status: 404 })
-  const res = await requireMakan(env).fetch(
-    new Request(`${MAKAN_ORIGIN}/v1/media/${key}`, {
-      headers: makanHeaders(env),
-      signal: AbortSignal.timeout(MAKAN_TIMEOUT_MS),
-    }),
-  )
+  const res = await callMakan(env, `/v1/media/${key}`, { headers: makanHeaders(env) })
   if (!res.ok) return new Response('Not found', { status: 404 })
   const headers = new Headers({
     'content-type': res.headers.get('content-type') ?? 'image/webp',
