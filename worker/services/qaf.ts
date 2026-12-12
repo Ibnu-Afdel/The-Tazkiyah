@@ -119,7 +119,8 @@ async function fetchQafPassage(
   }
 }
 
-async function searchQafFallback(
+/** Up to 3 passages by trusted authors for a search; empty on any failure. */
+export async function searchQafPassages(
   apiKey: string,
   query: string,
   locale: 'ar' | 'en',
@@ -180,7 +181,7 @@ export async function fetchLearnMorePassages(
   }
 
   if (fallbackQuery) {
-    return searchQafFallback(apiKey, fallbackQuery, locale)
+    return searchQafPassages(apiKey, fallbackQuery, locale)
   }
   return []
 }

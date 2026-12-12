@@ -494,3 +494,12 @@ export interface JourneyStateResponse {
   active: { id: JourneyId; hijriYear: number; day: number; days: number; doneDays: number[] } | null
   upcoming: { id: JourneyId; startsInDays: number } | null
 }
+
+export interface LearnAskResponse {
+  /** answer: passages found; none: nothing relevant; personal/offtopic: declined without a search. */
+  kind: 'answer' | 'none' | 'personal' | 'offtopic'
+  summary: string | null
+  passages: LearnMorePassage[]
+  /** Questions left today. */
+  left: number
+}

@@ -1,11 +1,20 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import { QUICK_REVIEW_MIN_LESSONS, QUICK_REVIEW_QUESTION_COUNT } from '@shared/constants'
+import {
+  ASK_APP_DAILY_LIMIT,
+  ASK_DAILY_LIMIT,
+  ASK_MAX_CHARS,
+  ASK_MIN_CHARS,
+  askPlanPrompt,
+  parseAskPlan,
+} from '@shared/learnAsk'
 import { fnv1a32, isChapterOpen, isLessonUnlocked } from '@shared/learnSchedule'
 import type {
   ChapterReviewCompleteResponse,
   GradeAnswerResponse,
   Lang,
+  LearnAskResponse,
   LearnMoreResponse,
   LearnProgressResponse,
   QuickReviewStartResponse,
@@ -28,8 +37,8 @@ import {
 import { AppError } from '../lib/errors'
 import { rateLimitMiddleware } from '../lib/rateLimit'
 import { parseJsonBody } from '../lib/validate'
-import { summarizePassagesWithAi } from '../services/ai'
-import { fetchLearnMorePassages } from '../services/qaf'
+import { completeWithAi, summarizePassagesWithAi } from '../services/ai'
+import { fetchLearnMorePassages, searchQafPassages } from '../services/qaf'
 
 const AnswerSchema = v.object({
   questionId: v.pipe(v.string(), v.minLength(1)),
@@ -201,6 +210,11 @@ learnRoutes.use('/learn/lessons/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/review/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/chapters/*', authGuard, gradeRateLimit)
 learnRoutes.use('/learn/more/*', authGuard, defaultRateLimit)
+learnRoutes.use(
+  '/learn/ask',
+  authGuard,
+  rateLimitMiddleware({ bucket: 'learn_ask', limit: 6, windowSeconds: 60 }),
+)
 
 learnRoutes.get('/learn/progress', async (c) => {
   const authUser = c.get('user')!
@@ -630,6 +644,69 @@ learnRoutes.get('/learn/more/:questionId', async (c) => {
     summary,
     passages,
     cached: false,
+  }
+  return c.json(res)
+})
+
+const AskSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  question: v.pipe(v.string(), v.trim(), v.minLength(ASK_MIN_CHARS), v.maxLength(ASK_MAX_CHARS)),
+  lang: v.optional(v.picklist(['en', 'am', 'ar'])),
+})
+
+learnRoutes.post('/learn/ask', async (c) => {
+  if (!c.env.QAF_API_KEY) {
+    throw new AppError(503, 'learn_more_off', 'Learn more is not configured.')
+  }
+  const authUser = c.get('user')!
+  const body = await parseJsonBody(c, AskSchema)
+  if (!ANSWERS_BY_QUESTION_ID[body.questionId]) {
+    throw new AppError(404, 'question_not_found', 'Question not found')
+  }
+  const lang: Lang = body.lang ?? authUser.lang
+
+  const bundle = await getUserBundle(c.env.DB, authUser.id)
+  if (!bundle) throw new AppError(401, 'unauthorized', 'Account not found')
+  const day = resolveUserDates(c.env, bundle.user.tz, bundle.settings).dates.localDate
+  const appDay = new Date().toISOString().slice(0, 10)
+  const usage = await c.env.DB.prepare(
+    'SELECT user_id, count FROM ai_usage WHERE (user_id = ?1 AND day = ?2) OR (user_id = 0 AND day = ?3)',
+  )
+    .bind(authUser.id, day, appDay)
+    .all<{ user_id: number; count: number }>()
+  const used = usage.results.find((r) => r.user_id === authUser.id)?.count ?? 0
+  const appUsed = usage.results.find((r) => r.user_id === 0)?.count ?? 0
+  if (used >= ASK_DAILY_LIMIT) throw new AppError(429, 'ask_limit', 'No questions left today')
+  if (appUsed >= ASK_APP_DAILY_LIMIT)
+    throw new AppError(429, 'ask_busy', 'Questions are paused until tomorrow')
+  const upsert =
+    'INSERT INTO ai_usage (user_id, day, count) VALUES (?1, ?2, 1) ON CONFLICT(user_id, day) DO UPDATE SET count = count + 1'
+  await c.env.DB.batch([
+    c.env.DB.prepare(upsert).bind(authUser.id, day),
+    c.env.DB.prepare(upsert).bind(0, appDay),
+  ])
+  const left = ASK_DAILY_LIMIT - used - 1
+
+  const plan = parseAskPlan(
+    await completeWithAi(c.env.AI, askPlanPrompt(), body.question),
+    body.question,
+  )
+  if (plan.kind !== 'question') {
+    const declined: LearnAskResponse = { kind: plan.kind, summary: null, passages: [], left }
+    return c.json(declined)
+  }
+  const passages = await searchQafPassages(
+    c.env.QAF_API_KEY,
+    plan.query,
+    lang === 'ar' ? 'ar' : 'en',
+  )
+  const summary =
+    passages.length > 0 ? await summarizePassagesWithAi(c.env.AI, passages, lang) : null
+  const res: LearnAskResponse = {
+    kind: passages.length > 0 ? 'answer' : 'none',
+    summary,
+    passages,
+    left,
   }
   return c.json(res)
 })

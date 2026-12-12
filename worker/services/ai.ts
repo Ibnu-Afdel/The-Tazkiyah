@@ -58,3 +58,31 @@ export async function summarizePassagesWithAi(
     return null
   }
 }
+
+/** One short completion (the follow-up plan); empty string when the model fails. */
+export async function completeWithAi(
+  ai: Ai | undefined,
+  system: string,
+  user: string,
+  maxTokens = 120,
+): Promise<string> {
+  if (!ai) return ''
+  try {
+    const result = (await ai.run(MODEL_ID, {
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+      temperature: 0,
+      max_tokens: maxTokens,
+      chat_template_kwargs: { enable_thinking: false },
+    } as Record<string, unknown>)) as {
+      response?: string
+      choices?: Array<{ message?: { content?: string | null } }>
+    }
+    const raw = result?.choices?.[0]?.message?.content ?? result?.response
+    return typeof raw === 'string' ? raw : ''
+  } catch {
+    return ''
+  }
+}
