@@ -22,7 +22,6 @@ import { clearLastReadPosition } from '@/lib/quranContent'
 import { applyTheme } from '@/lib/theme'
 
 const CACHE_KEY = 'tazkiyah_session_meta'
-const VISIT_COUNT_KEY = 'tazkiyah_visit_count'
 
 interface CachedMeta {
   user: UserProfile
@@ -53,7 +52,6 @@ export const useSessionStore = defineStore('session', () => {
   const ready = ref<boolean>(false)
   const loading = ref<boolean>(false)
   const online = ref<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true)
-  const visitCount = ref<number>(0)
 
   const isAuthenticated = computed(() => Boolean(token.value && user.value))
   const isOnboarded = computed(() => Boolean(user.value?.onboarded))
@@ -147,14 +145,6 @@ export const useSessionStore = defineStore('session', () => {
     })
   }
 
-  function bumpVisitCount(): void {
-    if (typeof localStorage === 'undefined') return
-    const current = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0') || 0
-    const next = current + 1
-    visitCount.value = next
-    localStorage.setItem(VISIT_COUNT_KEY, String(next))
-  }
-
   async function refreshSession(): Promise<void> {
     if (!token.value) return
     const res = await apiRequest<SessionResponse>('/session', {
@@ -172,7 +162,6 @@ export const useSessionStore = defineStore('session', () => {
 
   async function initSession(): Promise<void> {
     if (ready.value) return
-    bumpVisitCount()
 
     const initialLang = detectInitialLang()
     await applyLanguage(initialLang)
@@ -407,7 +396,6 @@ export const useSessionStore = defineStore('session', () => {
     ready,
     loading,
     online,
-    visitCount,
     isAuthenticated,
     isOnboarded,
     initSession,

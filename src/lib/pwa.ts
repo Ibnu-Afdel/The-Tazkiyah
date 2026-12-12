@@ -6,12 +6,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-const DISMISSED_KEY = 'tazkiyah_install_dismissed'
-
 const deferredPrompt = ref<BeforeInstallPromptEvent | null>(null)
-const dismissed = ref<boolean>(
-  typeof localStorage !== 'undefined' && localStorage.getItem(DISMISSED_KEY) === '1',
-)
 
 let listenersBound = false
 
@@ -49,7 +44,6 @@ export function usePwaInstall() {
   const standalone = computed(() => isStandaloneMode())
   const canPromptNative = computed(() => !standalone.value && Boolean(deferredPrompt.value))
   const showIosGuide = computed(() => !standalone.value && isIosSafari())
-  const isDismissed = computed(() => dismissed.value)
 
   async function triggerInstall(): Promise<boolean> {
     const evt = deferredPrompt.value
@@ -63,20 +57,11 @@ export function usePwaInstall() {
     return false
   }
 
-  function dismissInstall(): void {
-    dismissed.value = true
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(DISMISSED_KEY, '1')
-    }
-  }
-
   return {
     standalone,
     canPromptNative,
     showIosGuide,
-    isDismissed,
     triggerInstall,
-    dismissInstall,
   }
 }
 

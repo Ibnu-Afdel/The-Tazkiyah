@@ -14,7 +14,7 @@ import IconPlay from '~icons/ph/play'
 import { levelFromXp } from '@shared/levels'
 import { getSeasonalNotice } from '@shared/specialDays'
 import type { HifzPlanResponse } from '@shared/types'
-import InstallCard from '@/components/InstallCard.vue'
+import InstallButton from '@/components/InstallButton.vue'
 import PrayerStrip from '@/components/prayer/PrayerStrip.vue'
 import QadaCard from '@/components/ramadan/QadaCard.vue'
 import CheckinSheet from '@/components/today/CheckinSheet.vue'
@@ -119,39 +119,37 @@ async function enableRamadanPreview(): Promise<void> {
 <template>
   <div class="space-y-4">
     <!-- 1. Header -->
-    <header class="flex items-start justify-between gap-3 pt-0.5">
-      <div class="min-w-0 flex-1">
-        <p class="min-h-[16px] text-xs font-medium text-[var(--muted)] tabular-nums">
+    <header class="space-y-1 pt-0.5">
+      <div class="flex items-center justify-between gap-3">
+        <p class="min-h-[16px] min-w-0 flex-1 text-xs font-medium text-[var(--muted)] tabular-nums">
           <span>{{ hijriLine }}</span>
           <span v-if="gregorianLine"> · {{ gregorianLine }}</span>
           <span v-if="ethiopianLine"> · {{ ethiopianLine }}</span>
         </p>
-        <h1
-          class="mt-0.5 text-[23px] leading-snug font-bold tracking-tight [overflow-wrap:anywhere]"
-        >
-          <i18n-t keypath="today.greeting" tag="span">
-            <template #name>
-              <span dir="auto">{{ session.user?.displayName ?? '' }}</span>
-            </template>
-          </i18n-t>
-        </h1>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <InstallButton />
+          <Badge tone="flame" class="min-h-[44px] px-3 text-sm">
+            <IconFlameFill v-if="todayMet" class="h-4 w-4" />
+            <IconFlame v-else class="h-4 w-4" />
+            <span class="font-bold">{{ session.stats?.streakCurrent ?? 0 }}</span>
+          </Badge>
+          <button
+            type="button"
+            :aria-label="t('settings.title')"
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+            @click="router.push('/settings')"
+          >
+            <IconGear class="h-5 w-5" />
+          </button>
+        </div>
       </div>
-
-      <div class="flex shrink-0 items-center gap-1.5">
-        <Badge tone="flame" class="min-h-[44px] px-3 text-sm">
-          <IconFlameFill v-if="todayMet" class="h-4 w-4" />
-          <IconFlame v-else class="h-4 w-4" />
-          <span class="font-bold">{{ session.stats?.streakCurrent ?? 0 }}</span>
-        </Badge>
-        <button
-          type="button"
-          :aria-label="t('settings.title')"
-          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
-          @click="router.push('/settings')"
-        >
-          <IconGear class="h-5 w-5" />
-        </button>
-      </div>
+      <h1 class="mt-0.5 text-[23px] leading-snug font-bold tracking-tight [overflow-wrap:anywhere]">
+        <i18n-t keypath="today.greeting" tag="span">
+          <template #name>
+            <span dir="auto">{{ session.user?.displayName ?? '' }}</span>
+          </template>
+        </i18n-t>
+      </h1>
     </header>
 
     <!-- 2. Today card: growth ring, level bar, Check-in row, Next lesson row -->
@@ -396,7 +394,6 @@ async function enableRamadanPreview(): Promise<void> {
     <QadaCard v-if="session.dates?.hijri.month === 8" />
 
     <!-- 7. Install prompt (after 2nd visit) -->
-    <InstallCard />
 
     <CheckinSheet v-model:open="checkinOpen" />
   </div>
