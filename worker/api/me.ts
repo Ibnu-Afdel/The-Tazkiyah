@@ -1,3 +1,4 @@
+import { checkinComplete, parseCheckin } from '@shared/checkin'
 import { Hono } from 'hono'
 import * as v from 'valibot'
 import { isValidNickname, normalizeNickname } from '@shared/alias'
@@ -114,6 +115,7 @@ meRoutes.post('/session', async (c) => {
     isDemoPreview,
   )
 
+  const checkinHabits = parseCheckin(dayLog?.checkin)
   const response: SessionResponse = {
     user: mapUserRow(bundle.user, bundle.quranName),
     settings,
@@ -123,7 +125,8 @@ meRoutes.post('/session', async (c) => {
       xp: dayLog?.xp ?? 0,
       goal: settings.dailyGoal,
       status: dayLog?.status ?? 'open',
-      checkinDone: dayLog?.checkin !== null && dayLog?.checkin !== undefined,
+      checkinDone: checkinComplete(checkinHabits),
+      checkinHabits,
     },
     dates,
     contentVersion: versionJson.version,

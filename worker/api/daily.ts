@@ -1,6 +1,8 @@
 import { Hono } from 'hono'
 import * as v from 'valibot'
+import { checkinComplete, mergeCheckin, parseCheckin } from '@shared/checkin'
 import { CHECKIN_HABITS } from '@shared/constants'
+import type { CheckinResponse, XpResult } from '@shared/types'
 import { computeCheckinXp } from '@shared/xp'
 import { requireAuth } from '../auth/middleware'
 import { getUserBundle } from '../db/users'
@@ -52,37 +54,38 @@ dailyRoutes.post('/checkin', async (c) => {
     hijriPeriod,
   )
 
-  const uniqueHabits = [...new Set(body.habits)]
-  const checkinJson = JSON.stringify(uniqueHabits)
+  const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
+  const { habits, completedNow } = mergeCheckin(parseCheckin(dayLog?.checkin), body.habits)
 
-  // Atomic claim: only succeeds if checkin is NULL today
-  const claim = await c.env.DB.prepare(
+  // Saved only if nobody changed today's check-in since it was read, so the XP is granted once.
+  const write = await c.env.DB.prepare(
     `INSERT INTO day_log (user_id, local_date, xp, league_xp, status, checkin)
      VALUES (?1, ?2, 0, 0, 'open', ?3)
      ON CONFLICT(user_id, local_date) DO UPDATE SET checkin = excluded.checkin
-     WHERE day_log.checkin IS NULL`,
+     WHERE day_log.checkin IS ?4`,
   )
-    .bind(authUser.id, dates.localDate, checkinJson)
+    .bind(authUser.id, dates.localDate, JSON.stringify(habits), dayLog?.checkin ?? null)
     .run()
-
-  if ((claim.meta?.changes ?? 0) === 0) {
-    throw new AppError(409, 'already_checked_in', 'Already checked in today')
+  if ((write.meta?.changes ?? 0) === 0) {
+    throw new AppError(409, 'checkin_changed', 'The check-in changed; reload and try again')
   }
 
-  const dayLog = await getDayLog(c.env.DB, authUser.id, dates.localDate)
-  const { xp, breakdown } = computeCheckinXp()
+  let result: XpResult | null = null
+  if (completedNow) {
+    const { xp, breakdown } = computeCheckinXp()
+    result = await grantXpBatch(c.env.DB, {
+      userId: authUser.id,
+      statsRow: settled.statsRow,
+      dailyGoal: settings.dailyGoal,
+      todayLocalDate: dates.localDate,
+      dayLog: await getDayLog(c.env.DB, authUser.id, dates.localDate),
+      earnedXp: xp,
+      breakdown,
+    })
+  }
 
-  const result = await grantXpBatch(c.env.DB, {
-    userId: authUser.id,
-    statsRow: settled.statsRow,
-    dailyGoal: settings.dailyGoal,
-    todayLocalDate: dates.localDate,
-    dayLog,
-    earnedXp: xp,
-    breakdown,
-  })
-
-  return c.json(result)
+  const response: CheckinResponse = { habits, complete: checkinComplete(habits), result }
+  return c.json(response)
 })
 
 dailyRoutes.post('/streak/rest-day', async (c) => {

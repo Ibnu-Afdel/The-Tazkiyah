@@ -1,11 +1,12 @@
 import { exports } from 'cloudflare:workers'
 import { describe, expect, it } from 'vitest'
+import { PRAYERS } from '@shared/checkin'
 import type {
   ApiErrorBody,
+  CheckinResponse,
   GuestAuthResponse,
   RestDayResponse,
   SessionResponse,
-  XpResult,
 } from '@shared/types'
 import { setupTestDb } from './setup'
 
@@ -19,33 +20,38 @@ async function createGuest(): Promise<GuestAuthResponse> {
 }
 
 describe('Daily check-in, rest day, and XP write path', () => {
-  it('grants 10 XP on check-in once per local day and rejects duplicates with 409', async () => {
+  it('saves prayers through the day and grants 10 XP once, on the fifth', async () => {
     await setupTestDb()
     const guest = await createGuest()
     const headers = {
       Authorization: `Bearer ${guest.token}`,
       'Content-Type': 'application/json',
     }
+    const save = async (habits: string[]) => {
+      const res = await exports.default.fetch('http://localhost/api/v1/checkin', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ habits }),
+      })
+      expect(res.status).toBe(200)
+      return (await res.json()) as CheckinResponse
+    }
 
-    const first = await exports.default.fetch('http://localhost/api/v1/checkin', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ habits: ['prayers_5', 'quran'] }),
-    })
-    expect(first.status).toBe(200)
-    const xpRes = (await first.json()) as XpResult
-    expect(xpRes.xp).toBe(10)
-    expect(xpRes.xpTotal).toBe(10)
-    expect(xpRes.today.xp).toBe(10)
+    const morning = await save(['fajr', 'quran'])
+    expect(morning).toEqual({ habits: ['fajr', 'quran'], complete: false, result: null })
 
-    const second = await exports.default.fetch('http://localhost/api/v1/checkin', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ habits: ['prayers_5'] }),
-    })
-    expect(second.status).toBe(409)
-    const err = (await second.json()) as ApiErrorBody
-    expect(err.error.code).toBe('already_checked_in')
+    const noon = await save(['fajr', 'dhuhr', 'quran'])
+    expect(noon.complete).toBe(false)
+    expect(noon.result).toBeNull()
+
+    const night = await save([...PRAYERS, 'quran'])
+    expect(night.complete).toBe(true)
+    expect(night.result?.xp).toBe(10)
+    expect(night.result?.xpTotal).toBe(10)
+
+    const again = await save(['quran'])
+    expect(again.complete).toBe(true)
+    expect(again.result).toBeNull()
   })
 
   it('marks rest days and enforces the 5-per-month cap', async () => {

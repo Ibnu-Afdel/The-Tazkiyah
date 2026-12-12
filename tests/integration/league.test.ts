@@ -70,7 +70,7 @@ describe('Leagues and all-time leaderboard API', () => {
     const checkinRes = await exports.default.fetch('http://localhost/api/v1/checkin', {
       method: 'POST',
       headers: u2.headers,
-      body: JSON.stringify({ habits: ['prayers_5'] }),
+      body: JSON.stringify({ habits: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] }),
     })
     expect(checkinRes.status).toBe(200)
 

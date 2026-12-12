@@ -110,7 +110,9 @@ export interface SessionResponse {
     xp: number
     goal: DailyGoal
     status: DayStatus
+    /** All five prayers recorded today (the check-in XP has been earned). */
     checkinDone: boolean
+    checkinHabits: string[]
   }
   dates: CalendarDates
   contentVersion: string
@@ -118,6 +120,13 @@ export interface SessionResponse {
   vapidPublicKey?: string | null
   unseenIftarUpdates: number
   streakEvent?: 'freeze_used' | 'repair_opened' | 'streak_lost' | null
+}
+
+export interface CheckinResponse {
+  habits: string[]
+  complete: boolean
+  /** Set only on the save that recorded the fifth prayer. */
+  result: XpResult | null
 }
 
 export interface XpBreakdownItem {

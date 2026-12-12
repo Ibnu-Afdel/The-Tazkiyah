@@ -21,7 +21,7 @@ describe('Stats heatmap and badges API', () => {
     await exports.default.fetch('http://localhost/api/v1/checkin', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ habits: ['prayers_5'] }),
+      body: JSON.stringify({ habits: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] }),
     })
 
     const res = await exports.default.fetch('http://localhost/api/v1/stats/heatmap?weeks=13', {

@@ -2,7 +2,11 @@ import type { DailyGoal } from './types'
 
 export const CHECKIN_XP = 10
 export const CHECKIN_HABITS = [
-  'prayers_5',
+  'fajr',
+  'dhuhr',
+  'asr',
+  'maghrib',
+  'isha',
   'morning_adhkar',
   'evening_adhkar',
   'quran',
