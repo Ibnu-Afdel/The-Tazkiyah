@@ -27,7 +27,7 @@ placesRoutes.get('/places/nearby', async (c) => {
   }
   try {
     const body: NearbyPlacesResponse = {
-      places: await findNearby(c.env, kind, lat, lon),
+      places: await findNearby(c.env, kind, lat, lon, c.get('user')!.lang),
       suggestUrl: suggestPlaceUrl(c.env),
     }
     return c.json(body)

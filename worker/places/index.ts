@@ -16,21 +16,22 @@ const MIN_MAKAN_MOSQUES = 3
 /** An OSM place this close to a Makan one is taken to be the same place. */
 const SAME_PLACE_KM = 0.075
 const RADII_M = [2_000, 6_000] as const
+// Fastest first: a mirror that hangs would use up the whole budget before the next is tried.
 const OVERPASS_MIRRORS = [
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.openstreetmap.fr/api/interpreter',
   'https://overpass-api.de/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
 ]
-const USER_AGENT = 'TazkiyahPWA/1.0 (nearby mosques)'
-/** One slow mirror should not hold the screen: 8 s a try, 10 s in all. */
-const OVERPASS_TRY_MS = 8_000
+const USER_AGENT = 'TazkiyahPWA/1.0 (+https://tazkiyah.isnaad.tech)'
+/** One slow mirror should not hold the screen: 5 s a try, 10 s in all. */
+const OVERPASS_TRY_MS = 5_000
 const OVERPASS_BUDGET_MS = 10_000
 const OVERPASS_MIN_TRY_MS = 1_500
 
 export class PlacesUnavailableError extends Error {}
 
-function cacheKey(kind: NearbyPlaceKind, lat: number, lon: number): string {
-  return `${CACHE_PREFIX}${kind}:${lat.toFixed(3)}:${lon.toFixed(3)}`
+function cacheKey(kind: NearbyPlaceKind, lat: number, lon: number, lang: string): string {
+  return `${CACHE_PREFIX}${kind}:${lang}:${lat.toFixed(3)}:${lon.toFixed(3)}`
 }
 
 export async function findNearby(
@@ -38,10 +39,11 @@ export async function findNearby(
   kind: NearbyPlaceKind,
   rawLat: number,
   rawLon: number,
+  lang: string,
 ): Promise<NearbyPlace[]> {
   const lat = Math.round(rawLat * 1000) / 1000
   const lon = Math.round(rawLon * 1000) / 1000
-  const key = cacheKey(kind, lat, lon)
+  const key = cacheKey(kind, lat, lon, lang)
   const cached = await env.KV.get<NearbyPlace[]>(key, 'json')
   if (cached) return cached
 
@@ -65,7 +67,7 @@ export async function findNearby(
   } else {
     let osm: NearbyPlace[]
     try {
-      osm = await searchOsm(kind, lat, lon)
+      osm = await searchOsm(kind, lat, lon, lang)
     } catch (error) {
       if (makan === null) throw error
       osm = []
@@ -96,10 +98,15 @@ function sortAndTrim(places: NearbyPlace[]): NearbyPlace[] {
   return places.sort((a, b) => a.distanceKm - b.distanceKm).slice(0, MAX_RESULTS)
 }
 
-async function searchOsm(kind: NearbyPlaceKind, lat: number, lon: number): Promise<NearbyPlace[]> {
+async function searchOsm(
+  kind: NearbyPlaceKind,
+  lat: number,
+  lon: number,
+  lang: string,
+): Promise<NearbyPlace[]> {
   let places: NearbyPlace[] = []
   for (const radius of RADII_M) {
-    places = await searchOverpass(kind, lat, lon, radius)
+    places = await searchOverpass(kind, lat, lon, radius, lang)
     if (places.length > 0) break
   }
   return places
@@ -126,10 +133,12 @@ export function overpassQuery(
   return `[out:json][timeout:12];nwr${around}${filter};out center tags 40;`
 }
 
+/** Names in the user's language when the map has one, else the local name. */
 export function parseOverpass(
   elements: OverpassElement[],
   lat: number,
   lon: number,
+  lang: string,
 ): NearbyPlace[] {
   const places: NearbyPlace[] = []
   for (const el of elements) {
@@ -137,7 +146,7 @@ export function parseOverpass(
     const pLon = el.lon ?? el.center?.lon
     if (pLat === undefined || pLon === undefined) continue
     const tags = el.tags ?? {}
-    const name = tags.name ?? tags['name:en']
+    const name = tags[`name:${lang}`] ?? tags.name ?? tags['name:en']
     if (!name) continue
     const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ')
     places.push({
@@ -157,6 +166,7 @@ async function searchOverpass(
   lat: number,
   lon: number,
   radius: number,
+  lang: string,
 ): Promise<NearbyPlace[]> {
   const body = new URLSearchParams({ data: overpassQuery(kind, lat, lon, radius) })
   const deadline = Date.now() + OVERPASS_BUDGET_MS
@@ -172,7 +182,7 @@ async function searchOverpass(
       })
       if (!res.ok) continue
       const data = (await res.json()) as { elements?: OverpassElement[] }
-      return parseOverpass(data.elements ?? [], lat, lon)
+      return parseOverpass(data.elements ?? [], lat, lon, lang)
     } catch {
       // Try the next mirror.
     }
