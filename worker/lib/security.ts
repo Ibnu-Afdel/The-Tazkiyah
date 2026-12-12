@@ -19,6 +19,7 @@ export function securityHeadersMiddleware(): MiddlewareHandler<WorkerEnv> {
 
     c.header('X-Content-Type-Options', 'nosniff')
     c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
-    c.header('Cache-Control', 'no-store')
+    // Responses that chose their own caching (Makan photos) keep it; everything else is private.
+    if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store')
   }
 }

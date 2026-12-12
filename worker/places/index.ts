@@ -3,9 +3,10 @@
 import { haversineKm } from '@shared/iftar'
 import type { NearbyPlace, NearbyPlaceKind } from '@shared/types'
 import type { WorkerBindings } from '../env'
+import { overpass, PlacesBusyError, type OverpassElement } from './details'
 import { makanConfigured, searchMakan } from './makan'
 
-const CACHE_PREFIX = 'places4:'
+const CACHE_PREFIX = 'places5:'
 const CACHE_TTL_MAKAN_SEC = 6 * 60 * 60
 const CACHE_TTL_OSM_SEC = 24 * 60 * 60
 /** An answer taken while Makan was down is kept briefly, so Makan's data returns soon. */
@@ -16,18 +17,6 @@ const MIN_MAKAN_MOSQUES = 3
 /** An OSM place this close to a Makan one is taken to be the same place. */
 const SAME_PLACE_KM = 0.075
 const RADII_M = [2_000, 6_000] as const
-// Fastest first: a mirror that hangs would use up the whole budget before the next is tried.
-const OVERPASS_MIRRORS = [
-  'https://overpass.openstreetmap.fr/api/interpreter',
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
-]
-const USER_AGENT = 'TazkiyahPWA/1.0 (+https://tazkiyah.isnaad.tech)'
-/** One slow mirror should not hold the screen: 5 s a try, 10 s in all. */
-const OVERPASS_TRY_MS = 5_000
-const OVERPASS_BUDGET_MS = 10_000
-const OVERPASS_MIN_TRY_MS = 1_500
-
 export class PlacesUnavailableError extends Error {}
 
 function cacheKey(kind: NearbyPlaceKind, lat: number, lon: number, lang: string): string {
@@ -112,13 +101,6 @@ async function searchOsm(
   return places
 }
 
-interface OverpassElement {
-  lat?: number
-  lon?: number
-  center?: { lat: number; lon: number }
-  tags?: Record<string, string>
-}
-
 export function overpassQuery(
   kind: NearbyPlaceKind,
   lat: number,
@@ -156,6 +138,7 @@ export function parseOverpass(
       address: street || tags['addr:city'] || undefined,
       distanceKm: haversineKm(lat, lon, pLat, pLon),
       source: 'osm',
+      ...(el.type && el.id ? { osmId: `${el.type}/${el.id}` } : {}),
     })
   }
   return sortAndTrim(places)
@@ -168,26 +151,12 @@ async function searchOverpass(
   radius: number,
   lang: string,
 ): Promise<NearbyPlace[]> {
-  const body = new URLSearchParams({ data: overpassQuery(kind, lat, lon, radius) })
-  const deadline = Date.now() + OVERPASS_BUDGET_MS
-  for (const url of OVERPASS_MIRRORS) {
-    const left = deadline - Date.now()
-    if (left < OVERPASS_MIN_TRY_MS) break
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        body,
-        headers: { 'User-Agent': USER_AGENT },
-        signal: AbortSignal.timeout(Math.min(OVERPASS_TRY_MS, left)),
-      })
-      if (!res.ok) continue
-      const data = (await res.json()) as { elements?: OverpassElement[] }
-      return parseOverpass(data.elements ?? [], lat, lon, lang)
-    } catch {
-      // Try the next mirror.
-    }
+  try {
+    return parseOverpass(await overpass(overpassQuery(kind, lat, lon, radius)), lat, lon, lang)
+  } catch (error) {
+    if (error instanceof PlacesBusyError) throw new PlacesUnavailableError()
+    throw error
   }
-  throw new PlacesUnavailableError()
 }
 
 /** Telegram link to Weam's "add a place" flow, or null when no bot is set. */

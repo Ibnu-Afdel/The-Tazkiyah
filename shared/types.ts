@@ -1,3 +1,4 @@
+import type { HalalLevel } from './placeDetail'
 import type { EncouragementPhrase } from './circles'
 import type { JourneyId } from './journeys'
 
@@ -453,18 +454,6 @@ export interface CircleNearbyItem {
 
 export type NearbyPlaceKind = 'mosque' | 'halal'
 
-/** Makan's halal level for a food place (set by Makan's reviewers, not by this app). */
-export type HalalLevel = 'certified' | 'fully-halal' | 'partly-halal' | 'no-meat' | 'unknown'
-
-/** What a user can report about a Makan place; Makan's reviewers decide what changes. */
-export type PlaceReportIssue = 'halal' | 'closed' | 'location' | 'other'
-
-export interface PlaceReportRequest {
-  placeId: string
-  issue: PlaceReportIssue
-  details?: string
-}
-
 /** A nearby mosque or halal place, from Makan (Isnaad's places data) or OpenStreetMap. */
 export interface NearbyPlace {
   name: string
@@ -475,8 +464,10 @@ export interface NearbyPlace {
   source: 'makan' | 'osm'
   /** Makan only: checked by the Makan team or a halal certificate. */
   verified?: boolean
-  /** Makan only: the place's id, for reports. */
+  /** Makan only: the place's id, for its detail page and reports. */
   makanId?: string
+  /** OpenStreetMap only: "node/123", for its detail page and votes. */
+  osmId?: string
   /** Makan food places only. */
   halalLevel?: HalalLevel
 }
