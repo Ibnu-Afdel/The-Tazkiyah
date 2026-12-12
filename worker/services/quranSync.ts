@@ -110,7 +110,10 @@ export async function reportQuranActivity(
   const link = await loadQuranLink(env.DB, user.id)
   if (!link) return false
   const token = await accessTokenFor(env, link)
-  if (!token) return false
+  if (!token) {
+    console.error(JSON.stringify({ event: 'quran_sync_no_token' }))
+    return false
+  }
   const [day, session] = await Promise.all([
     userApi(env, token, '/v1/activity-days', {
       method: 'POST',
@@ -128,7 +131,17 @@ export async function reportQuranActivity(
     }),
   ])
   if (!day.ok || !session.ok) {
-    console.error('quran_sync_failed', day.status, session.status)
+    // Quran.com's error bodies say which field or scope it refused; they hold no token.
+    const reason = async (res: Response) => (res.ok ? '' : (await res.text()).slice(0, 300))
+    console.error(
+      JSON.stringify({
+        event: 'quran_sync_failed',
+        activityStatus: day.status,
+        activityError: await reason(day),
+        sessionStatus: session.status,
+        sessionError: await reason(session),
+      }),
+    )
     return false
   }
   await env.DB.prepare('UPDATE quran_links SET last_sync_at = ?1 WHERE user_id = ?2')
