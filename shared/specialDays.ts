@@ -24,6 +24,7 @@ export interface SeasonalNotice {
   kind: 'ramadan_hub' | 'ramadan_countdown' | 'eid_fitr_countdown' | 'eid_adha_countdown'
   daysRemaining?: number
   ramadanDay?: number
+  window?: number
 }
 
 const FIXED_ANNUAL_DAYS: ReadonlyArray<{
@@ -93,29 +94,40 @@ export function getUpcomingSpecialDays(
   return items
 }
 
+/** Average Hijri month length, for countdowns that cross a month whose length is not known yet. */
+const AVG_MONTH_DAYS = 29.53
+
+/**
+ * The seasonal card on Today: the Ramadan countdown from Rajab (D-020), the
+ * Ramadan hub (with the Eid al-Fitr countdown in its last ten days), and the
+ * Eid al-Adha countdown from the last ten days of Dhul Qa'dah. `window` is the
+ * span the countdown runs over, for its progress bar.
+ */
 export function getSeasonalNotice(hijriMonth: number, hijriDay: number): SeasonalNotice | null {
   if (hijriMonth === 9) {
-    return {
-      kind: 'ramadan_hub',
-      ramadanDay: hijriDay,
-    }
+    return hijriDay >= 20
+      ? { kind: 'ramadan_hub', ramadanDay: hijriDay, daysRemaining: Math.max(1, 30 - hijriDay) }
+      : { kind: 'ramadan_hub', ramadanDay: hijriDay }
   }
-
-  if (hijriMonth === 8) {
-    // Sha'ban: last ~30 days before Ramadan
-    const daysRemaining = Math.max(1, 30 - hijriDay)
-    return {
-      kind: 'ramadan_countdown',
-      daysRemaining,
-    }
+  if (hijriMonth === 7 || hijriMonth === 8) {
+    const daysRemaining =
+      hijriMonth === 8 ? Math.max(1, 30 - hijriDay) : Math.round(30 - hijriDay + AVG_MONTH_DAYS)
+    return { kind: 'ramadan_countdown', daysRemaining, window: 59 }
   }
-
+  if (hijriMonth === 11 && hijriDay >= 21) {
+    return { kind: 'eid_adha_countdown', daysRemaining: 30 - hijriDay + 10, window: 19 }
+  }
   if (hijriMonth === 12 && hijriDay >= 1 && hijriDay <= 9) {
-    return {
-      kind: 'eid_adha_countdown',
-      daysRemaining: Math.max(1, 10 - hijriDay),
-    }
+    return { kind: 'eid_adha_countdown', daysRemaining: Math.max(1, 10 - hijriDay), window: 19 }
   }
-
   return null
+}
+
+/** Months whose new moon decides a season: Ramadan, Shawwal (Eid al-Fitr), Dhul Hijjah. */
+const WATCHED_NEXT_MONTHS: Readonly<Record<number, number>> = { 8: 9, 9: 10, 11: 12 }
+
+/** On the 29th and 30th before Ramadan, Eid al-Fitr and Dhul Hijjah: the month whose moon may be seen tonight. */
+export function moonWatchMonth(hijriMonth: number, hijriDay: number): number | null {
+  if (hijriDay < 29) return null
+  return WATCHED_NEXT_MONTHS[hijriMonth] ?? null
 }
