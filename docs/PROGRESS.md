@@ -68,5 +68,7 @@ Vars: `wrangler.jsonc` holds the production values (`APP_URL` is the live URL, `
 - [x] Mobile layout: `100dvh`, `viewport-fit=cover` + `env(safe-area-inset-*)`, 16 px inputs (zoom allowed), `touch-action: manipulation`, `overscroll-contain` on sheets, verified 0 horizontal overflow at 320 px & 375 px in English, Amharic, and Arabic dark/light.
 - [x] Privacy, dates & security: location only requested on tap with city/pin fallbacks; server computes user-local dates; exact iftar place revealed only to host & accepted guests; server grades answers & awards XP atomically inside `db.batch()`; zero secrets in git.
 
+- [x] Tilawa test screen at `/lab/tilawa` (D-030): recite from memory and see whether on-device checking works on this phone; copy the report back to the team.
+
 ## User conversations
 (One line per person, no names.)
