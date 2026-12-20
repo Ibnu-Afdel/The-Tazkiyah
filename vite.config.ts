@@ -3,7 +3,7 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import Icons from 'unplugin-icons/vite'
-import { defineConfig } from 'vite'
+import { defaultClientConditions, defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
@@ -53,7 +53,8 @@ export default defineConfig({
       workbox: {
         importScripts: ['/sw-push.js'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        globIgnores: ['**/content/**'],
+        // Tilawa's 1.1 MB code (assets/web-*.js) loads only on the test screen (D-030), not for everyone.
+        globIgnores: ['**/content/**', '**/assets/web-*.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
@@ -96,6 +97,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@shared': fileURLToPath(new URL('./shared', import.meta.url)),
     },
+    // Tilawa (D-030) loads onnxruntime-web's .wasm from tilawa.dev; without this condition the
+    // 28 MB file is copied into the build, over Cloudflare's 25 MiB limit for one asset.
+    conditions: [...defaultClientConditions, 'onnxruntime-web-use-extern-wasm'],
   },
   server: {
     host: '0.0.0.0',

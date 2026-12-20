@@ -948,5 +948,53 @@
     "whatsapp": "WhatsApp",
     "sending": "Sending…",
     "stillSending": "Still sending. This can take a few seconds."
+  },
+  "tilawaLab": {
+    "title": "Tilawa test",
+    "badge": "Test",
+    "intro": "Recite from memory and Tilawa follows you word by word on this phone. Nothing is recorded or sent. Copy the report when you finish and share it with the team.",
+    "surah": "Surah",
+    "fromAyah": "From ayah",
+    "toAyah": "To ayah",
+    "mode": "How to follow",
+    "modeMemorize": "These ayahs",
+    "modeFree": "Anywhere",
+    "tier": "Model",
+    "tierLite": "Lite 25 MB",
+    "tierFull": "Full 68 MB",
+    "tierAuto": "Auto",
+    "pronunciation": "Check pronunciation too",
+    "stage": {
+      "model": "Downloading the model",
+      "reference": "Downloading the Quran reference",
+      "warmup": "Getting ready"
+    },
+    "downloadNote": "Only the first time. After that it loads from this phone.",
+    "tracker": {
+      "acquiring": "Listening… start reciting",
+      "locked": "Following you",
+      "ambiguous": "Not sure where you are",
+      "lost": "Lost you, keep going"
+    },
+    "level": "Microphone level",
+    "error": {
+      "micDenied": "The microphone was not allowed. Allow it for this site in the browser settings and try again.",
+      "micUnavailable": "The microphone can't be opened here.",
+      "micInsecure": "The microphone needs a secure page.",
+      "loadFailed": "The model couldn't be loaded. Check the connection and try again.",
+      "failed": "Something went wrong. Copy the report and send it to us."
+    },
+    "start": "Start reciting",
+    "again": "Recite again",
+    "stop": "Stop",
+    "mistakes": "Mistakes",
+    "noMistakes": "None marked.",
+    "position": "Position",
+    "wordMismatch": "our text has {count} words",
+    "lag": "Slowest response",
+    "loadTime": "Load time",
+    "engine": "Engine",
+    "copyReport": "Copy report",
+    "copied": "Report copied"
   }
 }

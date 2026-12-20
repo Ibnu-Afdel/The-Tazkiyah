@@ -189,4 +189,15 @@ test.describe('Tazkiyah E2E journeys', () => {
       await ctx.close()
     }
   })
+
+  test('Tilawa test screen shows the passage before anything is downloaded', async ({ page }) => {
+    await onboardGuest(page, 'en')
+    await page.goto('/lab/tilawa')
+    const passage = page.locator('p[lang="ar"]').last()
+    await expect(passage).toContainText('ٱلۡحَمۡدُ لِلَّهِ')
+    await expect(passage).toContainText('﴿٧﴾')
+    await expect(page.getByTestId('tilawa-start')).toBeEnabled()
+    await checkNoOverflow(page)
+    await page.screenshot({ path: 'test-results/tilawa-lab.png', fullPage: true })
+  })
 })

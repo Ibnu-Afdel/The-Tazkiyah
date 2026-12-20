@@ -108,6 +108,12 @@ const router = createRouter({
       meta: { hideTabs: true, subScreen: true, titleKey: 'settings.title' },
     },
     {
+      path: '/lab/tilawa',
+      name: 'tilawa-lab',
+      component: () => import('@/views/TilawaLabView.vue'),
+      meta: { hideTabs: true, subScreen: true, titleKey: 'tilawaLab.title' },
+    },
+    {
       path: '/ramadan',
       name: 'ramadan',
       component: () => import('@/views/RamadanView.vue'),
