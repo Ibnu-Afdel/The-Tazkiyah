@@ -1001,6 +1001,7 @@
     "unsureHint": "Pronunciation notes it heard but was under 75% sure of. Real apps would hide these.",
     "verifier": "Pronunciation model (v5)",
     "verifierOn": "Loaded",
-    "verifierOff": "Not loaded: pronunciation can't be checked"
+    "verifierOff": "Not loaded: pronunciation can't be checked",
+    "heard": "Heard {heard} s · worked through {done} s"
   }
 }

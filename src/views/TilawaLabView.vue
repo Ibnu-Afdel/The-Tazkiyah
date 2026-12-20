@@ -216,6 +216,14 @@ onUnmounted(() => lab.dispose())
           <span>{{ t(`tilawaLab.tracker.${lab.tracker.value}`) }}</span>
           <span class="tabular-nums">{{ secondsText }}</span>
         </div>
+        <p class="text-xs text-[var(--muted)] tabular-nums">
+          {{
+            t('tilawaLab.heard', {
+              heard: Math.floor(lab.heardMs.value / 1000),
+              done: Math.floor(lab.processedMs.value / 1000),
+            })
+          }}
+        </p>
         <div
           class="h-2 overflow-hidden rounded-full bg-[var(--hairline)]"
           role="meter"

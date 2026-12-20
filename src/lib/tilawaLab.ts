@@ -57,6 +57,11 @@ export function useTilawaLab() {
   const elapsedMs = ref(0)
   const sampleRate = ref<number | null>(null)
   const open = ref(new Map<string, CheckerEvent>())
+  /** Audio that reached Tilawa, and how far its results have got: a gap means it is falling behind. */
+  const heardMs = ref(0)
+  const processedMs = ref(0)
+  /** Errors on the page during a run; a phone's console is out of reach, so they go in the report. */
+  const pageErrors = ref<string[]>([])
 
   let mic: Microphone | null = null
   let timer: ReturnType<typeof setInterval> | null = null
@@ -89,11 +94,15 @@ export function useTilawaLab() {
     firstLockMs.value = null
     maxLagMs.value = 0
     elapsedMs.value = 0
+    heardMs.value = 0
+    processedMs.value = 0
+    pageErrors.value = []
     open.value = new Map()
   }
 
   function onEvent(e: EngineEvent, memorize: boolean): void {
     eventCount.value += 1
+    if (e.type !== 'capabilities') processedMs.value = Math.max(processedMs.value, e.timeMs)
     if (e.type === 'position') {
       tracker.value = e.state
       if (e.state === 'locked' && firstLockMs.value === null) firstLockMs.value = e.timeMs
@@ -110,6 +119,24 @@ export function useTilawaLab() {
       if (e.state === 'resolved' || (e.state === 'uncertain' && !keepUnsure)) next.delete(e.id)
       else next.set(e.id, e)
       open.value = next
+    }
+  }
+
+  function noteError(message: string): void {
+    if (pageErrors.value.length < 8) pageErrors.value = [...pageErrors.value, message.slice(0, 300)]
+  }
+  const onWindowError = (e: ErrorEvent): void => noteError(`error: ${e.message}`)
+  const onRejection = (e: PromiseRejectionEvent): void =>
+    noteError(
+      `rejection: ${e.reason instanceof Error ? `${e.reason.name}: ${e.reason.message}` : String(e.reason)}`,
+    )
+  function watchErrors(on: boolean): void {
+    if (on) {
+      window.addEventListener('error', onWindowError)
+      window.addEventListener('unhandledrejection', onRejection)
+    } else {
+      window.removeEventListener('error', onWindowError)
+      window.removeEventListener('unhandledrejection', onRejection)
     }
   }
 
@@ -141,6 +168,7 @@ export function useTilawaLab() {
     if (phase.value === 'loading' || phase.value === 'listening' || phase.value === 'stopping')
       return
     reset()
+    watchErrors(true)
     // Before any await: iOS only opens the microphone inside the tap. preload() makes
     // sure the library is already here; if it is not, the tap waits for it once.
     const lib = web ?? (await loadWeb())
@@ -178,11 +206,17 @@ export function useTilawaLab() {
       mic = await engine.listen(session, {
         prepared,
         onLevel: (db) => (levelDb.value = db),
-        onError: (e) => fail(e),
+        onError: (e) => {
+          noteError(`inference: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`)
+          fail(e)
+        },
       })
       sampleRate.value = mic.sampleRate
       startedAt.value = performance.now()
-      timer = setInterval(() => (elapsedMs.value = performance.now() - startedAt.value), 250)
+      timer = setInterval(() => {
+        elapsedMs.value = performance.now() - startedAt.value
+        if (sessionNow) heardMs.value = sessionNow()
+      }, 250)
       phase.value = 'listening'
     } catch (e) {
       prepared.release()
@@ -202,6 +236,8 @@ export function useTilawaLab() {
       mic = null
       if (timer) clearInterval(timer)
       timer = null
+      if (sessionNow) heardMs.value = sessionNow()
+      watchErrors(false)
     }
   }
 
@@ -214,6 +250,7 @@ export function useTilawaLab() {
     if (mic) void mic.stop().catch(() => undefined)
     mic = null
     if (timer) clearInterval(timer)
+    watchErrors(false)
   }
 
   /** What the tester copies back to us: the device and how Tilawa ran on it. No audio, no words. */
@@ -242,6 +279,10 @@ export function useTilawaLab() {
         fromCache: fromCache.value,
         micSampleRate: sampleRate.value,
         recitedSeconds: Math.round(elapsedMs.value / 1000),
+        heardSeconds: Math.round(heardMs.value / 100) / 10,
+        processedSeconds: Math.round(processedMs.value / 100) / 10,
+        tracker: tracker.value,
+        pageErrors: pageErrors.value,
         firstLockMs: firstLockMs.value,
         maxLagMs: Math.round(maxLagMs.value),
         events: eventCount.value,
@@ -276,6 +317,8 @@ export function useTilawaLab() {
     firstLockMs,
     maxLagMs,
     elapsedMs,
+    heardMs,
+    processedMs,
     sampleRate,
     mistakes,
     unsure,
