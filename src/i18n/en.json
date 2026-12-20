@@ -995,6 +995,12 @@
     "loadTime": "Load time",
     "engine": "Engine",
     "copyReport": "Copy report",
-    "copied": "Report copied"
+    "copied": "Report copied",
+    "pronunciationHint": "It skips the last vowel before you pause, as a reader may stop on sukun. To test, change a vowel in the middle of an ayah.",
+    "unsure": "Not sure",
+    "unsureHint": "Pronunciation notes it heard but was under 75% sure of. Real apps would hide these.",
+    "verifier": "Pronunciation model (v5)",
+    "verifierOn": "Loaded",
+    "verifierOff": "Not loaded: pronunciation can't be checked"
   }
 }

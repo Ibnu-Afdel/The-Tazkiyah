@@ -24,6 +24,13 @@ export interface LabStart {
   tier: 'auto' | 'lite' | 'full'
 }
 
+const MEMORIZATION_CLASSES = new Set<string>([
+  'wrong_word',
+  'omitted_word',
+  'added_word',
+  'skipped_passage',
+])
+
 /** One instance for the page: loading the model is the slow part, sessions are cheap. */
 let tilawa: Promise<Tilawa> | null = null
 let loadedTier: LabStart['tier'] | null = null
@@ -61,6 +68,17 @@ export function useTilawaLab() {
       .filter((e) => e.state === 'confirmed' || (e.state === 'suspected' && e.due))
       .sort((a, b) => a.timeMs - b.timeMs),
   )
+  /**
+   * Pronunciation notes Tilawa was not sure of: it confirms one only when it is at least 75%
+   * sure the word lined up, so on a phone microphone many arrive as `uncertain`. Shown apart.
+   */
+  const unsure = computed(() =>
+    [...open.value.values()]
+      .filter((e) => e.state === 'uncertain')
+      .sort((a, b) => a.timeMs - b.timeMs),
+  )
+  /** Null before loading; false when the v5 pronunciation model could not be loaded. */
+  const verifierLoaded = computed(() => (model.value ? Boolean(model.value.wordVerifier) : null))
 
   function reset(): void {
     error.value = null
@@ -88,7 +106,8 @@ export function useTilawaLab() {
       if (sessionNow) maxLagMs.value = Math.max(maxLagMs.value, sessionNow() - e.timeMs)
     } else if (e.type === 'checker') {
       const next = new Map(open.value)
-      if (e.state === 'resolved' || e.state === 'uncertain') next.delete(e.id)
+      const keepUnsure = e.state === 'uncertain' && !MEMORIZATION_CLASSES.has(e.errorClass)
+      if (e.state === 'resolved' || (e.state === 'uncertain' && !keepUnsure)) next.delete(e.id)
       else next.set(e.id, e)
       open.value = next
     }
@@ -216,6 +235,7 @@ export function useTilawaLab() {
               tier: model.value.tier,
               backend: model.value.backend,
               fallbacks: model.value.fallbacks,
+              pronunciationModel: model.value.wordVerifier?.id ?? null,
             }
           : null,
         loadMs: loadMs.value,
@@ -228,6 +248,11 @@ export function useTilawaLab() {
         mistakes: mistakes.value.map((m) => ({
           class: m.errorClass,
           at: `${m.location.surah}:${m.location.ayah}:${m.location.word}`,
+        })),
+        unsure: unsure.value.map((m) => ({
+          class: m.errorClass,
+          at: `${m.location.surah}:${m.location.ayah}:${m.location.word}`,
+          confidence: Math.round(m.confidence * 100) / 100,
         })),
       },
       null,
@@ -253,6 +278,8 @@ export function useTilawaLab() {
     elapsedMs,
     sampleRate,
     mistakes,
+    unsure,
+    verifierLoaded,
     start,
     stop,
     preload,

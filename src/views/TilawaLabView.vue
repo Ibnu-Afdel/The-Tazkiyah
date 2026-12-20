@@ -3,6 +3,7 @@
 // Not linked from any screen. Nothing here is saved or sent; the tester copies a report.
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import type { CheckerEvent } from '@tilawa/core'
 import { toast } from 'vue-sonner'
 import IconMic from '~icons/ph/microphone-fill'
 import IconStop from '~icons/ph/stop-fill'
@@ -85,6 +86,13 @@ const positionText = computed(() => {
 const level = computed(() => Math.max(0, Math.min(100, ((lab.levelDb.value + 70) / 60) * 100)))
 const secondsText = computed(() => `${Math.floor(lab.elapsedMs.value / 1000)} s`)
 const lagText = computed(() => `${Math.round(lab.maxLagMs.value)} ms`)
+const verifierText = computed(() => {
+  const loaded = lab.verifierLoaded.value
+  if (loaded === null) return '—'
+  return loaded ? t('tilawaLab.verifierOn') : t('tilawaLab.verifierOff')
+})
+const unsureAt = (m: CheckerEvent): string =>
+  `${m.location.surah}:${m.location.ayah}:${m.location.word} · ${Math.round(m.confidence * 100)}%`
 const ayahMark = (n: number): string => ` ﴿${n.toLocaleString('ar-EG')}﴾ `
 
 function start(): void {
@@ -181,6 +189,9 @@ onUnmounted(() => lab.dispose())
         <span class="text-sm font-semibold">{{ t('tilawaLab.pronunciation') }}</span>
         <Switch v-model="pronunciation" :label="t('tilawaLab.pronunciation')" :disabled="busy" />
       </div>
+      <p v-if="pronunciation" class="text-xs text-[var(--muted)]">
+        {{ t('tilawaLab.pronunciationHint') }}
+      </p>
     </Card>
 
     <!-- Start, loading, listening -->
@@ -289,6 +300,19 @@ onUnmounted(() => lab.dispose())
         </li>
       </ul>
 
+      <template v-if="lab.unsure.value.length > 0">
+        <h2 class="text-sm font-bold">
+          {{ t('tilawaLab.unsure') }} · {{ lab.unsure.value.length }}
+        </h2>
+        <p class="text-xs text-[var(--muted)]">{{ t('tilawaLab.unsureHint') }}</p>
+        <ul class="space-y-1 text-sm text-[var(--muted)]">
+          <li v-for="m in lab.unsure.value" :key="m.id" class="flex justify-between gap-2">
+            <span>{{ m.errorClass }}</span>
+            <span dir="ltr" class="tabular-nums">{{ unsureAt(m) }}</span>
+          </li>
+        </ul>
+      </template>
+
       <dl class="grid grid-cols-2 gap-2 text-xs">
         <div class="rounded-[12px] border border-[var(--hairline)] px-3 py-2">
           <dt class="text-[var(--muted)]">{{ t('tilawaLab.position') }}</dt>
@@ -313,6 +337,10 @@ onUnmounted(() => lab.dispose())
                 : '—'
             }}
           </dd>
+        </div>
+        <div class="col-span-2 rounded-[12px] border border-[var(--hairline)] px-3 py-2">
+          <dt class="text-[var(--muted)]">{{ t('tilawaLab.verifier') }}</dt>
+          <dd class="font-bold">{{ verifierText }}</dd>
         </div>
       </dl>
 
