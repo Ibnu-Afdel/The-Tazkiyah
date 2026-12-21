@@ -1,3 +1,5 @@
+> **Retired (21 Dec 2026).** This was the BuildGood hackathon build of Tazkiyah. Its features (web sign-in, Iftar Together, web push) now live in the main Tazkiyah app, which runs in Telegram and in the browser from one codebase. [tazkiyah.isnaad.tech](https://tazkiyah.isnaad.tech) now serves that app. This repository is kept as the hackathon record and is no longer deployed.
+
 <p align="center">
   <img src="public/icons/icon-192.png" width="96" height="96" alt="Tazkiyah logo" />
 </p>
